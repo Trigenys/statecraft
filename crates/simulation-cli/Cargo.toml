@@ -1,0 +1,9 @@
+[package]
+name = "simulation-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+[dependencies]
+simulation-core = { path = "../simulation-core" }
+stochastic-engine = { path = "../stochastic-engine" }
