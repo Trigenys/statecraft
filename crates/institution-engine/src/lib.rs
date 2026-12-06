@@ -101,3 +101,23 @@ impl World {
         assert_eq!(self.bills.values().map(|b|b.spent).sum::<u64>(),self.service);
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn rejected_and_duplicate_requests_are_atomic() {
+        let mut e=Engine::new();
+        let r=Request{id:1,version:0,actor:Person(2),command:Command::Propose{bill:1,amount:10}};
+        let initial=e.world().clone();
+        assert_eq!(e.submit(r.clone()),Receipt::Rejected(Reject::Forbidden));
+        assert_eq!(e.world(),&initial);
+        let saved=e.clone();
+        assert_eq!(e.submit(r.clone()),Receipt::Rejected(Reject::Forbidden));
+        assert_eq!(e,saved);
+        let mut different=r;different.version=1;
+        assert_eq!(e.submit(different),Receipt::Rejected(Reject::Conflict));
+        assert_eq!(e,saved);
+        e.world().invariant();
+    }
+}
