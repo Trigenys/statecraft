@@ -1,3 +1,4 @@
+use super::MAX_ROWS;
 use institution_engine::*;
 use std::io::{Cursor,Read};
 pub(super) fn put32(b:&mut Vec<u8>,v:u32){b.extend(v.to_le_bytes());}
