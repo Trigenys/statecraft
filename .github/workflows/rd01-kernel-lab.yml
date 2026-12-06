@@ -5,6 +5,7 @@ on:
       - 'research/rd01/**'
       - 'research/rd01b/**'
       - 'research/rd01c/**'
+      - 'research/rd01d/**'
       - '.github/workflows/rd01-kernel-lab.yml'
   workflow_dispatch:
 permissions:
@@ -27,6 +28,7 @@ jobs:
           python-version: '3.12'
       - run: rustup toolchain install 1.85.1 --profile minimal
       - run: rustup default 1.85.1
+      - run: python research/rd01d/lab.py
       - run: python research/rd01/compare.py
       - run: python research/rd01c/qualify_rust.py
       - uses: actions/upload-artifact@v4
@@ -36,4 +38,5 @@ jobs:
           path: |
             research/rd01/report.json
             research/rd01c/rust-report.json
+            research/rd01d/report.json
           if-no-files-found: warn
