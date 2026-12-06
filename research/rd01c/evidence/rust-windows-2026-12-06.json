@@ -1,0 +1,165 @@
+{
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "platform": "Windows-2025Server-10.0.26100-SP0",
+  "candidate_sha256": "c76f7dc63241e2ecc8e3a8a566991722d9e430b28e121195e5f3edb2ceb527fa",
+  "baseline_sha256": "c5b126cc87c7361d0b63cdeb4ed9e5c205d6b7ccbb3d7c6a5c320b5d802aa683",
+  "rows": [
+    {
+      "n": 10000,
+      "mode": "dense",
+      "algorithm": "heap",
+      "counts": [
+        8500,
+        1500,
+        8500
+      ],
+      "trace_sha256": "56c7ec9f1e321fb3976dc556d6575151e6ce1dca7e9245d0645cc31e925b6f9c",
+      "match": true,
+      "seconds": 0.017812100000014652
+    },
+    {
+      "n": 10000,
+      "mode": "dense",
+      "algorithm": "bucket",
+      "counts": [
+        8500,
+        1500,
+        8500
+      ],
+      "trace_sha256": "56c7ec9f1e321fb3976dc556d6575151e6ce1dca7e9245d0645cc31e925b6f9c",
+      "match": true,
+      "seconds": 0.016626799999983177
+    },
+    {
+      "n": 10000,
+      "mode": "sparse",
+      "algorithm": "heap",
+      "counts": [
+        8500,
+        1500,
+        8500
+      ],
+      "trace_sha256": "38ffbb12427288cceda2551ea77bb0c9383729717ee6c648cf5bbacc6256b168",
+      "match": true,
+      "seconds": 0.01365690000000086
+    },
+    {
+      "n": 10000,
+      "mode": "sparse",
+      "algorithm": "bucket",
+      "counts": [
+        8500,
+        1500,
+        8500
+      ],
+      "trace_sha256": "38ffbb12427288cceda2551ea77bb0c9383729717ee6c648cf5bbacc6256b168",
+      "match": true,
+      "seconds": 0.020166299999999637
+    },
+    {
+      "n": 100000,
+      "mode": "dense",
+      "algorithm": "heap",
+      "counts": [
+        80648,
+        19352,
+        68886
+      ],
+      "trace_sha256": "8d85f3be784b01fb01e6fe3e78e7053910986ecb5e0987dedf4caed4aed9d15e",
+      "match": true,
+      "seconds": 0.029511700000000474
+    },
+    {
+      "n": 100000,
+      "mode": "dense",
+      "algorithm": "bucket",
+      "counts": [
+        80648,
+        19352,
+        68886
+      ],
+      "trace_sha256": "8d85f3be784b01fb01e6fe3e78e7053910986ecb5e0987dedf4caed4aed9d15e",
+      "match": true,
+      "seconds": 0.026255600000013146
+    },
+    {
+      "n": 100000,
+      "mode": "sparse",
+      "algorithm": "heap",
+      "counts": [
+        80500,
+        19500,
+        80500
+      ],
+      "trace_sha256": "1b76cd15fec1eabc455cc963ff6f097097fd3b74fdea4b5b85976fb5ffed7640",
+      "match": true,
+      "seconds": 0.03147799999999279
+    },
+    {
+      "n": 100000,
+      "mode": "sparse",
+      "algorithm": "bucket",
+      "counts": [
+        80500,
+        19500,
+        80500
+      ],
+      "trace_sha256": "1b76cd15fec1eabc455cc963ff6f097097fd3b74fdea4b5b85976fb5ffed7640",
+      "match": true,
+      "seconds": 0.04949089999999501
+    },
+    {
+      "n": 1000000,
+      "mode": "dense",
+      "algorithm": "heap",
+      "counts": [
+        802099,
+        197901,
+        128500
+      ],
+      "trace_sha256": "6d1dbdf6b7051955b1303d7b4144256926166182df10d985f43b88515da2dbfc",
+      "match": true,
+      "seconds": 0.20874950000001036
+    },
+    {
+      "n": 1000000,
+      "mode": "dense",
+      "algorithm": "bucket",
+      "counts": [
+        802099,
+        197901,
+        128500
+      ],
+      "trace_sha256": "6d1dbdf6b7051955b1303d7b4144256926166182df10d985f43b88515da2dbfc",
+      "match": true,
+      "seconds": 0.13450249999999642
+    },
+    {
+      "n": 1000000,
+      "mode": "sparse",
+      "algorithm": "heap",
+      "counts": [
+        800500,
+        199500,
+        800500
+      ],
+      "trace_sha256": "f2c69de15d35383a75566afbc8011588c8773f4a972b21a0b5cb3b215caeb706",
+      "match": true,
+      "seconds": 0.537670200000008
+    },
+    {
+      "n": 1000000,
+      "mode": "sparse",
+      "algorithm": "bucket",
+      "counts": [
+        800500,
+        199500,
+        800500
+      ],
+      "trace_sha256": "f2c69de15d35383a75566afbc8011588c8773f4a972b21a0b5cb3b215caeb706",
+      "match": true,
+      "seconds": 0.7068614000000082
+    }
+  ],
+  "matches": 12
+}
