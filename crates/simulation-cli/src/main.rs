@@ -9,10 +9,11 @@ fn main(){
         for t in 1..=120{
             a.tick_once();b.tick_once();
             if [17,60,101].contains(&t){
-                let bytes=b.encode();let path=std::path::Path::new(&dir).join("checkpoint.bin");
+                let events=b.event_bytes().unwrap();let bytes=b.encode();let path=std::path::Path::new(&dir).join("checkpoint.bin");
                 std::fs::write(&path,&bytes).unwrap();
                 b=Kernel::decode(&std::fs::read(path).unwrap()).unwrap();
                 assert_eq!(b.encode(),bytes);
+                assert_eq!(b.event_bytes().unwrap(),events);
                 let mut bad=bytes.clone();bad[0]^=1;assert!(Kernel::decode(&bad).is_err());
                 assert!(Kernel::decode(&bytes[..bytes.len()-1]).is_err());
                 let mut bad=bytes.clone();bad.push(0);assert!(Kernel::decode(&bad).is_err());
@@ -20,6 +21,9 @@ fn main(){
             }
         }
         assert!(a.invariant());assert!(b.invariant());let bytes=a.encode();assert_eq!(bytes,b.encode());
+        let events=a.event_bytes().unwrap();assert_eq!(events,b.event_bytes().unwrap());
+        assert_eq!(a.events().unwrap().len(),a.counts().0);
+        std::fs::write(std::path::Path::new(&dir).join(format!("events-{seed:03}.bin")),events).unwrap();
         assert_eq!(a.engine(),b.engine());a.engine().world().invariant();
         let(n,rejected,c,p)=a.counts();
         executed+=n;refused+=rejected;cancelled+=c;pending+=p;

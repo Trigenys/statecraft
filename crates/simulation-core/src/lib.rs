@@ -17,6 +17,8 @@ pub struct Kernel {
     journal:Vec<Request>, cancelled:BTreeSet<u64>,
 }
 impl Kernel{
+    pub fn events(&self)->Result<Vec<domain_events::Envelope>, &'static str>{domain_events::project(&self.journal,&self.engine)}
+    pub fn event_bytes(&self)->Result<Vec<u8>, &'static str>{Ok(domain_events::canonical(&self.events()?))}
     pub fn engine(&self)->&Engine{&self.engine}
     pub fn counts(&self)->(usize,usize,usize,usize){let n=self.journal.len();(n,n-self.engine.world().version as usize,self.cancelled.len(),self.pending.len())}
     pub fn new(seed:u64)->Self{

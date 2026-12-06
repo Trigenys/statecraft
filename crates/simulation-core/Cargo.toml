@@ -8,3 +8,4 @@ publish = false
 institution-engine = { path = "../institution-engine" }
 stochastic-engine = { path = "../stochastic-engine" }
 scheduler = { path = "../scheduler" }
+domain-events = { path = "../domain-events" }

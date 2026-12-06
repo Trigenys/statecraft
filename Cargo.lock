@@ -3,6 +3,13 @@
 version = 4
 
 [[package]]
+name = "domain-events"
+version = "0.1.0"
+dependencies = [
+ "institution-engine",
+]
+
+[[package]]
 name = "institution-engine"
 version = "0.1.0"
 
@@ -22,6 +29,7 @@ dependencies = [
 name = "simulation-core"
 version = "0.1.0"
 dependencies = [
+ "domain-events",
  "institution-engine",
  "scheduler",
  "stochastic-engine",

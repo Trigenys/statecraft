@@ -1,0 +1,8 @@
+[package]
+name = "domain-events"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+[dependencies]
+institution-engine = { path = "../institution-engine" }
