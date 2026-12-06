@@ -1,0 +1,8 @@
+[package]
+name = "stochastic-engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+[dependencies]
+
