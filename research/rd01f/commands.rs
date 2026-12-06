@@ -110,7 +110,7 @@ fn step(e:&mut Engine,log:&mut Vec<Request>,actor:u32,command:Command,expected:O
     } else {assert_eq!(out,Receipt::Accepted(before.version+1));}
     let saved=e.clone();
     assert_eq!(e.submit(r.clone()),out); assert_eq!(*e,saved);
-    let mut collision=r.clone();collision.actor=Person(999);
+    let mut collision=r.clone();collision.version ^= 1;
     assert_eq!(e.submit(collision),Receipt::Rejected(Reject::Conflict)); assert_eq!(*e,saved);
     e.world.invariant();log.push(r);
 }
