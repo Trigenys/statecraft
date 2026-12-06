@@ -19,17 +19,30 @@ Règle immédiate : suspendre l'extension du prototype produit sur PR #4 jusqu'�
 | Gate | Semaine cible relative | Condition de passage | Responsable proposé |
 |---|---|---|---|
 | G0 Cadrage | S3 | P01-P03 acceptés, budget/ressources/scope et R&D reclassée | Product + technique |
-| G1 Game design | S9 | P04-P07, D01 acceptés; 100% features dans un realm + priorité + critères; boucle et règles versionnées | Product/game design |
-| G2 Architecture et données | S22 | D02-D05, A01-A03, R01-R03 acceptés; modèles et décisions cohérents, 0 contradiction bloquante | Technique |
-| G3 Vertical slice | S43 | B01-B03, F01-F02, C01-C02, Q01 acceptés; scénario complet et tests utilisateurs | Technique + design |
-| G4 Alpha MVP | S72 | B04-B06, F03, C03, Q02 acceptés; couverture fonctionnelle gelée | Équipe |
-| G5 Beta/release candidate | S78 | Q03-Q04 acceptés; performance, accessibilité, sauvegarde, distribution | Équipe |
-| G6 Release | S82 | Q05 accepté; go/no-go, support, licences, publication | Cofondateurs |
+| G1 Game design | S10 | P04-P07, D01, C01 acceptés; 100% features dans un realm + priorité + critères; boucle et règles versionnées | Product/game design |
+| G2 Architecture et données | S26 | D02-D05, A01-A03, R01-R03, F01 acceptés; modèles et décisions cohérents, 0 contradiction bloquante | Technique |
+| G3 Vertical slice | S49 | B01-B03, F01-F02, C01-C02, Q01 acceptés; scénario complet et tests utilisateurs | Technique + design |
+| G4 Alpha MVP | S80 | B04-B06, F03, C03, Q02 acceptés; couverture fonctionnelle gelée | Équipe |
+| G5 Beta/release candidate | S86 | Q03-Q04 acceptés; performance, accessibilité, sauvegarde, distribution | Équipe |
+| G6 Release | S88 | Q05 accepté; go/no-go, support, licences, publication | Cofondateurs |
 
 Gate G0/G1 ne demande pas le moteur final. Gate G2 peut inclure prototypes jetables pour tester les choix. Direction artistique, UX et recherche documentaire démarrent en parallèle dès G0; production d'assets finaux et fonctionnalités produit après décisions approuvées. Les gates ne sont pas un waterfall rigide : les retours des playtests déclenchent changements de design tracés, avec revalidation des dépendances.
 
+### Réconciliation capacité / charge
+| Gate | Lots supplémentaires | Charge du gate | Charge cumulée | Semaine cible (40 h/s, réserve 15%) |
+|---|---|---:|---:|---:|
+| G0 | P01, P02, P03 | 72 h | 72 h | 3 |
+| G1 | P04, P05, P06, P07, D01, C01 | 248 h | 320 h | 10 |
+| G2 | D02, D03, D04, D05, A01, A02, A03, R01, R02, R03, F01 | 560 h | 880 h | 26 |
+| G3 | B01, B02, B03, F02, C02, Q01 | 800 h | 1680 h | 49 |
+| G4 | B04, B05, B06, F03, C03, Q02 | 1100 h | 2780 h | 80 |
+| G5 | Q03, Q04 | 200 h | 2980 h | 86 |
+| G6 | Q05 | 60 h | 3040 h | 88 |
+
+Ces cibles agrégées supposent une allocation flexible des deux personnes; les dépendances, compétences et indisponibilités peuvent les allonger. À 80 h/semaine au total, la même enveloppe donne 43,7 semaines (arrondi 44), sous réserve de capacité réellement parallèle. G0 doit confirmer la charge, le budget et la date de départ.
+
 ## 3. Workstreams et enveloppes
-P Product & Game Design (P01-P07); D Domain & Data Engineering (D01-D05); A Architecture (A01-A03); R Scientific qualification (R01-R03); B Backend/simulation (B01-B06); F Frontend (F01-F03); C Creative/art (C01-C03); Q QA/release (Q01-Q05). 35 lots dans BACKLOG.md. Effort total initial 3040 h-personnes, soit 76.0 semaines à 40 h/semaine; le jalon S48 est donc incompatible avec cette capacité. Calendrier de référence recalé dans le tableau des gates à la capacité indicative, avec 15% de réserve, et non une promesse.
+P Product & Game Design (P01-P07); D Domain & Data Engineering (D01-D05); A Architecture (A01-A03); R Scientific qualification (R01-R03); B Backend/simulation (B01-B06); F Frontend (F01-F03); C Creative/art (C01-C03); Q QA/release (Q01-Q05). 35 lots dans BACKLOG.md. Effort total initial 3040 h-personnes, soit 76.0 semaines à 40 h/semaine; soit 87,4 semaines avec 15% de réserve. Le tableau des gates utilise l'arrondi supérieur de la charge cumulée réservée / 40 h par semaine, et ne constitue pas un calendrier à date garantie.
 Ordre critique : P01→P04→P05→D01→D02→D03→D04→D05→A02→B01→B02→B03→Q01. A01/R01-R03 et art/UX peuvent avancer en parallèle avec des contrats provisoires, mais ne franchissent pas les gates sans validation. F02 dépend des contrats d'intégration A03/B01, non de l'achèvement de toute l'économie. B04-B06 sont itératifs avec F03/C03.
 Première tranche : une république, personnage élu, opposition et 3 partis, élections, parlement, budget, 6 politiques proposées à valider, une crise, conséquence économique et sociale explicable, sauvegarde, perte de mandat et poursuite. Pas de diplomatie mondiale ni de multiplayer. MVP étendu après playtest et gel du catalogue; les anciennes hypothèses (5 régions, 50 personnages, 10k agents, 30 politiques) ne deviennent pas des exigences sans validation.
 Les lots C/F livrent de vrais artefacts de design et d'UX, pas seulement des textes. Les lots D livrent MCD/MLD/MPD, SQL exécutable et tests; le modèle mémoire et la persistance ont des propriétaires explicites. Règles de simulation dans le domaine, contraintes SQL de défense en profondeur; triggers uniquement avec justification, vues/CTE selon usages et plans de requêtes. SQLite local et stockage relationnel optionnel serveur ne sont pas interchangeables; le choix est documenté. 

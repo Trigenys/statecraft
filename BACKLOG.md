@@ -40,7 +40,7 @@ Date 2026-12-07. Tous les lots ci-dessous NOT_STARTED au sens de l'acceptation p
 | Q05 | release candidate + distribution/support/licences | builds signés et reproduisibles, checklist store PC/Android, prix/budget, documentation, politique de données, droits assets, crash/rollback et support; go/no-go explicite | Q04 | 60 |
 
 ## Notes de pilotage
-- Estimations initiales non calibrées : total = 3040 h-personnes. Recalibrer à G0 avec disponibilité réelle et historique. Les chevauchements ne réduisent pas les heures-personnes. Ne pas promettre la date S82 si capacité insuffisante.
+- Estimations initiales non calibrées : total = 3040 h-personnes. Recalibrer à G0 avec disponibilité réelle et historique. Les chevauchements ne réduisent pas les heures-personnes. Ne pas promettre la date S88 si capacité insuffisante.
 - Un livrable MCD ne se juge pas au nombre de tables. Le nombre exact découle de la couverture métier et du modèle; 100% mapping/exclusions motivées.
 - Toute création de feature/realm supplémentaire après G1 passe par change control. Prioriser un périmètre jouable cohérent plutôt qu'une liste artificiellement exhaustive.
 - Les documents, tests, SQL et assets sont à produire dans les chemins indiqués. Aucun lien de preuve fictif.
