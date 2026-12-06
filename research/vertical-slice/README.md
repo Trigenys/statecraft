@@ -32,3 +32,6 @@ python research/vertical-slice/verify.py runs actual separate native CLI process
 
 ## Next
 Data-driven scenario, player role boundary, first basic decision loop UI in Godot 2D and native SQLite qualification. No graphical client, population model, national economy or completed 15–30 minute gameplay experience yet. PR #4 remains open; organization CI still blocked.
+
+## Actual Linux qualification
+Run 47711669811 Linux job 146278549219 succeeded. Existing 30/30 canonical state baseline and event regressions preserved. Actual native console playthrough: all 10 checks passed, 11 decisions including 4 refusals, final day 2, treasury 8,500 and service expenditure 1,500, no pending event. Checkpoint payload SHA-256 a9cfa31d14741425e0e0b1921c801cc89e09d97d50b53636a1879894a6ceced0. Transcripts and regression reports retained in evidence/. Linux artifact 16013971424 (seven-day retention). Windows not yet concluded at the moment of this entry.
