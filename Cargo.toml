@@ -1,0 +1,7 @@
+[workspace]
+resolver = "2"
+members = ["crates/institution-engine", "crates/stochastic-engine", "crates/scheduler", "crates/simulation-core", "crates/simulation-cli"]
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+rust-version = "1.85"
