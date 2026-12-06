@@ -1,0 +1,11 @@
+# RD-01D — Snapshot and deterministic replay
+Status: experimental qualification on Linux, Python 3.13.5. Run python research/rd01d/lab.py. Source Git blob verified against local run: 991091ac56d3c831784d2112df345c2a742c6c59. Measured evidence report.json, elapsed 11.29048 s (single end-to-end run, not a benchmark).
+
+## Results
+- 9/9 account scenarios: 3 seeds x 1k/10k/100k accounts, 120 ticks, 16 scheduled transfers/tick. 27 checkpoints, all identical to uninterrupted runs; 57–65 pending events at final tick. Equal canonical states include rolling executed/rejected event trace, balances, pending queue, next ID and logical time.
+- 15/15 actual child-process terminations via os._exit(73) at 5 persistence stages across 3 prior generations. Before rename: previous snapshot recovered (9/9). After rename: new snapshot visible (6/6). Each replay matches reference. This does not simulate physical power loss or storage-cache failure.
+- 8/8 corruption scenarios: seven malformed latest snapshots fall back explicitly to previous generation; both corrupted rejected. Includes checksum mismatch, duplicate JSON keys, unsupported schema, broken balance, order and ID invariants. No authentication guarantee from SHA-256; no untrusted-save security claim.
+- Single writer, alternating slots, temporary file on same filesystem, file fsync, atomic replace and POSIX directory fsync. Recovery chooses highest valid generation and reports invalid slots. Fixture RNG is deterministic SHA-derived, not Philox qualification. No rejected transfers in measured workload; rejection-path workload needed. Logical replay uses deterministic synthetic inputs, not a journal of player decisions.
+
+## Decision and next gates
+Retain two-generation snapshots as candidate safety baseline; compare against SQLite transactional checkpoints and append-only command journal before production choice. Versioned commands, content hash, model version, migration policy, state-size limits and save portability required. Need external interruption/power-failure testing on target filesystems, multi-writer protection, explicit degraded recovery UI and journal-based replay. Rust/Android not qualified. Latest RD-01C CI run 47656705868 fails on both platforms without visible steps; AppFactory #267 still open. Keep issue #3 open.

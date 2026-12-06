@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "sqlite": "3.46.1",
+  "source_sha256": "620e1e9a8b43ae462986553d1ab597f7784f50b7c30d7af1b63719e89cc65084",
+  "rows": [
+    {
+      "n": 1000,
+      "kind": "files",
+      "commits": 100,
+      "commit_median_ms": 0.9151304999477361,
+      "commit_p95_ms": 1.3461999999435648,
+      "commit_total_ms": 97.07381999987774,
+      "peak_bytes": 10399,
+      "final_bytes": 9440,
+      "recovery_ms": 0.3256210000017745,
+      "hash": "3df40269b35e19bc049e3d4e8ad0fa9de33670a3e13999ddd9efb111acc89ad0",
+      "accepted": 4285,
+      "rejected": 715
+    },
+    {
+      "n": 1000,
+      "kind": "sqlite",
+      "commits": 100,
+      "commit_median_ms": 0.6750679998503983,
+      "commit_p95_ms": 1.0571539999091328,
+      "commit_total_ms": 75.42041699866786,
+      "peak_bytes": 1701376,
+      "final_bytes": 20480,
+      "recovery_ms": 0.48282800003107695,
+      "hash": "3df40269b35e19bc049e3d4e8ad0fa9de33670a3e13999ddd9efb111acc89ad0",
+      "accepted": 4285,
+      "rejected": 715
+    },
+    {
+      "n": 1000,
+      "kind": "journal",
+      "commits": 100,
+      "commit_median_ms": 0.6808570000202963,
+      "commit_p95_ms": 1.2682229998972616,
+      "commit_total_ms": 78.71212499935609,
+      "peak_bytes": 2603656,
+      "final_bytes": 69632,
+      "recovery_ms": 0.5482970000230125,
+      "hash": "3df40269b35e19bc049e3d4e8ad0fa9de33670a3e13999ddd9efb111acc89ad0",
+      "accepted": 4285,
+      "rejected": 715
+    },
+    {
+      "n": 10000,
+      "kind": "files",
+      "commits": 100,
+      "commit_median_ms": 1.8565094999303255,
+      "commit_p95_ms": 2.8419249999842577,
+      "commit_total_ms": 198.82504399924983,
+      "peak_bytes": 100398,
+      "final_bytes": 94712,
+      "recovery_ms": 2.514041000040379,
+      "hash": "6e7e8a3251faeb1a5e97a7abc65dd366bf64769a0eb2df04b4adbb4eec351ef4",
+      "accepted": 4285,
+      "rejected": 715
+    },
+    {
+      "n": 10000,
+      "kind": "sqlite",
+      "commits": 100,
+      "commit_median_ms": 1.6027469999926325,
+      "commit_p95_ms": 2.132836000100724,
+      "commit_total_ms": 165.03012199996192,
+      "peak_bytes": 4374608,
+      "final_bytes": 114688,
+      "recovery_ms": 1.7564790000506036,
+      "hash": "6e7e8a3251faeb1a5e97a7abc65dd366bf64769a0eb2df04b4adbb4eec351ef4",
+      "accepted": 4285,
+      "rejected": 715
+    },
+    {
+      "n": 10000,
+      "kind": "journal",
+      "commits": 100,
+      "commit_median_ms": 0.768353500120611,
+      "commit_p95_ms": 2.11387699982879,
+      "commit_total_ms": 92.12588799778132,
+      "peak_bytes": 3592456,
+      "final_bytes": 163840,
+      "recovery_ms": 1.49469300004057,
+      "hash": "6e7e8a3251faeb1a5e97a7abc65dd366bf64769a0eb2df04b4adbb4eec351ef4",
+      "accepted": 4285,
+      "rejected": 715
+    },
+    {
+      "n": 100000,
+      "kind": "files",
+      "commits": 100,
+      "commit_median_ms": 9.824874500054648,
+      "commit_p95_ms": 14.376741999967635,
+      "commit_total_ms": 1052.708166001139,
+      "peak_bytes": 1000398,
+      "final_bytes": 992313,
+      "recovery_ms": 21.931018000032054,
+      "hash": "fa70d86c56d0fcf6ee80c25c374fb5c12f5b7c130e84d354d2537cac7055fb4e",
+      "accepted": 4285,
+      "rejected": 715
+    },
+    {
+      "n": 100000,
+      "kind": "sqlite",
+      "commits": 100,
+      "commit_median_ms": 10.159659500004636,
+      "commit_p95_ms": 12.918337999963114,
+      "commit_total_ms": 1054.0324929986582,
+      "peak_bytes": 6136808,
+      "final_bytes": 1015808,
+      "recovery_ms": 10.399475999975039,
+      "hash": "fa70d86c56d0fcf6ee80c25c374fb5c12f5b7c130e84d354d2537cac7055fb4e",
+      "accepted": 4285,
+      "rejected": 715
+    },
+    {
+      "n": 100000,
+      "kind": "journal",
+      "commits": 100,
+      "commit_median_ms": 0.6282069999770101,
+      "commit_p95_ms": 10.580139000012423,
+      "commit_total_ms": 173.1143120014167,
+      "peak_bytes": 6124160,
+      "final_bytes": 1064960,
+      "recovery_ms": 10.688732000062373,
+      "hash": "fa70d86c56d0fcf6ee80c25c374fb5c12f5b7c130e84d354d2537cac7055fb4e",
+      "accepted": 4285,
+      "rejected": 715
+    }
+  ],
+  "crashes": [
+    {
+      "kind": "sqlite",
+      "cut": "before_commit",
+      "start": 50,
+      "recovered": 50
+    },
+    {
+      "kind": "sqlite",
+      "cut": "after_commit",
+      "start": 50,
+      "recovered": 100
+    },
+    {
+      "kind": "sqlite",
+      "cut": "before_commit",
+      "start": 450,
+      "recovered": 450
+    },
+    {
+      "kind": "sqlite",
+      "cut": "after_commit",
+      "start": 450,
+      "recovered": 500
+    },
+    {
+      "kind": "journal",
+      "cut": "before_commit",
+      "start": 50,
+      "recovered": 50
+    },
+    {
+      "kind": "journal",
+      "cut": "after_commit",
+      "start": 50,
+      "recovered": 100
+    },
+    {
+      "kind": "journal",
+      "cut": "before_commit",
+      "start": 450,
+      "recovered": 450
+    },
+    {
+      "kind": "journal",
+      "cut": "after_commit",
+      "start": 450,
+      "recovered": 500
+    }
+  ],
+  "migration": {
+    "failed_migration_rollback": true,
+    "successful_schema_change": true,
+    "old_reader_rejects_v2": true
+  }
+}

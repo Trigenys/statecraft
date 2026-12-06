@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "source_sha256": "3ca728c1547cbd098c2a894318a273f7f5d97f9dad9b2c355a5c36caf76bd27f",
+  "replay": [
+    {
+      "n": 1000,
+      "seed": 1,
+      "checkpoints": 3,
+      "state_sha256": "108a9a68c8a948903c62ca86917ad8ae2d763d903371d48ed3672497958b9fc7",
+      "pending": 57,
+      "executed": 1863,
+      "rejected": 0
+    },
+    {
+      "n": 1000,
+      "seed": 42,
+      "checkpoints": 3,
+      "state_sha256": "f2f30a51fc17237ddf04c0b7b5e99237b1925c7adbf438205f7efb8b4fe5007d",
+      "pending": 61,
+      "executed": 1859,
+      "rejected": 0
+    },
+    {
+      "n": 1000,
+      "seed": 2026,
+      "checkpoints": 3,
+      "state_sha256": "b74a1bbe8812f83c933d6cded0056405e82bd8015c5a5d2e45b0bb003dd378ba",
+      "pending": 65,
+      "executed": 1855,
+      "rejected": 0
+    },
+    {
+      "n": 10000,
+      "seed": 1,
+      "checkpoints": 3,
+      "state_sha256": "17b643f016ab081e6351598a096ae8872eb7e043dca546a2da4a95982fc1657a",
+      "pending": 57,
+      "executed": 1863,
+      "rejected": 0
+    },
+    {
+      "n": 10000,
+      "seed": 42,
+      "checkpoints": 3,
+      "state_sha256": "058570631cbf0f9d76ebe84b93e0398f41c2922af28b6db5ca900fc079b88ef9",
+      "pending": 61,
+      "executed": 1859,
+      "rejected": 0
+    },
+    {
+      "n": 10000,
+      "seed": 2026,
+      "checkpoints": 3,
+      "state_sha256": "84dc56c524da50f8198e4a3288acafce6fc4aa88a6412a103a1449289ffe5ff4",
+      "pending": 65,
+      "executed": 1855,
+      "rejected": 0
+    },
+    {
+      "n": 100000,
+      "seed": 1,
+      "checkpoints": 3,
+      "state_sha256": "b80759332d06fc2dc855b297a2e0efb9a478476b3005eb10968011c31902bb5a",
+      "pending": 57,
+      "executed": 1863,
+      "rejected": 0
+    },
+    {
+      "n": 100000,
+      "seed": 42,
+      "checkpoints": 3,
+      "state_sha256": "6a27e822b025c4c2f53852eefbb4dafac5882db1003cac6c417f2c32c6c0fcfe",
+      "pending": 61,
+      "executed": 1859,
+      "rejected": 0
+    },
+    {
+      "n": 100000,
+      "seed": 2026,
+      "checkpoints": 3,
+      "state_sha256": "0c9e18e07c1548fd879a6a406043d1fceb180063f7fc402fe917d81ce0ec2ef9",
+      "pending": 65,
+      "executed": 1855,
+      "rejected": 0
+    }
+  ],
+  "crashes": [
+    {
+      "cut": "partial",
+      "previous": 1,
+      "recovered": 1,
+      "replay_match": true
+    },
+    {
+      "cut": "partial",
+      "previous": 2,
+      "recovered": 2,
+      "replay_match": true
+    },
+    {
+      "cut": "partial",
+      "previous": 3,
+      "recovered": 3,
+      "replay_match": true
+    },
+    {
+      "cut": "before_fsync",
+      "previous": 1,
+      "recovered": 1,
+      "replay_match": true
+    },
+    {
+      "cut": "before_fsync",
+      "previous": 2,
+      "recovered": 2,
+      "replay_match": true
+    },
+    {
+      "cut": "before_fsync",
+      "previous": 3,
+      "recovered": 3,
+      "replay_match": true
+    },
+    {
+      "cut": "after_fsync",
+      "previous": 1,
+      "recovered": 1,
+      "replay_match": true
+    },
+    {
+      "cut": "after_fsync",
+      "previous": 2,
+      "recovered": 2,
+      "replay_match": true
+    },
+    {
+      "cut": "after_fsync",
+      "previous": 3,
+      "recovered": 3,
+      "replay_match": true
+    },
+    {
+      "cut": "after_replace",
+      "previous": 1,
+      "recovered": 2,
+      "replay_match": true
+    },
+    {
+      "cut": "after_replace",
+      "previous": 2,
+      "recovered": 3,
+      "replay_match": true
+    },
+    {
+      "cut": "after_replace",
+      "previous": 3,
+      "recovered": 4,
+      "replay_match": true
+    },
+    {
+      "cut": "after_dirsync",
+      "previous": 1,
+      "recovered": 2,
+      "replay_match": true
+    },
+    {
+      "cut": "after_dirsync",
+      "previous": 2,
+      "recovered": 3,
+      "replay_match": true
+    },
+    {
+      "cut": "after_dirsync",
+      "previous": 3,
+      "recovered": 4,
+      "replay_match": true
+    }
+  ],
+  "corruption": [
+    {
+      "mode": "truncate",
+      "result": "fallback+replay"
+    },
+    {
+      "mode": "bad_checksum",
+      "result": "fallback+replay"
+    },
+    {
+      "mode": "bad_schema",
+      "result": "fallback+replay"
+    },
+    {
+      "mode": "bad_balance",
+      "result": "fallback+replay"
+    },
+    {
+      "mode": "duplicate_key",
+      "result": "fallback+replay"
+    },
+    {
+      "mode": "bad_order",
+      "result": "fallback+replay"
+    },
+    {
+      "mode": "duplicate_id",
+      "result": "fallback+replay"
+    },
+    {
+      "mode": "both_corrupt",
+      "result": "rejected"
+    }
+  ],
+  "seconds": 11.290479926000003
+}

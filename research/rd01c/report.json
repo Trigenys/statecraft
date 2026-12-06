@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "cpu_count": 5,
+  "source_sha256": "2e97e0e4aa5f86119f46b167d9f621928678f2064886ad5ed834c279a255475d",
+  "rows": [
+    {
+      "n": 10000,
+      "mode": "dense",
+      "algorithm": "heap",
+      "executed": 8500,
+      "cancelled": 1500,
+      "peak_live": 8500,
+      "trace_sha256": "56c7ec9f1e321fb3976dc556d6575151e6ce1dca7e9245d0645cc31e925b6f9c",
+      "seconds": 0.01121918699999469,
+      "process_peak_rss_kib": 97188
+    },
+    {
+      "n": 10000,
+      "mode": "dense",
+      "algorithm": "bucket",
+      "executed": 8500,
+      "cancelled": 1500,
+      "peak_live": 8500,
+      "trace_sha256": "56c7ec9f1e321fb3976dc556d6575151e6ce1dca7e9245d0645cc31e925b6f9c",
+      "seconds": 0.009328729999992902,
+      "process_peak_rss_kib": 96516
+    },
+    {
+      "n": 10000,
+      "mode": "sparse",
+      "algorithm": "heap",
+      "executed": 8500,
+      "cancelled": 1500,
+      "peak_live": 8500,
+      "trace_sha256": "38ffbb12427288cceda2551ea77bb0c9383729717ee6c648cf5bbacc6256b168",
+      "seconds": 0.01409204399999453,
+      "process_peak_rss_kib": 97540
+    },
+    {
+      "n": 10000,
+      "mode": "sparse",
+      "algorithm": "bucket",
+      "executed": 8500,
+      "cancelled": 1500,
+      "peak_live": 8500,
+      "trace_sha256": "38ffbb12427288cceda2551ea77bb0c9383729717ee6c648cf5bbacc6256b168",
+      "seconds": 0.014840391000007003,
+      "process_peak_rss_kib": 98440
+    },
+    {
+      "n": 100000,
+      "mode": "dense",
+      "algorithm": "heap",
+      "executed": 80648,
+      "cancelled": 19352,
+      "peak_live": 68886,
+      "trace_sha256": "8d85f3be784b01fb01e6fe3e78e7053910986ecb5e0987dedf4caed4aed9d15e",
+      "seconds": 0.2467968340000084,
+      "process_peak_rss_kib": 113672
+    },
+    {
+      "n": 100000,
+      "mode": "dense",
+      "algorithm": "bucket",
+      "executed": 80648,
+      "cancelled": 19352,
+      "peak_live": 68886,
+      "trace_sha256": "8d85f3be784b01fb01e6fe3e78e7053910986ecb5e0987dedf4caed4aed9d15e",
+      "seconds": 0.09736784300000068,
+      "process_peak_rss_kib": 108420
+    },
+    {
+      "n": 100000,
+      "mode": "sparse",
+      "algorithm": "heap",
+      "executed": 80500,
+      "cancelled": 19500,
+      "peak_live": 80500,
+      "trace_sha256": "1b76cd15fec1eabc455cc963ff6f097097fd3b74fdea4b5b85976fb5ffed7640",
+      "seconds": 0.24615214400000696,
+      "process_peak_rss_kib": 119044
+    },
+    {
+      "n": 100000,
+      "mode": "sparse",
+      "algorithm": "bucket",
+      "executed": 80500,
+      "cancelled": 19500,
+      "peak_live": 80500,
+      "trace_sha256": "1b76cd15fec1eabc455cc963ff6f097097fd3b74fdea4b5b85976fb5ffed7640",
+      "seconds": 0.2722794629999896,
+      "process_peak_rss_kib": 125980
+    },
+    {
+      "n": 1000000,
+      "mode": "dense",
+      "algorithm": "heap",
+      "executed": 802099,
+      "cancelled": 197901,
+      "peak_live": 128500,
+      "trace_sha256": "6d1dbdf6b7051955b1303d7b4144256926166182df10d985f43b88515da2dbfc",
+      "seconds": 2.873613223999996,
+      "process_peak_rss_kib": 133556
+    },
+    {
+      "n": 1000000,
+      "mode": "dense",
+      "algorithm": "bucket",
+      "executed": 802099,
+      "cancelled": 197901,
+      "peak_live": 128500,
+      "trace_sha256": "6d1dbdf6b7051955b1303d7b4144256926166182df10d985f43b88515da2dbfc",
+      "seconds": 1.150964509000005,
+      "process_peak_rss_kib": 123688
+    },
+    {
+      "n": 1000000,
+      "mode": "sparse",
+      "algorithm": "heap",
+      "executed": 800500,
+      "cancelled": 199500,
+      "peak_live": 800500,
+      "trace_sha256": "f2c69de15d35383a75566afbc8011588c8773f4a972b21a0b5cb3b215caeb706",
+      "seconds": 5.11443933999999,
+      "process_peak_rss_kib": 281652
+    },
+    {
+      "n": 1000000,
+      "mode": "sparse",
+      "algorithm": "bucket",
+      "executed": 800500,
+      "cancelled": 199500,
+      "peak_live": 800500,
+      "trace_sha256": "f2c69de15d35383a75566afbc8011588c8773f4a972b21a0b5cb3b215caeb706",
+      "seconds": 5.5214905459999954,
+      "process_peak_rss_kib": 354008
+    }
+  ],
+  "parallel": {
+    "proposals": 100000,
+    "workers": 4,
+    "trace_sha256": "ad91308668cfe6a4f9be72c96b55369a41710efa812ebc46fb4eda72378926fe"
+  }
+}

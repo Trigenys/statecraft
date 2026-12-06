@@ -1,0 +1,11 @@
+[package]
+name = "simulation-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+[dependencies]
+institution-engine = { path = "../institution-engine" }
+stochastic-engine = { path = "../stochastic-engine" }
+scheduler = { path = "../scheduler" }
+domain-events = { path = "../domain-events" }

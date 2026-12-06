@@ -1,0 +1,288 @@
+{
+  "schema": 1,
+  "platform": "Windows-2025Server-10.0.26100-SP0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "baseline_matches": 30,
+  "summary": [
+    30,
+    90,
+    360,
+    25467,
+    22518,
+    2589,
+    894
+  ],
+  "states": [
+    {
+      "seed": 1,
+      "executed": 852,
+      "refused": 754,
+      "cancelled": 86,
+      "pending": 27,
+      "bytes": 66236,
+      "sha256": "6a8ab0fbb9c9eed0f22b5a76862080807c4594c29e114fc250cf7a5dc9442d42"
+    },
+    {
+      "seed": 2,
+      "executed": 853,
+      "refused": 756,
+      "cancelled": 83,
+      "pending": 29,
+      "bytes": 66337,
+      "sha256": "e8fc59e70e9cd13af115b26efba2c4b6f47141bfa55b7da4acfa3d988a2e9f1e"
+    },
+    {
+      "seed": 3,
+      "executed": 832,
+      "refused": 743,
+      "cancelled": 100,
+      "pending": 33,
+      "bytes": 64950,
+      "sha256": "7e31606430ca2ed9aa32de7108ea89eada1381dbd1141fd5d46bdff17e458dab"
+    },
+    {
+      "seed": 4,
+      "executed": 829,
+      "refused": 730,
+      "cancelled": 97,
+      "pending": 39,
+      "bytes": 64955,
+      "sha256": "88b2e01e7426c7a8505bab5f675294ed5599def3d84aca752f1935d10063a5dd"
+    },
+    {
+      "seed": 5,
+      "executed": 850,
+      "refused": 755,
+      "cancelled": 88,
+      "pending": 27,
+      "bytes": 66078,
+      "sha256": "fc2b2d74f04a45c0e5e638bfd67785918dd2716d5315fe0b5fa14b41f9a61257"
+    },
+    {
+      "seed": 6,
+      "executed": 852,
+      "refused": 748,
+      "cancelled": 87,
+      "pending": 26,
+      "bytes": 66263,
+      "sha256": "dd7742e1a22052fe24d5deeafd0e34e076cdd91c8052edf71bfd756b4a46d99f"
+    },
+    {
+      "seed": 7,
+      "executed": 842,
+      "refused": 740,
+      "cancelled": 92,
+      "pending": 31,
+      "bytes": 65682,
+      "sha256": "e7ffb12d245e60e597834fb162fba942f3f2b6e523e3cf46535aa82143d754b2"
+    },
+    {
+      "seed": 8,
+      "executed": 847,
+      "refused": 748,
+      "cancelled": 87,
+      "pending": 31,
+      "bytes": 65993,
+      "sha256": "5a4dd7279a84e64c939ef534ce989cfa7608a89f9fa5034219530860e620aff5"
+    },
+    {
+      "seed": 9,
+      "executed": 842,
+      "refused": 740,
+      "cancelled": 91,
+      "pending": 32,
+      "bytes": 65703,
+      "sha256": "f3f8ff0f6b3bb81d7595c0223d279fda44715862dcb1fc1f81e2d655064c9c23"
+    },
+    {
+      "seed": 10,
+      "executed": 846,
+      "refused": 747,
+      "cancelled": 86,
+      "pending": 33,
+      "bytes": 65968,
+      "sha256": "2a9657dfa7ccf09d0ba04f1270cb9460c6ada7df1a801d779ed455df89f768d5"
+    },
+    {
+      "seed": 11,
+      "executed": 837,
+      "refused": 745,
+      "cancelled": 93,
+      "pending": 35,
+      "bytes": 65351,
+      "sha256": "f92ece2c8a11cc4a9d2393eb897e5b2de7dac12e87ed0e501fd693fe51938bd9"
+    },
+    {
+      "seed": 12,
+      "executed": 842,
+      "refused": 747,
+      "cancelled": 92,
+      "pending": 31,
+      "bytes": 65626,
+      "sha256": "a25a8b81cb966926a23c2c555784910f1d420763fb039c3a3b1fa7239d576418"
+    },
+    {
+      "seed": 13,
+      "executed": 848,
+      "refused": 750,
+      "cancelled": 92,
+      "pending": 25,
+      "bytes": 65926,
+      "sha256": "2f286f5dd2c7e7c9a4b42c1ecb597fafb8dfdaf99addc0499d3c05724b76f007"
+    },
+    {
+      "seed": 14,
+      "executed": 849,
+      "refused": 754,
+      "cancelled": 94,
+      "pending": 22,
+      "bytes": 65906,
+      "sha256": "8bdb6f5c236fa5bb109387fa7dd5f0aef95b9d79dd7a24dd096f47b262c648c8"
+    },
+    {
+      "seed": 15,
+      "executed": 856,
+      "refused": 761,
+      "cancelled": 80,
+      "pending": 29,
+      "bytes": 66522,
+      "sha256": "8271e76cc971b89a0cf5d06e47b9618a1acacb0ef2d646d35bceaab98e1ed71d"
+    },
+    {
+      "seed": 16,
+      "executed": 853,
+      "refused": 754,
+      "cancelled": 80,
+      "pending": 32,
+      "bytes": 66416,
+      "sha256": "8ef766af9334ceeb6c3b92bc1fce4287da0cd31305aaef49d01efdcf7b3471be"
+    },
+    {
+      "seed": 17,
+      "executed": 855,
+      "refused": 757,
+      "cancelled": 79,
+      "pending": 31,
+      "bytes": 66521,
+      "sha256": "c7486c546190da753dc4435ed3c453bc5869843a7af432ce21a7982feb098cfc"
+    },
+    {
+      "seed": 18,
+      "executed": 852,
+      "refused": 757,
+      "cancelled": 82,
+      "pending": 31,
+      "bytes": 66296,
+      "sha256": "6a6358c23ca7955f3a9e70cc1eba4670dcc1f8f0340bb42f25e41885e132c6ee"
+    },
+    {
+      "seed": 19,
+      "executed": 861,
+      "refused": 753,
+      "cancelled": 69,
+      "pending": 35,
+      "bytes": 67087,
+      "sha256": "548fbd81d0a1e5cea92856d9b6129c39450553ecc0fa2311e6943793f96b1b9b"
+    },
+    {
+      "seed": 20,
+      "executed": 864,
+      "refused": 773,
+      "cancelled": 74,
+      "pending": 27,
+      "bytes": 66984,
+      "sha256": "c6c20b56409105d1d2db608e43e694d61194aae35e85181bc0bbd0d96aa18c3c"
+    },
+    {
+      "seed": 21,
+      "executed": 871,
+      "refused": 767,
+      "cancelled": 64,
+      "pending": 30,
+      "bytes": 67620,
+      "sha256": "0668b00e5eed6abc3c2defd92da9ffe6e046d4ac4d81f3ed43f68fc1fa2df7c0"
+    },
+    {
+      "seed": 22,
+      "executed": 848,
+      "refused": 746,
+      "cancelled": 83,
+      "pending": 34,
+      "bytes": 66147,
+      "sha256": "f7ff2d05358a11c93ee8c8d62e1ace4636dbb10386aacab969d0f976f2603a32"
+    },
+    {
+      "seed": 23,
+      "executed": 855,
+      "refused": 748,
+      "cancelled": 79,
+      "pending": 31,
+      "bytes": 66593,
+      "sha256": "1d4241070ef2b92af829b2367c67aa9b12067291f403b1657ebb15a53f4e1e65"
+    },
+    {
+      "seed": 24,
+      "executed": 846,
+      "refused": 751,
+      "cancelled": 86,
+      "pending": 33,
+      "bytes": 65936,
+      "sha256": "9fc8ddc5c87543278097949b1bd455df01ea32c23186adfef7d9021bdb5ed150"
+    },
+    {
+      "seed": 25,
+      "executed": 843,
+      "refused": 744,
+      "cancelled": 95,
+      "pending": 27,
+      "bytes": 65641,
+      "sha256": "85c50fd237b49ee7f172310d2e64d8c99732bddffc2c968aa65b46cfb283a8cb"
+    },
+    {
+      "seed": 26,
+      "executed": 848,
+      "refused": 749,
+      "cancelled": 93,
+      "pending": 24,
+      "bytes": 65913,
+      "sha256": "81956f3a9f3c22a57901963cfb04fc6ca8ffd79e1317bbda1671ecc8371d5faf"
+    },
+    {
+      "seed": 27,
+      "executed": 842,
+      "refused": 743,
+      "cancelled": 96,
+      "pending": 27,
+      "bytes": 65574,
+      "sha256": "ee8d254f7e50ec45b0a506f49b80a43ec1d0085e8f8044cd414e91388053205e"
+    },
+    {
+      "seed": 28,
+      "executed": 848,
+      "refused": 746,
+      "cancelled": 85,
+      "pending": 32,
+      "bytes": 66105,
+      "sha256": "8bc326b4b5f0208aba175ffec54f8cf8637c913b4ba2428992f6c298ddc77469"
+    },
+    {
+      "seed": 29,
+      "executed": 836,
+      "refused": 730,
+      "cancelled": 109,
+      "pending": 20,
+      "bytes": 65081,
+      "sha256": "a87707a1cf56fbc9e829ccfacb8e52a4c7e07e3a4dc73d2c01dc32819ce5463f"
+    },
+    {
+      "seed": 30,
+      "executed": 868,
+      "refused": 782,
+      "cancelled": 67,
+      "pending": 30,
+      "bytes": 67275,
+      "sha256": "af9c0301ced42409d43ae2cab4d6fffdc30cd3756f2b87c0fcae7f8215779d32"
+    }
+  ]
+}
