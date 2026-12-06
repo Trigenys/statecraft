@@ -4,6 +4,9 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 publish = false
+default-run = "simulation-cli"
 [dependencies]
 simulation-core = { path = "../simulation-core" }
 stochastic-engine = { path = "../stochastic-engine" }
+institution-engine = { path = "../institution-engine" }
+persistence = { path = "../persistence" }

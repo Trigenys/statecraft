@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/institution-engine", "crates/stochastic-engine", "crates/scheduler", "crates/simulation-core", "crates/simulation-cli", "crates/domain-events"]
+members = ["crates/institution-engine", "crates/stochastic-engine", "crates/scheduler", "crates/simulation-core", "crates/simulation-cli", "crates/domain-events", "crates/persistence"]
 [workspace.package]
 edition = "2021"
 version = "0.1.0"

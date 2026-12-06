@@ -40,11 +40,14 @@ impl Kernel{
     fn cancel(&mut self,id:u64){
         if self.pending.remove(&id).is_some(){assert!(self.cancelled.insert(id));}
     }
-    pub fn tick_once(&mut self){
+    fn advance_clock(&mut self){
         self.tick+=1;let t=self.tick;
         while let Some(id)=self.heap.pop_due(t){
             if let Some(p)=self.pending.remove(&id){self.execute(id,p.actor,p.command);}
         }
+    }
+    pub fn tick_once(&mut self){
+        self.advance_clock();let t=self.tick;
         // External synthetic proposal generation with fixed coordinate domains.
         for slot in 0..8{
             let due=t+1+bounded(self.seed,t,slot,1,7);
@@ -54,6 +57,24 @@ impl Kernel{
             if bounded(self.seed,t,slot,4,11)==0{self.cancel(id);}
         }
         self.engine.world().invariant();
+    }
+    // Manual sandbox APIs preserve the qualified snapshot format. Limit the tutorial to 120 days
+    // and 10,000 allocated commands so all admitted states remain within decoder bounds.
+    pub fn current_tick(&self)->u32{self.tick}
+    pub fn player_command(&mut self,actor:u32,command:Command)->Result<Receipt,String>{
+        if self.next>10_000{return Err("session command limit".into())}
+        Ok(self.issue(actor,command))
+    }
+    pub fn schedule_player(&mut self,actor:u32,command:Command,delay:u32)->Result<u64,String>{
+        if self.next>10_000{return Err("session command limit".into())}
+        if delay==0||self.tick.checked_add(delay).is_none_or(|t|t>120){return Err("deadline outside session".into())}
+        // Authority and budget are evaluated at execution time, not admission.
+        Ok(self.schedule(self.tick+delay,Person(actor),command))
+    }
+    pub fn advance_days(&mut self,days:u32)->Result<(),String>{
+        if days==0||self.tick.checked_add(days).is_none_or(|t|t>120){return Err("day outside session".into())}
+        for _ in 0..days{self.advance_clock();self.engine.world().invariant();}
+        Ok(())
     }
     pub fn bootstrap(&mut self){
         use Command::*;
