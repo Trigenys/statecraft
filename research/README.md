@@ -18,3 +18,6 @@ Research axes: ABM, stock-flow consistency, discrete-event simulation, system dy
 RD-01 deterministic kernel; RD-02 population/cohorts; RD-03 economy and ledger; RD-04 institutions; RD-05 agent behavior; RD-06 narrative; RD-07 performance/ECS; RD-08 persistence; RD-09 validation/calibration; RD-10 game experience; RD-11 scenario/modding; RD-12 cross-platform stack.
 
 For each: hypothesis, competing baselines, dataset/license, versioned parameters, seeds, experimental design, raw measurements, analysis, limitations, acceptance criteria and independent reproduction. Preserve negative results. No claim of experimental success before execution.
+
+## Internal reuse discovery (RD-00)
+See [Lutter reuse audit](RD-00-lutter-reuse-audit.md) for pinned source evidence, transfer boundaries, and six qualification experiments. No Lutter code copied; RD-01 uses a language-neutral comparison, not a shared runtime commitment.
