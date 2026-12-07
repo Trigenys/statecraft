@@ -1,0 +1,33 @@
+# P01 — Registre des décisions et validation
+2026-12-07 · v0.1 · Issue #6
+
+## Décisions exprimées / propositions / ouvertes
+| ID | Sujet | État | Valeur ou arbitrage | Source / preuve |
+|---|---|---|---|---|
+| PD-01 | Nature du jeu | Exprimé | RPG politique, pas de simulateur de vie privée | échange de cadrage ; GDD |
+| PD-02 | Plateformes | Exprimé | PC et Android | GDD/SRS, étude de marché initiale |
+| PD-03 | Méthode d'ingénierie | Exprimé | features, realms, données, architecture, backend/frontend, art et qualification | roadmap v0.2 |
+| PD-04 | R&D existante | Proposition inscrite | préserver les preuves ; pas d'acceptation produit | PR #4 ; roadmap |
+| PD-05 | Segments | Proposé | U01/U02/U03 ; priorité U01 | brief ; P02 à réaliser |
+| PD-06 | Tranche verticale | Proposé | une république fictive, boucle électorale et budgétaire complète | scope ; P04–P07 |
+| PD-07 | Durée jouable | Ouvert | GDD 30–60 min vs Q01 15–30 min ; recommander 15–30 min test initial | GDD et BACKLOG ; ratifier P06/P07 |
+| PD-08 | Modèle économique | Ouvert | premium offline hypothèse ; pas de prix fixé | P02 |
+| PD-09 | Budget préproduction | Ouvert | plafond XAF à ratifier ; aucun coût additionnel engagé | cofondateurs |
+| PD-10 | Capacité nette | Ouvert | deux personnes envisagées ; heures nettes non confirmées | roadmap v0.2 ; autres projets |
+| PD-11 | T0 / objectifs calendaires | Ouvert | aucun engagement ; recalibrage après mesure | roadmap |
+| PD-12 | Stack | Ouvert | Rust/Godot/SQLite candidats ; A01, R01/R02 | ADR-001 |
+| PD-13 | Nom / marché / âge cible | Ouvert | Statecraft nom de travail ; analyse concurrence et droits | P02/G0–G1 |
+| PD-14 | Source de vérité | Exprimé | GitHub main ; Studio lecture/synchronisation | manifeste .appfactory/roadmap.json |
+| PD-15 | AppFactory Project board | Ouvert | distinguer sync roadmap Studio et Project Automation ; ne pas supposer que le board fonctionne | AppFactory #267 |
+
+## Contrôle de cohérence
+GDD 30–60 min vs backlog Q01 15–30 min (PD-07) ; la tranche verticale exige perte de mandat alors que le POC multi-rôles n'a pas d'élection. Les NFR restent cibles. Les 20 contextes et 56 FR sont préliminaires. Ne pas écraser GDD/SRS avant revue P06/P07. La qualification P01 ne se substitue ni au benchmark P02 ni à l'étude scientifique P03.
+## Critères P01
+- Documentés : proposition de valeur, trois profils hypothétiques et trois parcours ; frontières et non-objectifs ; contradictions identifiées.
+- À revoir : cohérence de périmètre, hypothèses de marché et segmentation.
+- À ratifier : plafond budget XAF, capacité nette et T0, rôles, approbation explicite du brief/scope. Aucun visa ni signature inventés.
+## Visa
+Product / cofondateur : en attente.
+Technique / cofondateur : en attente.
+Date, révision et preuves : à renseigner après revue.
+Statut : DELIVERED pour rédaction candidate une fois PR soumise ; ACCEPTED non acquis.
