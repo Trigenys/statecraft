@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "statecraft",
+  "title": "Statecraft",
+  "asOf": "2026-12-07",
+  "roadmapPath": "docs/product/ROADMAP.md",
+  "currentPhase": "01",
+  "nextPhase": "02",
+  "note": "Roadmap v0.2 proposée — 0/35 lots acceptés. 3 040 h-personnes indicatives, capacité non ratifiée ; 7 gates G0–G6. Les statuts Studio partial/prepared ne valent pas acceptation. RD-01 et Asteria sont uniquement des preuves R&D ; développement produit suspendu jusqu'au gate G2. GitHub fait foi pour les livrables, critères et décisions. Les issues ne prouvent pas à elles seules la qualification. Les fenêtres sont relatives à T0, non des dates commerciales.",
+  "phases": [
+    {
+      "id": "01",
+      "title": "Product & Game Design",
+      "tasks": [
+        {
+          "id": "P01",
+          "title": "docs/product/brief.md, scope.md, decision-log.md — 16 h indicatives",
+          "status": "partial"
+        },
+        {
+          "id": "P02",
+          "title": "research/market/benchmark.csv + fiches & sources — 32 h indicatives",
+          "status": "partial"
+        },
+        {
+          "id": "P03",
+          "title": "research/evidence-register.md + prior-art.md — 24 h indicatives",
+          "status": "partial"
+        },
+        {
+          "id": "P04",
+          "title": "FEATURES.md + features.json + matrice FR/NFR — 40 h indicatives",
+          "status": "partial"
+        },
+        {
+          "id": "P05",
+          "title": "REALMS.md + realm-map.mmd + interaction-matrix.csv — 32 h indicatives",
+          "status": "partial"
+        },
+        {
+          "id": "P06",
+          "title": "GDD.md + GAME-SYSTEMS.md + règles cataloguées — 48 h indicatives",
+          "status": "partial"
+        },
+        {
+          "id": "P07",
+          "title": "SRS.md + traceability.csv + acceptance-plan.md — 24 h indicatives",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "title": "Domain & Database Engineering",
+      "tasks": [
+        {
+          "id": "D01",
+          "title": "docs/domain/ event-storming, context-map, glossary, state-machines — 56 h indicatives",
+          "status": "partial"
+        },
+        {
+          "id": "D02",
+          "title": "docs/data/mcd-global + MCD par realm + règles de gestion — 48 h indicatives",
+          "status": "planned"
+        },
+        {
+          "id": "D03",
+          "title": "docs/data/mld + data-dictionary + memory-state-model — 48 h indicatives",
+          "status": "planned"
+        },
+        {
+          "id": "D04",
+          "title": "db/schema + migrations + contraintes + fixtures — 56 h indicatives",
+          "status": "planned"
+        },
+        {
+          "id": "D05",
+          "title": "db/transactions + views + indexes + backup + jobs — 64 h indicatives",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "title": "Software Architecture",
+      "tasks": [
+        {
+          "id": "A01",
+          "title": "docs/architecture/ADR stack + C4 + ports/adapters — 40 h indicatives",
+          "status": "partial"
+        },
+        {
+          "id": "A02",
+          "title": "docs/architecture/backend + contracts + threat model — 48 h indicatives",
+          "status": "planned"
+        },
+        {
+          "id": "A03",
+          "title": "docs/architecture/frontend + UX contracts + integration ADR — 40 h indicatives",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "title": "Scientific R&D",
+      "tasks": [
+        {
+          "id": "R01",
+          "title": "research/stack/ + protocoles RNG/scheduler/interop — 40 h indicatives",
+          "status": "partial"
+        },
+        {
+          "id": "R02",
+          "title": "research/storage/ + résultats natifs — 40 h indicatives",
+          "status": "partial"
+        },
+        {
+          "id": "R03",
+          "title": "research/models/ + ODD + calibration — 80 h indicatives",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "title": "Backend & Simulation Engineering",
+      "tasks": [
+        {
+          "id": "B01",
+          "title": "crates core + API commandes/read models + tests — 100 h indicatives",
+          "status": "planned"
+        },
+        {
+          "id": "B02",
+          "title": "moteurs institutions/élections/carrière — 140 h indicatives",
+          "status": "planned"
+        },
+        {
+          "id": "B03",
+          "title": "moteurs budget/économie/population minimum + persistence — 180 h indicatives",
+          "status": "planned"
+        },
+        {
+          "id": "B04",
+          "title": "économie MVP + données — 220 h indicatives",
+          "status": "planned"
+        },
+        {
+          "id": "B05",
+          "title": "population/agents/territoires MVP — 220 h indicatives",
+          "status": "planned"
+        },
+        {
+          "id": "B06",
+          "title": "carrière, narrative, administration et intégration MVP — 180 h indicatives",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "title": "Frontend & UX Engineering",
+      "tasks": [
+        {
+          "id": "F01",
+          "title": "UX research + user flows + wireframes éditables — 56 h indicatives",
+          "status": "planned"
+        },
+        {
+          "id": "F02",
+          "title": "Godot vertical slice + UI fonctionnelle — 180 h indicatives",
+          "status": "planned"
+        },
+        {
+          "id": "F03",
+          "title": "frontend MVP + accessibilité + localisation — 220 h indicatives",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "title": "Art Direction & Creative Engineering",
+      "tasks": [
+        {
+          "id": "C01",
+          "title": "Art Bible v1 + 3 directions visuelles — 48 h indicatives",
+          "status": "planned"
+        },
+        {
+          "id": "C02",
+          "title": "Design system + kit slice + asset register — 120 h indicatives",
+          "status": "planned"
+        },
+        {
+          "id": "C03",
+          "title": "production assets MVP et son — 160 h indicatives",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "title": "QA, Playtesting & Release",
+      "tasks": [
+        {
+          "id": "Q01",
+          "title": "vertical slice build + playtest report — 80 h indicatives",
+          "status": "planned"
+        },
+        {
+          "id": "Q02",
+          "title": "alpha MVP + requirements coverage — 100 h indicatives",
+          "status": "planned"
+        },
+        {
+          "id": "Q03",
+          "title": "performance/security/accessibility qualification — 100 h indicatives",
+          "status": "planned"
+        },
+        {
+          "id": "Q04",
+          "title": "beta + playtest/balance/migration report — 100 h indicatives",
+          "status": "planned"
+        },
+        {
+          "id": "Q05",
+          "title": "release candidate + distribution/support/licences — 60 h indicatives",
+          "status": "planned"
+        }
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "window": "S3 après T0 (hypothèse)",
+      "goal": "G0 — Cadrage (72 h cumulées)"
+    },
+    {
+      "window": "S10 après T0 (hypothèse)",
+      "goal": "G1 — Game Design (320 h cumulées)"
+    },
+    {
+      "window": "S26 après T0 (hypothèse)",
+      "goal": "G2 — Données et architecture (880 h cumulées)"
+    },
+    {
+      "window": "S49 après T0 (hypothèse)",
+      "goal": "G3 — Vertical Slice (1 680 h cumulées)"
+    },
+    {
+      "window": "S80 après T0 (hypothèse)",
+      "goal": "G4 — Alpha MVP (2 780 h cumulées)"
+    },
+    {
+      "window": "S86 après T0 (hypothèse)",
+      "goal": "G5 — Beta (2 980 h cumulées)"
+    },
+    {
+      "window": "S88 après T0 (hypothèse)",
+      "goal": "G6 — Release (3 040 h cumulées)"
+    }
+  ]
+}
