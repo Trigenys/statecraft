@@ -20,6 +20,12 @@
 | PD-14 | Source de vérité | Exprimé | GitHub main ; Studio lecture/synchronisation | manifeste .appfactory/roadmap.json |
 | PD-15 | AppFactory Project board | Ouvert | distinguer sync roadmap Studio et Project Automation ; ne pas supposer que le board fonctionne | AppFactory #267 |
 
+| PD-16 | Monde de jeu | Exprimé le 07/12 | Carte du monde réel, pays jouables selon contenu disponible ; un pays par continent proposé | échange produit du 07/12 ; country packs à qualifier |
+| PD-17 | Début de carrière | Exprimé le 07/12 | Briefing national, choix d'affiliation ou création de parti si disponible, première élection locale selon difficulté et règles | échange produit du 07/12 |
+| PD-18 | Identité et difficulté | Proposé | Citoyen sans mandat ; expérience, ressources et implantation modulées ; aucun changement arbitraire des conditions légales | docs/game-design/NEW_GAME_AND_POLITICAL_ENTRY.md |
+| PD-19 | Périmètre géographique | Ouvert | Six continents habités si l'Amérique est divisée en Nord/Sud ; sélection finale des pays, date de référence, vrais ou fictifs acteurs à ratifier | P04/P05/P06 |
+| PD-20 | Impact de périmètre | Ouvert | Le monde réel remplace la vision de produit à république fictive unique ; distinguer pays pilote de production et fixture Asteria ; reforecast obligatoire avant gel du MVP | GDD/SRS/ROADMAP/BACKLOG à réviser en P04–P07 |
+
 ## Contrôle de cohérence
 GDD 30–60 min vs backlog Q01 15–30 min (PD-07) ; la tranche verticale exige perte de mandat alors que le POC multi-rôles n'a pas d'élection. Les NFR restent cibles. Les 20 contextes et 56 FR sont préliminaires. Ne pas écraser GDD/SRS avant revue P06/P07. La qualification P01 ne se substitue ni au benchmark P02 ni à l'étude scientifique P03.
 ## Critères P01

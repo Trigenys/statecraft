@@ -1,0 +1,35 @@
+# New Game & Political Entry — proposition de Game Design v0.1
+07/12/2026 — P01 / future P06 — lié à #6. Aucun code, aucun country pack qualifié. Ce document consigne l'orientation exprimée et les choix proposés, pas un GDD définitif.
+
+## Orientation utilisateur
+Carte mondiale réelle, pays jouables seulement lorsque leur contenu est débloqué/disponible ; objectif proposé d'un pays par continent. Le joueur arrive, reçoit un briefing sur le pays et le système politique, choisit une formation ou crée un parti si disponible, puis rejoint une candidature à sa première élection à l'échelle de la ville/commune selon la difficulté et le système.
+
+## Décisions proposées
+Un seul personnage jouable, citoyen sans mandat initial. L'âge et les autres conditions d'éligibilité dépendent du poste et du pack pays. Identité générée ou personnalisée ; expérience, compétences, convictions, réputation, réseau, ressources et lieu de résidence. Pas de simulation privée complète. Les autres acteurs sont autonomes. Aucun statut ni mandat gratuit. Personnage et données politiques restent fictifs/simulés sauf décision explicite sur représentation de personnalités réelles, droits et datation ; la carte réelle ne signifie pas un modèle prédictif.
+
+Flux NEW-01 à NEW-08 : carte et disponibilité → choix pays et date de scénario → briefing national → choix de circonscription/territoire et profil → affiliation/parti nouveau/indépendant selon règle → sélection ou nomination selon élection → dépôt et validation de candidature → premier scrutin et suite de carrière. Le briefing et le choix de profil peuvent être parcourus dans les deux sens avant confirmation. En cas d'inéligibilité : motif, autre poste/territoire admissible ou attente ; aucune candidature automatiquement validée.
+
+Affiliation : adhésion et admission selon règles du parti, sélection interne distincte de l'enregistrement électoral. Fondation : nom, orientation, organisation, reconnaissance légale si permise et implémentée ; pas de création automatique d'un parti reconnu. Indépendant uniquement si permis pour le scrutin concerné. Fonctionnalité non implémentée signalée distinctement d'une interdiction juridique.
+Première élection : rôle local de conseiller municipal ou équivalent lorsque compatible ; maire seulement si procédure et conditions remplies, élection directe ou indirecte selon le pays. Liste ouverte/fermée, scrutin individuel, candidature indépendante, investiture, coalition, désignation ne sont pas interchangeables. Si aucune élection locale jouable : parcours alternatif validé, ou pack non publiable. Calendrier initial permet une échéance raisonnable sans réécrire les règles. Résultat : élu, non élu, refus ou report, avec nouveau parcours ; jamais reset imposé.
+
+Difficulté séparée du chemin politique : facile = militant implanté et soutiens ; normal = citoyen engagé ; difficile = débutant avec réseau limité ; expert = conditions initiales plus exigeantes et aides réduites. La création de parti est une option transversale, pas un verrou du mode expert. Tous les modes respectent les mêmes règles et conditions légales. Choix de taille/complexité de circonscription dépend des postes disponibles et de la configuration ; pas d'ascension obligatoire linéaire et uniforme entre pays.
+
+## Country packs — contenu à qualifier
+Carte réelle mondiale ; pays non livrés verrouillés par disponibilité de contenu, non progression payante ou succès sans décision explicite. Proposition six continents habités (Afrique, Europe, Asie, Amérique du Nord, Amérique du Sud, Océanie) ; Antarctique non jouable. Candidats à étudier, pas sélection : Cameroun, France, Inde, États-Unis, Brésil, Australie. Priorité proposée Cameroun comme pack pilote, extensions après preuve de portabilité, sans obligation de simuler six États en profondeur dès la tranche verticale. Sélection sur sources juridiques/statistiques, complexité, licences, diversité des régimes, capacité.
+Pack versionné : ISO/identité, géographie et limites administratives sourcées, date de scénario, population/économie de référence, constitution/régime, offices et pouvoirs, calendriers, modes de scrutin, circonscriptions, éligibilité et incompatibilités, adhésion/partis/indépendants, autorité électorale, financement et règles de procédure, langues et unités monétaires, sources et provenance, hypothèses de simulation. Données statiques et état de partie séparés. Règles historiques versionnées, ne pas appliquer automatiquement une réforme postérieure au scénario. Modéliser l'environnement politique de façon non partisane et fictive pour les comportements. Aucun outil de ciblage d'électeurs réels, aucun conseil de campagne réelle. Sources comparatives : International IDEA Electoral System Design Database https://www.idea.int/data-tools/data/electoral-system-design-database ; Political Parties constitutional roles https://www.idea.int/publications/catalogue/html/political-parties-constitutional-roles-recognition-rights-and ; ELECAM FAQ https://portail.elecam.cm/fr/805-2/ ; Vie publique municipales https://vie-publique.fr/fiches/20204-municipales-mode-de-scrutin-communes-de-plus-de-1000-habitants . Ces références illustrent la diversité des procédures ; aucune règle nationale complète qualifiée.
+
+Briefing : fiche synthétique (capitale/territoires, population, monnaie, régime, institutions et mandats, prochaines élections, formations, principaux indicateurs et enjeux), vue détaillée à la demande, sources/date, situation initiale simulée explicitement séparée des données réelles.
+
+## Critères proposés
+AC01 Carte distingue au moins disponible, non publié, indisponible/version incompatible ; seul un pack validé permet une partie.
+AC02 Briefing obligatoire accessible, origine des règles et date lisibles.
+AC03 Un profil inéligible ne peut être investi/inscrit ; raison contextualisée.
+AC04 Adhésion, création de parti et indépendance visibles si légalement possibles et implémentées ; absence expliquée.
+AC05 Deux systèmes de scrutin distincts validés par fixtures (liste et individuel), sans supposer la même voie vers la mairie.
+AC06 Difficulté modifie ressources/aides/implantation, jamais les critères d'éligibilité.
+AC07 Échec d'investiture, rejet de candidature et défaite ouvrent une suite jouable, identité et état conservés.
+AC08 100% des règles critiques du pack pilote sourcées/versionnées et tests d'acceptation avant publication ; inconnues bloquantes.
+AC09 Tous les scénarios réels gardent date/source et distinction entre faits de référence et résultats simulés.
+AC10 Nouveau démarrage et reprise reproductibles pour même pack/seed, sans dépendance cloud obligatoire.
+
+Impacts : P04 nouvelles familles de features, P05 realms territoire/pays/identité/partis/élections/carrière, P06 state machines et progression, P07 exigences et traçabilité, D01–D05 modèles de données et transactions, A01–A03 architecture, R03 modèles, F01/C01 carte/briefing, QA par country pack. Roadmap et charge à recalibrer ; ne pas coder ni figer la liste des pays avant revue. Asteria demeure fixture technique.
