@@ -1,5 +1,5 @@
 {
-  "version": "0.1",
+  "version": "0.2",
   "status": "PROPOSED",
   "sourceCommit": "742877aa495b3831670db154d44a061a95d7254f",
   "rules": [
@@ -71,7 +71,8 @@
         "SC-F-P09",
         "SC-F-P10",
         "SC-F-D01",
-        "SC-F-C04"
+        "SC-F-C04",
+        "SC-F-P12"
       ],
       "rule": "Après inscription et avant clôture, gérer un agenda de réunions publiques, débats fictifs, programme et obligations de campagne. Choix consomment temps ou ressources de campagne; autres candidats simulent leurs activités indépendamment. Les promesses sont des engagements narratifs datés, pas des lois. Aucun conseil de ciblage d'électeurs réels.",
       "failure": "Action hors période ou financement non autorisé: refus sans dépenser; une campagne incomplète peut se terminer par une défaite. Capacité distincte à ajouter à P04.",
@@ -1326,7 +1327,7 @@
         "SC-FR-036"
       ],
       "acceptance": "Given candidat inscrit et fenêtre ouverte; When choisir activités fictives et gérer engagements/temps; Then activités autorisées tracées, coûts distincts et autres candidats autonomes; clôture bloque nouvelles activités.",
-      "disposition": "Proposition d'ajout à P04, non intégré sans revue P07; P10 devra dépendre de la clôture de campagne; pas de persuasion réelle."
+      "disposition": "Catalogue réconcilié : SC-F-P12 attribuée à EP; clôture de campagne préalable au scrutin. Test et règles du country pack à qualifier, pas de campagne réelle."
     },
     {
       "id": "P06-GAP-02",

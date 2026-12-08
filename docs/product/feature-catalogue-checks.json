@@ -1,8 +1,8 @@
 {
   "status": "PASS",
-  "features": 88,
+  "features": 89,
   "counts": {
-    "SLICE": 51,
+    "SLICE": 52,
     "MVP": 22,
     "EXTENSION": 15
   },
@@ -11,7 +11,7 @@
     "World & Time": 4,
     "Character & Agent": 6,
     "Constitutional & Legal": 4,
-    "Elections & Parties": 11,
+    "Elections & Parties": 12,
     "Legislature & Government": 5,
     "Public Administration": 4,
     "Justice & Accountability": 3,
@@ -37,7 +37,7 @@
     "mapped": 15,
     "total": 15
   },
-  "dependencyEdges": 167,
+  "dependencyEdges": 171,
   "checks": [
     "unique IDs and titles",
     "required acceptance fields",

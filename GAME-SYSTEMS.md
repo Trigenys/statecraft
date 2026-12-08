@@ -1,4 +1,4 @@
-# P06 — Game Systems Design v0.1
+# P06 — Game Systems Design v0.2
 Issue #14. Règles candidates; source machine-readable game-rules.json. Ni spécification juridique d'un pays, ni architecture finale, ni code produit. Toutes élections et comportements ici fictifs. L'état canonique appartient aux realms P05.
 
 ## Horloge et ressources
@@ -32,7 +32,7 @@ Après inscription et avant clôture, gérer un agenda de réunions publiques, d
 
 **Échec / alternative :** Action hors période ou financement non autorisé: refus sans dépenser; une campagne incomplète peut se terminer par une défaite. Capacité distincte à ajouter à P04.
 
-Realms : EP, CA, PA. Features : SC-F-P08, SC-F-P09, SC-F-P10, SC-F-D01, SC-F-C04.
+Realms : EP, CA, PA. Features : SC-F-P08, SC-F-P09, SC-F-P10, SC-F-D01, SC-F-C04, SC-F-P12.
 
 ### SC-GR-05 — Scrutin et certification
 Figer électorat et règles applicables au point de clôture; résultats calculés à partir des votes simulés puis certification selon procédure. Abstention, blancs, nuls et sièges selon pack. Pas de bonus du narrateur. Les scrutins régionaux et nationaux réutilisent le cycle de certification avec la procédure, la circonscription et la période propres à chaque office; pas de promotion automatique depuis une commune.
@@ -354,7 +354,7 @@ Règles : SC-GR-12, SC-GR-13, SC-GR-14, SC-GR-15.
 Les valeurs des fixtures ne sont jamais des paramètres empiriques de pays. R03/F01/Q01 doivent expérimenter et justifier valeurs et seuils. Pas d'affirmation que le jeu est amusant.
 
 ## Écarts et décisions avant P07
-- **P06-GAP-01 — Campagne électorale explicite** (BLOCKING_SLICE) : Proposition d'ajout à P04, non intégré sans revue P07; P10 devra dépendre de la clôture de campagne; pas de persuasion réelle.
+- **P06-GAP-01 — Campagne électorale explicite** (BLOCKING_SLICE) : Catalogue réconcilié : SC-F-P12 attribuée à EP; clôture de campagne préalable au scrutin. Test et règles du country pack à qualifier, pas de campagne réelle.
 - **P06-GAP-02 — Distinguer mandat local délibérant et exécutif** (BLOCKING_SLICE) : Affiner scénarios d'autorité et chemins alternatifs; pas de maire garanti après victoire.
 - **P06-GAP-03 — Création de parti au lancement** (SCOPE_DECISION) : P04 place création en MVP; utilisateur veut option selon pack. Décider présence slice ou verrou explicite de contenu; aucun droit réel inventé.
 - **P06-GAP-04 — Comptes personnels et de campagne distincts** (BLOCKING_SLICE) : P04 finance parti MVP; minima de règlement campagne nécessaires si argent utilisé en slice. D01 décomposer; alternative slice temps seul.
@@ -362,4 +362,4 @@ Les valeurs des fixtures ne sont jamais des paramètres empiriques de pays. R03/
 - **P06-GAP-06 — Country pack, contenu et droits** (BLOCKING_RELEASE) : Choisir pilote/date, sources exhaustives, acteurs/partis réels ou fictifs; validation pays obligatoire, aucune règle nationale acquise.
 - **P06-GAP-07 — Tranche de 51 capacités** (SCOPE_DECISION) : Découper depth minimal vs complet; 51 candidats trop larges pour prétendre au 15–30 min; revoir parcours critique, capacité et coûts.
 - **P06-GAP-08 — Qualification humaine** (BLOCKING_ACCEPTANCE) : Labs testent règles seulement; Q01 et F01 à exécuter. Ne pas considérer le plaisir prouvé.
-L'ajout de SC-F-P12 est une demande de changement, pas une feature déjà adoptée. Les 88 features candidates ont désormais au moins un lien de règle; cette couverture structurelle ne remplace pas les spécifications approfondies des extensions ni leurs tests. P04/P05 restent sources candidates et non écrasées. Aucun MCD/MLD ni développement produit engagé.
+SC-F-P12 est intégré au catalogue de design par réconciliation P07; sa qualification reste ouverte. Les 89 features du socle ont désormais au moins un lien de règle; cette couverture structurelle ne remplace pas les spécifications approfondies des extensions ni leurs tests. P04/P05 restent sources candidates et non écrasées. Aucun MCD/MLD ni développement produit engagé.

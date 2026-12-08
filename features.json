@@ -1,6 +1,6 @@
 {
-  "version": "0.1",
-  "status": "PROPOSED",
+  "version": "0.2",
+  "status": "DESIGN_BASELINE_USER_APPROVED",
   "baseCommit": "73347b73a6754cdd4b8a0af0e97657190d351b7f",
   "features": [
     {
@@ -662,7 +662,8 @@
       "dependencies": [
         "SC-F-P09",
         "SC-F-A01",
-        "SC-F-A02"
+        "SC-F-A02",
+        "SC-F-P12"
       ],
       "baselineFR": [
         "SC-FR-010",
@@ -2047,6 +2048,31 @@
       },
       "status": "PROPOSED",
       "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-P12",
+      "realm": "Elections & Parties",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Candidat fictif",
+      "title": "Campagne électorale et engagements",
+      "value": "Vivre la période entre inscription et scrutin",
+      "dependencies": [
+        "SC-F-P08",
+        "SC-F-P09",
+        "SC-F-D01"
+      ],
+      "baselineFR": [
+        "SC-FR-034",
+        "SC-FR-036"
+      ],
+      "acceptance": {
+        "given": "Candidat inscrit et fenêtre de campagne ouverte",
+        "when": "Planifier des activités fictives et gérer des engagements dans le temps autorisé",
+        "then": "Activités et engagements sont tracés, coûts distincts si applicables, autres candidats autonomes; clôture interdit toute nouvelle activité; aucun ciblage réel"
+      },
+      "status": "PROPOSED",
+      "source": "PD-22 / SC-GR-04 / P06-GAP-01"
     }
   ],
   "baselineFR": [
@@ -2327,7 +2353,8 @@
         "SC-F-P08",
         "SC-F-P09",
         "SC-F-P11",
-        "SC-F-K02"
+        "SC-F-K02",
+        "SC-F-P12"
       ],
       "status": "MAPPED_PROPOSED"
     },
@@ -2347,7 +2374,8 @@
         "SC-F-D01",
         "SC-F-D02",
         "SC-F-D03",
-        "SC-F-K03"
+        "SC-F-K03",
+        "SC-F-P12"
       ],
       "status": "MAPPED_PROPOSED"
     },
@@ -2648,5 +2676,10 @@
       "criterion": "Interruption testée; dernière sauvegarde valide préservée",
       "status": "TARGET_NOT_QUALIFIED"
     }
-  ]
+  ],
+  "approval": {
+    "date": "2026-12-08",
+    "reference": "44483774dfa08dc89106d7e58cfd2b497fc1cf27",
+    "scope": "User approved the documented design baseline and later incremental additions; campaign already described in P06 is reconciled. Not final scope, legal, technical or gate acceptance."
+  }
 }

@@ -28,6 +28,8 @@
 
 | PD-21 | Narration interactive | Orientation approuvée par l'utilisateur | Inspiration Detroit, scènes conditionnelles et ramifications, simulation déterministe conservée ; priorité P0 proposée à ratifier P04/P07 | research/market/horizontal-gameplay-inspiration.md |
 
+| PD-22 | Validation du socle et évolutivité | Accord utilisateur du 08/12/2026 | Valider le socle présenté P04–P06 et poursuivre P07; ajouts ultérieurs versionnés, simples lorsque compatibles. SC-F-P12 déjà décrit en P06 réconcilié. Ne vaut ni visa technique, ni accord budget/capacité, ni qualification juridique, ni gate. | Révision revue 44483774dfa08dc89106d7e58cfd2b497fc1cf27 ; issue #15 |
+
 ## Contrôle de cohérence
 GDD 30–60 min vs backlog Q01 15–30 min (PD-07) ; la tranche verticale exige perte de mandat alors que le POC multi-rôles n'a pas d'élection. Les NFR restent cibles. Les 20 contextes et 56 FR sont préliminaires. Ne pas écraser GDD/SRS avant revue P06/P07. La qualification P01 ne se substitue ni au benchmark P02 ni à l'étude scientifique P03.
 ## Critères P01

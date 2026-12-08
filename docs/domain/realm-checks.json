@@ -2,7 +2,7 @@
   "status": "PASS",
   "realms": 20,
   "transversal": 1,
-  "featuresMapped": 88,
+  "featuresMapped": 89,
   "ownedConceptLabels": 110,
   "contracts": 83,
   "contractKinds": {
@@ -28,7 +28,7 @@
       "PF"
     ]
   ],
-  "deliveryRealmEdges": 70,
+  "deliveryRealmEdges": 71,
   "checks": [
     "unique realm and feature ownership",
     "unique candidate concept labels",

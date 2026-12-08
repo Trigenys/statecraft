@@ -1,5 +1,5 @@
 {
-  "version": "0.1",
+  "version": "0.2",
   "status": "PROPOSED",
   "featureCommit": "e1ad9b6781efdcaeffdfd83319d268052d514e31",
   "featureBlob": "cad2fc5fa97f23258f77fb1db0230e3fd4c4dca0",
@@ -152,7 +152,8 @@
         "SC-F-P08",
         "SC-F-P09",
         "SC-F-P10",
-        "SC-F-P11"
+        "SC-F-P11",
+        "SC-F-P12"
       ]
     },
     {
@@ -2170,5 +2171,12 @@
       "failure": "Version ou checksum invalide → refus sans écraser dernière sauvegarde valide",
       "status": "CANDIDATE_SEQUENCE"
     }
-  ]
+  ],
+  "featureDelta": {
+    "baseCommit": "44483774dfa08dc89106d7e58cfd2b497fc1cf27",
+    "added": [
+      "SC-F-P12"
+    ],
+    "note": "P07 reconciliation, original featureCommit/blob remain historical P04 input"
+  }
 }

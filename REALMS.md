@@ -1,4 +1,4 @@
-# Statecraft — REALMS v0.1
+# Statecraft — REALMS v0.2
 P05 · #13 · CANDIDAT POUR REVUE · 2026-12-08
 Baseline P04 : e1ad9b6781efdcaeffdfd83319d268052d514e31, features.json blob cad2fc5fa97f23258f77fb1db0230e3fd4c4dca0. 20 contextes initiaux conservés et explicitement disposés, plus UX transverse. Ce sont des frontières métier candidates, pas des microservices. Aucun propriétaire humain affecté par défaut. P04 non accepté; P05 anticipé, aucun passage G1. Les labels de concepts sont un inventaire de responsabilités, pas un nombre de tables ni un MCD.
 
@@ -97,7 +97,7 @@ Type : core. Responsable logique : module EP (rôle métier proposé, responsabl
 
 **Disposition :** Séparer sous-modèles partis et élections dès D01; pas de ciblage réel.
 
-Fonctionnalités (11) : SC-F-P01, SC-F-P02, SC-F-P03, SC-F-P04, SC-F-P05, SC-F-P06, SC-F-P07, SC-F-P08, SC-F-P09, SC-F-P10, SC-F-P11.
+Fonctionnalités (12) : SC-F-P01, SC-F-P02, SC-F-P03, SC-F-P04, SC-F-P05, SC-F-P06, SC-F-P07, SC-F-P08, SC-F-P09, SC-F-P10, SC-F-P11, SC-F-P12.
 
 ## LG — Legislature & Government
 Type : core. Responsable logique : module LG (rôle métier proposé, responsable humain à attribuer).
@@ -360,3 +360,5 @@ Composantes fortement connexes détectées dans le graphe commandes/événements
 3. Préciser procédure de nomination et de certification, sémantique du rejet et effets judiciaires par country pack; pas de généralisation du banc Valmont.
 4. Catalogue P04 reste incomplet sur campagne électorale, expérience de départ, variantes de parti et contenu national; revoir avec P06 et P07. Les contrats ne font pas office de preuve de couverture métier.
 5. P03, playtests, pays pilote, budget et scope non ratifiés. Pas de MCD/MLD/MPD ni de code produit à ce stade.
+
+P07 : l'accord utilisateur du 08/12 valide le socle de design; EP reçoit SC-F-P12, sans création d'un realm. Les contrats de campagne à détailler D01 restent ouverts. Le blob P04 indiqué est historique, complété par cette révision.

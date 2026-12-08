@@ -1,9 +1,9 @@
-# Statecraft — Catalogue fonctionnel v0.1
-P04 · #12 · CANDIDAT POUR REVUE · 2026-12-08
+# Statecraft — Catalogue fonctionnel v0.2
+P04 · #12 · SOCLE DE DESIGN VALIDÉ PAR L'UTILISATEUR — QUALIFICATION OUVERTE · 2026-12-08
 Sources: baseline SRS, décisions PD-16–21, étude documentaire P02 et LAB01–03. P01/P02/P03 non acceptés; préparation anticipée, pas de passage G1. Pays réels; acteurs fictifs proposés. Un pays pilote à choisir et qualifier. Six continents = objectif d'extension de catalogue, pas six packs garantis à la tranche. Asteria/Valmont = fixtures. Narration hybride approuvée comme orientation; P0 proposé pour storylets, pas pour LLM. Aucun budget ni calendrier approuvé.
 
 ## Périmètres candidats
-- SLICE (51) : première boucle locale, carte/briefing, citoyen, affiliation/candidature, élection, exercice et conséquences, finances simplifiées, reprise.
+- SLICE (52) : première boucle locale, carte/briefing, citoyen, affiliation/candidature, élection, exercice et conséquences, finances simplifiées, reprise.
 - MVP (+22) : incréments de carrière et gouvernance. Inclut SLICE.
 - EXTENSION (15) : capacités différées, priorité P1/P2 à arbitrer.
 Chaque capacité est un candidat de niveau feature, pas une estimation ni une story atomique. Regroupement et réduction attendus avant G1. Réalisation minimale vs complète à préciser P06/P07. Dépendances = prérequis de livraison, pas appels runtime ni prérequis d'action; par exemple P08 exige la disponibilité des parcours d'inscription, pas l'adhésion ET l'indépendance du personnage. Boucle runtime opinions→scrutin→conseil→budget→effets→opinions, mais A02 n'attend pas l'économie complète pour être livré. 20 realms métier candidats + UX transverse. Critères dans features.json; traçabilité CSV.
@@ -103,10 +103,14 @@ Chaque capacité est un candidat de niveau feature, pas une estimation ni une st
   - Dépendances : SC-F-P08, SC-F-W03; baseline : SC-FR-010, SC-FR-034.
 - **SC-F-P10 — Vote et attribution des sièges** [SLICE] · Électorat simulé · Résoudre le scrutin.
   - Given Scrutin clos; When Dépouiller; Then Résultats et sièges conformes au pack; directeur narratif sans contrôle.
-  - Dépendances : SC-F-P09, SC-F-A01, SC-F-A02; baseline : SC-FR-010, SC-FR-027.
+  - Dépendances : SC-F-P09, SC-F-A01, SC-F-A02, SC-F-P12; baseline : SC-FR-010, SC-FR-027.
 - **SC-F-P11 — Élections régionales et nationales** [MVP] · Moteur · Étendre la carrière.
   - Given Scrutin qualifié; When Résoudre élection; Then Sièges et mandats respectent le système.
   - Dépendances : SC-F-P10, SC-F-G04; baseline : SC-FR-010, SC-FR-034.
+
+- **SC-F-P12 — Campagne électorale et engagements** [SLICE] · Candidat fictif · Vivre la période entre inscription et scrutin.
+  - Given Candidat inscrit et fenêtre de campagne ouverte; When Planifier des activités fictives et gérer des engagements dans le temps autorisé; Then Activités et engagements sont tracés, coûts distincts si applicables, autres candidats autonomes; clôture interdit toute nouvelle activité; aucun ciblage réel.
+  - Dépendances : SC-F-P08, SC-F-P09, SC-F-D01; baseline : SC-FR-034, SC-FR-036.
 
 ## Legislature & Government
 - **SC-F-L01 — Composition et délibération du conseil** [SLICE] · Élu · Négocier avec des élus autonomes.
