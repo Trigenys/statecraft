@@ -1648,8 +1648,8 @@
     },
     {
       "id": "SC-X-066",
-      "source": "DT",
-      "target": "CL",
+      "source": "CL",
+      "target": "DT",
       "kind": "READ",
       "name": "RatificationAuthority",
       "payload": [
@@ -1910,6 +1910,63 @@
       "rule": "CN vérifie scène puis transmet intention au propriétaire; aucun bypass",
       "loop": "UI",
       "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-081",
+      "source": "PA",
+      "target": "PF",
+      "kind": "COMMAND",
+      "name": "RequestBudgetCommitment",
+      "payload": [
+        "commandId",
+        "taskId",
+        "appropriationId",
+        "amount",
+        "currency",
+        "authorityRef"
+      ],
+      "trigger": "Plan d'exécution",
+      "rule": "PF vérifie crédit, compétence et unicité; crée engagement ou refuse",
+      "loop": "GOV",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-082",
+      "source": "PF",
+      "target": "PA",
+      "kind": "EVENT",
+      "name": "AuthorizedPaymentPosted",
+      "payload": [
+        "eventId",
+        "commandId",
+        "commitmentId",
+        "paymentRef",
+        "journalEntryId",
+        "amount",
+        "currency"
+      ],
+      "trigger": "Après paiement comptabilisé",
+      "rule": "PA rapproche paiement et tâche sans modifier les écritures",
+      "loop": "GOV",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-083",
+      "source": "PF",
+      "target": "PA",
+      "kind": "EVENT",
+      "name": "FinancialRequestRejected",
+      "payload": [
+        "eventId",
+        "commandId",
+        "taskId",
+        "reasonCode",
+        "decidedAt"
+      ],
+      "trigger": "Après décision de refus enregistrée",
+      "rule": "PA conserve dossier bloqué ou demande une correction; aucune dépense ni engagement implicite",
+      "loop": "GOV",
+      "status": "CANDIDATE"
     }
   ],
   "loopRationale": {
@@ -2014,8 +2071,10 @@
         "AuthorityDecision",
         "BudgetActEnacted",
         "ExecutableActEnacted",
+        "RequestBudgetCommitment",
         "CommitmentRecorded",
         "RequestAuthorizedPayment",
+        "AuthorizedPaymentPosted",
         "DeliveryVerified",
         "ServiceCapacityChanged"
       ],

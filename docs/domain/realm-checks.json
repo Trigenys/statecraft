@@ -4,14 +4,14 @@
   "transversal": 1,
   "featuresMapped": 88,
   "ownedConceptLabels": 110,
-  "contracts": 80,
+  "contracts": 83,
   "contractKinds": {
     "READ": 23,
-    "COMMAND": 18,
-    "EVENT": 39
+    "COMMAND": 19,
+    "EVENT": 41
   },
   "journeys": 10,
-  "annotatedContracts": 80,
+  "annotatedContracts": 83,
   "runtimeSccs": [
     [
       "BM",

@@ -37,7 +37,8 @@ flowchart LR
  LG -->|Acte budgétaire| PF
  LG --> PA
  PF -->|Engagement| PA
- PA -->|Demande de paiement| PF
+ PA -->|Engagement et paiement| PF
+ PF -->|Paiement confirmé ou refus| PA
  PA -->|Réception| IP
  IP -->|Capacité| MM
  MM -->|Effet local| PD
