@@ -1,0 +1,2115 @@
+{
+  "version": "0.1",
+  "status": "PROPOSED",
+  "featureCommit": "e1ad9b6781efdcaeffdfd83319d268052d514e31",
+  "featureBlob": "cad2fc5fa97f23258f77fb1db0230e3fd4c4dca0",
+  "realms": [
+    {
+      "id": "WT",
+      "name": "World & Time",
+      "kind": "supporting",
+      "responsibility": "Contexte de partie, horloge logique, graine et plan des échéances",
+      "owned": [
+        "WorldId",
+        "ScenarioVersionRef",
+        "Tick",
+        "ScheduledEvent",
+        "RandomStreamKey"
+      ],
+      "invariant": "Aucun événement dû perdu ni exécuté deux fois; ordre canonique et temps monotone",
+      "excludes": "Ne décide ni scrutin, ni dépense, ni récit",
+      "disposition": "Orchestrateur des phases; exécution headless",
+      "owner": "module WT (rôle métier proposé, responsable humain à attribuer)",
+      "features": [
+        "SC-F-W01",
+        "SC-F-W02",
+        "SC-F-W03",
+        "SC-F-W04"
+      ]
+    },
+    {
+      "id": "GT",
+      "name": "Geography & Territories",
+      "kind": "supporting",
+      "responsibility": "Catalogue des pays, contenu de référence et découpage territorial",
+      "owned": [
+        "CountryPackManifest",
+        "Territory",
+        "BoundaryVersion",
+        "ConstituencyRef",
+        "ReferenceDataset"
+      ],
+      "invariant": "Pack daté et versionné, références territoriales valides; données réelles séparées des états simulés",
+      "excludes": "Ne possède pas règles électorales ni données démographiques courantes",
+      "disposition": "Carte, sélection et briefing composé de projections",
+      "owner": "module GT (rôle métier proposé, responsable humain à attribuer)",
+      "features": [
+        "SC-F-G01",
+        "SC-F-G02",
+        "SC-F-G03",
+        "SC-F-G04",
+        "SC-F-G05"
+      ]
+    },
+    {
+      "id": "PD",
+      "name": "Population & Demographics",
+      "kind": "core",
+      "responsibility": "Effectifs, cohortes, ménages représentatifs et préférences électorales simulées",
+      "owned": [
+        "Cohort",
+        "Household",
+        "DemographicFlow",
+        "Preference",
+        "OpinionObservation"
+      ],
+      "invariant": "Totaux conservés par flux; opinion bornée et liée à une information accessible",
+      "excludes": "Ne possède ni résultat de scrutin ni solde comptable ni média",
+      "disposition": "Population de référence agrégée, pas de personnes réelles ciblées",
+      "owner": "module PD (rôle métier proposé, responsable humain à attribuer)",
+      "features": [
+        "SC-F-E05",
+        "SC-F-A01",
+        "SC-F-A02",
+        "SC-F-A03"
+      ]
+    },
+    {
+      "id": "CA",
+      "name": "Character & Agent",
+      "kind": "core",
+      "responsibility": "Identité des personnages nommés, objectifs, aptitudes, disponibilité, mémoire et relations",
+      "owned": [
+        "Character",
+        "Goal",
+        "Skill",
+        "Relationship",
+        "Memory",
+        "AgentIntent"
+      ],
+      "invariant": "Identité persistante; souvenir daté et sourcé; décision limitée par connaissance et disponibilité",
+      "excludes": "Ne confère aucun mandat; ne crée ni loi ni résultat légal",
+      "disposition": "NPC autonomes; intention distincte d'action exécutée",
+      "owner": "module CA (rôle métier proposé, responsable humain à attribuer)",
+      "features": [
+        "SC-F-C01",
+        "SC-F-C02",
+        "SC-F-C03",
+        "SC-F-C04",
+        "SC-F-C05",
+        "SC-F-C06"
+      ]
+    },
+    {
+      "id": "CL",
+      "name": "Constitutional & Legal",
+      "kind": "core",
+      "responsibility": "Régime applicable, habilitations, offices, mandats et incompatibilités",
+      "owned": [
+        "RuleVersion",
+        "OfficeDefinition",
+        "Mandate",
+        "Jurisdiction",
+        "AuthorityDecision"
+      ],
+      "invariant": "Toute compétence a une source et un intervalle; aucune habilitation après expiration",
+      "excludes": "Ne possède pas élections, votes parlementaires ni jugements",
+      "disposition": "Autorité unique de référence pour validation juridique",
+      "owner": "module CL (rôle métier proposé, responsable humain à attribuer)",
+      "features": [
+        "SC-F-I01",
+        "SC-F-I02",
+        "SC-F-I03",
+        "SC-F-I04"
+      ]
+    },
+    {
+      "id": "EP",
+      "name": "Elections & Parties",
+      "kind": "core",
+      "responsibility": "Organisations partisanes, adhésions, investitures, inscriptions et scrutins",
+      "owned": [
+        "Party",
+        "Membership",
+        "Nomination",
+        "Candidacy",
+        "Election",
+        "Ballot",
+        "CertifiedResult"
+      ],
+      "invariant": "Une candidature suit la voie légale applicable; scrutin clos et certifié immuable; sièges conformes au pack",
+      "excludes": "Ne confère pas directement de mandat; ne possède pas opinion courante",
+      "disposition": "Séparer sous-modèles partis et élections dès D01; pas de ciblage réel",
+      "owner": "module EP (rôle métier proposé, responsable humain à attribuer)",
+      "features": [
+        "SC-F-P01",
+        "SC-F-P02",
+        "SC-F-P03",
+        "SC-F-P04",
+        "SC-F-P05",
+        "SC-F-P06",
+        "SC-F-P07",
+        "SC-F-P08",
+        "SC-F-P09",
+        "SC-F-P10",
+        "SC-F-P11"
+      ]
+    },
+    {
+      "id": "LG",
+      "name": "Legislature & Government",
+      "kind": "core",
+      "responsibility": "Conseils, assemblées, délibérations, lois, composition gouvernementale et décisions exécutives",
+      "owned": [
+        "Assembly",
+        "Session",
+        "Bill",
+        "Amendment",
+        "Vote",
+        "EnactedAct",
+        "GovernmentComposition"
+      ],
+      "invariant": "Procédure et majorité conformes; texte rejeté sans effet; aucun double office implicite",
+      "excludes": "Ne modifie ni constitution autoritative ni comptes; composition référence mandats CL",
+      "disposition": "Parlement et exécutif sous-modèles distincts",
+      "owner": "module LG (rôle métier proposé, responsable humain à attribuer)",
+      "features": [
+        "SC-F-L01",
+        "SC-F-L02",
+        "SC-F-L03",
+        "SC-F-L04",
+        "SC-F-L05"
+      ]
+    },
+    {
+      "id": "PA",
+      "name": "Public Administration",
+      "kind": "supporting",
+      "responsibility": "Agenda, dossiers, capacité administrative, délégation et suivi opérationnel",
+      "owned": [
+        "Agenda",
+        "Task",
+        "Delegation",
+        "Case",
+        "ExecutionPlan",
+        "TaskOutcome"
+      ],
+      "invariant": "Responsable et échéance uniques par tâche; refus et report traçables; pas d'exécution hors compétence",
+      "excludes": "Ne crée pas de crédit budgétaire ni de livraison d'actif fictive",
+      "disposition": "Orchestration des missions, pas de gestion universelle des ressources",
+      "owner": "module PA (rôle métier proposé, responsable humain à attribuer)",
+      "features": [
+        "SC-F-D01",
+        "SC-F-D02",
+        "SC-F-D03",
+        "SC-F-D04"
+      ]
+    },
+    {
+      "id": "JA",
+      "name": "Justice & Accountability",
+      "kind": "core",
+      "responsibility": "Recours, audits, jugements et remèdes institutionnels",
+      "owned": [
+        "CaseFile",
+        "EvidenceRef",
+        "AuditFinding",
+        "Judgment",
+        "Remedy"
+      ],
+      "invariant": "Jugement motivé par procédure et version; preuve intacte; aucune réécriture rétroactive",
+      "excludes": "Ne réécrit pas les résultats, mandats, écritures ou actes des autres realms",
+      "disposition": "Remède exécutable par l'autorité propriétaire selon le pack",
+      "owner": "module JA (rôle métier proposé, responsable humain à attribuer)",
+      "features": [
+        "SC-F-J01",
+        "SC-F-J02",
+        "SC-F-J03"
+      ]
+    },
+    {
+      "id": "PF",
+      "name": "Public Finance & Taxation",
+      "kind": "core",
+      "responsibility": "Grand livre de simulation, comptes publics et privés de règlement, budgets, fiscalité, dette publique et engagement",
+      "owned": [
+        "Account",
+        "JournalEntry",
+        "Posting",
+        "Appropriation",
+        "Commitment",
+        "TaxAssessment",
+        "PublicDebt"
+      ],
+      "invariant": "Écritures équilibrées par devise, crédit disponible, idempotence; corrections par contrepassation",
+      "excludes": "Ne décide pas d'éligibilité légale, de production ni de contrat bancaire; contrat distinct du mouvement d'argent",
+      "disposition": "Un seul registre monétaire autoritatif pour éviter doubles soldes; sous-domaine comptable générique à revoir D01",
+      "owner": "module PF (rôle métier proposé, responsable humain à attribuer)",
+      "features": [
+        "SC-F-F01",
+        "SC-F-F02",
+        "SC-F-F03",
+        "SC-F-F04",
+        "SC-F-F05"
+      ]
+    },
+    {
+      "id": "MM",
+      "name": "Macroeconomics & Markets",
+      "kind": "core",
+      "responsibility": "Offres et demandes agrégées, prix, allocations de marché, indicateurs macro et effets locaux",
+      "owned": [
+        "Market",
+        "Order",
+        "ClearingResult",
+        "PriceObservation",
+        "EconomicIndicator",
+        "PolicyImpact"
+      ],
+      "invariant": "Quantités cohérentes; agrégats réconciliables; unités et période explicites",
+      "excludes": "Ne possède ni travailleurs individuels ni écritures monétaires ni stock entreprise",
+      "disposition": "Modèle simplifié avant marchés complets",
+      "owner": "module MM (rôle métier proposé, responsable humain à attribuer)",
+      "features": [
+        "SC-F-E01",
+        "SC-F-E02",
+        "SC-F-E03"
+      ]
+    },
+    {
+      "id": "EE",
+      "name": "Enterprises & Employment",
+      "kind": "core",
+      "responsibility": "Unités productives, stocks, capacités, production et contrats d'emploi",
+      "owned": [
+        "Enterprise",
+        "Inventory",
+        "ProductionBatch",
+        "EmploymentContract",
+        "WageObligation"
+      ],
+      "invariant": "Stocks non négatifs; intrants consommés; obligations liées à capacité et période",
+      "excludes": "Ne possède pas personnes/cohortes ni soldes de règlement",
+      "disposition": "Emploi référence ménage/character; éviter double comptage",
+      "owner": "module EE (rôle métier proposé, responsable humain à attribuer)",
+      "features": [
+        "SC-F-E04"
+      ]
+    },
+    {
+      "id": "BM",
+      "name": "Banking & Monetary",
+      "kind": "extension",
+      "responsibility": "Contrats financiers et paramètres du régime monétaire",
+      "owned": [
+        "Bank",
+        "CreditContract",
+        "DepositLiabilityRef",
+        "MonetaryPolicy",
+        "SettlementInstruction"
+      ],
+      "invariant": "Passifs et actifs réconciliés au grand livre; émission conforme au régime",
+      "excludes": "Ne maintient pas un second registre des soldes ni dette publique en parallèle",
+      "disposition": "Extension, choix de modèle centralisé ou bilans sectoriels en D01/R03",
+      "owner": "module BM (rôle métier proposé, responsable humain à attribuer)",
+      "features": [
+        "SC-F-E06"
+      ]
+    },
+    {
+      "id": "IP",
+      "name": "Infrastructure & Public Services",
+      "kind": "core",
+      "responsibility": "Équipements, capacité de service, besoins mesurés et projets physiques",
+      "owned": [
+        "PublicAsset",
+        "ServiceCapacity",
+        "DemandEstimate",
+        "InfrastructureProject",
+        "DeliveryMilestone"
+      ],
+      "invariant": "Actif livré seulement après preuves d'exécution; capacité bornée; pas de dépenses propres",
+      "excludes": "Ne possède pas les écritures ni l'agenda administratif",
+      "disposition": "Service physique et qualité; PA gère dossiers et missions",
+      "owner": "module IP (rôle métier proposé, responsable humain à attribuer)",
+      "features": [
+        "SC-F-T01",
+        "SC-F-T02",
+        "SC-F-T03"
+      ]
+    },
+    {
+      "id": "MO",
+      "name": "Media & Opinion",
+      "kind": "core",
+      "responsibility": "Publications, observations, sources, accès à l'information et incertitude",
+      "owned": [
+        "Publication",
+        "InformationClaim",
+        "SourceRef",
+        "AccessGrant",
+        "ReportProjection"
+      ],
+      "invariant": "Date et provenance; accès selon connaissance, absence de fuite d'informations cachées",
+      "excludes": "Ne possède pas vérité autoritative des autres domaines ni opinion effective de PD ou CA",
+      "disposition": "Nom historique conservé; sous-titre proposé Médias & information; opinion PD/CA",
+      "owner": "module MO (rôle métier proposé, responsable humain à attribuer)",
+      "features": [
+        "SC-F-M01",
+        "SC-F-M02"
+      ]
+    },
+    {
+      "id": "SO",
+      "name": "Social Organizations",
+      "kind": "core",
+      "responsibility": "Associations, syndicats, intérêts collectifs et demandes organisationnelles",
+      "owned": [
+        "Organization",
+        "MembershipRef",
+        "CollectiveDemand",
+        "OrganizationDecision"
+      ],
+      "invariant": "Initiative attribuée à une organisation; coûts et capacité traçables",
+      "excludes": "Ne possède pas parti électoral ni individu, ni opinion des cohortes",
+      "disposition": "Organisations non partisanes; EP possède les partis",
+      "owner": "module SO (rôle métier proposé, responsable humain à attribuer)",
+      "features": [
+        "SC-F-O01",
+        "SC-F-O02"
+      ]
+    },
+    {
+      "id": "DT",
+      "name": "Diplomacy & Trade",
+      "kind": "extension",
+      "responsibility": "Relations interétatiques, traités, échanges transfrontaliers et organisations internationales",
+      "owned": [
+        "StateRelation",
+        "Treaty",
+        "Ratification",
+        "CrossBorderContract",
+        "InternationalOrganization"
+      ],
+      "invariant": "Accord en vigueur selon ratifications; flux physiques et financiers rapprochés",
+      "excludes": "Ne possède pas droit national, grand livre, stocks entreprise ni marché intérieur",
+      "disposition": "Les autres pays jouables ne signifient pas simulation simultanée",
+      "owner": "module DT (rôle métier proposé, responsable humain à attribuer)",
+      "features": [
+        "SC-F-E07",
+        "SC-F-H01",
+        "SC-F-H02",
+        "SC-F-H03"
+      ]
+    },
+    {
+      "id": "EC",
+      "name": "Environment & Crisis",
+      "kind": "core",
+      "responsibility": "Incidents physiques exogènes, dangers et état des crises",
+      "owned": [
+        "Incident",
+        "Hazard",
+        "CrisisState",
+        "ResponseNeed"
+      ],
+      "invariant": "Occurrence datée, cause ou graine sourcée; aucun incident inventé par le narrateur",
+      "excludes": "Ne détruit pas directement un actif IP ou un compte PF; effet appliqué par propriétaire",
+      "disposition": "Incident local minimal puis crises avancées",
+      "owner": "module EC (rôle métier proposé, responsable humain à attribuer)",
+      "features": [
+        "SC-F-X01",
+        "SC-F-X02"
+      ]
+    },
+    {
+      "id": "CN",
+      "name": "Career & Narrative",
+      "kind": "core",
+      "responsibility": "Ambitions du joueur, arcs narratifs, sélection de scènes et chronique de faits connus",
+      "owned": [
+        "CareerGoal",
+        "StoryletTemplate",
+        "SceneInstance",
+        "ChoiceProposal",
+        "ChronicleEntry"
+      ],
+      "invariant": "Scène éligible liée à des faits; choix délégué à son domaine; aucune divulgation du futur ou mutation métier arbitraire",
+      "excludes": "Ne possède pas identité, mandat, opinion, finances ou résultat d'élection",
+      "disposition": "Directeur narratif et carrière sous-modèles distincts",
+      "owner": "module CN (rôle métier proposé, responsable humain à attribuer)",
+      "features": [
+        "SC-F-K01",
+        "SC-F-K02",
+        "SC-F-K03",
+        "SC-F-K04",
+        "SC-F-K05",
+        "SC-F-K06",
+        "SC-F-K07",
+        "SC-F-K08",
+        "SC-F-K09"
+      ]
+    },
+    {
+      "id": "SP",
+      "name": "Multiplayer & Persistence",
+      "kind": "technical",
+      "responsibility": "Enveloppes de sauvegarde, version, intégrité, reprise, orchestration de session",
+      "owned": [
+        "SaveEnvelope",
+        "SnapshotRef",
+        "MigrationRecord",
+        "SessionRef",
+        "ReplayManifest"
+      ],
+      "invariant": "Sauvegarde cohérente au point de coupe; validation avant remplacement; version compatible",
+      "excludes": "Ne devient pas source métier de chaque entité; aucune règle politique dans le codec",
+      "disposition": "Conserver comme groupe technique; multijoueur séparé si extension qualifiée",
+      "owner": "module SP (rôle métier proposé, responsable humain à attribuer)",
+      "features": [
+        "SC-F-S01",
+        "SC-F-S02",
+        "SC-F-S03",
+        "SC-F-S04",
+        "SC-F-S05",
+        "SC-F-S06",
+        "SC-F-S07"
+      ]
+    },
+    {
+      "id": "UX",
+      "name": "Transversal UX",
+      "kind": "transversal",
+      "responsibility": "Navigation, localisation, accessibilité et composition des vues",
+      "owned": [
+        "ViewState",
+        "Locale",
+        "PresentationPreference"
+      ],
+      "invariant": "Aucune mutation directe de domaine; mêmes commandes et règles PC/mobile",
+      "excludes": "Ne possède aucun fait métier; ne contourne pas autorité",
+      "disposition": "Hors inventaire des 20 realms initiaux",
+      "owner": "module UX (rôle métier proposé, responsable humain à attribuer)",
+      "features": [
+        "SC-F-U01",
+        "SC-F-U02",
+        "SC-F-U03"
+      ]
+    }
+  ],
+  "contracts": [
+    {
+      "id": "SC-X-001",
+      "source": "GT",
+      "target": "WT",
+      "kind": "READ",
+      "name": "QualifiedPack",
+      "payload": [
+        "packId",
+        "version",
+        "scenarioDate",
+        "manifestHash"
+      ],
+      "trigger": "Initialisation",
+      "rule": "WT refuse pack non qualifié/incompatible; aucune donnée de jeu modifiée",
+      "loop": "INIT",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-002",
+      "source": "GT",
+      "target": "CL",
+      "kind": "READ",
+      "name": "LegalReferenceBundle",
+      "payload": [
+        "packId",
+        "ruleSourceRefs",
+        "version",
+        "jurisdictionIds"
+      ],
+      "trigger": "Initialisation / réforme",
+      "rule": "CL valide et publie sa propre règle; aucun pack réécrit en cours de partie",
+      "loop": "INIT",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-003",
+      "source": "GT",
+      "target": "PD",
+      "kind": "READ",
+      "name": "PopulationReference",
+      "payload": [
+        "territoryIds",
+        "asOf",
+        "sourceRef",
+        "aggregates"
+      ],
+      "trigger": "Initialisation",
+      "rule": "PD réconcilie les effectifs générés avec hypothèses",
+      "loop": "INIT",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-004",
+      "source": "GT",
+      "target": "EP",
+      "kind": "READ",
+      "name": "ElectoralGeography",
+      "payload": [
+        "territoryId",
+        "constituencyId",
+        "validity"
+      ],
+      "trigger": "Initialisation / révision",
+      "rule": "EP valide le périmètre du scrutin",
+      "loop": "INIT",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-005",
+      "source": "GT",
+      "target": "IP",
+      "kind": "READ",
+      "name": "AssetReferenceData",
+      "payload": [
+        "territoryId",
+        "assetType",
+        "sourceRef",
+        "asOf"
+      ],
+      "trigger": "Initialisation",
+      "rule": "IP génère les actifs de scénario; état courant séparé",
+      "loop": "INIT",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-006",
+      "source": "WT",
+      "target": "CA",
+      "kind": "COMMAND",
+      "name": "AdvanceAgentPhase",
+      "payload": [
+        "worldId",
+        "tick",
+        "phase",
+        "streamKey"
+      ],
+      "trigger": "Phase agents",
+      "rule": "CA retourne intentions validables; pas de commande imbriquée",
+      "loop": "TIME",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-007",
+      "source": "WT",
+      "target": "PD",
+      "kind": "COMMAND",
+      "name": "AdvancePopulationPhase",
+      "payload": [
+        "worldId",
+        "tick",
+        "phase"
+      ],
+      "trigger": "Phase population",
+      "rule": "PD traite flux déterministes et opinions connues",
+      "loop": "TIME",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-008",
+      "source": "WT",
+      "target": "EP",
+      "kind": "COMMAND",
+      "name": "ProcessElectionDeadline",
+      "payload": [
+        "worldId",
+        "tick",
+        "electionId"
+      ],
+      "trigger": "Échéance",
+      "rule": "EP vérifie état et calendrier; résultat une seule fois",
+      "loop": "TIME",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-009",
+      "source": "WT",
+      "target": "PF",
+      "kind": "COMMAND",
+      "name": "ProcessFiscalDeadline",
+      "payload": [
+        "worldId",
+        "tick",
+        "assessmentId"
+      ],
+      "trigger": "Échéance fiscale",
+      "rule": "PF applique règle et comptabilise atomiquement",
+      "loop": "TIME",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-010",
+      "source": "WT",
+      "target": "MM",
+      "kind": "COMMAND",
+      "name": "AdvanceMarketPhase",
+      "payload": [
+        "worldId",
+        "tick",
+        "phase"
+      ],
+      "trigger": "Phase économie",
+      "rule": "MM calcule allocations; pas de mutation du ledger",
+      "loop": "TIME",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-011",
+      "source": "WT",
+      "target": "EC",
+      "kind": "COMMAND",
+      "name": "EvaluateIncident",
+      "payload": [
+        "worldId",
+        "tick",
+        "streamKey"
+      ],
+      "trigger": "Phase incidents",
+      "rule": "EC décide occurrences, jamais CN",
+      "loop": "TIME",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-012",
+      "source": "WT",
+      "target": "PA",
+      "kind": "COMMAND",
+      "name": "ProcessTaskDeadline",
+      "payload": [
+        "worldId",
+        "tick",
+        "taskId"
+      ],
+      "trigger": "Échéance administrative",
+      "rule": "PA constate retard, résultat ou report",
+      "loop": "TIME",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-013",
+      "source": "WT",
+      "target": "CN",
+      "kind": "COMMAND",
+      "name": "SelectEligibleScene",
+      "payload": [
+        "worldId",
+        "tick",
+        "phase"
+      ],
+      "trigger": "Après publication des faits",
+      "rule": "CN filtre faits déjà commis, peut ne rien afficher",
+      "loop": "TIME",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-014",
+      "source": "CL",
+      "target": "EP",
+      "kind": "READ",
+      "name": "EligibilityDecision",
+      "payload": [
+        "actorId",
+        "officeId",
+        "territoryId",
+        "ruleVersion",
+        "asOf",
+        "decision",
+        "reasons"
+      ],
+      "trigger": "Inscription / investiture",
+      "rule": "EP ne valide que les voies applicables; évaluation à la date du scrutin",
+      "loop": "AUTH",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-015",
+      "source": "CL",
+      "target": "LG",
+      "kind": "READ",
+      "name": "AuthorityDecision",
+      "payload": [
+        "actorId",
+        "officeId",
+        "actionType",
+        "jurisdiction",
+        "ruleVersion",
+        "mandateVersion",
+        "asOf"
+      ],
+      "trigger": "Proposition / vote",
+      "rule": "LG revérifie compétence au moment du commit",
+      "loop": "AUTH",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-016",
+      "source": "CL",
+      "target": "PA",
+      "kind": "READ",
+      "name": "DelegationAuthority",
+      "payload": [
+        "actorId",
+        "delegateId",
+        "taskType",
+        "jurisdiction",
+        "validUntil"
+      ],
+      "trigger": "Délégation",
+      "rule": "PA refuse mission non délégable ou hors mandat",
+      "loop": "AUTH",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-017",
+      "source": "CL",
+      "target": "PF",
+      "kind": "READ",
+      "name": "SpendingAuthority",
+      "payload": [
+        "actorId",
+        "authorityRef",
+        "ruleVersion",
+        "mandateVersion",
+        "asOf"
+      ],
+      "trigger": "Engagement / paiement",
+      "rule": "PF vérifie compétence courante et crédit indépendamment",
+      "loop": "AUTH",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-018",
+      "source": "CL",
+      "target": "JA",
+      "kind": "READ",
+      "name": "ApplicableLaw",
+      "payload": [
+        "ruleVersion",
+        "jurisdiction",
+        "procedureRef",
+        "asOf"
+      ],
+      "trigger": "Recours",
+      "rule": "JA statue selon règle applicable au fait",
+      "loop": "AUTH",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-019",
+      "source": "CA",
+      "target": "EP",
+      "kind": "READ",
+      "name": "CandidateIdentity",
+      "payload": [
+        "characterId",
+        "eligibilityAttributes",
+        "asOf"
+      ],
+      "trigger": "Inscription",
+      "rule": "EP ne reçoit que les attributs nécessaires",
+      "loop": "IDENT",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-020",
+      "source": "CA",
+      "target": "LG",
+      "kind": "READ",
+      "name": "MemberIdentity",
+      "payload": [
+        "characterId",
+        "availability",
+        "asOf"
+      ],
+      "trigger": "Séance",
+      "rule": "LG vérifie présence et qualité avec CL",
+      "loop": "IDENT",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-021",
+      "source": "CA",
+      "target": "PA",
+      "kind": "READ",
+      "name": "ActorAvailability",
+      "payload": [
+        "actorId",
+        "availableSlots",
+        "asOf"
+      ],
+      "trigger": "Planification",
+      "rule": "PA réserve tâche sans double occupation; protocole à concevoir D01",
+      "loop": "IDENT",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-022",
+      "source": "PD",
+      "target": "EP",
+      "kind": "READ",
+      "name": "ElectorateSnapshot",
+      "payload": [
+        "electionId",
+        "cohortRefs",
+        "eligibleCounts",
+        "preferenceDistribution",
+        "asOf"
+      ],
+      "trigger": "Clôture",
+      "rule": "EP fige référence avant dépouillement; pas de données réelles individuelles",
+      "loop": "POL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-023",
+      "source": "EP",
+      "target": "CL",
+      "kind": "EVENT",
+      "name": "ElectionResultCertified",
+      "payload": [
+        "eventId",
+        "electionId",
+        "resultRef",
+        "ruleVersion",
+        "termStart"
+      ],
+      "trigger": "Après certification",
+      "rule": "CL instruit installation selon procédure; résultat seul ne confère pas le mandat",
+      "loop": "POL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-024",
+      "source": "CL",
+      "target": "LG",
+      "kind": "EVENT",
+      "name": "MandateActivated",
+      "payload": [
+        "eventId",
+        "mandateId",
+        "officeId",
+        "characterId",
+        "validFrom",
+        "validUntil"
+      ],
+      "trigger": "Installation",
+      "rule": "LG actualise composition à partir du mandat, pas l'inverse",
+      "loop": "POL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-025",
+      "source": "CL",
+      "target": "CA",
+      "kind": "EVENT",
+      "name": "MandateEnded",
+      "payload": [
+        "eventId",
+        "mandateId",
+        "characterId",
+        "effectiveAt"
+      ],
+      "trigger": "Fin de mandat",
+      "rule": "CA réévalue objectifs et disponibilité; conserve identité",
+      "loop": "POL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-026",
+      "source": "CL",
+      "target": "CN",
+      "kind": "EVENT",
+      "name": "MandateChanged",
+      "payload": [
+        "eventId",
+        "characterId",
+        "officeId",
+        "effectiveAt",
+        "status"
+      ],
+      "trigger": "Installation / fin",
+      "rule": "CN adapte options de carrière et journal connu",
+      "loop": "POL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-027",
+      "source": "EP",
+      "target": "CN",
+      "kind": "EVENT",
+      "name": "CandidacyDecided",
+      "payload": [
+        "eventId",
+        "candidacyId",
+        "characterId",
+        "status",
+        "reasonRef"
+      ],
+      "trigger": "Inscription",
+      "rule": "CN propose suite sans modifier décision électorale",
+      "loop": "POL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-028",
+      "source": "EP",
+      "target": "CN",
+      "kind": "EVENT",
+      "name": "ElectionResultPublished",
+      "payload": [
+        "eventId",
+        "electionId",
+        "publicResultRef",
+        "publishedAt"
+      ],
+      "trigger": "Publication",
+      "rule": "CN affiche résultat public et parcours de reprise",
+      "loop": "POL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-029",
+      "source": "LG",
+      "target": "PF",
+      "kind": "EVENT",
+      "name": "BudgetActEnacted",
+      "payload": [
+        "eventId",
+        "actId",
+        "appropriationRefs",
+        "ruleVersion",
+        "effectiveAt"
+      ],
+      "trigger": "Après adoption",
+      "rule": "PF ouvre crédits selon acte; aucun paiement automatique",
+      "loop": "GOV",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-030",
+      "source": "LG",
+      "target": "PA",
+      "kind": "EVENT",
+      "name": "ExecutableActEnacted",
+      "payload": [
+        "eventId",
+        "actId",
+        "scopeRef",
+        "effectiveAt"
+      ],
+      "trigger": "Après adoption",
+      "rule": "PA instruit plan d'exécution et contraintes",
+      "loop": "GOV",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-031",
+      "source": "LG",
+      "target": "CL",
+      "kind": "EVENT",
+      "name": "OfficeAppointmentDecided",
+      "payload": [
+        "eventId",
+        "actId",
+        "officeId",
+        "characterId",
+        "procedureRef"
+      ],
+      "trigger": "Nomination",
+      "rule": "CL vérifie installation; ne pas confondre décision et mandat actif",
+      "loop": "POL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-032",
+      "source": "LG",
+      "target": "CL",
+      "kind": "EVENT",
+      "name": "ConstitutionalRevisionEnacted",
+      "payload": [
+        "eventId",
+        "actId",
+        "ruleDraftRef",
+        "effectiveAt"
+      ],
+      "trigger": "Extension / après contrôles",
+      "rule": "CL valide version applicable; changement prospectif",
+      "loop": "LEGAL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-033",
+      "source": "PF",
+      "target": "PA",
+      "kind": "EVENT",
+      "name": "CommitmentRecorded",
+      "payload": [
+        "eventId",
+        "commitmentId",
+        "taskRef",
+        "amount",
+        "currency"
+      ],
+      "trigger": "Après engagement",
+      "rule": "PA actualise plan et montant autorisé; aucune nouvelle écriture",
+      "loop": "GOV",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-034",
+      "source": "PA",
+      "target": "PF",
+      "kind": "COMMAND",
+      "name": "RequestAuthorizedPayment",
+      "payload": [
+        "commandId",
+        "taskId",
+        "commitmentId",
+        "paymentRef",
+        "amount",
+        "currency",
+        "authorityRef"
+      ],
+      "trigger": "Exécution",
+      "rule": "PF est seul à effectuer écritures; refus sans mutation partielle",
+      "loop": "GOV",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-035",
+      "source": "PF",
+      "target": "MM",
+      "kind": "EVENT",
+      "name": "FiscalFlowPosted",
+      "payload": [
+        "eventId",
+        "journalEntryId",
+        "sectorRefs",
+        "amount",
+        "currency",
+        "tick"
+      ],
+      "trigger": "Après écriture",
+      "rule": "MM incorpore flux une fois dans agrégats",
+      "loop": "ECON",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-036",
+      "source": "PA",
+      "target": "IP",
+      "kind": "EVENT",
+      "name": "DeliveryVerified",
+      "payload": [
+        "eventId",
+        "projectId",
+        "milestoneId",
+        "proofRef",
+        "verifiedAt"
+      ],
+      "trigger": "Réception",
+      "rule": "IP applique capacité physique si étape valide; ne paie pas",
+      "loop": "GOV",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-037",
+      "source": "IP",
+      "target": "PA",
+      "kind": "EVENT",
+      "name": "ServiceNeedIdentified",
+      "payload": [
+        "eventId",
+        "serviceId",
+        "territoryId",
+        "needRef",
+        "tick"
+      ],
+      "trigger": "Évolution service",
+      "rule": "PA peut ouvrir un dossier distinct; déduplique",
+      "loop": "GOV",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-038",
+      "source": "IP",
+      "target": "MM",
+      "kind": "EVENT",
+      "name": "ServiceCapacityChanged",
+      "payload": [
+        "eventId",
+        "serviceId",
+        "territoryId",
+        "capacityDelta",
+        "unit",
+        "tick"
+      ],
+      "trigger": "Après réception / incident",
+      "rule": "MM calcule effet local à la phase suivante",
+      "loop": "POL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-039",
+      "source": "MM",
+      "target": "PD",
+      "kind": "EVENT",
+      "name": "LocalEconomicImpactPublished",
+      "payload": [
+        "eventId",
+        "territoryId",
+        "impactRef",
+        "units",
+        "period",
+        "modelVersion"
+      ],
+      "trigger": "Après calcul",
+      "rule": "PD actualise opinions seulement après exposition connue",
+      "loop": "POL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-040",
+      "source": "MO",
+      "target": "PD",
+      "kind": "EVENT",
+      "name": "InformationExposedToCohort",
+      "payload": [
+        "eventId",
+        "publicationId",
+        "cohortId",
+        "claimRef",
+        "observedAt"
+      ],
+      "trigger": "Diffusion",
+      "rule": "PD met à jour préférence; le claim n'est pas forcément vrai",
+      "loop": "POL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-041",
+      "source": "MO",
+      "target": "CA",
+      "kind": "EVENT",
+      "name": "InformationExposedToActor",
+      "payload": [
+        "eventId",
+        "publicationId",
+        "characterId",
+        "claimRef",
+        "observedAt"
+      ],
+      "trigger": "Diffusion",
+      "rule": "CA ajoute connaissance sourcée; pas de modification de fait autoritatif",
+      "loop": "SOC",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-042",
+      "source": "CA",
+      "target": "PA",
+      "kind": "EVENT",
+      "name": "AgentInitiativeProposed",
+      "payload": [
+        "eventId",
+        "characterId",
+        "intentRef",
+        "deadline",
+        "knowledgeRef"
+      ],
+      "trigger": "Après décision agent",
+      "rule": "PA accepte ou refuse tâche selon capacité et autorité",
+      "loop": "SOC",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-043",
+      "source": "CA",
+      "target": "CN",
+      "kind": "EVENT",
+      "name": "ActorInteractionAvailable",
+      "payload": [
+        "eventId",
+        "characterId",
+        "intentRef",
+        "expiresAt",
+        "visibility"
+      ],
+      "trigger": "Après initiative",
+      "rule": "CN sélectionne seulement rencontre accessible",
+      "loop": "SOC",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-044",
+      "source": "SO",
+      "target": "PA",
+      "kind": "EVENT",
+      "name": "CollectiveDemandSubmitted",
+      "payload": [
+        "eventId",
+        "organizationId",
+        "demandId",
+        "territoryId",
+        "deadline"
+      ],
+      "trigger": "Dépôt",
+      "rule": "PA ouvre dossier si recevable; aucun traitement implicite",
+      "loop": "SOC",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-045",
+      "source": "SO",
+      "target": "CN",
+      "kind": "EVENT",
+      "name": "CollectiveDemandVisible",
+      "payload": [
+        "eventId",
+        "organizationId",
+        "demandId",
+        "visibility",
+        "expiresAt"
+      ],
+      "trigger": "Publication",
+      "rule": "CN peut rendre demande jouable sans la résoudre",
+      "loop": "SOC",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-046",
+      "source": "PA",
+      "target": "CA",
+      "kind": "EVENT",
+      "name": "TaskOutcomeRecorded",
+      "payload": [
+        "eventId",
+        "taskId",
+        "actorId",
+        "outcomeRef",
+        "completedAt"
+      ],
+      "trigger": "Après résultat",
+      "rule": "CA mémorise uniquement fait observé; pas de score global magique",
+      "loop": "SOC",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-047",
+      "source": "EC",
+      "target": "IP",
+      "kind": "EVENT",
+      "name": "IncidentOccurred",
+      "payload": [
+        "eventId",
+        "incidentId",
+        "territoryId",
+        "hazardType",
+        "severity",
+        "tick"
+      ],
+      "trigger": "Phase incidents",
+      "rule": "IP détermine dommage selon exposition; EC ne change pas actif directement",
+      "loop": "CRISIS",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-048",
+      "source": "EC",
+      "target": "PA",
+      "kind": "EVENT",
+      "name": "ResponseNeedPublished",
+      "payload": [
+        "eventId",
+        "incidentId",
+        "needRef",
+        "deadline"
+      ],
+      "trigger": "Phase incidents",
+      "rule": "PA ouvre demande selon responsabilité et capacité",
+      "loop": "CRISIS",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-049",
+      "source": "EC",
+      "target": "CN",
+      "kind": "EVENT",
+      "name": "PublicIncidentVisible",
+      "payload": [
+        "eventId",
+        "incidentId",
+        "publicFactRef",
+        "visibility"
+      ],
+      "trigger": "Après publication",
+      "rule": "CN peut sélectionner une scène; ne crée pas incident",
+      "loop": "CRISIS",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-050",
+      "source": "PF",
+      "target": "JA",
+      "kind": "READ",
+      "name": "LedgerEvidence",
+      "payload": [
+        "entryRefs",
+        "commitmentRefs",
+        "asOf",
+        "accessScope"
+      ],
+      "trigger": "Audit",
+      "rule": "JA lit preuve versionnée, ne réécrit pas ledger",
+      "loop": "LEGAL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-051",
+      "source": "LG",
+      "target": "JA",
+      "kind": "READ",
+      "name": "LegislativeEvidence",
+      "payload": [
+        "actId",
+        "procedureRef",
+        "voteRefs",
+        "asOf"
+      ],
+      "trigger": "Recours",
+      "rule": "JA utilise preuves accessibles et complètes",
+      "loop": "LEGAL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-052",
+      "source": "JA",
+      "target": "CL",
+      "kind": "EVENT",
+      "name": "JudgmentRemedyOrdered",
+      "payload": [
+        "eventId",
+        "judgmentId",
+        "remedyRef",
+        "effectiveAt",
+        "authorityRef"
+      ],
+      "trigger": "Jugement exécutoire",
+      "rule": "CL applique remède de compétence ou mandate propriétaire, sans modifier historique",
+      "loop": "LEGAL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-053",
+      "source": "JA",
+      "target": "PF",
+      "kind": "EVENT",
+      "name": "FinancialRemedyOrdered",
+      "payload": [
+        "eventId",
+        "judgmentId",
+        "entryRef",
+        "remedyRef",
+        "effectiveAt"
+      ],
+      "trigger": "Jugement exécutoire",
+      "rule": "PF applique correction autorisée via nouvelles écritures",
+      "loop": "LEGAL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-054",
+      "source": "JA",
+      "target": "LG",
+      "kind": "EVENT",
+      "name": "ActReviewDecided",
+      "payload": [
+        "eventId",
+        "judgmentId",
+        "actId",
+        "status",
+        "effectiveAt"
+      ],
+      "trigger": "Contrôle exécutoire",
+      "rule": "LG marque effet selon pack; acte original intact",
+      "loop": "LEGAL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-055",
+      "source": "EE",
+      "target": "MM",
+      "kind": "EVENT",
+      "name": "SupplyOfferPublished",
+      "payload": [
+        "eventId",
+        "enterpriseId",
+        "offerRef",
+        "quantity",
+        "unit",
+        "period"
+      ],
+      "trigger": "Marché",
+      "rule": "MM calcule allocation; aucune livraison implicite",
+      "loop": "ECON",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-056",
+      "source": "PD",
+      "target": "MM",
+      "kind": "EVENT",
+      "name": "HouseholdDemandPublished",
+      "payload": [
+        "eventId",
+        "householdRef",
+        "demandRef",
+        "quantity",
+        "period"
+      ],
+      "trigger": "Marché",
+      "rule": "MM intègre demande représentative sans compter deux fois les personnes",
+      "loop": "ECON",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-057",
+      "source": "MM",
+      "target": "EE",
+      "kind": "EVENT",
+      "name": "MarketAllocationResolved",
+      "payload": [
+        "eventId",
+        "clearingId",
+        "enterpriseId",
+        "allocationRef",
+        "period"
+      ],
+      "trigger": "Après calcul",
+      "rule": "EE réserve quantités; confirmation subordonnée au règlement",
+      "loop": "ECON",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-058",
+      "source": "MM",
+      "target": "PD",
+      "kind": "EVENT",
+      "name": "HouseholdAllocationResolved",
+      "payload": [
+        "eventId",
+        "clearingId",
+        "householdRef",
+        "allocationRef",
+        "period"
+      ],
+      "trigger": "Après calcul",
+      "rule": "PD réserve consommation; confirmation après règlement",
+      "loop": "ECON",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-059",
+      "source": "EE",
+      "target": "PF",
+      "kind": "COMMAND",
+      "name": "SettleEnterpriseObligation",
+      "payload": [
+        "commandId",
+        "obligationId",
+        "fromAccount",
+        "toAccount",
+        "amount",
+        "currency"
+      ],
+      "trigger": "Règlement",
+      "rule": "PF vérifie et comptabilise; idempotence par obligation",
+      "loop": "ECON",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-060",
+      "source": "PD",
+      "target": "PF",
+      "kind": "COMMAND",
+      "name": "SettleHouseholdObligation",
+      "payload": [
+        "commandId",
+        "obligationId",
+        "fromAccount",
+        "toAccount",
+        "amount",
+        "currency"
+      ],
+      "trigger": "Règlement",
+      "rule": "PF applique débit/crédit; aucune consommation confirmée en cas d'échec",
+      "loop": "ECON",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-061",
+      "source": "PF",
+      "target": "EE",
+      "kind": "EVENT",
+      "name": "EnterpriseSettlementPosted",
+      "payload": [
+        "eventId",
+        "obligationId",
+        "journalEntryId",
+        "amount",
+        "currency"
+      ],
+      "trigger": "Après écriture",
+      "rule": "EE confirme stocks ou paiement; rapprochement requis",
+      "loop": "ECON",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-062",
+      "source": "PF",
+      "target": "PD",
+      "kind": "EVENT",
+      "name": "HouseholdSettlementPosted",
+      "payload": [
+        "eventId",
+        "obligationId",
+        "journalEntryId",
+        "amount",
+        "currency"
+      ],
+      "trigger": "Après écriture",
+      "rule": "PD confirme flux ménage; rapprochement requis",
+      "loop": "ECON",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-063",
+      "source": "EE",
+      "target": "PD",
+      "kind": "EVENT",
+      "name": "EmploymentChanged",
+      "payload": [
+        "eventId",
+        "contractId",
+        "householdRef",
+        "employmentDelta",
+        "period"
+      ],
+      "trigger": "Après contrat validé",
+      "rule": "PD rapproche emploi sans dupliquer effectif",
+      "loop": "ECON",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-064",
+      "source": "BM",
+      "target": "PF",
+      "kind": "COMMAND",
+      "name": "SettleCreditContract",
+      "payload": [
+        "commandId",
+        "contractId",
+        "postingRefs",
+        "authorityRef",
+        "currency"
+      ],
+      "trigger": "Extension",
+      "rule": "PF applique transaction équilibrée incluant création monétaire autorisée si modèle le permet",
+      "loop": "ECON",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-065",
+      "source": "PF",
+      "target": "BM",
+      "kind": "EVENT",
+      "name": "CreditSettlementPosted",
+      "payload": [
+        "eventId",
+        "contractId",
+        "journalEntryId",
+        "amount",
+        "currency"
+      ],
+      "trigger": "Après écriture",
+      "rule": "BM rapproche actif/passif contractuel au ledger",
+      "loop": "ECON",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-066",
+      "source": "DT",
+      "target": "CL",
+      "kind": "READ",
+      "name": "RatificationAuthority",
+      "payload": [
+        "treatyId",
+        "actorId",
+        "procedureRef",
+        "ruleVersion"
+      ],
+      "trigger": "Extension",
+      "rule": "DT vérifie procédure applicable dans chaque État",
+      "loop": "INTL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-067",
+      "source": "DT",
+      "target": "EE",
+      "kind": "EVENT",
+      "name": "CrossBorderContractEffective",
+      "payload": [
+        "eventId",
+        "contractId",
+        "enterpriseId",
+        "goodsRef",
+        "quantity",
+        "unit"
+      ],
+      "trigger": "Extension",
+      "rule": "EE gère stocks et livraison; contrat ne déplace pas encore le stock",
+      "loop": "INTL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-068",
+      "source": "DT",
+      "target": "PF",
+      "kind": "COMMAND",
+      "name": "SettleCrossBorderObligation",
+      "payload": [
+        "commandId",
+        "contractId",
+        "obligationRef",
+        "amount",
+        "currency"
+      ],
+      "trigger": "Extension",
+      "rule": "PF traite devises et écritures selon modèle; rapprochement explicite",
+      "loop": "INTL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-069",
+      "source": "CN",
+      "target": "PA",
+      "kind": "COMMAND",
+      "name": "RequestSceneTask",
+      "payload": [
+        "commandId",
+        "sceneId",
+        "choiceId",
+        "actorId",
+        "taskType",
+        "authorityRef"
+      ],
+      "trigger": "Choix",
+      "rule": "PA valide capacité et autorité; réponse peut être refusée",
+      "loop": "NARR",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-070",
+      "source": "CN",
+      "target": "EP",
+      "kind": "COMMAND",
+      "name": "RequestCareerAction",
+      "payload": [
+        "commandId",
+        "sceneId",
+        "choiceId",
+        "actorId",
+        "actionRef"
+      ],
+      "trigger": "Choix",
+      "rule": "EP décide adhésion/candidature; CN ne garantit pas résultat",
+      "loop": "NARR",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-071",
+      "source": "CN",
+      "target": "LG",
+      "kind": "COMMAND",
+      "name": "RequestInstitutionalAction",
+      "payload": [
+        "commandId",
+        "sceneId",
+        "choiceId",
+        "actorId",
+        "actionRef"
+      ],
+      "trigger": "Choix",
+      "rule": "LG valide procédure et mandat; pas de persuasion toute puissante",
+      "loop": "NARR",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-072",
+      "source": "PA",
+      "target": "CN",
+      "kind": "EVENT",
+      "name": "TaskOutcomeVisible",
+      "payload": [
+        "eventId",
+        "taskId",
+        "publicOutcomeRef",
+        "visibility"
+      ],
+      "trigger": "Après résultat",
+      "rule": "CN crée trace et suite éligible; résultat inchangé",
+      "loop": "NARR",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-073",
+      "source": "MO",
+      "target": "CN",
+      "kind": "READ",
+      "name": "PlayerKnowledgeView",
+      "payload": [
+        "characterId",
+        "asOf",
+        "accessibleClaimRefs",
+        "visibility"
+      ],
+      "trigger": "Sélection / affichage",
+      "rule": "CN ne reçoit que faits connus du personnage; diagnostic séparé",
+      "loop": "NARR",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-074",
+      "source": "WT",
+      "target": "SP",
+      "kind": "READ",
+      "name": "SnapshotCut",
+      "payload": [
+        "worldId",
+        "tick",
+        "phase",
+        "version",
+        "eventWatermark"
+      ],
+      "trigger": "Point de coupe",
+      "rule": "SP collecte états au même watermark; pas de snapshot partiel",
+      "loop": "SAVE",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-075",
+      "source": "SP",
+      "target": "WT",
+      "kind": "COMMAND",
+      "name": "RestoreValidatedWorld",
+      "payload": [
+        "commandId",
+        "saveId",
+        "worldId",
+        "version",
+        "manifestHash"
+      ],
+      "trigger": "Reprise",
+      "rule": "WT restaure ensemble validé ou refuse; aucun écrasement partiel",
+      "loop": "SAVE",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-076",
+      "source": "CN",
+      "target": "UX",
+      "kind": "READ",
+      "name": "CareerAndSceneView",
+      "payload": [
+        "characterId",
+        "sceneRef",
+        "knownChronicle",
+        "availableActions"
+      ],
+      "trigger": "Affichage",
+      "rule": "Vue filtrée, pas d'état omniscient",
+      "loop": "UI",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-077",
+      "source": "GT",
+      "target": "UX",
+      "kind": "READ",
+      "name": "CountrySelectionView",
+      "payload": [
+        "catalogVersion",
+        "countryIds",
+        "availability",
+        "briefingRefs"
+      ],
+      "trigger": "Affichage",
+      "rule": "Pas de pays non qualifié sélectionnable",
+      "loop": "UI",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-078",
+      "source": "PF",
+      "target": "UX",
+      "kind": "READ",
+      "name": "AuthorizedBudgetView",
+      "payload": [
+        "characterId",
+        "accountScope",
+        "appropriationRefs",
+        "asOf"
+      ],
+      "trigger": "Affichage",
+      "rule": "Accès limité aux rapports autorisés",
+      "loop": "UI",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-079",
+      "source": "EP",
+      "target": "UX",
+      "kind": "READ",
+      "name": "PublicElectionView",
+      "payload": [
+        "electionId",
+        "publicStatus",
+        "visibleResults",
+        "asOf"
+      ],
+      "trigger": "Affichage",
+      "rule": "Ne dévoile pas votes secrets ou préférences cachées",
+      "loop": "UI",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "SC-X-080",
+      "source": "UX",
+      "target": "CN",
+      "kind": "COMMAND",
+      "name": "SubmitPlayerChoice",
+      "payload": [
+        "commandId",
+        "characterId",
+        "sceneId",
+        "choiceId",
+        "expectedVersion"
+      ],
+      "trigger": "Interaction",
+      "rule": "CN vérifie scène puis transmet intention au propriétaire; aucun bypass",
+      "loop": "UI",
+      "status": "CANDIDATE"
+    }
+  ],
+  "loopRationale": {
+    "INIT": "Lecture de références immuables au démarrage. Aucun retour modifiant la source de référence.",
+    "TIME": "WT distribue une phase ou échéance; réponse enregistrée et événements mis en file. Pas de récursion dans le même tick.",
+    "AUTH": "Lecture pure sur version de règles/mandat, horodatée. Revérification avant commit; aucun rappel synchrone vers appelant.",
+    "IDENT": "Projection d'identité/disponibilité lue; réservation et validation à arbitrer D01. Pas de mutation de CA par consommateur.",
+    "POL": "Boucle opinions → scrutin → mandat → décisions → effets → opinions. Scrutin fige sa photographie; effets réinjectés uniquement après commit et à une phase ultérieure, jamais dans le scrutin clos.",
+    "GOV": "Boucle acte → crédit → tâche → demande de paiement → livraison → besoin. Commandes indépendantes validées, aucun appel mutateur imbriqué. Corrélation par actId/commitmentId/taskId; échec durable et reprise explicite.",
+    "ECON": "Boucle offres/demandes → allocation → règlement → confirmation → nouvelles offres. Réservation avant paiement, état de règlement et compensation à définir D01/D05; flux monétaires uniques, pas de règlement récursif.",
+    "SOC": "Initiatives, observations et mémoire → nouveaux objectifs. Une initiative produit un fait daté, une réponse à la phase suivante; exposition et consentement selon jeu.",
+    "CRISIS": "Incident exogène → effets propriétaires → besoin/récit. CN ne peut réinjecter un incident; séparation des flux aléatoires.",
+    "LEGAL": "Recours lit preuves figées → jugement exécutoire → nouveau fait/remède propriétaire. Pas de réécriture du passé; délais et compétence à préciser.",
+    "INTL": "Contrats et ratifications → obligations et effets propriétaires. Livraison et paiement distincts, rapprochement en phase ultérieure.",
+    "NARR": "Faits → scène → choix → intention propriétaire → résultat → scène ultérieure. Cadence et expiration bornées, pas de résultat écrit par CN.",
+    "SAVE": "Capture à frontière de phase et restauration atomique. Restore n'est pas une boucle runtime régulière; aucune restauration déclenchée par capture.",
+    "UI": "Lecture de vues ou commande d'entrée; rendu ne déclenche jamais une mutation en boucle."
+  },
+  "envelopes": [
+    {
+      "id": "E01",
+      "fields": [
+        "commandId",
+        "worldId",
+        "actorId",
+        "expectedVersion",
+        "correlationId",
+        "causationId"
+      ],
+      "rule": "Commandes idempotentes, autorisation côté propriétaire; conflit/refus explicite; effet atomique local."
+    },
+    {
+      "id": "E02",
+      "fields": [
+        "eventId",
+        "worldId",
+        "sourceRealm",
+        "aggregateRef",
+        "sequence",
+        "tick",
+        "phase",
+        "schemaVersion",
+        "correlationId",
+        "causationId"
+      ],
+      "rule": "Événement passé et commis, durable selon futur D05; réception dédupliquée; ordre logique et visibilité."
+    },
+    {
+      "id": "E03",
+      "fields": [
+        "worldId",
+        "asOf",
+        "projectionVersion",
+        "scope"
+      ],
+      "rule": "Lecture sans effet de bord, propriétaire autoritatif ou projection explicitée; jamais un write indirect."
+    },
+    {
+      "id": "E04",
+      "fields": [
+        "id",
+        "worldId",
+        "validFrom",
+        "validTo",
+        "ruleVersion"
+      ],
+      "rule": "Références versionnées et identité persistante; validité selon scénario, pas horloge réelle."
+    }
+  ],
+  "journeys": [
+    {
+      "id": "J01",
+      "title": "Nouvelle partie",
+      "steps": [
+        "QualifiedPack",
+        "LegalReferenceBundle",
+        "PopulationReference",
+        "ElectoralGeography",
+        "AssetReferenceData"
+      ],
+      "failure": "Pack incomplet → refus avant activation; pas de world partiel",
+      "status": "CANDIDATE_SEQUENCE"
+    },
+    {
+      "id": "J02",
+      "title": "Candidature et scrutin local",
+      "steps": [
+        "EligibilityDecision",
+        "CandidateIdentity",
+        "ProcessElectionDeadline",
+        "ElectorateSnapshot",
+        "ElectionResultCertified",
+        "MandateActivated"
+      ],
+      "failure": "Dossier refusé ou résultat non élu → aucun mandat; voie de reprise CN",
+      "status": "CANDIDATE_SEQUENCE"
+    },
+    {
+      "id": "J03",
+      "title": "Projet municipal",
+      "steps": [
+        "AuthorityDecision",
+        "BudgetActEnacted",
+        "ExecutableActEnacted",
+        "CommitmentRecorded",
+        "RequestAuthorizedPayment",
+        "DeliveryVerified",
+        "ServiceCapacityChanged"
+      ],
+      "failure": "Rejet de vote ou crédit insuffisant → aucune dépense; réception requise pour capacité",
+      "status": "CANDIDATE_SEQUENCE"
+    },
+    {
+      "id": "J04",
+      "title": "Boucle opinion et élections",
+      "steps": [
+        "LocalEconomicImpactPublished",
+        "InformationExposedToCohort",
+        "ElectorateSnapshot",
+        "ElectionResultCertified"
+      ],
+      "failure": "Photo électorale immuable; nouvelles opinions affectent un scrutin futur",
+      "status": "CANDIDATE_SEQUENCE"
+    },
+    {
+      "id": "J05",
+      "title": "Délégation et mémoire",
+      "steps": [
+        "ActorAvailability",
+        "DelegationAuthority",
+        "AgentInitiativeProposed",
+        "TaskOutcomeRecorded",
+        "ActorInteractionAvailable"
+      ],
+      "failure": "Absence ou refus → tâche ouverte/reportée; mémoire du résultat accessible uniquement",
+      "status": "CANDIDATE_SEQUENCE"
+    },
+    {
+      "id": "J06",
+      "title": "Narration conditionnelle",
+      "steps": [
+        "CollectiveDemandVisible",
+        "PlayerKnowledgeView",
+        "SelectEligibleScene",
+        "SubmitPlayerChoice",
+        "RequestSceneTask",
+        "TaskOutcomeVisible"
+      ],
+      "failure": "Scène expirée ou action non autorisée → refus; aucune mutation par le récit",
+      "status": "CANDIDATE_SEQUENCE"
+    },
+    {
+      "id": "J07",
+      "title": "Incident autonome",
+      "steps": [
+        "EvaluateIncident",
+        "IncidentOccurred",
+        "ResponseNeedPublished",
+        "PublicIncidentVisible",
+        "ServiceNeedIdentified"
+      ],
+      "failure": "Incident sans scène possible; effets d'actif décidés par IP",
+      "status": "CANDIDATE_SEQUENCE"
+    },
+    {
+      "id": "J08",
+      "title": "Recours et correction",
+      "steps": [
+        "ApplicableLaw",
+        "LegislativeEvidence",
+        "LedgerEvidence",
+        "ActReviewDecided",
+        "FinancialRemedyOrdered"
+      ],
+      "failure": "Jugement non exécutoire → aucune correction; historique conservé",
+      "status": "CANDIDATE_SEQUENCE"
+    },
+    {
+      "id": "J09",
+      "title": "Marché et règlement",
+      "steps": [
+        "SupplyOfferPublished",
+        "HouseholdDemandPublished",
+        "MarketAllocationResolved",
+        "HouseholdAllocationResolved",
+        "SettleEnterpriseObligation",
+        "EnterpriseSettlementPosted"
+      ],
+      "failure": "Échec de paiement → allocation non confirmée; protocole réserve/compensation D01/D05",
+      "status": "CANDIDATE_SEQUENCE"
+    },
+    {
+      "id": "J10",
+      "title": "Sauvegarde et reprise",
+      "steps": [
+        "SnapshotCut",
+        "RestoreValidatedWorld"
+      ],
+      "failure": "Version ou checksum invalide → refus sans écraser dernière sauvegarde valide",
+      "status": "CANDIDATE_SEQUENCE"
+    }
+  ]
+}
