@@ -1,0 +1,139 @@
+{
+  "status": "PASS",
+  "fixtureAssertions": 33,
+  "results": [
+    {
+      "id": "FIN-01",
+      "status": "PASS"
+    },
+    {
+      "id": "FIN-02",
+      "status": "PASS"
+    },
+    {
+      "id": "FIN-03",
+      "status": "PASS"
+    },
+    {
+      "id": "FIN-04",
+      "status": "PASS"
+    },
+    {
+      "id": "FIN-05",
+      "status": "PASS"
+    },
+    {
+      "id": "FIN-06",
+      "status": "PASS"
+    },
+    {
+      "id": "FIN-07",
+      "status": "PASS"
+    },
+    {
+      "id": "FIN-08",
+      "status": "PASS"
+    },
+    {
+      "id": "FIN-09",
+      "status": "PASS"
+    },
+    {
+      "id": "FIN-10",
+      "status": "PASS"
+    },
+    {
+      "id": "FIN-11",
+      "status": "PASS"
+    },
+    {
+      "id": "FIN-12",
+      "status": "PASS"
+    },
+    {
+      "id": "AG-01",
+      "status": "PASS"
+    },
+    {
+      "id": "AG-02",
+      "status": "PASS"
+    },
+    {
+      "id": "AG-03",
+      "status": "PASS"
+    },
+    {
+      "id": "AG-04",
+      "status": "PASS"
+    },
+    {
+      "id": "AG-05",
+      "status": "PASS"
+    },
+    {
+      "id": "AG-06",
+      "status": "PASS"
+    },
+    {
+      "id": "AG-07",
+      "status": "PASS"
+    },
+    {
+      "id": "AG-08",
+      "status": "PASS"
+    },
+    {
+      "id": "SAVE-01",
+      "status": "PASS"
+    },
+    {
+      "id": "SAVE-02",
+      "status": "PASS"
+    },
+    {
+      "id": "SAVE-03",
+      "status": "PASS"
+    },
+    {
+      "id": "SAVE-04",
+      "status": "PASS"
+    },
+    {
+      "id": "SAVE-05",
+      "status": "PASS"
+    },
+    {
+      "id": "SAVE-06",
+      "status": "PASS"
+    },
+    {
+      "id": "SAVE-07",
+      "status": "PASS"
+    },
+    {
+      "id": "SAVE-08",
+      "status": "PASS"
+    },
+    {
+      "id": "TIME-01",
+      "status": "PASS"
+    },
+    {
+      "id": "TIME-02",
+      "status": "PASS"
+    },
+    {
+      "id": "TIME-03",
+      "status": "PASS"
+    },
+    {
+      "id": "TIME-04",
+      "status": "PASS"
+    },
+    {
+      "id": "TIME-05",
+      "status": "PASS"
+    }
+  ],
+  "scope": "Sequential pure-function fixtures only; no DB, actual race, crash, cryptography, country law, compensation implementation or native runtime qualification."
+}
