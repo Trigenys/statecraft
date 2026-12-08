@@ -7,11 +7,11 @@ Temps = capacité de créneaux; aptitude = accès aux options et qualité d'info
 
 ## Registre des règles
 ### SC-GR-01 — Démarrage et country pack
-Un seul pack qualifié et compatible; date, version et provenance figées à la création. Carte monde disponible même si seul le pilote est jouable; verrou de contenu distinct de l'interdiction juridique.
+Un seul pack qualifié et compatible; date, version et provenance figées à la création. Carte monde disponible même si seul le pilote est jouable; verrou de contenu distinct de l'interdiction juridique. La publication d'un nouveau pack est indépendante des parties existantes; aucun changement silencieux de leur version. Un pack de pays supplémentaire ne suppose pas une simulation simultanée des États.
 
 **Échec / alternative :** Pack invalide: refuser avant création; aucun état partiel.
 
-Realms : GT, WT. Features : SC-F-G01, SC-F-G02, SC-F-G03, SC-F-G04, SC-F-W01.
+Realms : GT, WT. Features : SC-F-G01, SC-F-G02, SC-F-G03, SC-F-G04, SC-F-W01, SC-F-G05.
 
 ### SC-GR-02 — Identité et origine
 Personnage sans mandat par défaut. Origines apportent avantages et contraintes distincts; identité stable; ressources personnelles, partisanes et publiques séparées. Trois réglages indépendants: situation de départ, complexité, assistance.
@@ -21,11 +21,11 @@ Personnage sans mandat par défaut. Origines apportent avantages et contraintes 
 Realms : CA. Features : SC-F-C01, SC-F-C02, SC-F-C03.
 
 ### SC-GR-03 — Voies d'entrée
-Adhésion, investiture, reconnaissance du parti et inscription au scrutin sont quatre procédures différentes. Voie indépendante seulement si pack le permet. Création de parti visible si disponible; sinon motif juridique ou contenu absent.
+Adhésion, investiture, reconnaissance du parti et inscription au scrutin sont quatre procédures différentes. Voie indépendante seulement si pack le permet. Création de parti visible si disponible; sinon motif juridique ou contenu absent. Les sections, congrès et élections internes utilisent les statuts versionnés du parti; les factions ont leurs propres objectifs et fonctions. Les alliances supposent une décision de chaque organisation participante. Recettes et dépenses partisanes passent par les comptes distincts de PF.
 
 **Échec / alternative :** Refus ou délai: dossier corrigible, autre voie admissible, activité politique ou prochaine échéance.
 
-Realms : EP, CL. Features : SC-F-P01, SC-F-P02, SC-F-P03, SC-F-P04, SC-F-P05, SC-F-P08.
+Realms : EP, CL. Features : SC-F-P01, SC-F-P02, SC-F-P03, SC-F-P04, SC-F-P05, SC-F-P08, SC-F-P06, SC-F-P07.
 
 ### SC-GR-04 — Campagne jouable
 Après inscription et avant clôture, gérer un agenda de réunions publiques, débats fictifs, programme et obligations de campagne. Choix consomment temps ou ressources de campagne; autres candidats simulent leurs activités indépendamment. Les promesses sont des engagements narratifs datés, pas des lois. Aucun conseil de ciblage d'électeurs réels.
@@ -35,18 +35,18 @@ Après inscription et avant clôture, gérer un agenda de réunions publiques, d
 Realms : EP, CA, PA. Features : SC-F-P08, SC-F-P09, SC-F-P10, SC-F-D01, SC-F-C04.
 
 ### SC-GR-05 — Scrutin et certification
-Figer électorat et règles applicables au point de clôture; résultats calculés à partir des votes simulés puis certification selon procédure. Abstention, blancs, nuls et sièges selon pack. Pas de bonus du narrateur.
+Figer électorat et règles applicables au point de clôture; résultats calculés à partir des votes simulés puis certification selon procédure. Abstention, blancs, nuls et sièges selon pack. Pas de bonus du narrateur. Les scrutins régionaux et nationaux réutilisent le cycle de certification avec la procédure, la circonscription et la période propres à chaque office; pas de promotion automatique depuis une commune.
 
 **Échec / alternative :** Résultat non certifié ne donne pas mandat; contestation ou report selon règle; perdant conserve identité.
 
-Realms : EP, PD, CL. Features : SC-F-P09, SC-F-P10, SC-F-I03.
+Realms : EP, PD, CL. Features : SC-F-P09, SC-F-P10, SC-F-I03, SC-F-P11.
 
 ### SC-GR-06 — Mandat et fonctions
-Les fonctions peuvent coexister seulement si compatibles. Mandat possède période, territoire et compétence; maire ou exécutif accessible uniquement par procédure du pack. Élu n'est pas nécessairement exécutif.
+Les fonctions peuvent coexister seulement si compatibles. Mandat possède période, territoire et compétence; maire ou exécutif accessible uniquement par procédure du pack. Élu n'est pas nécessairement exécutif. Les nominations et remaniements nationaux suivent les compétences de l'autorité nommante, les incompatibilités et les procédures du régime; une composition annoncée ne remplace pas l'installation des mandats.
 
 **Échec / alternative :** Fin du mandat retire pouvoirs au moment applicable; dossier et historique persistent.
 
-Realms : CL, LG, CN. Features : SC-F-I01, SC-F-I02, SC-F-I03, SC-F-L01, SC-F-L03, SC-F-K02.
+Realms : CL, LG, CN. Features : SC-F-I01, SC-F-I02, SC-F-I03, SC-F-L01, SC-F-L03, SC-F-K02, SC-F-L04.
 
 ### SC-GR-07 — Délibération
 Texte versionné, proposition recevable, amendement, vote puis adoption et entrée en vigueur distincts. NPC choisissent pour/contre/abstention selon leurs états; aucune compétence sociale ne remplace majorité ou autorité.
@@ -56,39 +56,39 @@ Texte versionné, proposition recevable, amendement, vote puis adoption et entr�
 Realms : LG, CL. Features : SC-F-L01, SC-F-L02, SC-F-L05.
 
 ### SC-GR-08 — Budget et ressources
-Comptes par propriétaire et devise. Appropriation autorise plafond; engagement réserve crédit; paiement rapproche obligation et engagement; livraison est un fait distinct. Écritures équilibrées. Aucun transfert entre argent personnel, parti et État sans opération admissible.
+Comptes par propriétaire et devise. Appropriation autorise plafond; engagement réserve crédit; paiement rapproche obligation et engagement; livraison est un fait distinct. Écritures équilibrées. Aucun transfert entre argent personnel, parti et État sans opération admissible. Un marché public est attribué uniquement selon la procédure applicable; contrat, engagement, obligation, réception et paiement portent des références distinctes. Un contrat signé n'est ni un paiement ni une livraison.
 
 **Échec / alternative :** Dépassement, fonds ou autorité absents: refuser atomiquement; annulation et remboursement par opérations explicites.
 
-Realms : PF, LG, CL. Features : SC-F-F01, SC-F-F02, SC-F-F03, SC-F-F04.
+Realms : PF, LG, CL. Features : SC-F-F01, SC-F-F02, SC-F-F03, SC-F-F04, SC-F-F05.
 
 ### SC-GR-09 — Agenda et délégation
-Tâches avec durée, échéance, responsable, disponibilité, préconditions et statut. Réserver créneau; collaborateur peut refuser; délégation ne transfère pas pouvoir non délégable. Ignorer une demande n'équivaut pas à la résoudre.
+Tâches avec durée, échéance, responsable, disponibilité, préconditions et statut. Réserver créneau; collaborateur peut refuser; délégation ne transfère pas pouvoir non délégable. Ignorer une demande n'équivaut pas à la résoudre. Les services administratifs traitent des dossiers selon capacité, ressources et ordre de priorité explicable; les délais non tenus sont visibles et les dossiers restent ouverts ou expirent selon règle.
 
 **Échec / alternative :** Conflit de créneau: proposer report ou autre agent admissible; expiration avec trace.
 
-Realms : PA, CA, CL. Features : SC-F-D01, SC-F-D02, SC-F-D03.
+Realms : PA, CA, CL. Features : SC-F-D01, SC-F-D02, SC-F-D03, SC-F-D04.
 
 ### SC-GR-10 — Projets et services
-Décision adoptée, financement autorisé, exécution et réception constituent des jalons séparés. Capacité change seulement après livraison vérifiée ou effet physique. Service = fonction capacité, demande et état, pas vote.
+Décision adoptée, financement autorisé, exécution et réception constituent des jalons séparés. Capacité change seulement après livraison vérifiée ou effet physique. Service = fonction capacité, demande et état, pas vote. Un portefeuille de projets partage les contraintes de budget et de capacité de réalisation; prioriser un projet ne crée pas de ressources supplémentaires et un report conserve les obligations existantes.
 
 **Échec / alternative :** Retard, incident ou livraison refusée: tâche ouverte, effet négatif possible, pas de capacité fictive.
 
-Realms : IP, PA, PF. Features : SC-F-T01, SC-F-T02, SC-F-D03, SC-F-F02.
+Realms : IP, PA, PF. Features : SC-F-T01, SC-F-T02, SC-F-D03, SC-F-F02, SC-F-T03.
 
 ### SC-GR-11 — Économie et opinion
-Effets locaux portent unité, territoire, période et provenance. Population évolue par flux conservés; opinions répondent aux observations accessibles, pas à une popularité universelle. Les faits de référence ne sont pas des prédictions.
+Effets locaux portent unité, territoire, période et provenance. Population évolue par flux conservés; opinions répondent aux observations accessibles, pas à une popularité universelle. Les faits de référence ne sont pas des prédictions. Les flux de naissance, décès et mobilité sont agrégés par territoire et période; origine et destination sont rapprochées pour éviter création ou disparition de population par migration interne.
 
 **Échec / alternative :** Pas de données fiables: afficher hypothèse/incertitude; ne pas inventer mesure réelle.
 
-Realms : MM, PD, MO. Features : SC-F-E02, SC-F-A01, SC-F-A02, SC-F-M01.
+Realms : MM, PD, MO. Features : SC-F-E02, SC-F-A01, SC-F-A02, SC-F-M01, SC-F-A03.
 
 ### SC-GR-12 — Autonomie et mémoire
-Chaque acteur nommé a objectifs, relations, disponibilité, connaissances, mémoire datée et intentions. Initiative validée par propriétaire; réactions liées au contexte. Aucun score d'amitié unique ne détermine tous les actes.
+Chaque acteur nommé a objectifs, relations, disponibilité, connaissances, mémoire datée et intentions. Initiative validée par propriétaire; réactions liées au contexte. Aucun score d'amitié unique ne détermine tous les actes. Les organisations peuvent soumettre une demande, organiser une action collective ou négocier dans la simulation selon leur capacité et leurs décisions propres; aucune action du joueur ne commande directement leur adhésion.
 
 **Échec / alternative :** Absence de connaissance ou compétence: intention inéligible; refus et changement de rôle conservés.
 
-Realms : CA, SO, PA. Features : SC-F-C04, SC-F-C05, SC-F-C06, SC-F-O01, SC-F-D01.
+Realms : CA, SO, PA. Features : SC-F-C04, SC-F-C05, SC-F-C06, SC-F-O01, SC-F-D01, SC-F-O02.
 
 ### SC-GR-13 — Information et perspectives
 Séparer fait canonique, observation, estimation, allégation et rumeur. Visibilité selon fonction et connaissance. Rapports contradictoires possibles, avec source/date; leur vérité n'est pas garantie par l'affichage.
@@ -98,11 +98,11 @@ Séparer fait canonique, observation, estimation, allégation et rumeur. Visibil
 Realms : MO, CA, PD. Features : SC-F-M01, SC-F-M02, SC-F-C05.
 
 ### SC-GR-14 — Directeur narratif
-Filtrer storylets par faits commis, acteurs disponibles, connaissance, expiration; ordonner pertinence/urgence/variété, cadence bornée, calme possible. Variantes de texte sans mutation des faits. Incident produit par EC, vote par EP/LG.
+Filtrer storylets par faits commis, acteurs disponibles, connaissance, expiration; ordonner pertinence/urgence/variété, cadence bornée, calme possible. Variantes de texte sans mutation des faits. Incident produit par EC, vote par EP/LG. Un dialogue génératif facultatif ne modifie aucun fait ni garde métier. Ses entrées sont les informations accessibles à l'acteur et ses sorties restent des formulations; si indisponible ou invalide, utiliser les textes déclaratifs hors ligne.
 
 **Échec / alternative :** Aucune scène admissible: continuer la simulation. Une option disparue au commit est refusée et expliquée.
 
-Realms : CN, WT, CA. Features : SC-F-K03, SC-F-K04, SC-F-X01.
+Realms : CN, WT, CA. Features : SC-F-K03, SC-F-K04, SC-F-X01, SC-F-K08.
 
 ### SC-GR-15 — Choix, conséquences et échec
 Actions contextualisées, silence/refus/report lorsqu'admissibles. Distinguer conséquence immédiate, obligation future et effet indirect. Historique ne révèle pas les branches inconnues. Refus n'est pas un game over.
@@ -126,18 +126,18 @@ Horloge logique indépendante, pauses de lecture, événements urgents proposés
 Realms : EC, WT, IP. Features : SC-F-X01, SC-F-X02, SC-F-W02, SC-F-W03.
 
 ### SC-GR-18 — Sauvegarde et chronologie
-Sauvegarder à point cohérent avec version du pack, état, échéances et connaissance. Rejeu même état, version, commandes et graine. Solo accessible hors ligne.
+Sauvegarder à point cohérent avec version du pack, état, échéances et connaissance. Rejeu même état, version, commandes et graine. Solo accessible hors ligne. Extensions différées : synchronisation avec conflit explicite et choix de résolution, jamais d'écrasement silencieux; éditeur et extensions déclaratives validés par schéma/version/capacités, sans code arbitraire; session multijoueur avec mandats distincts et ordre autoritatif des commandes, conflit/refus tracé. Modèles de synchronisation et de concurrence non spécifiés définitivement.
 
 **Échec / alternative :** Incompatibilité/corruption: refus ou migration validée; préserver dernière sauvegarde valide.
 
-Realms : SP, WT, CN. Features : SC-F-S01, SC-F-S02, SC-F-S03, SC-F-W04, SC-F-K06.
+Realms : SP, WT, CN. Features : SC-F-S01, SC-F-S02, SC-F-S03, SC-F-W04, SC-F-K06, SC-F-S04, SC-F-S05, SC-F-S06, SC-F-S07.
 
 ### SC-GR-19 — Expérience et progression utilisateur
-Carte, agenda, scène, conseil, budget et chronologie accessibles PC/mobile, FR/EN, détails à la demande. Aide explique règle et motifs sans dévoiler secrets.
+Carte, agenda, scène, conseil, budget et chronologie accessibles PC/mobile, FR/EN, détails à la demande. Aide explique règle et motifs sans dévoiler secrets. Le mode éducatif facultatif expose objectifs et débrief, contexte et hypothèses; il n'assimile pas les résultats simulés à une prédiction ni à une recommandation politique réelle.
 
 **Échec / alternative :** Action indisponible affiche motif; aucune interface ne contourne compétence.
 
-Realms : UX, CN. Features : SC-F-U01, SC-F-U02, SC-F-G03, SC-F-K06.
+Realms : UX, CN. Features : SC-F-U01, SC-F-U02, SC-F-G03, SC-F-K06, SC-F-U03.
 
 ### SC-GR-20 — Extensions économiques et internationales
 Modèles de marché et bilans à qualifier séparément; quantités et règlements cohérents, accords ratifiés avant effet. Aucun chiffre d'équilibrage hérité des jeux concurrents.
@@ -362,4 +362,4 @@ Les valeurs des fixtures ne sont jamais des paramètres empiriques de pays. R03/
 - **P06-GAP-06 — Country pack, contenu et droits** (BLOCKING_RELEASE) : Choisir pilote/date, sources exhaustives, acteurs/partis réels ou fictifs; validation pays obligatoire, aucune règle nationale acquise.
 - **P06-GAP-07 — Tranche de 51 capacités** (SCOPE_DECISION) : Découper depth minimal vs complet; 51 candidats trop larges pour prétendre au 15–30 min; revoir parcours critique, capacité et coûts.
 - **P06-GAP-08 — Qualification humaine** (BLOCKING_ACCEPTANCE) : Labs testent règles seulement; Q01 et F01 à exécuter. Ne pas considérer le plaisir prouvé.
-L'ajout de SC-F-P12 est une demande de changement, pas une feature déjà adoptée. Revoir aussi features sans lien direct dans le rapport; les règles de plateforme/extensions pourront être spécifiées au lot pertinent. P04/P05 restent sources candidates et non écrasées. Aucun MCD/MLD ni développement produit engagé.
+L'ajout de SC-F-P12 est une demande de changement, pas une feature déjà adoptée. Les 88 features candidates ont désormais au moins un lien de règle; cette couverture structurelle ne remplace pas les spécifications approfondies des extensions ni leurs tests. P04/P05 restent sources candidates et non écrasées. Aucun MCD/MLD ni développement produit engagé.

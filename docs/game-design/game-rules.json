@@ -15,9 +15,10 @@
         "SC-F-G02",
         "SC-F-G03",
         "SC-F-G04",
-        "SC-F-W01"
+        "SC-F-W01",
+        "SC-F-G05"
       ],
-      "rule": "Un seul pack qualifié et compatible; date, version et provenance figées à la création. Carte monde disponible même si seul le pilote est jouable; verrou de contenu distinct de l'interdiction juridique.",
+      "rule": "Un seul pack qualifié et compatible; date, version et provenance figées à la création. Carte monde disponible même si seul le pilote est jouable; verrou de contenu distinct de l'interdiction juridique. La publication d'un nouveau pack est indépendante des parties existantes; aucun changement silencieux de leur version. Un pack de pays supplémentaire ne suppose pas une simulation simultanée des États.",
       "failure": "Pack invalide: refuser avant création; aucun état partiel.",
       "status": "PROPOSED"
     },
@@ -49,9 +50,11 @@
         "SC-F-P03",
         "SC-F-P04",
         "SC-F-P05",
-        "SC-F-P08"
+        "SC-F-P08",
+        "SC-F-P06",
+        "SC-F-P07"
       ],
-      "rule": "Adhésion, investiture, reconnaissance du parti et inscription au scrutin sont quatre procédures différentes. Voie indépendante seulement si pack le permet. Création de parti visible si disponible; sinon motif juridique ou contenu absent.",
+      "rule": "Adhésion, investiture, reconnaissance du parti et inscription au scrutin sont quatre procédures différentes. Voie indépendante seulement si pack le permet. Création de parti visible si disponible; sinon motif juridique ou contenu absent. Les sections, congrès et élections internes utilisent les statuts versionnés du parti; les factions ont leurs propres objectifs et fonctions. Les alliances supposent une décision de chaque organisation participante. Recettes et dépenses partisanes passent par les comptes distincts de PF.",
       "failure": "Refus ou délai: dossier corrigible, autre voie admissible, activité politique ou prochaine échéance.",
       "status": "PROPOSED"
     },
@@ -85,9 +88,10 @@
       "features": [
         "SC-F-P09",
         "SC-F-P10",
-        "SC-F-I03"
+        "SC-F-I03",
+        "SC-F-P11"
       ],
-      "rule": "Figer électorat et règles applicables au point de clôture; résultats calculés à partir des votes simulés puis certification selon procédure. Abstention, blancs, nuls et sièges selon pack. Pas de bonus du narrateur.",
+      "rule": "Figer électorat et règles applicables au point de clôture; résultats calculés à partir des votes simulés puis certification selon procédure. Abstention, blancs, nuls et sièges selon pack. Pas de bonus du narrateur. Les scrutins régionaux et nationaux réutilisent le cycle de certification avec la procédure, la circonscription et la période propres à chaque office; pas de promotion automatique depuis une commune.",
       "failure": "Résultat non certifié ne donne pas mandat; contestation ou report selon règle; perdant conserve identité.",
       "status": "PROPOSED"
     },
@@ -105,9 +109,10 @@
         "SC-F-I03",
         "SC-F-L01",
         "SC-F-L03",
-        "SC-F-K02"
+        "SC-F-K02",
+        "SC-F-L04"
       ],
-      "rule": "Les fonctions peuvent coexister seulement si compatibles. Mandat possède période, territoire et compétence; maire ou exécutif accessible uniquement par procédure du pack. Élu n'est pas nécessairement exécutif.",
+      "rule": "Les fonctions peuvent coexister seulement si compatibles. Mandat possède période, territoire et compétence; maire ou exécutif accessible uniquement par procédure du pack. Élu n'est pas nécessairement exécutif. Les nominations et remaniements nationaux suivent les compétences de l'autorité nommante, les incompatibilités et les procédures du régime; une composition annoncée ne remplace pas l'installation des mandats.",
       "failure": "Fin du mandat retire pouvoirs au moment applicable; dossier et historique persistent.",
       "status": "PROPOSED"
     },
@@ -139,9 +144,10 @@
         "SC-F-F01",
         "SC-F-F02",
         "SC-F-F03",
-        "SC-F-F04"
+        "SC-F-F04",
+        "SC-F-F05"
       ],
-      "rule": "Comptes par propriétaire et devise. Appropriation autorise plafond; engagement réserve crédit; paiement rapproche obligation et engagement; livraison est un fait distinct. Écritures équilibrées. Aucun transfert entre argent personnel, parti et État sans opération admissible.",
+      "rule": "Comptes par propriétaire et devise. Appropriation autorise plafond; engagement réserve crédit; paiement rapproche obligation et engagement; livraison est un fait distinct. Écritures équilibrées. Aucun transfert entre argent personnel, parti et État sans opération admissible. Un marché public est attribué uniquement selon la procédure applicable; contrat, engagement, obligation, réception et paiement portent des références distinctes. Un contrat signé n'est ni un paiement ni une livraison.",
       "failure": "Dépassement, fonds ou autorité absents: refuser atomiquement; annulation et remboursement par opérations explicites.",
       "status": "PROPOSED"
     },
@@ -156,9 +162,10 @@
       "features": [
         "SC-F-D01",
         "SC-F-D02",
-        "SC-F-D03"
+        "SC-F-D03",
+        "SC-F-D04"
       ],
-      "rule": "Tâches avec durée, échéance, responsable, disponibilité, préconditions et statut. Réserver créneau; collaborateur peut refuser; délégation ne transfère pas pouvoir non délégable. Ignorer une demande n'équivaut pas à la résoudre.",
+      "rule": "Tâches avec durée, échéance, responsable, disponibilité, préconditions et statut. Réserver créneau; collaborateur peut refuser; délégation ne transfère pas pouvoir non délégable. Ignorer une demande n'équivaut pas à la résoudre. Les services administratifs traitent des dossiers selon capacité, ressources et ordre de priorité explicable; les délais non tenus sont visibles et les dossiers restent ouverts ou expirent selon règle.",
       "failure": "Conflit de créneau: proposer report ou autre agent admissible; expiration avec trace.",
       "status": "PROPOSED"
     },
@@ -174,9 +181,10 @@
         "SC-F-T01",
         "SC-F-T02",
         "SC-F-D03",
-        "SC-F-F02"
+        "SC-F-F02",
+        "SC-F-T03"
       ],
-      "rule": "Décision adoptée, financement autorisé, exécution et réception constituent des jalons séparés. Capacité change seulement après livraison vérifiée ou effet physique. Service = fonction capacité, demande et état, pas vote.",
+      "rule": "Décision adoptée, financement autorisé, exécution et réception constituent des jalons séparés. Capacité change seulement après livraison vérifiée ou effet physique. Service = fonction capacité, demande et état, pas vote. Un portefeuille de projets partage les contraintes de budget et de capacité de réalisation; prioriser un projet ne crée pas de ressources supplémentaires et un report conserve les obligations existantes.",
       "failure": "Retard, incident ou livraison refusée: tâche ouverte, effet négatif possible, pas de capacité fictive.",
       "status": "PROPOSED"
     },
@@ -192,9 +200,10 @@
         "SC-F-E02",
         "SC-F-A01",
         "SC-F-A02",
-        "SC-F-M01"
+        "SC-F-M01",
+        "SC-F-A03"
       ],
-      "rule": "Effets locaux portent unité, territoire, période et provenance. Population évolue par flux conservés; opinions répondent aux observations accessibles, pas à une popularité universelle. Les faits de référence ne sont pas des prédictions.",
+      "rule": "Effets locaux portent unité, territoire, période et provenance. Population évolue par flux conservés; opinions répondent aux observations accessibles, pas à une popularité universelle. Les faits de référence ne sont pas des prédictions. Les flux de naissance, décès et mobilité sont agrégés par territoire et période; origine et destination sont rapprochées pour éviter création ou disparition de population par migration interne.",
       "failure": "Pas de données fiables: afficher hypothèse/incertitude; ne pas inventer mesure réelle.",
       "status": "PROPOSED"
     },
@@ -211,9 +220,10 @@
         "SC-F-C05",
         "SC-F-C06",
         "SC-F-O01",
-        "SC-F-D01"
+        "SC-F-D01",
+        "SC-F-O02"
       ],
-      "rule": "Chaque acteur nommé a objectifs, relations, disponibilité, connaissances, mémoire datée et intentions. Initiative validée par propriétaire; réactions liées au contexte. Aucun score d'amitié unique ne détermine tous les actes.",
+      "rule": "Chaque acteur nommé a objectifs, relations, disponibilité, connaissances, mémoire datée et intentions. Initiative validée par propriétaire; réactions liées au contexte. Aucun score d'amitié unique ne détermine tous les actes. Les organisations peuvent soumettre une demande, organiser une action collective ou négocier dans la simulation selon leur capacité et leurs décisions propres; aucune action du joueur ne commande directement leur adhésion.",
       "failure": "Absence de connaissance ou compétence: intention inéligible; refus et changement de rôle conservés.",
       "status": "PROPOSED"
     },
@@ -245,9 +255,10 @@
       "features": [
         "SC-F-K03",
         "SC-F-K04",
-        "SC-F-X01"
+        "SC-F-X01",
+        "SC-F-K08"
       ],
-      "rule": "Filtrer storylets par faits commis, acteurs disponibles, connaissance, expiration; ordonner pertinence/urgence/variété, cadence bornée, calme possible. Variantes de texte sans mutation des faits. Incident produit par EC, vote par EP/LG.",
+      "rule": "Filtrer storylets par faits commis, acteurs disponibles, connaissance, expiration; ordonner pertinence/urgence/variété, cadence bornée, calme possible. Variantes de texte sans mutation des faits. Incident produit par EC, vote par EP/LG. Un dialogue génératif facultatif ne modifie aucun fait ni garde métier. Ses entrées sont les informations accessibles à l'acteur et ses sorties restent des formulations; si indisponible ou invalide, utiliser les textes déclaratifs hors ligne.",
       "failure": "Aucune scène admissible: continuer la simulation. Une option disparue au commit est refusée et expliquée.",
       "status": "PROPOSED"
     },
@@ -317,9 +328,13 @@
         "SC-F-S02",
         "SC-F-S03",
         "SC-F-W04",
-        "SC-F-K06"
+        "SC-F-K06",
+        "SC-F-S04",
+        "SC-F-S05",
+        "SC-F-S06",
+        "SC-F-S07"
       ],
-      "rule": "Sauvegarder à point cohérent avec version du pack, état, échéances et connaissance. Rejeu même état, version, commandes et graine. Solo accessible hors ligne.",
+      "rule": "Sauvegarder à point cohérent avec version du pack, état, échéances et connaissance. Rejeu même état, version, commandes et graine. Solo accessible hors ligne. Extensions différées : synchronisation avec conflit explicite et choix de résolution, jamais d'écrasement silencieux; éditeur et extensions déclaratives validés par schéma/version/capacités, sans code arbitraire; session multijoueur avec mandats distincts et ordre autoritatif des commandes, conflit/refus tracé. Modèles de synchronisation et de concurrence non spécifiés définitivement.",
       "failure": "Incompatibilité/corruption: refus ou migration validée; préserver dernière sauvegarde valide.",
       "status": "PROPOSED"
     },
@@ -334,9 +349,10 @@
         "SC-F-U01",
         "SC-F-U02",
         "SC-F-G03",
-        "SC-F-K06"
+        "SC-F-K06",
+        "SC-F-U03"
       ],
-      "rule": "Carte, agenda, scène, conseil, budget et chronologie accessibles PC/mobile, FR/EN, détails à la demande. Aide explique règle et motifs sans dévoiler secrets.",
+      "rule": "Carte, agenda, scène, conseil, budget et chronologie accessibles PC/mobile, FR/EN, détails à la demande. Aide explique règle et motifs sans dévoiler secrets. Le mode éducatif facultatif expose objectifs et débrief, contexte et hypothèses; il n'assimile pas les résultats simulés à une prédiction ni à une recommandation politique réelle.",
       "failure": "Action indisponible affiche motif; aucune interface ne contourne compétence.",
       "status": "PROPOSED"
     },
