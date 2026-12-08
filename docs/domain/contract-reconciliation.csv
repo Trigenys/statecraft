@@ -40,7 +40,7 @@
 "SC-X-039","LocalEconomicImpactPublished","MM","PD","EVENT_NAME_OWNER_MATCH","ES-34","Payload, consumer guard, ordering, delivery and negative test still require detailed contract."
 "SC-X-040","InformationExposedToCohort","MO","PD","RELATED_DOMAIN_CASE","ES-38;ES-36","Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
 "SC-X-041","InformationExposedToActor","MO","CA","RELATED_DOMAIN_CASE","ES-38;ES-13","Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
-"SC-X-042","AgentInitiativeProposed","CA","PA","UNRESOLVED_MAPPING","","Requires explicit reconciliation before scope qualification."
+"SC-X-042","AgentInitiativeProposed","CA","PA","RELATED_DOMAIN_CASE","ES-12","P05 AgentInitiativeProposed vs D01 AgentIntentProposed: candidate alias, preserve contract ID; choose canonical name and verify same payload, visibility and consumer guard before acceptance."
 "SC-X-043","ActorInteractionAvailable","CA","CN","RELATED_DOMAIN_CASE","ES-12;ES-44","Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
 "SC-X-044","CollectiveDemandSubmitted","SO","PA","EVENT_NAME_OWNER_MATCH","ES-37","Payload, consumer guard, ordering, delivery and negative test still require detailed contract."
 "SC-X-045","CollectiveDemandVisible","SO","CN","RELATED_DOMAIN_CASE","ES-37;ES-44","Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."

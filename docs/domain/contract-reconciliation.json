@@ -486,9 +486,11 @@
       "name": "AgentInitiativeProposed",
       "source": "CA",
       "target": "PA",
-      "status": "UNRESOLVED_MAPPING",
-      "refs": [],
-      "remaining": "Requires explicit reconciliation before scope qualification."
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-12"
+      ],
+      "remaining": "P05 AgentInitiativeProposed vs D01 AgentIntentProposed: candidate alias, preserve contract ID; choose canonical name and verify same payload, visibility and consumer guard before acceptance."
     },
     {
       "contract": "SC-X-043",
@@ -923,9 +925,9 @@
     "contracts": 83,
     "counts": {
       "EVENT_NAME_OWNER_MATCH": 11,
-      "RELATED_DOMAIN_CASE": 49,
+      "RELATED_DOMAIN_CASE": 50,
       "DEFERRED_DETAIL": 22,
-      "UNRESOLVED_MAPPING": 1
+      "UNRESOLVED_MAPPING": 0
     },
     "qualification": "TRACE_REVIEW_ONLY",
     "limits": "Related cases and exact event names do not prove contract compatibility, payload or complete consumer behavior. Deferred classifications provisional."
