@@ -1,0 +1,84 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Statecraft · Valmont, deux ans après</title><style>
+*{box-sizing:border-box}body{margin:0;background:#111b23;color:#f4efe5;font:16px/1.55 system-ui}main{max-width:780px;margin:auto;padding:28px 18px 48px}h1{font-size:clamp(28px,6vw,46px);line-height:1.1}h2{font-size:23px}small,.muted{color:#b4c0c5}.eyebrow{letter-spacing:.13em;color:#e3ba73;font-size:12px;text-transform:uppercase}.panel{background:#1b2933;border:1px solid #405461;border-radius:12px;padding:18px;margin-top:16px}.actions{display:grid;gap:8px}button,input,select{font:inherit;background:#253846;color:#f4efe5;border:1px solid #667d8a;border-radius:8px;padding:12px}button{cursor:pointer;text-align:left}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #e3ba73}button:hover{border-color:#e3ba73}label{display:block;margin:10px 0}blockquote{border-left:3px solid #e3ba73;margin:12px 0;padding:12px;background:#15232c}.stats{display:flex;gap:12px;flex-wrap:wrap}.stat{flex:1;background:#253846;padding:12px;border-radius:8px}.stat b{display:block;color:#e3ba73;font-size:22px}footer{margin-top:24px;color:#b4c0c5;font-size:13px}</style></head><body><main><div class="eyebrow">Statecraft · Laboratoire P06-LAB02</div><h1>Les promesses de Valmont</h1><p class="muted">Deux années. Un projet. Des personnages qui se souviennent.</p><details class="panel"><summary>Changer le passé et la graine</summary><label>Rapport <select id="report"><option value="marc">Marc</option><option value="amina">Amina</option><option value="estelle">Estelle</option><option value="self">Moi-même</option></select></label><label>Plan <select id="plan"><option value="phased">Par étapes</option><option value="full">Intégral</option><option value="postpone">Report</option></select></label><label>Suivi <select id="follow"></select></label><label>Graine <input type="number" id="seed" min="0" max="4294967295" value="42"></label><button id="restart">Reprendre avec ce passé</button></details><div id="game" aria-live="polite"></div><footer>Prototype fictif hors ligne, pas de prédiction réelle. Les réactions sont des règles expérimentales. Les mémoires complètes sont réservées au fichier de diagnostic, pas à l'interface de jeu.</footer></main><script>
+function initial(history,seed){
+ if(!Number.isInteger(seed)||seed<0||seed>4294967295||!Array.isArray(history)||history.length!==3)throw Error("invalid start");
+ const [r,p,f]=history;
+ if(!["amina","marc","estelle","self"].includes(r)||!["full","phased","postpone"].includes(p))throw Error("invalid history");
+ const votes=p==="postpone"?[]:[p==="phased"||["amina","marc"].includes(r),p==="phased"||["marc","estelle"].includes(r),p==="phased"||r==="estelle"];
+ const adopted=votes.filter(Boolean).length>=2;
+ if(!(adopted?["inspect","listen","wait"]:["repair","reconsult","wait"]).includes(f))throw Error("invalid followup");
+ const spent=(adopted?(p==="full"?5:3):0)+(f==="repair"?1:0);
+ const service=adopted?(p==="full"?4:2)+(f==="inspect"?1:0):f==="repair"?1:0;
+ const trust=f==="listen"?2:f==="reconsult"?1:f==="wait"?-1:0;
+ const memories=[{actor:r==="self"?"player":r,kind:"report",day:0,ref:"L1-01"},{actor:"noor",kind:f==="listen"?"heard":f==="reconsult"?"reconsulted":f==="wait"?"unanswered":"action-observed",day:30,ref:"L1-03"},{actor:"estelle",kind:adopted?"budget-committed":"no-appropriation",day:30,ref:"L1-02"}];
+ return {seed,history:[...history],day:30,stage:0,budget:6-spent,spent,service,trust,adopted,memories,events:[{day:30,kind:"lab01",text:"Premier mandat : "+(adopted?"projet adopté":"aucun projet adopté")}],pending:[],known:[],choices:[],incident:null,endorsement:null};
+}
+function draw(seed,domain){
+ let h=(seed^domain)>>>0;
+ h=Math.imul(h^(h>>>16),0x7feb352d)>>>0;h=Math.imul(h^(h>>>15),0x846ca68b)>>>0;return (h^(h>>>16))>>>0;
+}
+function options(s){
+ if(s.stage===0)return ["listen","audit","defer",...(s.memories.some(m=>m.actor==="noor"&&m.kind==="heard")?["invite"]:[])];
+ if(s.stage===1)return ["publish","delegate","request"];
+ if(s.stage===2)return ["continue","stepback","review"];
+ return [];
+}
+function advance(s,a){
+ if(!options(s).includes(a))throw Error("invalid choice");
+ const n=JSON.parse(JSON.stringify(s));n.choices.push(a);
+ function event(day,kind,text){n.events.push({day,kind,text});}
+ function remember(actor,kind,day,ref){n.memories.push({actor,kind,day,ref});}
+ if(n.stage===0){
+  n.day=180;
+  const incidents=["water","delivery","petition"];
+  n.incident=incidents[draw(n.seed,0x1142)%3];
+  event(180,"incident",({water:"Une fuite d'eau perturbe les étals.",delivery:"Le fournisseur annonce un retard.",petition:"Une pétition demande un nouvel accès au marché."})[n.incident]);
+  if(a==="invite"||a==="listen"){remember("noor","heard",180,"L2-01");n.trust++;n.known.push("Noor témoigne : des commerçants craignent une fermeture prolongée.");}
+  if(a==="audit"){remember("marc","audit-requested",180,"L2-01");n.known.push("Marc : le diagnostic doit distinguer les défauts et les retards.");}
+  if(a==="defer"){remember("noor","unanswered",180,"L2-01");n.trust--;}
+  n.pending.push({due:360,kind:"review",ref:"L2-01"});event(180,"decision","Décision : "+a);n.stage=1;
+ }else if(n.stage===1){
+  n.day=360;
+  const due=n.pending.filter(e=>e.due<=n.day);n.pending=n.pending.filter(e=>e.due>n.day);
+  for(const e of due){if(e.kind==="review"){
+   const loss=n.incident==="water"?2:n.incident==="delivery"?1:0;
+   n.service=Math.max(0,n.service-loss);event(n.day,"review","Bilan technique : service "+n.service+".");
+  }}
+  if(a==="publish"){remember("estelle","report-shared",360,"L2-02");n.known.push("Estelle : les comptes ont été rendus accessibles.");}
+  if(a==="delegate"){remember("marc","followup-delegated",360,"L2-02");n.known.push("Marc accepte une mission de suivi, sans crédit supplémentaire.");}
+  if(a==="request"){remember("estelle","new-credit-requested",360,"L2-02");n.known.push("Estelle demande un nouveau vote avant toute dépense supplémentaire.");}
+  n.pending.push({due:730,kind:"endorsement",ref:"L2-02"});event(360,"decision","Décision : "+a);n.stage=2;
+ }else{
+  n.day=730;
+  const due=n.pending.filter(e=>e.due<=n.day);n.pending=n.pending.filter(e=>e.due>n.day);
+  for(const e of due)if(e.kind==="endorsement"){
+   const heard=n.memories.filter(m=>m.actor==="noor"&&m.kind==="heard").length;
+   const ignored=n.memories.filter(m=>m.actor==="noor"&&m.kind==="unanswered").length;
+   const published=n.memories.some(m=>m.actor==="estelle"&&m.kind==="report-shared");
+   const delegated=n.memories.some(m=>m.actor==="marc"&&m.kind==="followup-delegated");
+   const noise=draw(n.seed,0x73c1)%3;
+   n.endorsement={noor:heard>ignored?"dialogue":"réserve",marc:delegated||n.memories.some(m=>m.actor==="marc"&&m.kind==="report")?"coopération":"attente",estelle:published?"confiance procédurale":"demande de preuves",opportunity:noise===0?"commission":noise===1?"médiation":"nouvelle consultation"};
+   event(730,"npc-response","Noor : "+n.endorsement.noor+" ; Marc : "+n.endorsement.marc+" ; Estelle : "+n.endorsement.estelle+".");
+   event(730,"opportunity","Une "+n.endorsement.opportunity+" devient possible.");
+  }
+  event(730,"career",({continue:"Vous poursuivez votre mandat.",stepback:"Vous choisissez de prendre du recul sans perdre votre historique.",review:"Vous demandez une évaluation contradictoire du projet."})[a]);n.stage=3;
+ }
+ if(n.budget<0||n.budget+n.spent!==6||n.pending.some(e=>e.due<=n.day))throw Error("invariant");
+ return n;
+}
+const $=id=>document.getElementById(id);
+function updateFollow(){const r=$("report").value,p=$("plan").value;let good;try{initial([r,p,"listen"],42);good=true}catch{good=false} $("follow").innerHTML=(good?[["listen","Rencontrer les usagers"],["inspect","Contrôler le chantier"],["wait","Attendre"]]:[["repair","Maintenance"],["reconsult","Concertation"],["wait","Attendre"]]).map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join("")}
+$("report").onchange=updateFollow;$("plan").onchange=updateFollow;updateFollow();
+let s=initial(["marc","phased","listen"],42);
+const labels={listen:"Écouter Noor",audit:"Demander un audit à Marc",defer:"Reporter l'entretien",invite:"Inviter Noor au comité de suivi",publish:"Publier le bilan",delegate:"Confier le suivi à Marc",request:"Demander un nouveau vote budgétaire",continue:"Poursuivre le mandat",stepback:"Prendre du recul",review:"Demander une évaluation contradictoire"};
+function render(){
+ let h='<div class="panel stats"><div class="stat"><small>Jour</small><b>'+s.day+'</b></div><div class="stat"><small>Budget restant</small><b>'+s.budget+'</b></div><div class="stat"><small>Service</small><b>'+s.service+'</b></div></div>';
+ const titles=["Six mois plus tard : Noor revient","Un an après : le bilan","Deux ans après : une nouvelle étape"];
+ const quotes=[s.memories.some(m=>m.actor==="noor"&&m.kind==="heard")?"Noor : « Vous nous aviez écoutés. Puis-je revenir au comité ? »":"Noor : « Nous attendons encore une réponse. »","Estelle : « Les habitants veulent des preuves, pas seulement un discours. »","Amina : « Qu'allons-nous faire de ce bilan ? »"];
+ if(s.stage<3)h+='<section class="panel"><div class="eyebrow">Épisode '+(s.stage+1)+'</div><h2>'+titles[s.stage]+'</h2><blockquote>'+quotes[s.stage]+'</blockquote><div class="actions">'+options(s).map(a=>'<button data-action="'+a+'">'+labels[a]+'</button>').join("")+'</div></section>';
+ else h+='<section class="panel"><h2>Deux ans plus tard</h2><p>Noor : '+s.endorsement.noor+'<br>Marc : '+s.endorsement.marc+'<br>Estelle : '+s.endorsement.estelle+'</p><p>Nouvelle possibilité : '+s.endorsement.opportunity+'</p><button id="export">Exporter le diagnostic JSON</button></section>';
+ h+='<section class="panel"><h2>Chronique publique</h2><ol>'+s.events.map(e=>'<li>J+'+e.day+' — '+e.text+'</li>').join("")+'</ol></section><section class="panel"><h2>Informations recueillies</h2>'+s.known.map(t=>'<p>'+t+'</p>').join("")+'</section>';
+ $("game").innerHTML=h;document.querySelectorAll("[data-action]").forEach(b=>b.onclick=()=>{s=advance(s,b.dataset.action);render()});if($("export"))$("export").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,state:s},null,2)],{type:"application/json"}));a.download="statecraft-lab02-diagnostic.json";a.click();URL.revokeObjectURL(a.href)};
+}
+$("restart").onclick=()=>{try{s=initial([$("report").value,$("plan").value,$("follow").value],Number($("seed").value));render()}catch{alert("Configuration invalide")}};render();
+</script></body></html>
