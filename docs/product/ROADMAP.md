@@ -56,3 +56,7 @@ Les lots C/F livrent de vrais artefacts de design et d'UX, pas seulement des tex
 
 ## 5. Contrôle du changement
 Les exigences nouvelles reçoivent ID, bénéfice, coût, dépendances, impact sur données/UI/art/QA et décision de périmètre. Revue hebdomadaire du backlog; gate de passage révisé seulement avec approbation. Planifier selon capacité réelle, ne pas inventer d'heures disponibles. P04–P06 : socle de design approuvé par l'utilisateur, qualification des lots encore ouverte; P07 livré pour revue. Priorité : compléter G0 et démarrer D01/C01 en conception sans franchir G1. Les 3 040 h historiques restent indicatives et doivent être réestimées après arbitrage de scope; aucune nouvelle date engagée.
+
+
+## 6. Concurrent Engineering (08/12/2026)
+Six logical lanes are described in [CONCURRENT-ENGINEERING.md](CONCURRENT-ENGINEERING.md) and concurrent-workstreams.json. Existing qualification dependencies remain; early preparation is parallel, not an acceptance bypass. Issues #16 and #18–25 identify the lanes. CP01 is a sublot, not a new numbered roadmap lot. No change to estimates or task acceptance counts. See coordination rules before starting another session.
