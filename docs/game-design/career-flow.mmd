@@ -1,0 +1,22 @@
+flowchart TD
+ A["Carte et briefing"] --> B["Personnage et ambition"]
+ B --> C{"Voie admissible ?"}
+ C -->|Parti| D["Adhésion / investiture"]
+ C -->|Indépendant| E["Dossier indépendant"]
+ C -->|Fondation disponible| F["Reconnaissance du parti"]
+ F --> D
+ D --> G["Inscription"]
+ E --> G
+ G --> H{"Inscription validée ?"}
+ H -->|Oui| I["Campagne fictive / agenda"]
+ H -->|Non| R["Correction ou autre opportunité"]
+ I --> J["Scrutin et certification"]
+ J --> K{"Mandat accessible ?"}
+ K -->|Oui| L["Installation et exercice"]
+ K -->|Non| R
+ L --> M["Décisions / exécution / conséquences"]
+ M --> N["Fin ou renouvellement du mandat"]
+ N --> R
+ R --> C
+ M --> O["Chronique / ambition révisable"]
+ O --> M

@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "rules": 21,
+  "machines": 10,
+  "states": 61,
+  "transitions": 71,
+  "journeys": 16,
+  "parameters": 12,
+  "gaps": 8,
+  "featureLinks": 72,
+  "featuresTotal": 88,
+  "unlinkedFeatures": [
+    "SC-F-G05",
+    "SC-F-P06",
+    "SC-F-P07",
+    "SC-F-P11",
+    "SC-F-L04",
+    "SC-F-D04",
+    "SC-F-F05",
+    "SC-F-A03",
+    "SC-F-O02",
+    "SC-F-T03",
+    "SC-F-K08",
+    "SC-F-S04",
+    "SC-F-S05",
+    "SC-F-S06",
+    "SC-F-S07",
+    "SC-F-U03"
+  ],
+  "sliceLinked": 51,
+  "sliceTotal": 51,
+  "checks": [
+    "rule and realm references",
+    "all machine states reachable structurally",
+    "valid transition endpoints",
+    "journey rule references and alternatives"
+  ],
+  "limits": "Structural verification only; guards, legal correctness, reachability under real business conditions and playability not executed."
+}
