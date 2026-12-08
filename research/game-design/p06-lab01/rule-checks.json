@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "traces": 36,
+  "passed": 18,
+  "notPassed": 18,
+  "distinctOutcomeTuples": 9,
+  "assertions": [
+    "all legal paths terminate",
+    "budget plus committed spend = 6",
+    "same decision history yields identical state"
+  ],
+  "limits": "JS rule checks only; no DOM browser test, no external playtest, no calibrated effects"
+}
