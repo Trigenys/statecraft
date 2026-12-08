@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "features": 89,
+  "requirements": 89,
+  "functionalTestDesigns": 89,
+  "legacyFR": 56,
+  "nfr": 18,
+  "nfrTestDesigns": 18,
+  "sliceFeatures": 52,
+  "sliceGroups": 6,
+  "executedProductTests": 0,
+  "scope": "structural qualification only; test designs not executed; final depth, devices, country and gates remain open"
+}

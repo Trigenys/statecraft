@@ -20,3 +20,7 @@ Stack Rust/Godot/SQLite candidate jusqu'à A01 et R01/R02 ; pas de décision tec
 - Date T0 et lancement : non fixés. 3040 h-personnes et 15% réserve = scénario historique de planification, non prévision empirique.
 - Commercial : premium offline à tester ; prix, boutiques, âge cible, marchés géographiques, marque/titre à vérifier. Aucune publication ou collecte de données utilisateur autorisée par P01.
 - Responsabilités : cofondateurs ratifient budget/scope ; rôles product, technique, game design et art à attribuer selon disponibilité.
+
+
+## Réconciliation PD-22 / P07 (08/12/2026)
+La vision de première tranche à république fictive seule ci-dessus est historique : carte du monde réel, un pack pilote qualifié, commune, entrée politique puis scrutin et suite. Voir GDD v0.2 et docs/product/acceptance-plan.md. Asteria/Valmont = fixtures. Accord de design utilisateur, non visa budget/capacité, pays, profondeur ou gate.
