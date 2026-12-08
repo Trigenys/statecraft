@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "rules": 21,
+  "machines": 10,
+  "states": 61,
+  "transitions": 71,
+  "journeys": 16,
+  "parameters": 12,
+  "gaps": 8,
+  "featureLinks": 89,
+  "featuresTotal": 89,
+  "unlinkedFeatures": [],
+  "sliceLinked": 52,
+  "sliceTotal": 52,
+  "checks": [
+    "rule and realm references",
+    "all machine states reachable structurally",
+    "valid transition endpoints",
+    "journey rule references and alternatives"
+  ],
+  "limits": "Structural verification only; guards, legal correctness, reachability under real business conditions and playability not executed."
+}

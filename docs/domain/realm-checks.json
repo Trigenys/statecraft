@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "realms": 20,
+  "transversal": 1,
+  "featuresMapped": 89,
+  "ownedConceptLabels": 110,
+  "contracts": 83,
+  "contractKinds": {
+    "READ": 23,
+    "COMMAND": 19,
+    "EVENT": 41
+  },
+  "journeys": 10,
+  "annotatedContracts": 83,
+  "runtimeSccs": [
+    [
+      "BM",
+      "CA",
+      "CL",
+      "CN",
+      "EE",
+      "EP",
+      "IP",
+      "LG",
+      "MM",
+      "PA",
+      "PD",
+      "PF"
+    ]
+  ],
+  "deliveryRealmEdges": 71,
+  "checks": [
+    "unique realm and feature ownership",
+    "unique candidate concept labels",
+    "all endpoints and contract names valid",
+    "all contracts have loop/ordering rationale",
+    "critical sequence references resolve"
+  ],
+  "limits": "Semantic boundaries, payloads, compensation and cycle scheduling not proven; SCCs are declared feedback groups, not executable architecture. No database or production code."
+}

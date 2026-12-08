@@ -1,0 +1,2685 @@
+{
+  "version": "0.2",
+  "status": "DESIGN_BASELINE_USER_APPROVED",
+  "baseCommit": "73347b73a6754cdd4b8a0af0e97657190d351b7f",
+  "features": [
+    {
+      "id": "SC-F-G01",
+      "realm": "Geography & Territories",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Joueur",
+      "title": "Carte mondiale et disponibilité des pays",
+      "value": "Choisir son terrain",
+      "dependencies": [],
+      "baselineFR": [
+        "SC-FR-041"
+      ],
+      "acceptance": {
+        "given": "Catalogue chargé",
+        "when": "Ouvrir la carte",
+        "then": "Les pays disponibles, non publiés et incompatibles sont distingués"
+      },
+      "status": "PROPOSED",
+      "source": "PD-16–20 / NEW_GAME_AND_POLITICAL_ENTRY"
+    },
+    {
+      "id": "SC-F-G02",
+      "realm": "Geography & Territories",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Auteur",
+      "title": "Country pack versionné",
+      "value": "Jouer dans un contexte national cohérent",
+      "dependencies": [
+        "SC-F-G01"
+      ],
+      "baselineFR": [
+        "SC-FR-007",
+        "SC-FR-041"
+      ],
+      "acceptance": {
+        "given": "Sources et date documentées",
+        "when": "Qualifier le pack",
+        "then": "Les règles critiques et territoires ont une provenance; pack incomplet non jouable"
+      },
+      "status": "PROPOSED",
+      "source": "PD-16–20 / NEW_GAME_AND_POLITICAL_ENTRY"
+    },
+    {
+      "id": "SC-F-G03",
+      "realm": "Geography & Territories",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Joueur",
+      "title": "Briefing national",
+      "value": "Comprendre les institutions et enjeux",
+      "dependencies": [
+        "SC-F-G02"
+      ],
+      "baselineFR": [
+        "SC-FR-035"
+      ],
+      "acceptance": {
+        "given": "Pays choisi",
+        "when": "Consulter le dossier",
+        "then": "Régime, offices, partis, indicateurs, calendrier et date sont consultables"
+      },
+      "status": "PROPOSED",
+      "source": "PD-16–20 / NEW_GAME_AND_POLITICAL_ENTRY"
+    },
+    {
+      "id": "SC-F-G04",
+      "realm": "Geography & Territories",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Joueur",
+      "title": "Territoires et circonscriptions",
+      "value": "Identifier les mandats accessibles",
+      "dependencies": [
+        "SC-F-G02"
+      ],
+      "baselineFR": [
+        "SC-FR-041"
+      ],
+      "acceptance": {
+        "given": "Pack chargé",
+        "when": "Explorer la carte",
+        "then": "Hiérarchie administrative et circonscriptions valides visibles"
+      },
+      "status": "PROPOSED",
+      "source": "PD-16–20 / NEW_GAME_AND_POLITICAL_ENTRY"
+    },
+    {
+      "id": "SC-F-G05",
+      "realm": "Geography & Territories",
+      "stage": "MVP",
+      "priority": "P0_PROPOSED",
+      "actor": "Auteur",
+      "title": "Packs de pays supplémentaires",
+      "value": "Varier les systèmes politiques",
+      "dependencies": [
+        "SC-F-G02"
+      ],
+      "baselineFR": [
+        "SC-FR-041"
+      ],
+      "acceptance": {
+        "given": "Nouveau pack qualifié",
+        "when": "Publier",
+        "then": "Le pays devient sélectionnable sans altérer les autres sauvegardes"
+      },
+      "status": "PROPOSED",
+      "source": "PD-16–20 / NEW_GAME_AND_POLITICAL_ENTRY"
+    },
+    {
+      "id": "SC-F-W01",
+      "realm": "World & Time",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Joueur",
+      "title": "Nouvelle partie versionnée",
+      "value": "Rejouer un monde identifiable",
+      "dependencies": [
+        "SC-F-G02"
+      ],
+      "baselineFR": [
+        "SC-FR-001",
+        "SC-FR-003"
+      ],
+      "acceptance": {
+        "given": "Pack et graine fixés",
+        "when": "Créer la partie",
+        "then": "Identité, date, version et état initial reproductibles"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-W02",
+      "realm": "World & Time",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Joueur",
+      "title": "Horloge, pause et avance",
+      "value": "Maîtriser le rythme",
+      "dependencies": [
+        "SC-F-W01"
+      ],
+      "baselineFR": [
+        "SC-FR-002"
+      ],
+      "acceptance": {
+        "given": "Partie active",
+        "when": "Avancer ou pauser",
+        "then": "Les échéances dues sont traitées dans un ordre stable"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-W03",
+      "realm": "World & Time",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Moteur",
+      "title": "Événements et échéances différées",
+      "value": "Conserver les effets dans le temps",
+      "dependencies": [
+        "SC-F-W02"
+      ],
+      "baselineFR": [
+        "SC-FR-005"
+      ],
+      "acceptance": {
+        "given": "Événement futur enregistré",
+        "when": "Franchir son échéance",
+        "then": "Traité une seule fois ou annulé avec motif"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-W04",
+      "realm": "World & Time",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "QA",
+      "title": "Simulation sans interface et rejeu",
+      "value": "Vérifier la cohérence",
+      "dependencies": [
+        "SC-F-W03"
+      ],
+      "baselineFR": [
+        "SC-FR-003",
+        "SC-FR-006"
+      ],
+      "acceptance": {
+        "given": "Même version, état et commandes",
+        "when": "Rejouer",
+        "then": "Hashes canoniques identiques sur plateformes qualifiées"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-C01",
+      "realm": "Character & Agent",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Joueur",
+      "title": "Création du personnage",
+      "value": "Incarner une carrière",
+      "dependencies": [
+        "SC-F-W01",
+        "SC-F-G03"
+      ],
+      "baselineFR": [
+        "SC-FR-032"
+      ],
+      "acceptance": {
+        "given": "Nouvelle partie",
+        "when": "Choisir identité et origine",
+        "then": "Personnage persistant créé sans mandat non autorisé"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-C02",
+      "realm": "Character & Agent",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Joueur",
+      "title": "Origines, aptitudes et ressources",
+      "value": "Diversifier les départs",
+      "dependencies": [
+        "SC-F-C01"
+      ],
+      "baselineFR": [
+        "SC-FR-025",
+        "SC-FR-032"
+      ],
+      "acceptance": {
+        "given": "Origine choisie",
+        "when": "Initialiser les aptitudes",
+        "then": "Atouts, limites et ressources lisibles"
+      },
+      "status": "PROPOSED",
+      "source": "PD-16–20 / NEW_GAME_AND_POLITICAL_ENTRY"
+    },
+    {
+      "id": "SC-F-C03",
+      "realm": "Character & Agent",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Joueur",
+      "title": "Difficulté et accompagnement",
+      "value": "Adapter la complexité",
+      "dependencies": [
+        "SC-F-C02"
+      ],
+      "baselineFR": [
+        "SC-FR-032",
+        "SC-FR-036"
+      ],
+      "acceptance": {
+        "given": "Mode choisi",
+        "when": "Initialiser la partie",
+        "then": "Assistance et ressources changent sans modifier l'éligibilité légale"
+      },
+      "status": "PROPOSED",
+      "source": "PD-16–20 / NEW_GAME_AND_POLITICAL_ENTRY"
+    },
+    {
+      "id": "SC-F-C04",
+      "realm": "Character & Agent",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Moteur",
+      "title": "NPC persistants et objectifs",
+      "value": "Rendre les autres acteurs autonomes",
+      "dependencies": [
+        "SC-F-C01",
+        "SC-F-W02"
+      ],
+      "baselineFR": [
+        "SC-FR-025",
+        "SC-FR-028"
+      ],
+      "acceptance": {
+        "given": "NPC doté d'objectif",
+        "when": "Avancer le temps",
+        "then": "Initiative possible sans commande du joueur"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-C05",
+      "realm": "Character & Agent",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Moteur",
+      "title": "Relations et mémoire politique",
+      "value": "Donner du poids au passé",
+      "dependencies": [
+        "SC-F-C04",
+        "SC-F-W03"
+      ],
+      "baselineFR": [
+        "SC-FR-026",
+        "SC-FR-027"
+      ],
+      "acceptance": {
+        "given": "Interaction enregistrée",
+        "when": "Rencontrer le NPC",
+        "then": "Réaction dépendant du souvenir et de sa provenance"
+      },
+      "status": "PROPOSED",
+      "source": "PD-21 / horizontal M01–M07 / LAB01–03 (partial evidence)"
+    },
+    {
+      "id": "SC-F-C06",
+      "realm": "Character & Agent",
+      "stage": "MVP",
+      "priority": "P0_PROPOSED",
+      "actor": "Moteur",
+      "title": "Carrières autonomes des NPC",
+      "value": "Faire évoluer les rivaux",
+      "dependencies": [
+        "SC-F-C04",
+        "SC-F-C05",
+        "SC-F-I03"
+      ],
+      "baselineFR": [
+        "SC-FR-028",
+        "SC-FR-033"
+      ],
+      "acceptance": {
+        "given": "Mandat NPC expiré",
+        "when": "Résoudre son changement de rôle",
+        "then": "Identité et relations persistent; anciens pouvoirs retirés"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-I01",
+      "realm": "Constitutional & Legal",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Moteur",
+      "title": "Constitution et régime configurables",
+      "value": "Respecter les systèmes nationaux",
+      "dependencies": [
+        "SC-F-G02"
+      ],
+      "baselineFR": [
+        "SC-FR-007"
+      ],
+      "acceptance": {
+        "given": "Pack qualifié",
+        "when": "Charger les règles",
+        "then": "Offices et procédures correspondent à la version du pack"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-I02",
+      "realm": "Constitutional & Legal",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Moteur",
+      "title": "Autorité et compétence territoriale",
+      "value": "Limiter le pouvoir du joueur",
+      "dependencies": [
+        "SC-F-I01",
+        "SC-F-C01"
+      ],
+      "baselineFR": [
+        "SC-FR-009"
+      ],
+      "acceptance": {
+        "given": "Personnage non compétent",
+        "when": "Soumettre action",
+        "then": "Refus motivé et état métier inchangé"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-I03",
+      "realm": "Constitutional & Legal",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Moteur",
+      "title": "Mandats et incompatibilités",
+      "value": "Encadrer les responsabilités",
+      "dependencies": [
+        "SC-F-I02"
+      ],
+      "baselineFR": [
+        "SC-FR-008",
+        "SC-FR-009"
+      ],
+      "acceptance": {
+        "given": "Mandat actif ou expiré",
+        "when": "Vérifier compétence",
+        "then": "Seules autorisations courantes s'appliquent"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-I04",
+      "realm": "Constitutional & Legal",
+      "stage": "EXTENSION",
+      "priority": "DEFERRED",
+      "actor": "Législateur",
+      "title": "Révision constitutionnelle",
+      "value": "Transformer les institutions",
+      "dependencies": [
+        "SC-F-I01",
+        "SC-F-I03",
+        "SC-F-L02"
+      ],
+      "baselineFR": [
+        "SC-FR-011",
+        "SC-FR-013"
+      ],
+      "acceptance": {
+        "given": "Projet admissible",
+        "when": "Suivre procédure spéciale",
+        "then": "Seuils et contrôles respectés; version historisée"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-P01",
+      "realm": "Elections & Parties",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Joueur",
+      "title": "Découverte des partis",
+      "value": "Choisir sa voie",
+      "dependencies": [
+        "SC-F-G03",
+        "SC-F-C01"
+      ],
+      "baselineFR": [
+        "SC-FR-033",
+        "SC-FR-034"
+      ],
+      "acceptance": {
+        "given": "Formations chargées",
+        "when": "Comparer",
+        "then": "Statuts, orientations, implantation et admission visibles"
+      },
+      "status": "PROPOSED",
+      "source": "PD-16–20 / NEW_GAME_AND_POLITICAL_ENTRY"
+    },
+    {
+      "id": "SC-F-P02",
+      "realm": "Elections & Parties",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Citoyen",
+      "title": "Adhésion et admission",
+      "value": "Entrer dans une organisation",
+      "dependencies": [
+        "SC-F-P01"
+      ],
+      "baselineFR": [
+        "SC-FR-033"
+      ],
+      "acceptance": {
+        "given": "Candidat admissible",
+        "when": "Demander adhésion",
+        "then": "Acceptation ou refus motivé selon règles du parti"
+      },
+      "status": "PROPOSED",
+      "source": "PD-16–20 / NEW_GAME_AND_POLITICAL_ENTRY"
+    },
+    {
+      "id": "SC-F-P03",
+      "realm": "Elections & Parties",
+      "stage": "MVP",
+      "priority": "P0_PROPOSED",
+      "actor": "Fondateur",
+      "title": "Création et reconnaissance de parti",
+      "value": "Créer une alternative",
+      "dependencies": [
+        "SC-F-P01",
+        "SC-F-I01"
+      ],
+      "baselineFR": [
+        "SC-FR-033"
+      ],
+      "acceptance": {
+        "given": "Création permise et implémentée",
+        "when": "Déposer dossier",
+        "then": "Reconnaissance seulement après procédure applicable"
+      },
+      "status": "PROPOSED",
+      "source": "PD-16–20 / NEW_GAME_AND_POLITICAL_ENTRY"
+    },
+    {
+      "id": "SC-F-P04",
+      "realm": "Elections & Parties",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Citoyen",
+      "title": "Voie indépendante",
+      "value": "Offrir une voie hors parti",
+      "dependencies": [
+        "SC-F-I01",
+        "SC-F-C01"
+      ],
+      "baselineFR": [
+        "SC-FR-034"
+      ],
+      "acceptance": {
+        "given": "Scrutin choisi",
+        "when": "Consulter cette voie",
+        "then": "Disponibilité ou motif juridique/technique visible"
+      },
+      "status": "PROPOSED",
+      "source": "PD-16–20 / NEW_GAME_AND_POLITICAL_ENTRY"
+    },
+    {
+      "id": "SC-F-P05",
+      "realm": "Elections & Parties",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Militant",
+      "title": "Investiture interne",
+      "value": "Obtenir une candidature",
+      "dependencies": [
+        "SC-F-P02",
+        "SC-F-I03"
+      ],
+      "baselineFR": [
+        "SC-FR-034"
+      ],
+      "acceptance": {
+        "given": "Sélection ouverte",
+        "when": "Soumettre dossier",
+        "then": "Investiture distincte de l'enregistrement électoral"
+      },
+      "status": "PROPOSED",
+      "source": "PD-16–20 / NEW_GAME_AND_POLITICAL_ENTRY"
+    },
+    {
+      "id": "SC-F-P06",
+      "realm": "Elections & Parties",
+      "stage": "MVP",
+      "priority": "P0_PROPOSED",
+      "actor": "Membre",
+      "title": "Sections, congrès et élections internes",
+      "value": "Faire vivre les partis",
+      "dependencies": [
+        "SC-F-P02",
+        "SC-F-C04"
+      ],
+      "baselineFR": [
+        "SC-FR-028",
+        "SC-FR-033"
+      ],
+      "acceptance": {
+        "given": "Échéance interne",
+        "when": "Résoudre décision statutaire",
+        "then": "Fonctions et votes évoluent selon statuts"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-P07",
+      "realm": "Elections & Parties",
+      "stage": "MVP",
+      "priority": "P0_PROPOSED",
+      "actor": "Dirigeant",
+      "title": "Finances, factions et alliances partisanes",
+      "value": "Gérer une organisation",
+      "dependencies": [
+        "SC-F-P06",
+        "SC-F-F01"
+      ],
+      "baselineFR": [
+        "SC-FR-014",
+        "SC-FR-028",
+        "SC-FR-033"
+      ],
+      "acceptance": {
+        "given": "Parti doté de comptes",
+        "when": "Former alliance ou engager dépense",
+        "then": "Accord et écritures traçables; refus possibles"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-P08",
+      "realm": "Elections & Parties",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Candidat",
+      "title": "Éligibilité et inscription électorale",
+      "value": "Accéder légalement au scrutin",
+      "dependencies": [
+        "SC-F-P04",
+        "SC-F-P05",
+        "SC-F-I03",
+        "SC-F-G04"
+      ],
+      "baselineFR": [
+        "SC-FR-010",
+        "SC-FR-034"
+      ],
+      "acceptance": {
+        "given": "Dossier par voie admissible",
+        "when": "Vérifier inscription",
+        "then": "Validation ou refus motivé; une seule voie requise selon règles"
+      },
+      "status": "PROPOSED",
+      "source": "PD-16–20 / NEW_GAME_AND_POLITICAL_ENTRY"
+    },
+    {
+      "id": "SC-F-P09",
+      "realm": "Elections & Parties",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Moteur",
+      "title": "Calendrier et élections locales",
+      "value": "Créer la première échéance",
+      "dependencies": [
+        "SC-F-P08",
+        "SC-F-W03"
+      ],
+      "baselineFR": [
+        "SC-FR-010",
+        "SC-FR-034"
+      ],
+      "acceptance": {
+        "given": "Calendrier du pack fixé",
+        "when": "Atteindre échéance",
+        "then": "Scrutin ouvert selon procédure"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-P10",
+      "realm": "Elections & Parties",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Électorat simulé",
+      "title": "Vote et attribution des sièges",
+      "value": "Résoudre le scrutin",
+      "dependencies": [
+        "SC-F-P09",
+        "SC-F-A01",
+        "SC-F-A02",
+        "SC-F-P12"
+      ],
+      "baselineFR": [
+        "SC-FR-010",
+        "SC-FR-027"
+      ],
+      "acceptance": {
+        "given": "Scrutin clos",
+        "when": "Dépouiller",
+        "then": "Résultats et sièges conformes au pack; directeur narratif sans contrôle"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-P11",
+      "realm": "Elections & Parties",
+      "stage": "MVP",
+      "priority": "P0_PROPOSED",
+      "actor": "Moteur",
+      "title": "Élections régionales et nationales",
+      "value": "Étendre la carrière",
+      "dependencies": [
+        "SC-F-P10",
+        "SC-F-G04"
+      ],
+      "baselineFR": [
+        "SC-FR-010",
+        "SC-FR-034"
+      ],
+      "acceptance": {
+        "given": "Scrutin qualifié",
+        "when": "Résoudre élection",
+        "then": "Sièges et mandats respectent le système"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-L01",
+      "realm": "Legislature & Government",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Élu",
+      "title": "Composition et délibération du conseil",
+      "value": "Négocier avec des élus autonomes",
+      "dependencies": [
+        "SC-F-P10",
+        "SC-F-I03",
+        "SC-F-C04"
+      ],
+      "baselineFR": [
+        "SC-FR-011",
+        "SC-FR-012"
+      ],
+      "acceptance": {
+        "given": "Conseil constitué",
+        "when": "Ouvrir séance",
+        "then": "Vote, abstention et amendement selon règles"
+      },
+      "status": "PROPOSED",
+      "source": "PD-21 / horizontal M01–M07 / LAB01–03 (partial evidence)"
+    },
+    {
+      "id": "SC-F-L02",
+      "realm": "Legislature & Government",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Élu",
+      "title": "Propositions, amendements et adoption",
+      "value": "Appliquer des décisions légitimes",
+      "dependencies": [
+        "SC-F-L01",
+        "SC-F-I02"
+      ],
+      "baselineFR": [
+        "SC-FR-011"
+      ],
+      "acceptance": {
+        "given": "Texte admissible",
+        "when": "Voter et promulguer",
+        "then": "Texte adopté historisé; rejet sans effet légal"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-L03",
+      "realm": "Legislature & Government",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Conseil",
+      "title": "Installation de l'exécutif local",
+      "value": "Exercer une fonction exécutive",
+      "dependencies": [
+        "SC-F-L01",
+        "SC-F-I03"
+      ],
+      "baselineFR": [
+        "SC-FR-012"
+      ],
+      "acceptance": {
+        "given": "Procédure ouverte",
+        "when": "Élire ou désigner",
+        "then": "Exécutif et compétences correspondent au pack"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-L04",
+      "realm": "Legislature & Government",
+      "stage": "MVP",
+      "priority": "P0_PROPOSED",
+      "actor": "Exécutif",
+      "title": "Gouvernement et nominations nationales",
+      "value": "Gouverner à plus grande échelle",
+      "dependencies": [
+        "SC-F-P11",
+        "SC-F-L03"
+      ],
+      "baselineFR": [
+        "SC-FR-012"
+      ],
+      "acceptance": {
+        "given": "Nomination admissible",
+        "when": "Former ou remanier gouvernement",
+        "then": "Fonctions et incompatibilités vérifiées"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-L05",
+      "realm": "Legislature & Government",
+      "stage": "MVP",
+      "priority": "P0_PROPOSED",
+      "actor": "Parlementaire",
+      "title": "Coalitions, confiance et contrôle",
+      "value": "Survivre à une majorité instable",
+      "dependencies": [
+        "SC-F-L04",
+        "SC-F-L02"
+      ],
+      "baselineFR": [
+        "SC-FR-011",
+        "SC-FR-012"
+      ],
+      "acceptance": {
+        "given": "Procédure de confiance disponible",
+        "when": "Tenir vote",
+        "then": "Conséquence prévue par régime appliquée"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-D01",
+      "realm": "Public Administration",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Élu",
+      "title": "Agenda et demandes concurrentes",
+      "value": "Arbitrer son temps",
+      "dependencies": [
+        "SC-F-C04",
+        "SC-F-W03"
+      ],
+      "baselineFR": [
+        "SC-FR-036"
+      ],
+      "acceptance": {
+        "given": "Demandes simultanées",
+        "when": "Planifier",
+        "then": "Capacité temporelle respectée; demandes différées traçables"
+      },
+      "status": "PROPOSED",
+      "source": "PD-21 / horizontal M01–M07 / LAB01–03 (partial evidence)"
+    },
+    {
+      "id": "SC-F-D02",
+      "realm": "Public Administration",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Élu",
+      "title": "Délégation aux collaborateurs",
+      "value": "Gérer sans tout faire soi-même",
+      "dependencies": [
+        "SC-F-D01",
+        "SC-F-I03"
+      ],
+      "baselineFR": [
+        "SC-FR-036"
+      ],
+      "acceptance": {
+        "given": "Mission admissible",
+        "when": "Déléguer",
+        "then": "Responsable, échéance et résultat tracés; refus possible"
+      },
+      "status": "PROPOSED",
+      "source": "PD-21 / horizontal M01–M07 / LAB01–03 (partial evidence)"
+    },
+    {
+      "id": "SC-F-D03",
+      "realm": "Public Administration",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Agent public",
+      "title": "Mise en œuvre et suivi",
+      "value": "Relier vote et résultat",
+      "dependencies": [
+        "SC-F-L02",
+        "SC-F-D02"
+      ],
+      "baselineFR": [
+        "SC-FR-015",
+        "SC-FR-036"
+      ],
+      "acceptance": {
+        "given": "Décision adoptée",
+        "when": "Exécuter étapes",
+        "then": "Avancement et blocages visibles; aucune dépense non autorisée"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-D04",
+      "realm": "Public Administration",
+      "stage": "MVP",
+      "priority": "P0_PROPOSED",
+      "actor": "Administration",
+      "title": "Services, effectifs et procédures",
+      "value": "Assurer la continuité",
+      "dependencies": [
+        "SC-F-D03",
+        "SC-F-T01"
+      ],
+      "baselineFR": [
+        "SC-FR-042"
+      ],
+      "acceptance": {
+        "given": "Service avec capacité et demande",
+        "when": "Traiter dossiers",
+        "then": "Délais et qualité suivent des ressources traçables"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-J01",
+      "realm": "Justice & Accountability",
+      "stage": "MVP",
+      "priority": "P0_PROPOSED",
+      "actor": "Contrôleur",
+      "title": "Recours et contrôle de légalité",
+      "value": "Contester une décision",
+      "dependencies": [
+        "SC-F-I02",
+        "SC-F-L02"
+      ],
+      "baselineFR": [
+        "SC-FR-013"
+      ],
+      "acceptance": {
+        "given": "Décision contestable",
+        "when": "Déposer recours",
+        "then": "Autorité tranche; suspension selon pack"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-J02",
+      "realm": "Justice & Accountability",
+      "stage": "MVP",
+      "priority": "P0_PROPOSED",
+      "actor": "Contrôleur",
+      "title": "Audit et reddition des comptes",
+      "value": "Vérifier les actes",
+      "dependencies": [
+        "SC-F-F01",
+        "SC-F-D03"
+      ],
+      "baselineFR": [
+        "SC-FR-013",
+        "SC-FR-039"
+      ],
+      "acceptance": {
+        "given": "Écritures et actes disponibles",
+        "when": "Auditer",
+        "then": "Constats sourcés et voies de réponse enregistrés"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-J03",
+      "realm": "Justice & Accountability",
+      "stage": "EXTENSION",
+      "priority": "DEFERRED",
+      "actor": "Élu",
+      "title": "Déclarations et conflits d'intérêts approfondis",
+      "value": "Gérer les obligations éthiques",
+      "dependencies": [
+        "SC-F-J02",
+        "SC-F-C02"
+      ],
+      "baselineFR": [
+        "SC-FR-039"
+      ],
+      "acceptance": {
+        "given": "Règle déclarative applicable",
+        "when": "Déclarer un intérêt",
+        "then": "Incompatibilité et conséquence procédurale motivées"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-F01",
+      "realm": "Public Finance & Taxation",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Comptable",
+      "title": "Comptes et écritures équilibrées",
+      "value": "Respecter les ressources",
+      "dependencies": [
+        "SC-F-W01"
+      ],
+      "baselineFR": [
+        "SC-FR-014"
+      ],
+      "acceptance": {
+        "given": "Transaction admissible",
+        "when": "Comptabiliser",
+        "then": "Débits et crédits équilibrés; opération atomique"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-F02",
+      "realm": "Public Finance & Taxation",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Élu",
+      "title": "Budget et autorisations de dépense",
+      "value": "Arbitrer le financement",
+      "dependencies": [
+        "SC-F-F01",
+        "SC-F-L02",
+        "SC-F-I02"
+      ],
+      "baselineFR": [
+        "SC-FR-015",
+        "SC-FR-042"
+      ],
+      "acceptance": {
+        "given": "Budget voté",
+        "when": "Engager dépense",
+        "then": "Crédit et compétence vérifiés; aucun dépassement"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-F03",
+      "realm": "Public Finance & Taxation",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Administration",
+      "title": "Recettes fiscales simplifiées",
+      "value": "Financer les services",
+      "dependencies": [
+        "SC-F-F01",
+        "SC-F-W03"
+      ],
+      "baselineFR": [
+        "SC-FR-015"
+      ],
+      "acceptance": {
+        "given": "Assiette et règle valides",
+        "when": "Traiter échéance",
+        "then": "Recette rapprochée du compte débiteur"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-F04",
+      "realm": "Public Finance & Taxation",
+      "stage": "MVP",
+      "priority": "P0_PROPOSED",
+      "actor": "Exécutif",
+      "title": "Dette et remboursements",
+      "value": "Gérer le long terme",
+      "dependencies": [
+        "SC-F-F02",
+        "SC-F-F03"
+      ],
+      "baselineFR": [
+        "SC-FR-016"
+      ],
+      "acceptance": {
+        "given": "Emprunt autorisé",
+        "when": "Lever puis rembourser dette",
+        "then": "Principal, intérêts et échéances réconciliés"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-F05",
+      "realm": "Public Finance & Taxation",
+      "stage": "MVP",
+      "priority": "P0_PROPOSED",
+      "actor": "Acheteur public",
+      "title": "Marchés publics et contrats",
+      "value": "Relier budget et exécution",
+      "dependencies": [
+        "SC-F-F02",
+        "SC-F-D03"
+      ],
+      "baselineFR": [
+        "SC-FR-022"
+      ],
+      "acceptance": {
+        "given": "Projet financé",
+        "when": "Attribuer marché",
+        "then": "Engagement et livraison selon étapes autorisées"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-E01",
+      "realm": "Macroeconomics & Markets",
+      "stage": "MVP",
+      "priority": "P0_PROPOSED",
+      "actor": "Moteur",
+      "title": "Marchés de biens et travail",
+      "value": "Simuler les arbitrages économiques",
+      "dependencies": [
+        "SC-F-F01",
+        "SC-F-W02"
+      ],
+      "baselineFR": [
+        "SC-FR-017"
+      ],
+      "acceptance": {
+        "given": "Offres et demandes représentées",
+        "when": "Résoudre marché",
+        "then": "Quantités, paiements et emplois cohérents"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-E02",
+      "realm": "Macroeconomics & Markets",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Moteur",
+      "title": "Effets socio-économiques locaux",
+      "value": "Rendre les choix visibles",
+      "dependencies": [
+        "SC-F-F02",
+        "SC-F-A01"
+      ],
+      "baselineFR": [
+        "SC-FR-020"
+      ],
+      "acceptance": {
+        "given": "Politique financée et exécutée",
+        "when": "Avancer son délai",
+        "then": "Indicateurs évoluent selon règle et cause enregistrée"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-E03",
+      "realm": "Macroeconomics & Markets",
+      "stage": "MVP",
+      "priority": "P0_PROPOSED",
+      "actor": "Économiste",
+      "title": "Indicateurs macro et agrégats",
+      "value": "Comprendre l'économie nationale",
+      "dependencies": [
+        "SC-F-E01",
+        "SC-F-E04",
+        "SC-F-E05"
+      ],
+      "baselineFR": [
+        "SC-FR-020"
+      ],
+      "acceptance": {
+        "given": "Période clôturée",
+        "when": "Calculer indicateurs",
+        "then": "Unités, sources et agrégats réconciliés"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-E04",
+      "realm": "Enterprises & Employment",
+      "stage": "MVP",
+      "priority": "P0_PROPOSED",
+      "actor": "Entreprise simulée",
+      "title": "Production, coûts et emploi",
+      "value": "Créer une économie autonome",
+      "dependencies": [
+        "SC-F-E01",
+        "SC-F-F01"
+      ],
+      "baselineFR": [
+        "SC-FR-019"
+      ],
+      "acceptance": {
+        "given": "Entreprise avec ressources et demande",
+        "when": "Produire et rémunérer",
+        "then": "Intrants, production, emploi et comptes cohérents"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-E05",
+      "realm": "Population & Demographics",
+      "stage": "MVP",
+      "priority": "P0_PROPOSED",
+      "actor": "Ménage simulé",
+      "title": "Revenu et consommation",
+      "value": "Rendre les politiques concrètes",
+      "dependencies": [
+        "SC-F-E01",
+        "SC-F-F01",
+        "SC-F-A01"
+      ],
+      "baselineFR": [
+        "SC-FR-018"
+      ],
+      "acceptance": {
+        "given": "Ménage doté de revenus",
+        "when": "Consommer ou épargner",
+        "then": "Budget et flux réconciliés"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-E06",
+      "realm": "Banking & Monetary",
+      "stage": "EXTENSION",
+      "priority": "DEFERRED",
+      "actor": "Banque simulée",
+      "title": "Crédit, dépôts et politique monétaire",
+      "value": "Approfondir la finance",
+      "dependencies": [
+        "SC-F-E03",
+        "SC-F-F01"
+      ],
+      "baselineFR": [
+        "SC-FR-021"
+      ],
+      "acceptance": {
+        "given": "Régime monétaire qualifié",
+        "when": "Octroyer crédit",
+        "then": "Bilans et contraintes du régime respectés"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-E07",
+      "realm": "Diplomacy & Trade",
+      "stage": "EXTENSION",
+      "priority": "DEFERRED",
+      "actor": "Entreprise et État",
+      "title": "Chaînes d'approvisionnement et commerce externe",
+      "value": "Simuler les dépendances",
+      "dependencies": [
+        "SC-F-E04",
+        "SC-F-G05"
+      ],
+      "baselineFR": [
+        "SC-FR-023"
+      ],
+      "acceptance": {
+        "given": "Partenaire et contrat disponibles",
+        "when": "Échanger biens",
+        "then": "Stocks, paiements et flux externes concordent"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-A01",
+      "realm": "Population & Demographics",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Moteur",
+      "title": "Population synthétique et groupes",
+      "value": "Représenter les habitants",
+      "dependencies": [
+        "SC-F-G02",
+        "SC-F-W01"
+      ],
+      "baselineFR": [
+        "SC-FR-024"
+      ],
+      "acceptance": {
+        "given": "Données agrégées sourcées",
+        "when": "Générer population",
+        "then": "Totaux et cohortes réconciliés"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-A02",
+      "realm": "Population & Demographics",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Moteur",
+      "title": "Opinions et préférences simulées",
+      "value": "Différencier les réactions",
+      "dependencies": [
+        "SC-F-A01",
+        "SC-F-W03"
+      ],
+      "baselineFR": [
+        "SC-FR-027"
+      ],
+      "acceptance": {
+        "given": "Événement connu d'un groupe",
+        "when": "Actualiser opinion",
+        "then": "Effet contextualisé et borné; pas de réaction universelle"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-A03",
+      "realm": "Population & Demographics",
+      "stage": "MVP",
+      "priority": "P0_PROPOSED",
+      "actor": "Moteur",
+      "title": "Démographie et mobilité",
+      "value": "Faire évoluer les territoires",
+      "dependencies": [
+        "SC-F-A01",
+        "SC-F-W02"
+      ],
+      "baselineFR": [
+        "SC-FR-024"
+      ],
+      "acceptance": {
+        "given": "Période échue",
+        "when": "Traiter mouvements",
+        "then": "Population finale égale initiale plus flux nets"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-O01",
+      "realm": "Social Organizations",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Association fictive",
+      "title": "Représentation et demandes collectives",
+      "value": "Introduire des intérêts distincts",
+      "dependencies": [
+        "SC-F-C04",
+        "SC-F-A01"
+      ],
+      "baselineFR": [
+        "SC-FR-029"
+      ],
+      "acceptance": {
+        "given": "Organisation avec objectif",
+        "when": "Émettre demande",
+        "then": "Demande indépendante du choix du joueur"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-O02",
+      "realm": "Social Organizations",
+      "stage": "MVP",
+      "priority": "P0_PROPOSED",
+      "actor": "Organisation",
+      "title": "Mobilisations et négociations",
+      "value": "Créer des tensions sociales",
+      "dependencies": [
+        "SC-F-O01",
+        "SC-F-C05"
+      ],
+      "baselineFR": [
+        "SC-FR-029"
+      ],
+      "acceptance": {
+        "given": "Situation et capacité admissibles",
+        "when": "Engager action collective",
+        "then": "Initiative, coût et réponse tracés"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-M01",
+      "realm": "Media & Opinion",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Joueur",
+      "title": "Rapports et information imparfaite",
+      "value": "Décider sans omniscience",
+      "dependencies": [
+        "SC-F-C04",
+        "SC-F-G03"
+      ],
+      "baselineFR": [
+        "SC-FR-030",
+        "SC-FR-035"
+      ],
+      "acceptance": {
+        "given": "Faits et observations de plusieurs sources",
+        "when": "Lire rapports",
+        "then": "Source, date et certitude visibles; savoir privé inaccessible"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-M02",
+      "realm": "Media & Opinion",
+      "stage": "MVP",
+      "priority": "P0_PROPOSED",
+      "actor": "Média fictif",
+      "title": "Couverture et réactions médiatiques",
+      "value": "Créer une société qui commente les actes",
+      "dependencies": [
+        "SC-F-M01",
+        "SC-F-O01"
+      ],
+      "baselineFR": [
+        "SC-FR-030"
+      ],
+      "acceptance": {
+        "given": "Événement public",
+        "when": "Publier article simulé",
+        "then": "Récit ancré dans faits accessibles et perspective identifiable"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-T01",
+      "realm": "Infrastructure & Public Services",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Élu local",
+      "title": "Services publics et besoins locaux",
+      "value": "Donner un enjeu concret au mandat",
+      "dependencies": [
+        "SC-F-G04",
+        "SC-F-A01"
+      ],
+      "baselineFR": [
+        "SC-FR-042"
+      ],
+      "acceptance": {
+        "given": "Service dégradé",
+        "when": "Consulter situation",
+        "then": "Capacité, besoins et autorité responsable visibles"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-T02",
+      "realm": "Infrastructure & Public Services",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Administration",
+      "title": "Projet local et livraison différée",
+      "value": "Matérialiser les décisions",
+      "dependencies": [
+        "SC-F-T01",
+        "SC-F-F02",
+        "SC-F-D03"
+      ],
+      "baselineFR": [
+        "SC-FR-043"
+      ],
+      "acceptance": {
+        "given": "Projet autorisé et financé",
+        "when": "Avancer étapes",
+        "then": "Coûts, délais, réalisation et service rapprochés"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-T03",
+      "realm": "Infrastructure & Public Services",
+      "stage": "MVP",
+      "priority": "P0_PROPOSED",
+      "actor": "Exécutif",
+      "title": "Portefeuille d'infrastructures",
+      "value": "Arbitrer les investissements",
+      "dependencies": [
+        "SC-F-T02",
+        "SC-F-F05"
+      ],
+      "baselineFR": [
+        "SC-FR-043"
+      ],
+      "acceptance": {
+        "given": "Plusieurs projets approuvés",
+        "when": "Planifier portefeuille",
+        "then": "Capacité et budget commun respectés"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-K01",
+      "realm": "Career & Narrative",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Joueur",
+      "title": "Ambition politique et trajectoire ouverte",
+      "value": "Définir son propre succès",
+      "dependencies": [
+        "SC-F-C01",
+        "SC-F-P01"
+      ],
+      "baselineFR": [
+        "SC-FR-033"
+      ],
+      "acceptance": {
+        "given": "Personnage créé",
+        "when": "Choisir ambition",
+        "then": "Objectif modifiable sans promotion obligatoire"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-K02",
+      "realm": "Career & Narrative",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Joueur",
+      "title": "Progression, perte de mandat et reprise",
+      "value": "Continuer après un revers",
+      "dependencies": [
+        "SC-F-P10",
+        "SC-F-I03",
+        "SC-F-K01"
+      ],
+      "baselineFR": [
+        "SC-FR-033",
+        "SC-FR-034",
+        "SC-FR-037"
+      ],
+      "acceptance": {
+        "given": "Élection perdue ou candidature refusée",
+        "when": "Reprendre partie",
+        "then": "Identité et historique persistent; actions adaptées au rôle"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-K03",
+      "realm": "Career & Narrative",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Joueur",
+      "title": "Scènes interactives et choix contextuels",
+      "value": "Créer des dilemmes humains",
+      "dependencies": [
+        "SC-F-C05",
+        "SC-F-D01",
+        "SC-F-M01"
+      ],
+      "baselineFR": [
+        "SC-FR-036",
+        "SC-FR-038"
+      ],
+      "acceptance": {
+        "given": "Scène éligible",
+        "when": "Choisir réponse",
+        "then": "Options selon contexte et compétence; refus viable"
+      },
+      "status": "PROPOSED",
+      "source": "PD-21 / horizontal M01–M07 / LAB01–03 (partial evidence)"
+    },
+    {
+      "id": "SC-F-K04",
+      "realm": "Career & Narrative",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Moteur",
+      "title": "Directeur narratif et storylets",
+      "value": "Éviter l'histoire imposée",
+      "dependencies": [
+        "SC-F-K03",
+        "SC-F-W03"
+      ],
+      "baselineFR": [
+        "SC-FR-038"
+      ],
+      "acceptance": {
+        "given": "Faits et initiatives disponibles",
+        "when": "Sélectionner scène",
+        "then": "Préconditions, disponibilité, cadence et expiration respectées; calme possible"
+      },
+      "status": "PROPOSED",
+      "source": "PD-21 / horizontal M01–M07 / LAB01–03 (partial evidence)"
+    },
+    {
+      "id": "SC-F-K05",
+      "realm": "Career & Narrative",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Joueur",
+      "title": "Échecs partiels et alternatives",
+      "value": "Transformer les revers en gameplay",
+      "dependencies": [
+        "SC-F-K02",
+        "SC-F-K03"
+      ],
+      "baselineFR": [
+        "SC-FR-037",
+        "SC-FR-038"
+      ],
+      "acceptance": {
+        "given": "Demande refusée ou projet rejeté",
+        "when": "Choisir suite",
+        "then": "Monde continue; alternative autorisée proposée"
+      },
+      "status": "PROPOSED",
+      "source": "PD-21 / horizontal M01–M07 / LAB01–03 (partial evidence)"
+    },
+    {
+      "id": "SC-F-K06",
+      "realm": "Career & Narrative",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Joueur",
+      "title": "Chronique et ramifications connues",
+      "value": "Comprendre son histoire",
+      "dependencies": [
+        "SC-F-K03",
+        "SC-F-W03"
+      ],
+      "baselineFR": [
+        "SC-FR-035",
+        "SC-FR-038"
+      ],
+      "acceptance": {
+        "given": "Décision et résultat enregistrés",
+        "when": "Consulter chronique",
+        "then": "Événements connus et liens causaux visibles sans dévoiler l'avenir"
+      },
+      "status": "PROPOSED",
+      "source": "PD-21 / horizontal M01–M07 / LAB01–03 (partial evidence)"
+    },
+    {
+      "id": "SC-F-K07",
+      "realm": "Career & Narrative",
+      "stage": "MVP",
+      "priority": "P0_PROPOSED",
+      "actor": "Joueur",
+      "title": "Réputation et influence hors mandat",
+      "value": "Conserver une trajectoire ouverte",
+      "dependencies": [
+        "SC-F-K02",
+        "SC-F-C05",
+        "SC-F-P06"
+      ],
+      "baselineFR": [
+        "SC-FR-033",
+        "SC-FR-040"
+      ],
+      "acceptance": {
+        "given": "Personnage sans mandat",
+        "when": "Poursuivre activité autorisée",
+        "then": "Relations et fonctions partisanes accessibles sans pouvoirs publics"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-K08",
+      "realm": "Career & Narrative",
+      "stage": "EXTENSION",
+      "priority": "DEFERRED",
+      "actor": "Joueur",
+      "title": "Dialogue génératif optionnel",
+      "value": "Varier les formulations",
+      "dependencies": [
+        "SC-F-K03",
+        "SC-F-K04"
+      ],
+      "baselineFR": [
+        "SC-FR-031"
+      ],
+      "acceptance": {
+        "given": "Contexte autorisé disponible",
+        "when": "Générer réplique",
+        "then": "Texte ancré dans faits accessibles; aucune mutation; fallback hors ligne"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-K09",
+      "realm": "Career & Narrative",
+      "stage": "EXTENSION",
+      "priority": "DEFERRED",
+      "actor": "Joueur",
+      "title": "Bilan historique de carrière",
+      "value": "Valoriser l'héritage politique",
+      "dependencies": [
+        "SC-F-K06",
+        "SC-F-K07"
+      ],
+      "baselineFR": [
+        "SC-FR-040"
+      ],
+      "acceptance": {
+        "given": "Plusieurs mandats historiques",
+        "when": "Consulter bilan",
+        "then": "Réformes, résultats et controverses reliés aux preuves simulées"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-X01",
+      "realm": "Environment & Crisis",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Moteur",
+      "title": "Incidents locaux autonomes",
+      "value": "Créer des imprévus cohérents",
+      "dependencies": [
+        "SC-F-W03",
+        "SC-F-T01"
+      ],
+      "baselineFR": [
+        "SC-FR-038",
+        "SC-FR-047"
+      ],
+      "acceptance": {
+        "given": "Situation locale et graine fixées",
+        "when": "Traiter incident",
+        "then": "Événement indépendant du directeur; service et demande actualisés"
+      },
+      "status": "PROPOSED",
+      "source": "PD-21 / horizontal M01–M07 / LAB01–03 (partial evidence)"
+    },
+    {
+      "id": "SC-F-X02",
+      "realm": "Environment & Crisis",
+      "stage": "EXTENSION",
+      "priority": "DEFERRED",
+      "actor": "Exécutif",
+      "title": "Crises environnementales et humanitaires",
+      "value": "Tester les décisions de long terme",
+      "dependencies": [
+        "SC-F-X01",
+        "SC-F-E03"
+      ],
+      "baselineFR": [
+        "SC-FR-047"
+      ],
+      "acceptance": {
+        "given": "Scénario documenté",
+        "when": "Coordonner réponse",
+        "then": "Effets et contraintes de ressources traçables"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-H01",
+      "realm": "Diplomacy & Trade",
+      "stage": "EXTENSION",
+      "priority": "DEFERRED",
+      "actor": "Exécutif",
+      "title": "Relations entre États",
+      "value": "Étendre la géopolitique",
+      "dependencies": [
+        "SC-F-G05",
+        "SC-F-L04"
+      ],
+      "baselineFR": [
+        "SC-FR-044"
+      ],
+      "acceptance": {
+        "given": "Deux États simulés",
+        "when": "Établir relation",
+        "then": "Chaque État conserve son état et ses intérêts"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-H02",
+      "realm": "Diplomacy & Trade",
+      "stage": "EXTENSION",
+      "priority": "DEFERRED",
+      "actor": "Diplomate",
+      "title": "Traités et ratification",
+      "value": "Négocier sous contraintes",
+      "dependencies": [
+        "SC-F-H01",
+        "SC-F-I01"
+      ],
+      "baselineFR": [
+        "SC-FR-045"
+      ],
+      "acceptance": {
+        "given": "Texte et autorités compétentes",
+        "when": "Négocier puis ratifier",
+        "then": "Accord en vigueur seulement après procédure"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-H03",
+      "realm": "Diplomacy & Trade",
+      "stage": "EXTENSION",
+      "priority": "DEFERRED",
+      "actor": "Délégué",
+      "title": "Organisations internationales",
+      "value": "Modéliser la coopération",
+      "dependencies": [
+        "SC-F-H02"
+      ],
+      "baselineFR": [
+        "SC-FR-046"
+      ],
+      "acceptance": {
+        "given": "Organisation et membres définis",
+        "when": "Tenir décision",
+        "then": "Compétences et procédure de vote respectées"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-S01",
+      "realm": "Multiplayer & Persistence",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Joueur",
+      "title": "Sauvegarde et reprise versionnées",
+      "value": "Protéger la carrière",
+      "dependencies": [
+        "SC-F-W01",
+        "SC-F-W04"
+      ],
+      "baselineFR": [
+        "SC-FR-004"
+      ],
+      "acceptance": {
+        "given": "Partie active",
+        "when": "Sauvegarder et relancer",
+        "then": "État restauré compatible; corruption détectée"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-S02",
+      "realm": "Multiplayer & Persistence",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Joueur",
+      "title": "Import et export de sauvegarde",
+      "value": "Rester propriétaire de la partie",
+      "dependencies": [
+        "SC-F-S01"
+      ],
+      "baselineFR": [
+        "SC-FR-050"
+      ],
+      "acceptance": {
+        "given": "Sauvegarde compatible ou invalide",
+        "when": "Importer",
+        "then": "État valide restauré ou refus sans écrasement"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-S03",
+      "realm": "Multiplayer & Persistence",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Joueur",
+      "title": "Solo hors ligne",
+      "value": "Jouer sans réseau obligatoire",
+      "dependencies": [
+        "SC-F-S01"
+      ],
+      "baselineFR": [
+        "SC-FR-048"
+      ],
+      "acceptance": {
+        "given": "Installation complète",
+        "when": "Couper réseau",
+        "then": "Fonctions solo incluses accessibles"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-S04",
+      "realm": "Multiplayer & Persistence",
+      "stage": "EXTENSION",
+      "priority": "DEFERRED",
+      "actor": "Joueur",
+      "title": "Synchronisation optionnelle",
+      "value": "Reprendre sur un autre appareil",
+      "dependencies": [
+        "SC-F-S02"
+      ],
+      "baselineFR": [
+        "SC-FR-052"
+      ],
+      "acceptance": {
+        "given": "Deux appareils avec sauvegardes",
+        "when": "Synchroniser",
+        "then": "Conflit explicite; aucune perte silencieuse"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-S05",
+      "realm": "Multiplayer & Persistence",
+      "stage": "EXTENSION",
+      "priority": "DEFERRED",
+      "actor": "Auteur",
+      "title": "Éditeur de scénarios",
+      "value": "Créer des départs alternatifs",
+      "dependencies": [
+        "SC-F-G02",
+        "SC-F-W01"
+      ],
+      "baselineFR": [
+        "SC-FR-053"
+      ],
+      "acceptance": {
+        "given": "Brouillon de scénario",
+        "when": "Valider et exporter",
+        "then": "Schéma compatible; erreurs expliquées"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-S06",
+      "realm": "Multiplayer & Persistence",
+      "stage": "EXTENSION",
+      "priority": "DEFERRED",
+      "actor": "Auteur",
+      "title": "Extensions déclaratives isolées",
+      "value": "Étendre sans fragiliser le jeu",
+      "dependencies": [
+        "SC-F-S05"
+      ],
+      "baselineFR": [
+        "SC-FR-054"
+      ],
+      "acceptance": {
+        "given": "Extension déclarative",
+        "when": "Charger",
+        "then": "Validation et capacités bornées; pas de code arbitraire"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-S07",
+      "realm": "Multiplayer & Persistence",
+      "stage": "EXTENSION",
+      "priority": "DEFERRED",
+      "actor": "Joueurs",
+      "title": "Multijoueur institutionnel",
+      "value": "Partager un monde",
+      "dependencies": [
+        "SC-F-S01",
+        "SC-F-I03"
+      ],
+      "baselineFR": [
+        "SC-FR-055"
+      ],
+      "acceptance": {
+        "given": "Session et mandats distincts",
+        "when": "Soumettre commandes concurrentes",
+        "then": "Autorité et ordre déterminés; aucune duplication"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-U01",
+      "realm": "Transversal UX",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Joueur",
+      "title": "Interface PC et Android adaptée",
+      "value": "Jouer sans interface miniature",
+      "dependencies": [
+        "SC-F-D01",
+        "SC-F-K03"
+      ],
+      "baselineFR": [
+        "SC-FR-049"
+      ],
+      "acceptance": {
+        "given": "Écran qualifié sur deux formats",
+        "when": "Parcourir tâches essentielles",
+        "then": "Toutes actions accessibles avec navigation adaptée"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-U02",
+      "realm": "Transversal UX",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Joueur",
+      "title": "Localisation FR/EN",
+      "value": "Rendre le jeu accessible",
+      "dependencies": [
+        "SC-F-U01"
+      ],
+      "baselineFR": [
+        "SC-FR-051"
+      ],
+      "acceptance": {
+        "given": "Langue sélectionnée",
+        "when": "Changer langue",
+        "then": "Textes et formats traduits sans changer les règles"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-U03",
+      "realm": "Transversal UX",
+      "stage": "EXTENSION",
+      "priority": "DEFERRED",
+      "actor": "Enseignant",
+      "title": "Mode pédagogique",
+      "value": "Explorer les institutions",
+      "dependencies": [
+        "SC-F-G03",
+        "SC-F-K06"
+      ],
+      "baselineFR": [
+        "SC-FR-056"
+      ],
+      "acceptance": {
+        "given": "Scénario pédagogique validé",
+        "when": "Lancer séance",
+        "then": "Objectifs et débrief distincts d'une prédiction réelle"
+      },
+      "status": "PROPOSED",
+      "source": "SC-SRS-001 / discovery baseline"
+    },
+    {
+      "id": "SC-F-P12",
+      "realm": "Elections & Parties",
+      "stage": "SLICE",
+      "priority": "P0_PROPOSED",
+      "actor": "Candidat fictif",
+      "title": "Campagne électorale et engagements",
+      "value": "Vivre la période entre inscription et scrutin",
+      "dependencies": [
+        "SC-F-P08",
+        "SC-F-P09",
+        "SC-F-D01"
+      ],
+      "baselineFR": [
+        "SC-FR-034",
+        "SC-FR-036"
+      ],
+      "acceptance": {
+        "given": "Candidat inscrit et fenêtre de campagne ouverte",
+        "when": "Planifier des activités fictives et gérer des engagements dans le temps autorisé",
+        "then": "Activités et engagements sont tracés, coûts distincts si applicables, autres candidats autonomes; clôture interdit toute nouvelle activité; aucun ciblage réel"
+      },
+      "status": "PROPOSED",
+      "source": "PD-22 / SC-GR-04 / P06-GAP-01"
+    }
+  ],
+  "baselineFR": [
+    {
+      "id": "SC-FR-001",
+      "features": [
+        "SC-F-W01"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-002",
+      "features": [
+        "SC-F-W02"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-003",
+      "features": [
+        "SC-F-W01",
+        "SC-F-W04"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-004",
+      "features": [
+        "SC-F-S01"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-005",
+      "features": [
+        "SC-F-W03"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-006",
+      "features": [
+        "SC-F-W04"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-007",
+      "features": [
+        "SC-F-G02",
+        "SC-F-I01"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-008",
+      "features": [
+        "SC-F-I03"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-009",
+      "features": [
+        "SC-F-I02",
+        "SC-F-I03"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-010",
+      "features": [
+        "SC-F-P08",
+        "SC-F-P09",
+        "SC-F-P10",
+        "SC-F-P11"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-011",
+      "features": [
+        "SC-F-I04",
+        "SC-F-L01",
+        "SC-F-L02",
+        "SC-F-L05"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-012",
+      "features": [
+        "SC-F-L01",
+        "SC-F-L03",
+        "SC-F-L04",
+        "SC-F-L05"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-013",
+      "features": [
+        "SC-F-I04",
+        "SC-F-J01",
+        "SC-F-J02"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-014",
+      "features": [
+        "SC-F-P07",
+        "SC-F-F01"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-015",
+      "features": [
+        "SC-F-D03",
+        "SC-F-F02",
+        "SC-F-F03"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-016",
+      "features": [
+        "SC-F-F04"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-017",
+      "features": [
+        "SC-F-E01"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-018",
+      "features": [
+        "SC-F-E05"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-019",
+      "features": [
+        "SC-F-E04"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-020",
+      "features": [
+        "SC-F-E02",
+        "SC-F-E03"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-021",
+      "features": [
+        "SC-F-E06"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-022",
+      "features": [
+        "SC-F-F05"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-023",
+      "features": [
+        "SC-F-E07"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-024",
+      "features": [
+        "SC-F-A01",
+        "SC-F-A03"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-025",
+      "features": [
+        "SC-F-C02",
+        "SC-F-C04"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-026",
+      "features": [
+        "SC-F-C05"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-027",
+      "features": [
+        "SC-F-C05",
+        "SC-F-P10",
+        "SC-F-A02"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-028",
+      "features": [
+        "SC-F-C04",
+        "SC-F-C06",
+        "SC-F-P06",
+        "SC-F-P07"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-029",
+      "features": [
+        "SC-F-O01",
+        "SC-F-O02"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-030",
+      "features": [
+        "SC-F-M01",
+        "SC-F-M02"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-031",
+      "features": [
+        "SC-F-K08"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-032",
+      "features": [
+        "SC-F-C01",
+        "SC-F-C02",
+        "SC-F-C03"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-033",
+      "features": [
+        "SC-F-C06",
+        "SC-F-P01",
+        "SC-F-P02",
+        "SC-F-P03",
+        "SC-F-P06",
+        "SC-F-P07",
+        "SC-F-K01",
+        "SC-F-K02",
+        "SC-F-K07"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-034",
+      "features": [
+        "SC-F-P01",
+        "SC-F-P04",
+        "SC-F-P05",
+        "SC-F-P08",
+        "SC-F-P09",
+        "SC-F-P11",
+        "SC-F-K02",
+        "SC-F-P12"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-035",
+      "features": [
+        "SC-F-G03",
+        "SC-F-M01",
+        "SC-F-K06"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-036",
+      "features": [
+        "SC-F-C03",
+        "SC-F-D01",
+        "SC-F-D02",
+        "SC-F-D03",
+        "SC-F-K03",
+        "SC-F-P12"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-037",
+      "features": [
+        "SC-F-K02",
+        "SC-F-K05"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-038",
+      "features": [
+        "SC-F-K03",
+        "SC-F-K04",
+        "SC-F-K05",
+        "SC-F-K06",
+        "SC-F-X01"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-039",
+      "features": [
+        "SC-F-J02",
+        "SC-F-J03"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-040",
+      "features": [
+        "SC-F-K07",
+        "SC-F-K09"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-041",
+      "features": [
+        "SC-F-G01",
+        "SC-F-G02",
+        "SC-F-G04",
+        "SC-F-G05"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-042",
+      "features": [
+        "SC-F-D04",
+        "SC-F-F02",
+        "SC-F-T01"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-043",
+      "features": [
+        "SC-F-T02",
+        "SC-F-T03"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-044",
+      "features": [
+        "SC-F-H01"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-045",
+      "features": [
+        "SC-F-H02"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-046",
+      "features": [
+        "SC-F-H03"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-047",
+      "features": [
+        "SC-F-X01",
+        "SC-F-X02"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-048",
+      "features": [
+        "SC-F-S03"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-049",
+      "features": [
+        "SC-F-U01"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-050",
+      "features": [
+        "SC-F-S02"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-051",
+      "features": [
+        "SC-F-U02"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-052",
+      "features": [
+        "SC-F-S04"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-053",
+      "features": [
+        "SC-F-S05"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-054",
+      "features": [
+        "SC-F-S06"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-055",
+      "features": [
+        "SC-F-S07"
+      ],
+      "status": "MAPPED_PROPOSED"
+    },
+    {
+      "id": "SC-FR-056",
+      "features": [
+        "SC-F-U03"
+      ],
+      "status": "MAPPED_PROPOSED"
+    }
+  ],
+  "nfr": [
+    {
+      "id": "NFR-01",
+      "features": [
+        "SC-F-W04",
+        "SC-F-S01"
+      ],
+      "criterion": "Comparer état canonique sur plateformes et versions fixées",
+      "status": "TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-02",
+      "features": [
+        "SC-F-A01",
+        "SC-F-C04",
+        "SC-F-A02"
+      ],
+      "criterion": "10 000 agents représentatifs; charge et appareil à figer",
+      "status": "TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-03",
+      "features": [
+        "SC-F-W02",
+        "SC-F-W03",
+        "SC-F-W04"
+      ],
+      "criterion": "p95 tick mensuel <500 ms Android de référence",
+      "status": "TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-04",
+      "features": [
+        "SC-F-U01",
+        "SC-F-A01",
+        "SC-F-S01"
+      ],
+      "criterion": "RAM active <350 Mio Android",
+      "status": "TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-05",
+      "features": [
+        "SC-F-U01"
+      ],
+      "criterion": "30 FPS Android",
+      "status": "TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-06",
+      "features": [
+        "SC-F-U01"
+      ],
+      "criterion": "60 FPS PC",
+      "status": "TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-07",
+      "features": [
+        "SC-F-W01",
+        "SC-F-S01"
+      ],
+      "criterion": "Chargement scénario <5 s",
+      "status": "TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-08",
+      "features": [
+        "SC-F-S01",
+        "SC-F-S02"
+      ],
+      "criterion": "Sauvegarde atomique versionnée et récupérable",
+      "status": "TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-09",
+      "features": [
+        "SC-F-U01",
+        "SC-F-G02"
+      ],
+      "criterion": "Téléchargement initial Android <150 Mo",
+      "status": "TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-10",
+      "features": [
+        "SC-F-S03",
+        "SC-F-K08"
+      ],
+      "criterion": "Solo hors ligne; K08 facultatif avec fallback",
+      "status": "TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-11",
+      "features": [
+        "SC-F-F01",
+        "SC-F-F02",
+        "SC-F-F03",
+        "SC-F-E04",
+        "SC-F-E05"
+      ],
+      "criterion": "Écritures équilibrées; rejet sans mutation partielle",
+      "status": "TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-12",
+      "features": [
+        "SC-F-S03",
+        "SC-F-S02"
+      ],
+      "criterion": "Aucune télémétrie personnelle obligatoire",
+      "status": "TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-13",
+      "features": [
+        "SC-F-U01",
+        "SC-F-U02"
+      ],
+      "criterion": "Taille texte ajustable; clavier; pas de dépendance à la couleur seule",
+      "status": "TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-14",
+      "features": [
+        "SC-F-M01",
+        "SC-F-K06",
+        "SC-F-E02",
+        "SC-F-E03"
+      ],
+      "criterion": "Explications causales des indicateurs",
+      "status": "TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-15",
+      "features": [
+        "SC-F-S01",
+        "SC-F-S02"
+      ],
+      "criterion": "Interruption testée; dernière sauvegarde valide préservée",
+      "status": "TARGET_NOT_QUALIFIED"
+    }
+  ],
+  "approval": {
+    "date": "2026-12-08",
+    "reference": "44483774dfa08dc89106d7e58cfd2b497fc1cf27",
+    "scope": "User approved the documented design baseline and later incremental additions; campaign already described in P06 is reconciled. Not final scope, legal, technical or gate acceptance."
+  }
+}

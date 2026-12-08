@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "id": "statecraft",
   "title": "Statecraft",
-  "asOf": "2026-12-07",
+  "asOf": "2026-12-08",
   "roadmapPath": "docs/product/ROADMAP.md",
   "currentPhase": "01",
   "nextPhase": "02",
-  "note": "Roadmap v0.2 proposée — 0/35 lots acceptés. 3 040 h-personnes indicatives, capacité non ratifiée ; 7 gates G0–G6. Les statuts Studio partial/prepared ne valent pas acceptation. RD-01 et Asteria sont uniquement des preuves R&D ; développement produit suspendu jusqu'au gate G2. GitHub fait foi pour les livrables, critères et décisions. Les issues ne prouvent pas à elles seules la qualification. Les fenêtres sont relatives à T0, non des dates commerciales.",
+  "note": "Roadmap v0.3 — socle de design ratifié par l'utilisateur (PD-22), P07 livré pour revue; 89 fonctionnalités, 20 realms, 18 NFR cibles. 0/35 lots formellement acceptés selon gates; budget/capacité/pays/profondeur et qualification ouverts. 3040 h historiques à réestimer. Aucun code produit avant G2. GitHub fait foi; synchronisation Studio après intégration main.",
   "phases": [
     {
       "id": "01",

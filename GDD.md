@@ -1,21 +1,23 @@
-# Statecraft — Game Design Document
+# Statecraft — Game Design Document v0.2
+2026-12-08 · P06 #14 · SOCLE DE DESIGN VALIDÉ PAR L'UTILISATEUR, QUALIFICATION OUVERTE. Remplace la vision de produit de la baseline du 05/12, conservée dans l'historique Git. P01–P05 non acceptés. Aucun gate G1 franchi. Le titre reste provisoire.
 
-Status: discovery baseline, 2026-12-05; not a qualified product. Working title subject to clearance.
+## Promesse
+RPG politique et simulateur de gouvernance contemporain, PC/Android, solo hors ligne. Le joueur entre dans la politique d'un pays réel à travers un personnage persistant et construit une carrière dans une société autonome. Il peut gouverner, perdre, s'opposer, changer de voie, se retirer. La présidence n'est pas la seule réussite. Narration interactive issue des faits simulés, inspiration Detroit/Dispatch/RimWorld, pas de scénario global imposé. Aucune simulation de vie privée complète.
 
-## Product vision
-A contemporary political and governance strategy/RPG for PC and Android. The player exercises lawful institutional responsibilities in a living simulated country, navigates elections, legislative negotiation, public finance and socio-economic consequences. Losing office changes the game rather than ending it. Career is limited to political/public roles. No general life simulator, romance, family management or unrelated profession gameplay.
+## Nouvelle partie
+Carte du monde réel et disponibilité des packs pays → briefing national → identité/origine/ambition → difficulté et assistance → adhésion, création de parti ou indépendance selon droit et contenu → investiture/inscription → campagne fictive → scrutin et carrière. Le pays pilote, la date et les acteurs/partis réels ou fictifs restent à arbitrer. Proposition d'un pays par continent habité à terme, pas six packs garantis dès la tranche. Asteria/Valmont restent des fixtures. Les décisions utilisateur PD-16–21 sont intégrées; les modalités précises demeurent proposées.
 
-## Core loop
-Observe reports and agenda → assess trade-offs and authority → choose an action → institutional validation → advance simulation → evaluate outcomes → adapt. Every meaningful decision consumes time, political capital, budget or authority and has explainable consequences.
+## Boucles
+Courte : agenda → information imparfaite → scène ou décision → validation propriétaire → résultat → mémoire/chronique.
+Électorale : voie admissible → dossier → campagne simulée → vote → certification → mandat ou reprise.
+Mandat : problème → délibération → autorisation budgétaire → exécution/délégation → livraison → conséquences → nouvelles opinions.
+Longue : ambitions et relations → opportunités → rôles → revers/renouvellements → trajectoire et bilan. Pas d'arbre de promotions obligatoire. Le joueur ne décide pas pour les autres.
+Le temps continue avec ou sans scène. Le récit présente des faits et choix admissibles; il ne décide ni finances ni élections. Graine, pack, version et commandes identiques doivent reproduire le résultat sémantique.
 
-## First vertical slice
-One fictional contemporary republic, one playable elected executive role, three parties, legislature, budget, simplified economy, election cycle, policy effects, opposition, crisis and local save. Targets (not measurements): a 30–60 minute playable scenario; a repeatable 10-year simulation. First qualify the core on PC, then Android. A small vertical slice precedes the larger MVP: five regions, 50 named characters, 10,000 representative agents and 30 policies are hypotheses, not commitments.
+## Tranche verticale proposée
+Une commune d'un seul pack réel qualifié, boucle entrée politique → scrutin → activité locale → conséquence et réorientation. Si le pilote ne permet pas la voie envisagée, adapter la procédure sans contourner le droit. Limiter les services/projets, acteurs et ressources, mais conserver choix significatifs, opposition autonome, échec jouable, chronique et sauvegarde. 52 capacités candidates P04/P07 doivent être réduites en profondeur, pas réputées toutes réalisées. Création de parti MVP dans P04, disponibilité à arbitrer. Objectif de playtest initial 15–30 min proposé (ancienne cible 30–60), distinct du test de simulation longue. Aucun chiffre de durée mesuré.
 
-## Modes and progression
-Solo offline-first; player may campaign, serve in office, lose an election and return to political activity. Further offices and countries only after the core is fun and stable. No compulsory cloud or LLM, real-world political targeting, multiplayer, 3D world or private-life simulator in initial scope.
-
-## Presentation
-2D map, agenda, institutional views, explainable dashboards and contextual reports. Keyboard/mouse and accessible mobile controls, FR/EN. No reliance on color alone. Scenario content should distinguish fiction, historical data provenance and model assumptions.
-
-## Playtest gates
-New players can understand authority, public budget and consequences; meaningful alternative decisions exist; losing office is recoverable; no dominant exploit of game mechanics; UI usable without prior economics expertise. Define recruitment, task scripts, metrics and thresholds before testing.
+## Présentation et non-objectifs
+2D, portraits, dialogues, carte, agenda, conseil, budget, archives; détail progressif, PC et Android, FR/EN, accessible. Pas de cinématiques 3D coûteuses, IA générative obligatoire, ciblage d'électeurs réels, cloud obligatoire ou multijoueur initial. Les institutions du pack doivent être sourcées à une date; les résultats du jeu sont fictifs, non prédictifs.
+## Qualification
+GAME-SYSTEMS.md et docs/game-design/game-rules.json définissent 21 groupes de règles, 10 machines d'état et 16 parcours candidats. Playtests réels non réalisés. Mesurer compréhension, agence, attachement, désir de continuer, récupération après revers, accessibilité et performance. P07 réconcilie campagne et traçabilité; profondeur, pays, appareils et qualification restent à arbitrer avant franchissement G1.

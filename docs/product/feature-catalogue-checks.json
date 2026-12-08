@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "features": 89,
+  "counts": {
+    "SLICE": 52,
+    "MVP": 22,
+    "EXTENSION": 15
+  },
+  "realms": {
+    "Geography & Territories": 5,
+    "World & Time": 4,
+    "Character & Agent": 6,
+    "Constitutional & Legal": 4,
+    "Elections & Parties": 12,
+    "Legislature & Government": 5,
+    "Public Administration": 4,
+    "Justice & Accountability": 3,
+    "Public Finance & Taxation": 5,
+    "Macroeconomics & Markets": 3,
+    "Enterprises & Employment": 1,
+    "Population & Demographics": 4,
+    "Banking & Monetary": 1,
+    "Diplomacy & Trade": 4,
+    "Social Organizations": 2,
+    "Media & Opinion": 2,
+    "Infrastructure & Public Services": 3,
+    "Career & Narrative": 9,
+    "Environment & Crisis": 2,
+    "Multiplayer & Persistence": 7,
+    "Transversal UX": 3
+  },
+  "baselineFR": {
+    "mapped": 56,
+    "total": 56
+  },
+  "baselineNFR": {
+    "mapped": 15,
+    "total": 15
+  },
+  "dependencyEdges": 171,
+  "checks": [
+    "unique IDs and titles",
+    "required acceptance fields",
+    "all dependencies resolve",
+    "no dependency on later release stage",
+    "acyclic delivery prerequisites",
+    "FR bidirectional coverage",
+    "NFR feature links"
+  ],
+  "limits": "Structural checks only, no semantic completeness or scope approval."
+}

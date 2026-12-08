@@ -1,75 +1,173 @@
-# SC-SRS-001 — Initial software requirements
+# SC-SRS-001 — Baseline des exigences v0.2
+P07 #15 · 2026-12-08. Accord utilisateur PD-22 sur le socle P04–P06; réconciliation de SC-F-P12. Ce document remplace le SRS préliminaire, dont les 56 FR sont conservées ci-dessous pour traçabilité. Les 89 capacités reçoivent chacune une exigence et un test de conception. 18 NFR (15 historiques + 3 évolutivité) restent des cibles. Aucun test produit exécuté. Scope détaillé, pays/date, budget/capacité, visas et gates non acquis.
 
-Status: proposed baseline, not implementation acceptance. P0 = MVP, P1 = later extension, P2 = advanced. Vertical slice is a smaller subset, tracked separately.
+## Exigences fonctionnelles
+- **SC-RQ-G01 — Carte mondiale et disponibilité des pays** (SLICE, GT). Given Catalogue chargé; When Ouvrir la carte; Then Les pays disponibles, non publiés et incompatibles sont distingués. Test SC-AT-G01.
+- **SC-RQ-G02 — Country pack versionné** (SLICE, GT). Given Sources et date documentées; When Qualifier le pack; Then Les règles critiques et territoires ont une provenance; pack incomplet non jouable. Test SC-AT-G02.
+- **SC-RQ-G03 — Briefing national** (SLICE, GT). Given Pays choisi; When Consulter le dossier; Then Régime, offices, partis, indicateurs, calendrier et date sont consultables. Test SC-AT-G03.
+- **SC-RQ-G04 — Territoires et circonscriptions** (SLICE, GT). Given Pack chargé; When Explorer la carte; Then Hiérarchie administrative et circonscriptions valides visibles. Test SC-AT-G04.
+- **SC-RQ-G05 — Packs de pays supplémentaires** (MVP, GT). Given Nouveau pack qualifié; When Publier; Then Le pays devient sélectionnable sans altérer les autres sauvegardes. Test SC-AT-G05.
+- **SC-RQ-W01 — Nouvelle partie versionnée** (SLICE, WT). Given Pack et graine fixés; When Créer la partie; Then Identité, date, version et état initial reproductibles. Test SC-AT-W01.
+- **SC-RQ-W02 — Horloge, pause et avance** (SLICE, WT). Given Partie active; When Avancer ou pauser; Then Les échéances dues sont traitées dans un ordre stable. Test SC-AT-W02.
+- **SC-RQ-W03 — Événements et échéances différées** (SLICE, WT). Given Événement futur enregistré; When Franchir son échéance; Then Traité une seule fois ou annulé avec motif. Test SC-AT-W03.
+- **SC-RQ-W04 — Simulation sans interface et rejeu** (SLICE, WT). Given Même version, état et commandes; When Rejouer; Then Hashes canoniques identiques sur plateformes qualifiées. Test SC-AT-W04.
+- **SC-RQ-C01 — Création du personnage** (SLICE, CA). Given Nouvelle partie; When Choisir identité et origine; Then Personnage persistant créé sans mandat non autorisé. Test SC-AT-C01.
+- **SC-RQ-C02 — Origines, aptitudes et ressources** (SLICE, CA). Given Origine choisie; When Initialiser les aptitudes; Then Atouts, limites et ressources lisibles. Test SC-AT-C02.
+- **SC-RQ-C03 — Difficulté et accompagnement** (SLICE, CA). Given Mode choisi; When Initialiser la partie; Then Assistance et ressources changent sans modifier l'éligibilité légale. Test SC-AT-C03.
+- **SC-RQ-C04 — NPC persistants et objectifs** (SLICE, CA). Given NPC doté d'objectif; When Avancer le temps; Then Initiative possible sans commande du joueur. Test SC-AT-C04.
+- **SC-RQ-C05 — Relations et mémoire politique** (SLICE, CA). Given Interaction enregistrée; When Rencontrer le NPC; Then Réaction dépendant du souvenir et de sa provenance. Test SC-AT-C05.
+- **SC-RQ-C06 — Carrières autonomes des NPC** (MVP, CA). Given Mandat NPC expiré; When Résoudre son changement de rôle; Then Identité et relations persistent; anciens pouvoirs retirés. Test SC-AT-C06.
+- **SC-RQ-I01 — Constitution et régime configurables** (SLICE, CL). Given Pack qualifié; When Charger les règles; Then Offices et procédures correspondent à la version du pack. Test SC-AT-I01.
+- **SC-RQ-I02 — Autorité et compétence territoriale** (SLICE, CL). Given Personnage non compétent; When Soumettre action; Then Refus motivé et état métier inchangé. Test SC-AT-I02.
+- **SC-RQ-I03 — Mandats et incompatibilités** (SLICE, CL). Given Mandat actif ou expiré; When Vérifier compétence; Then Seules autorisations courantes s'appliquent. Test SC-AT-I03.
+- **SC-RQ-I04 — Révision constitutionnelle** (EXTENSION, CL). Given Projet admissible; When Suivre procédure spéciale; Then Seuils et contrôles respectés; version historisée. Test SC-AT-I04.
+- **SC-RQ-P01 — Découverte des partis** (SLICE, EP). Given Formations chargées; When Comparer; Then Statuts, orientations, implantation et admission visibles. Test SC-AT-P01.
+- **SC-RQ-P02 — Adhésion et admission** (SLICE, EP). Given Candidat admissible; When Demander adhésion; Then Acceptation ou refus motivé selon règles du parti. Test SC-AT-P02.
+- **SC-RQ-P03 — Création et reconnaissance de parti** (MVP, EP). Given Création permise et implémentée; When Déposer dossier; Then Reconnaissance seulement après procédure applicable. Test SC-AT-P03.
+- **SC-RQ-P04 — Voie indépendante** (SLICE, EP). Given Scrutin choisi; When Consulter cette voie; Then Disponibilité ou motif juridique/technique visible. Test SC-AT-P04.
+- **SC-RQ-P05 — Investiture interne** (SLICE, EP). Given Sélection ouverte; When Soumettre dossier; Then Investiture distincte de l'enregistrement électoral. Test SC-AT-P05.
+- **SC-RQ-P06 — Sections, congrès et élections internes** (MVP, EP). Given Échéance interne; When Résoudre décision statutaire; Then Fonctions et votes évoluent selon statuts. Test SC-AT-P06.
+- **SC-RQ-P07 — Finances, factions et alliances partisanes** (MVP, EP). Given Parti doté de comptes; When Former alliance ou engager dépense; Then Accord et écritures traçables; refus possibles. Test SC-AT-P07.
+- **SC-RQ-P08 — Éligibilité et inscription électorale** (SLICE, EP). Given Dossier par voie admissible; When Vérifier inscription; Then Validation ou refus motivé; une seule voie requise selon règles. Test SC-AT-P08.
+- **SC-RQ-P09 — Calendrier et élections locales** (SLICE, EP). Given Calendrier du pack fixé; When Atteindre échéance; Then Scrutin ouvert selon procédure. Test SC-AT-P09.
+- **SC-RQ-P10 — Vote et attribution des sièges** (SLICE, EP). Given Scrutin clos; When Dépouiller; Then Résultats et sièges conformes au pack; directeur narratif sans contrôle. Test SC-AT-P10.
+- **SC-RQ-P11 — Élections régionales et nationales** (MVP, EP). Given Scrutin qualifié; When Résoudre élection; Then Sièges et mandats respectent le système. Test SC-AT-P11.
+- **SC-RQ-L01 — Composition et délibération du conseil** (SLICE, LG). Given Conseil constitué; When Ouvrir séance; Then Vote, abstention et amendement selon règles. Test SC-AT-L01.
+- **SC-RQ-L02 — Propositions, amendements et adoption** (SLICE, LG). Given Texte admissible; When Voter et promulguer; Then Texte adopté historisé; rejet sans effet légal. Test SC-AT-L02.
+- **SC-RQ-L03 — Installation de l'exécutif local** (SLICE, LG). Given Procédure ouverte; When Élire ou désigner; Then Exécutif et compétences correspondent au pack. Test SC-AT-L03.
+- **SC-RQ-L04 — Gouvernement et nominations nationales** (MVP, LG). Given Nomination admissible; When Former ou remanier gouvernement; Then Fonctions et incompatibilités vérifiées. Test SC-AT-L04.
+- **SC-RQ-L05 — Coalitions, confiance et contrôle** (MVP, LG). Given Procédure de confiance disponible; When Tenir vote; Then Conséquence prévue par régime appliquée. Test SC-AT-L05.
+- **SC-RQ-D01 — Agenda et demandes concurrentes** (SLICE, PA). Given Demandes simultanées; When Planifier; Then Capacité temporelle respectée; demandes différées traçables. Test SC-AT-D01.
+- **SC-RQ-D02 — Délégation aux collaborateurs** (SLICE, PA). Given Mission admissible; When Déléguer; Then Responsable, échéance et résultat tracés; refus possible. Test SC-AT-D02.
+- **SC-RQ-D03 — Mise en œuvre et suivi** (SLICE, PA). Given Décision adoptée; When Exécuter étapes; Then Avancement et blocages visibles; aucune dépense non autorisée. Test SC-AT-D03.
+- **SC-RQ-D04 — Services, effectifs et procédures** (MVP, PA). Given Service avec capacité et demande; When Traiter dossiers; Then Délais et qualité suivent des ressources traçables. Test SC-AT-D04.
+- **SC-RQ-J01 — Recours et contrôle de légalité** (MVP, JA). Given Décision contestable; When Déposer recours; Then Autorité tranche; suspension selon pack. Test SC-AT-J01.
+- **SC-RQ-J02 — Audit et reddition des comptes** (MVP, JA). Given Écritures et actes disponibles; When Auditer; Then Constats sourcés et voies de réponse enregistrés. Test SC-AT-J02.
+- **SC-RQ-J03 — Déclarations et conflits d'intérêts approfondis** (EXTENSION, JA). Given Règle déclarative applicable; When Déclarer un intérêt; Then Incompatibilité et conséquence procédurale motivées. Test SC-AT-J03.
+- **SC-RQ-F01 — Comptes et écritures équilibrées** (SLICE, PF). Given Transaction admissible; When Comptabiliser; Then Débits et crédits équilibrés; opération atomique. Test SC-AT-F01.
+- **SC-RQ-F02 — Budget et autorisations de dépense** (SLICE, PF). Given Budget voté; When Engager dépense; Then Crédit et compétence vérifiés; aucun dépassement. Test SC-AT-F02.
+- **SC-RQ-F03 — Recettes fiscales simplifiées** (SLICE, PF). Given Assiette et règle valides; When Traiter échéance; Then Recette rapprochée du compte débiteur. Test SC-AT-F03.
+- **SC-RQ-F04 — Dette et remboursements** (MVP, PF). Given Emprunt autorisé; When Lever puis rembourser dette; Then Principal, intérêts et échéances réconciliés. Test SC-AT-F04.
+- **SC-RQ-F05 — Marchés publics et contrats** (MVP, PF). Given Projet financé; When Attribuer marché; Then Engagement et livraison selon étapes autorisées. Test SC-AT-F05.
+- **SC-RQ-E01 — Marchés de biens et travail** (MVP, MM). Given Offres et demandes représentées; When Résoudre marché; Then Quantités, paiements et emplois cohérents. Test SC-AT-E01.
+- **SC-RQ-E02 — Effets socio-économiques locaux** (SLICE, MM). Given Politique financée et exécutée; When Avancer son délai; Then Indicateurs évoluent selon règle et cause enregistrée. Test SC-AT-E02.
+- **SC-RQ-E03 — Indicateurs macro et agrégats** (MVP, MM). Given Période clôturée; When Calculer indicateurs; Then Unités, sources et agrégats réconciliés. Test SC-AT-E03.
+- **SC-RQ-E04 — Production, coûts et emploi** (MVP, EE). Given Entreprise avec ressources et demande; When Produire et rémunérer; Then Intrants, production, emploi et comptes cohérents. Test SC-AT-E04.
+- **SC-RQ-E05 — Revenu et consommation** (MVP, PD). Given Ménage doté de revenus; When Consommer ou épargner; Then Budget et flux réconciliés. Test SC-AT-E05.
+- **SC-RQ-E06 — Crédit, dépôts et politique monétaire** (EXTENSION, BM). Given Régime monétaire qualifié; When Octroyer crédit; Then Bilans et contraintes du régime respectés. Test SC-AT-E06.
+- **SC-RQ-E07 — Chaînes d'approvisionnement et commerce externe** (EXTENSION, DT). Given Partenaire et contrat disponibles; When Échanger biens; Then Stocks, paiements et flux externes concordent. Test SC-AT-E07.
+- **SC-RQ-A01 — Population synthétique et groupes** (SLICE, PD). Given Données agrégées sourcées; When Générer population; Then Totaux et cohortes réconciliés. Test SC-AT-A01.
+- **SC-RQ-A02 — Opinions et préférences simulées** (SLICE, PD). Given Événement connu d'un groupe; When Actualiser opinion; Then Effet contextualisé et borné; pas de réaction universelle. Test SC-AT-A02.
+- **SC-RQ-A03 — Démographie et mobilité** (MVP, PD). Given Période échue; When Traiter mouvements; Then Population finale égale initiale plus flux nets. Test SC-AT-A03.
+- **SC-RQ-O01 — Représentation et demandes collectives** (SLICE, SO). Given Organisation avec objectif; When Émettre demande; Then Demande indépendante du choix du joueur. Test SC-AT-O01.
+- **SC-RQ-O02 — Mobilisations et négociations** (MVP, SO). Given Situation et capacité admissibles; When Engager action collective; Then Initiative, coût et réponse tracés. Test SC-AT-O02.
+- **SC-RQ-M01 — Rapports et information imparfaite** (SLICE, MO). Given Faits et observations de plusieurs sources; When Lire rapports; Then Source, date et certitude visibles; savoir privé inaccessible. Test SC-AT-M01.
+- **SC-RQ-M02 — Couverture et réactions médiatiques** (MVP, MO). Given Événement public; When Publier article simulé; Then Récit ancré dans faits accessibles et perspective identifiable. Test SC-AT-M02.
+- **SC-RQ-T01 — Services publics et besoins locaux** (SLICE, IP). Given Service dégradé; When Consulter situation; Then Capacité, besoins et autorité responsable visibles. Test SC-AT-T01.
+- **SC-RQ-T02 — Projet local et livraison différée** (SLICE, IP). Given Projet autorisé et financé; When Avancer étapes; Then Coûts, délais, réalisation et service rapprochés. Test SC-AT-T02.
+- **SC-RQ-T03 — Portefeuille d'infrastructures** (MVP, IP). Given Plusieurs projets approuvés; When Planifier portefeuille; Then Capacité et budget commun respectés. Test SC-AT-T03.
+- **SC-RQ-K01 — Ambition politique et trajectoire ouverte** (SLICE, CN). Given Personnage créé; When Choisir ambition; Then Objectif modifiable sans promotion obligatoire. Test SC-AT-K01.
+- **SC-RQ-K02 — Progression, perte de mandat et reprise** (SLICE, CN). Given Élection perdue ou candidature refusée; When Reprendre partie; Then Identité et historique persistent; actions adaptées au rôle. Test SC-AT-K02.
+- **SC-RQ-K03 — Scènes interactives et choix contextuels** (SLICE, CN). Given Scène éligible; When Choisir réponse; Then Options selon contexte et compétence; refus viable. Test SC-AT-K03.
+- **SC-RQ-K04 — Directeur narratif et storylets** (SLICE, CN). Given Faits et initiatives disponibles; When Sélectionner scène; Then Préconditions, disponibilité, cadence et expiration respectées; calme possible. Test SC-AT-K04.
+- **SC-RQ-K05 — Échecs partiels et alternatives** (SLICE, CN). Given Demande refusée ou projet rejeté; When Choisir suite; Then Monde continue; alternative autorisée proposée. Test SC-AT-K05.
+- **SC-RQ-K06 — Chronique et ramifications connues** (SLICE, CN). Given Décision et résultat enregistrés; When Consulter chronique; Then Événements connus et liens causaux visibles sans dévoiler l'avenir. Test SC-AT-K06.
+- **SC-RQ-K07 — Réputation et influence hors mandat** (MVP, CN). Given Personnage sans mandat; When Poursuivre activité autorisée; Then Relations et fonctions partisanes accessibles sans pouvoirs publics. Test SC-AT-K07.
+- **SC-RQ-K08 — Dialogue génératif optionnel** (EXTENSION, CN). Given Contexte autorisé disponible; When Générer réplique; Then Texte ancré dans faits accessibles; aucune mutation; fallback hors ligne. Test SC-AT-K08.
+- **SC-RQ-K09 — Bilan historique de carrière** (EXTENSION, CN). Given Plusieurs mandats historiques; When Consulter bilan; Then Réformes, résultats et controverses reliés aux preuves simulées. Test SC-AT-K09.
+- **SC-RQ-X01 — Incidents locaux autonomes** (SLICE, EC). Given Situation locale et graine fixées; When Traiter incident; Then Événement indépendant du directeur; service et demande actualisés. Test SC-AT-X01.
+- **SC-RQ-X02 — Crises environnementales et humanitaires** (EXTENSION, EC). Given Scénario documenté; When Coordonner réponse; Then Effets et contraintes de ressources traçables. Test SC-AT-X02.
+- **SC-RQ-H01 — Relations entre États** (EXTENSION, DT). Given Deux États simulés; When Établir relation; Then Chaque État conserve son état et ses intérêts. Test SC-AT-H01.
+- **SC-RQ-H02 — Traités et ratification** (EXTENSION, DT). Given Texte et autorités compétentes; When Négocier puis ratifier; Then Accord en vigueur seulement après procédure. Test SC-AT-H02.
+- **SC-RQ-H03 — Organisations internationales** (EXTENSION, DT). Given Organisation et membres définis; When Tenir décision; Then Compétences et procédure de vote respectées. Test SC-AT-H03.
+- **SC-RQ-S01 — Sauvegarde et reprise versionnées** (SLICE, SP). Given Partie active; When Sauvegarder et relancer; Then État restauré compatible; corruption détectée. Test SC-AT-S01.
+- **SC-RQ-S02 — Import et export de sauvegarde** (SLICE, SP). Given Sauvegarde compatible ou invalide; When Importer; Then État valide restauré ou refus sans écrasement. Test SC-AT-S02.
+- **SC-RQ-S03 — Solo hors ligne** (SLICE, SP). Given Installation complète; When Couper réseau; Then Fonctions solo incluses accessibles. Test SC-AT-S03.
+- **SC-RQ-S04 — Synchronisation optionnelle** (EXTENSION, SP). Given Deux appareils avec sauvegardes; When Synchroniser; Then Conflit explicite; aucune perte silencieuse. Test SC-AT-S04.
+- **SC-RQ-S05 — Éditeur de scénarios** (EXTENSION, SP). Given Brouillon de scénario; When Valider et exporter; Then Schéma compatible; erreurs expliquées. Test SC-AT-S05.
+- **SC-RQ-S06 — Extensions déclaratives isolées** (EXTENSION, SP). Given Extension déclarative; When Charger; Then Validation et capacités bornées; pas de code arbitraire. Test SC-AT-S06.
+- **SC-RQ-S07 — Multijoueur institutionnel** (EXTENSION, SP). Given Session et mandats distincts; When Soumettre commandes concurrentes; Then Autorité et ordre déterminés; aucune duplication. Test SC-AT-S07.
+- **SC-RQ-U01 — Interface PC et Android adaptée** (SLICE, UX). Given Écran qualifié sur deux formats; When Parcourir tâches essentielles; Then Toutes actions accessibles avec navigation adaptée. Test SC-AT-U01.
+- **SC-RQ-U02 — Localisation FR/EN** (SLICE, UX). Given Langue sélectionnée; When Changer langue; Then Textes et formats traduits sans changer les règles. Test SC-AT-U02.
+- **SC-RQ-U03 — Mode pédagogique** (EXTENSION, UX). Given Scénario pédagogique validé; When Lancer séance; Then Objectifs et débrief distincts d'une prédiction réelle. Test SC-AT-U03.
+- **SC-RQ-P12 — Campagne électorale et engagements** (SLICE, EP). Given Candidat inscrit et fenêtre de campagne ouverte; When Planifier des activités fictives et gérer des engagements dans le temps autorisé; Then Activités et engagements sont tracés, coûts distincts si applicables, autres candidats autonomes; clôture interdit toute nouvelle activité; aucun ciblage réel. Test SC-AT-P12.
 
-| ID | Priority | Requirement |
-|---|---|---|
-| SC-FR-001 | P0 | Generate versioned scenario and seed |
-| SC-FR-002 | P0 | Advance independent simulation clock |
-| SC-FR-003 | P0 | Reproduce logical state for identical inputs and version |
-| SC-FR-004 | P0 | Save and restore world |
-| SC-FR-005 | P0 | Schedule events and dependencies |
-| SC-FR-006 | P0 | Run headless |
-| SC-FR-007 | P0 | Load configurable institutional regime |
-| SC-FR-008 | P0 | Assign offices and mandates |
-| SC-FR-009 | P0 | Validate institutional authority |
-| SC-FR-010 | P0 | Run elections and allocate seats |
-| SC-FR-011 | P0 | Simulate legislation |
-| SC-FR-012 | P0 | Form government and appoint officials |
-| SC-FR-013 | P1 | Model constitutional and judicial review |
-| SC-FR-014 | P0 | Maintain balanced financial accounts |
-| SC-FR-015 | P0 | Collect taxes and execute public expenditure |
-| SC-FR-016 | P0 | Manage debt and repayments |
-| SC-FR-017 | P0 | Model goods and labor markets |
-| SC-FR-018 | P0 | Model household income and consumption |
-| SC-FR-019 | P0 | Model firm production and costs |
-| SC-FR-020 | P0 | Calculate macro indicators |
-| SC-FR-021 | P1 | Model banking and monetary policy |
-| SC-FR-022 | P1 | Model public procurement |
-| SC-FR-023 | P1 | Model supply chains and external trade |
-| SC-FR-024 | P0 | Generate synthetic population |
-| SC-FR-025 | P0 | Assign goals and preferences to political characters |
-| SC-FR-026 | P0 | Persist political relationships |
-| SC-FR-027 | P0 | Update opinions from events |
-| SC-FR-028 | P0 | Support autonomous bounded agent decisions |
-| SC-FR-029 | P1 | Model social organizations |
-| SC-FR-030 | P1 | Model media and reporting |
-| SC-FR-031 | P1 | Optional grounded generated dialogue |
-| SC-FR-032 | P0 | Create playable political character |
-| SC-FR-033 | P0 | Progress through political roles |
-| SC-FR-034 | P0 | Contest elections and exercise mandates |
-| SC-FR-035 | P0 | Consult reports, maps and indicators |
-| SC-FR-036 | P0 | Provide agenda and contextual decisions |
-| SC-FR-037 | P0 | Continue after election defeat |
-| SC-FR-038 | P1 | Generate emergent narrative events |
-| SC-FR-039 | P2 | Optional political disclosures and conflicts of interest, not life management |
-| SC-FR-040 | P2 | Optional political legacy across mandates, not family simulation |
-| SC-FR-041 | P0 | Represent administrative territories |
-| SC-FR-042 | P1 | Manage territorial budgets and services |
-| SC-FR-043 | P1 | Plan infrastructure projects |
-| SC-FR-044 | P1 | Model multiple states and relations |
-| SC-FR-045 | P1 | Negotiate and ratify treaties |
-| SC-FR-046 | P2 | Model international organizations |
-| SC-FR-047 | P2 | Model environmental and humanitarian crises |
-| SC-FR-048 | P0 | Support offline solo |
-| SC-FR-049 | P0 | Adapt UI to PC and Android |
-| SC-FR-050 | P0 | Import and export saves |
-| SC-FR-051 | P0 | Localize FR and EN |
-| SC-FR-052 | P1 | Optional cross-device save sync |
-| SC-FR-053 | P1 | Scenario editor |
-| SC-FR-054 | P1 | Sandboxed declarative extensions |
-| SC-FR-055 | P2 | Institutional multiplayer |
-| SC-FR-056 | P2 | Educational mode |
+## Exigences non fonctionnelles
+- **NFR-01** — hash canonique identique, 0 écart. Charge : 3 graines x 2 exécutions par plateforme; scénario versionné et commandes identiques. Plateforme : PC Linux x64 + Windows x64, Android arm64. Méthode : Comparaison de snapshots et événements; préciser politique numérique et versions. Test SC-NT-01.
+- **NFR-02** — 10 000 agents traités sans perte d'effectif. Charge : 10 000 agents représentatifs; 120 ticks mensuels, 3 répétitions. Plateforme : Android de référence. Méthode : Compter agents actifs, rapprochement démographique et ressources. Test SC-NT-02.
+- **NFR-03** — p95 par répétition <500 ms. Charge : même charge NFR-02; 12 ticks warm-up puis 120 mesurés x3. Plateforme : Android de référence. Méthode : Horloge monotone autour du tick hors rendu; enregistrer distributions et température. Test SC-NT-03.
+- **NFR-04** — PSS totale active <350 Mio. Charge : scénario NFR-02, navigation + 120 ticks x3. Plateforme : Android de référence. Méthode : Mesurer mémoire du processus et composants; préciser outil et fréquence avant essai. Test SC-NT-04.
+- **NFR-05** — moyenne >=30 FPS par parcours. Charge : parcours UI carte, agenda, scène, conseil et budget; 60 s chacun x3. Plateforme : Android de référence. Méthode : Tracer frame times, p95 et saccades; rapporter aussi minima. Test SC-NT-05.
+- **NFR-06** — moyenne >=60 FPS par parcours. Charge : mêmes parcours, 60 s chacun x3. Plateforme : PC de référence. Méthode : Tracer frame times et environnement graphique. Test SC-NT-06.
+- **NFR-07** — chaque chargement <5 s. Charge : scénario de référence et sauvegarde 120 ticks; 5 lancements à froid par plateforme. Plateforme : PC + Android de référence. Méthode : Mesurer du lancement de chargement à écran interactif; hors installation. Test SC-NT-07.
+- **NFR-08** — 0 sauvegarde partielle activée; ancienne version valide conservée. Charge : sauvegarde/import/export; 12 points d'interruption et 3 versions de format. Plateforme : PC + Android. Méthode : Injection d'interruption et migration; vérification hash et intégrité. Test SC-NT-08.
+- **NFR-09** — taille distribuée <150 Mo (150 000 000 octets). Charge : artefact release complet du pack pilote et ressources initiales. Plateforme : Android de référence. Méthode : Mesurer artefact réellement distribué et dépendances initiales; préciser packaging. Test SC-NT-09.
+- **NFR-10** — 100% des fonctions solo incluses accessibles. Charge : installation complète; réseau coupé; parcourir tous les tests slice puis MVP solo. Plateforme : PC + Android. Méthode : Test hors ligne, aucune dépendance réseau bloquante. Test SC-NT-10.
+- **NFR-11** — 0 écriture déséquilibrée; 0 mutation partielle. Charge : 1000 transactions admissibles et 100 refus injectés, 3 graines. Plateforme : PC + Android. Méthode : Comparer journaux, devises, crédits, balances et reprises. Test SC-NT-11.
+- **NFR-12** — 0 collecte personnelle obligatoire. Charge : démarrage, jeu, sauvegarde, refus de télémétrie; réseau observable. Plateforme : PC + Android. Méthode : Inspecter flux et consentement, absence de secrets dans journaux. Test SC-NT-12.
+- **NFR-13** — 0 action critique inaccessible; 0 information uniquement colorée. Charge : 6 écrans clés, zoom texte 200%, clavier PC, navigation tactile Android. Plateforme : PC + Android. Méthode : Inspection manuelle et tests d'accessibilité; seuils proposés. Test SC-NT-13.
+- **NFR-14** — 10/10 causes, période et provenance explicables sans secret divulgué. Charge : 10 variations d'indicateurs issues de 3 parcours et rapports divergents. Plateforme : PC + Android. Méthode : Oracle de causalité, revue humaine de la vue et du journal. Test SC-NT-14.
+- **NFR-15** — 0 perte de dernière sauvegarde valide. Charge : 12 interruptions réparties capture/écriture/publication/reprise + corruption. Plateforme : PC + Android. Méthode : Contrôles checksum, dernière génération valide, aucun résultat de power-loss prétendu. Test SC-NT-15.
+- **NFR-16** — 0 changement de code cœur pour ajout compatible; 0 altération des parties existantes. Charge : 2 packs fictifs de test v1 et ajout d'un 3e pack v1; puis version v2 d'un pack existant. Plateforme : PC + Android. Méthode : Schéma de pack, qualification des références, comparer hashes des anciennes sauvegardes; nouvelle primitive métier hors promesse sans code. Test SC-NT-16.
+- **NFR-17** — 0 changement du moteur pour contenu déclaratif compatible; 0 changement du rejeu v1. Charge : ajouter 3 storylets et 2 textes FR/EN compatibles; rejouer scénarios v1 puis v2. Plateforme : PC + Android. Méthode : Versionner pack de contenu, vérifier préconditions/visibilité/expiration; fallback et refus données invalides. Test SC-NT-17.
+- **NFR-18** — 3/3 sauvegardes compatibles restaurées ou migration explicite; 0 écrasement silencieux; ancienne version rejouable ou limitation documentée. Charge : 3 sauvegardes fixture anciennes; évolution de schéma/contrat avec champ facultatif puis changement incompatible. Plateforme : PC + Android. Méthode : Tests de compatibilité, migration atomique, version explicite et rollback; nouvelles règles peuvent nécessiter changement de code. Test SC-NT-18.
 
-## Non-functional requirements (qualification targets)
-- NFR-01: deterministic canonical state and replay across qualified platforms; specify RNG, ordering, numeric policy and version.
-- NFR-02: 10,000 representative agents on MVP reference hardware.
-- NFR-03: monthly tick p95 <500 ms on reference Android device.
-- NFR-04: Android active memory <350 MiB; NFR-05: 30 FPS mobile; NFR-06: 60 FPS PC.
-- NFR-07: load reference scenario <5 s; NFR-08: atomic, versioned, recoverable saves.
-- NFR-09: Android initial download <150 MB; NFR-10: offline all solo MVP functions.
-- NFR-11: balanced ledger invariants; NFR-12: no mandatory personal telemetry.
-- NFR-13: adjustable text and keyboard navigation; NFR-14: explainable key indicator changes.
-- NFR-15: crash/interruption tests preserve last valid save.
+## Baseline historique conservée
+- SC-FR-001 (P0 historique) : Generate versioned scenario and seed.
+- SC-FR-002 (P0 historique) : Advance independent simulation clock.
+- SC-FR-003 (P0 historique) : Reproduce logical state for identical inputs and version.
+- SC-FR-004 (P0 historique) : Save and restore world.
+- SC-FR-005 (P0 historique) : Schedule events and dependencies.
+- SC-FR-006 (P0 historique) : Run headless.
+- SC-FR-007 (P0 historique) : Load configurable institutional regime.
+- SC-FR-008 (P0 historique) : Assign offices and mandates.
+- SC-FR-009 (P0 historique) : Validate institutional authority.
+- SC-FR-010 (P0 historique) : Run elections and allocate seats.
+- SC-FR-011 (P0 historique) : Simulate legislation.
+- SC-FR-012 (P0 historique) : Form government and appoint officials.
+- SC-FR-013 (P1 historique) : Model constitutional and judicial review.
+- SC-FR-014 (P0 historique) : Maintain balanced financial accounts.
+- SC-FR-015 (P0 historique) : Collect taxes and execute public expenditure.
+- SC-FR-016 (P0 historique) : Manage debt and repayments.
+- SC-FR-017 (P0 historique) : Model goods and labor markets.
+- SC-FR-018 (P0 historique) : Model household income and consumption.
+- SC-FR-019 (P0 historique) : Model firm production and costs.
+- SC-FR-020 (P0 historique) : Calculate macro indicators.
+- SC-FR-021 (P1 historique) : Model banking and monetary policy.
+- SC-FR-022 (P1 historique) : Model public procurement.
+- SC-FR-023 (P1 historique) : Model supply chains and external trade.
+- SC-FR-024 (P0 historique) : Generate synthetic population.
+- SC-FR-025 (P0 historique) : Assign goals and preferences to political characters.
+- SC-FR-026 (P0 historique) : Persist political relationships.
+- SC-FR-027 (P0 historique) : Update opinions from events.
+- SC-FR-028 (P0 historique) : Support autonomous bounded agent decisions.
+- SC-FR-029 (P1 historique) : Model social organizations.
+- SC-FR-030 (P1 historique) : Model media and reporting.
+- SC-FR-031 (P1 historique) : Optional grounded generated dialogue.
+- SC-FR-032 (P0 historique) : Create playable political character.
+- SC-FR-033 (P0 historique) : Progress through political roles.
+- SC-FR-034 (P0 historique) : Contest elections and exercise mandates.
+- SC-FR-035 (P0 historique) : Consult reports, maps and indicators.
+- SC-FR-036 (P0 historique) : Provide agenda and contextual decisions.
+- SC-FR-037 (P0 historique) : Continue after election defeat.
+- SC-FR-038 (P1 historique) : Generate emergent narrative events.
+- SC-FR-039 (P2 historique) : Optional political disclosures and conflicts of interest, not life management.
+- SC-FR-040 (P2 historique) : Optional political legacy across mandates, not family simulation.
+- SC-FR-041 (P0 historique) : Represent administrative territories.
+- SC-FR-042 (P1 historique) : Manage territorial budgets and services.
+- SC-FR-043 (P1 historique) : Plan infrastructure projects.
+- SC-FR-044 (P1 historique) : Model multiple states and relations.
+- SC-FR-045 (P1 historique) : Negotiate and ratify treaties.
+- SC-FR-046 (P2 historique) : Model international organizations.
+- SC-FR-047 (P2 historique) : Model environmental and humanitarian crises.
+- SC-FR-048 (P0 historique) : Support offline solo.
+- SC-FR-049 (P0 historique) : Adapt UI to PC and Android.
+- SC-FR-050 (P0 historique) : Import and export saves.
+- SC-FR-051 (P0 historique) : Localize FR and EN.
+- SC-FR-052 (P1 historique) : Optional cross-device save sync.
+- SC-FR-053 (P1 historique) : Scenario editor.
+- SC-FR-054 (P1 historique) : Sandboxed declarative extensions.
+- SC-FR-055 (P2 historique) : Institutional multiplayer.
+- SC-FR-056 (P2 historique) : Educational mode.
 
-Thresholds need hardware, workload, sampling and measurement protocols; no benchmark result claimed. Each requirement receives executable acceptance criteria, traceability to an issue and evidence before closure.
+Les priorités de livraison actuelles sont celles du catalogue versionné; l'ancienne priorité ne fige pas la tranche. Voir docs/product/requirements.json et traceability.csv pour les relations explicites. Règles de qualification dans acceptance-plan.md.

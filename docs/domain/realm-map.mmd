@@ -1,0 +1,66 @@
+flowchart LR
+ subgraph Reference["Références et temps"]
+ GT["GT · Pays / territoires"]
+ WT["WT · Horloge"]
+ end
+ subgraph Political["Pouvoir et institutions"]
+ CL["CL · Autorité / mandats"]
+ EP["EP · Partis / élections"]
+ LG["LG · Assemblées / gouvernement"]
+ JA["JA · Justice"]
+ PA["PA · Administration"]
+ end
+ subgraph Society["Société simulée"]
+ CA["CA · Personnages"]
+ PD["PD · Population / opinions"]
+ SO["SO · Organisations"]
+ MO["MO · Information"]
+ CN["CN · Carrière / récit"]
+ end
+ subgraph Economy["Ressources et environnement"]
+ PF["PF · Grand livre / finances"]
+ MM["MM · Marchés / effets"]
+ EE["EE · Entreprises"]
+ BM["BM · Banque"]
+ IP["IP · Services / actifs"]
+ EC["EC · Crises"]
+ DT["DT · Diplomatie / commerce"]
+ end
+ SP["SP · Sauvegarde / sessions"]
+ UX["UX · Interface"]
+ GT --> WT
+ GT --> CL
+ GT --> PD
+ PD -->|Photographie électorale| EP
+ EP -->|Résultat certifié| CL
+ CL -->|Mandat activé| LG
+ LG -->|Acte budgétaire| PF
+ LG --> PA
+ PF -->|Engagement| PA
+ PA -->|Engagement et paiement| PF
+ PF -->|Paiement confirmé ou refus| PA
+ PA -->|Réception| IP
+ IP -->|Capacité| MM
+ MM -->|Effet local| PD
+ JA -->|Remède| CL
+ JA --> PF
+ EE --> MM
+ MM --> EE
+ PD --> MM
+ BM --> PF
+ DT --> EE
+ EC --> IP
+ SO --> PA
+ CA -->|Initiative| CN
+ MO --> CN
+ MO --> PD
+ PA -->|Résultat| CA
+ PA --> CN
+ CN -->|Intention| PA
+ CN --> EP
+ CN --> LG
+ WT -->|Phase| CN
+ WT --> SP
+ SP -->|Reprise validée| WT
+ CN --> UX
+ UX -->|Choix| CN

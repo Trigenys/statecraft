@@ -1,0 +1,4092 @@
+{
+  "version": "0.1",
+  "status": "DESIGN_BASELINE_USER_APPROVED_SCOPE_DEPTH_PROPOSED",
+  "approvedDesignRef": "44483774dfa08dc89106d7e58cfd2b497fc1cf27",
+  "sourceCommit": "49d374c57371293b676eff554d8fd8609168b84b",
+  "requirements": [
+    {
+      "id": "SC-RQ-G01",
+      "feature": "SC-F-G01",
+      "stage": "SLICE",
+      "owner": "GT",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Carte mondiale et disponibilité des pays",
+      "actor": "Joueur",
+      "acceptance": {
+        "given": "Catalogue chargé",
+        "when": "Ouvrir la carte",
+        "then": "Les pays disponibles, non publiés et incompatibles sont distingués"
+      },
+      "legacyFR": [
+        "SC-FR-041"
+      ],
+      "rules": [
+        "SC-GR-01"
+      ],
+      "test": "SC-AT-G01",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-G02",
+      "feature": "SC-F-G02",
+      "stage": "SLICE",
+      "owner": "GT",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Country pack versionné",
+      "actor": "Auteur",
+      "acceptance": {
+        "given": "Sources et date documentées",
+        "when": "Qualifier le pack",
+        "then": "Les règles critiques et territoires ont une provenance; pack incomplet non jouable"
+      },
+      "legacyFR": [
+        "SC-FR-007",
+        "SC-FR-041"
+      ],
+      "rules": [
+        "SC-GR-01"
+      ],
+      "test": "SC-AT-G02",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-G03",
+      "feature": "SC-F-G03",
+      "stage": "SLICE",
+      "owner": "GT",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Briefing national",
+      "actor": "Joueur",
+      "acceptance": {
+        "given": "Pays choisi",
+        "when": "Consulter le dossier",
+        "then": "Régime, offices, partis, indicateurs, calendrier et date sont consultables"
+      },
+      "legacyFR": [
+        "SC-FR-035"
+      ],
+      "rules": [
+        "SC-GR-01",
+        "SC-GR-19"
+      ],
+      "test": "SC-AT-G03",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-G04",
+      "feature": "SC-F-G04",
+      "stage": "SLICE",
+      "owner": "GT",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Territoires et circonscriptions",
+      "actor": "Joueur",
+      "acceptance": {
+        "given": "Pack chargé",
+        "when": "Explorer la carte",
+        "then": "Hiérarchie administrative et circonscriptions valides visibles"
+      },
+      "legacyFR": [
+        "SC-FR-041"
+      ],
+      "rules": [
+        "SC-GR-01"
+      ],
+      "test": "SC-AT-G04",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-G05",
+      "feature": "SC-F-G05",
+      "stage": "MVP",
+      "owner": "GT",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Packs de pays supplémentaires",
+      "actor": "Auteur",
+      "acceptance": {
+        "given": "Nouveau pack qualifié",
+        "when": "Publier",
+        "then": "Le pays devient sélectionnable sans altérer les autres sauvegardes"
+      },
+      "legacyFR": [
+        "SC-FR-041"
+      ],
+      "rules": [
+        "SC-GR-01"
+      ],
+      "test": "SC-AT-G05",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-W01",
+      "feature": "SC-F-W01",
+      "stage": "SLICE",
+      "owner": "WT",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Nouvelle partie versionnée",
+      "actor": "Joueur",
+      "acceptance": {
+        "given": "Pack et graine fixés",
+        "when": "Créer la partie",
+        "then": "Identité, date, version et état initial reproductibles"
+      },
+      "legacyFR": [
+        "SC-FR-001",
+        "SC-FR-003"
+      ],
+      "rules": [
+        "SC-GR-01"
+      ],
+      "test": "SC-AT-W01",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-W02",
+      "feature": "SC-F-W02",
+      "stage": "SLICE",
+      "owner": "WT",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Horloge, pause et avance",
+      "actor": "Joueur",
+      "acceptance": {
+        "given": "Partie active",
+        "when": "Avancer ou pauser",
+        "then": "Les échéances dues sont traitées dans un ordre stable"
+      },
+      "legacyFR": [
+        "SC-FR-002"
+      ],
+      "rules": [
+        "SC-GR-17"
+      ],
+      "test": "SC-AT-W02",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-W03",
+      "feature": "SC-F-W03",
+      "stage": "SLICE",
+      "owner": "WT",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Événements et échéances différées",
+      "actor": "Moteur",
+      "acceptance": {
+        "given": "Événement futur enregistré",
+        "when": "Franchir son échéance",
+        "then": "Traité une seule fois ou annulé avec motif"
+      },
+      "legacyFR": [
+        "SC-FR-005"
+      ],
+      "rules": [
+        "SC-GR-17"
+      ],
+      "test": "SC-AT-W03",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-W04",
+      "feature": "SC-F-W04",
+      "stage": "SLICE",
+      "owner": "WT",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Simulation sans interface et rejeu",
+      "actor": "QA",
+      "acceptance": {
+        "given": "Même version, état et commandes",
+        "when": "Rejouer",
+        "then": "Hashes canoniques identiques sur plateformes qualifiées"
+      },
+      "legacyFR": [
+        "SC-FR-003",
+        "SC-FR-006"
+      ],
+      "rules": [
+        "SC-GR-18"
+      ],
+      "test": "SC-AT-W04",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-C01",
+      "feature": "SC-F-C01",
+      "stage": "SLICE",
+      "owner": "CA",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Création du personnage",
+      "actor": "Joueur",
+      "acceptance": {
+        "given": "Nouvelle partie",
+        "when": "Choisir identité et origine",
+        "then": "Personnage persistant créé sans mandat non autorisé"
+      },
+      "legacyFR": [
+        "SC-FR-032"
+      ],
+      "rules": [
+        "SC-GR-02"
+      ],
+      "test": "SC-AT-C01",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-C02",
+      "feature": "SC-F-C02",
+      "stage": "SLICE",
+      "owner": "CA",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Origines, aptitudes et ressources",
+      "actor": "Joueur",
+      "acceptance": {
+        "given": "Origine choisie",
+        "when": "Initialiser les aptitudes",
+        "then": "Atouts, limites et ressources lisibles"
+      },
+      "legacyFR": [
+        "SC-FR-025",
+        "SC-FR-032"
+      ],
+      "rules": [
+        "SC-GR-02"
+      ],
+      "test": "SC-AT-C02",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-C03",
+      "feature": "SC-F-C03",
+      "stage": "SLICE",
+      "owner": "CA",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Difficulté et accompagnement",
+      "actor": "Joueur",
+      "acceptance": {
+        "given": "Mode choisi",
+        "when": "Initialiser la partie",
+        "then": "Assistance et ressources changent sans modifier l'éligibilité légale"
+      },
+      "legacyFR": [
+        "SC-FR-032",
+        "SC-FR-036"
+      ],
+      "rules": [
+        "SC-GR-02"
+      ],
+      "test": "SC-AT-C03",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-C04",
+      "feature": "SC-F-C04",
+      "stage": "SLICE",
+      "owner": "CA",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "NPC persistants et objectifs",
+      "actor": "Moteur",
+      "acceptance": {
+        "given": "NPC doté d'objectif",
+        "when": "Avancer le temps",
+        "then": "Initiative possible sans commande du joueur"
+      },
+      "legacyFR": [
+        "SC-FR-025",
+        "SC-FR-028"
+      ],
+      "rules": [
+        "SC-GR-04",
+        "SC-GR-12"
+      ],
+      "test": "SC-AT-C04",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-C05",
+      "feature": "SC-F-C05",
+      "stage": "SLICE",
+      "owner": "CA",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Relations et mémoire politique",
+      "actor": "Moteur",
+      "acceptance": {
+        "given": "Interaction enregistrée",
+        "when": "Rencontrer le NPC",
+        "then": "Réaction dépendant du souvenir et de sa provenance"
+      },
+      "legacyFR": [
+        "SC-FR-026",
+        "SC-FR-027"
+      ],
+      "rules": [
+        "SC-GR-12",
+        "SC-GR-13"
+      ],
+      "test": "SC-AT-C05",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-C06",
+      "feature": "SC-F-C06",
+      "stage": "MVP",
+      "owner": "CA",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Carrières autonomes des NPC",
+      "actor": "Moteur",
+      "acceptance": {
+        "given": "Mandat NPC expiré",
+        "when": "Résoudre son changement de rôle",
+        "then": "Identité et relations persistent; anciens pouvoirs retirés"
+      },
+      "legacyFR": [
+        "SC-FR-028",
+        "SC-FR-033"
+      ],
+      "rules": [
+        "SC-GR-12"
+      ],
+      "test": "SC-AT-C06",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-I01",
+      "feature": "SC-F-I01",
+      "stage": "SLICE",
+      "owner": "CL",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Constitution et régime configurables",
+      "actor": "Moteur",
+      "acceptance": {
+        "given": "Pack qualifié",
+        "when": "Charger les règles",
+        "then": "Offices et procédures correspondent à la version du pack"
+      },
+      "legacyFR": [
+        "SC-FR-007"
+      ],
+      "rules": [
+        "SC-GR-06"
+      ],
+      "test": "SC-AT-I01",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-I02",
+      "feature": "SC-F-I02",
+      "stage": "SLICE",
+      "owner": "CL",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Autorité et compétence territoriale",
+      "actor": "Moteur",
+      "acceptance": {
+        "given": "Personnage non compétent",
+        "when": "Soumettre action",
+        "then": "Refus motivé et état métier inchangé"
+      },
+      "legacyFR": [
+        "SC-FR-009"
+      ],
+      "rules": [
+        "SC-GR-06"
+      ],
+      "test": "SC-AT-I02",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-I03",
+      "feature": "SC-F-I03",
+      "stage": "SLICE",
+      "owner": "CL",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Mandats et incompatibilités",
+      "actor": "Moteur",
+      "acceptance": {
+        "given": "Mandat actif ou expiré",
+        "when": "Vérifier compétence",
+        "then": "Seules autorisations courantes s'appliquent"
+      },
+      "legacyFR": [
+        "SC-FR-008",
+        "SC-FR-009"
+      ],
+      "rules": [
+        "SC-GR-05",
+        "SC-GR-06"
+      ],
+      "test": "SC-AT-I03",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-I04",
+      "feature": "SC-F-I04",
+      "stage": "EXTENSION",
+      "owner": "CL",
+      "priority": "DEFERRED",
+      "title": "Révision constitutionnelle",
+      "actor": "Législateur",
+      "acceptance": {
+        "given": "Projet admissible",
+        "when": "Suivre procédure spéciale",
+        "then": "Seuils et contrôles respectés; version historisée"
+      },
+      "legacyFR": [
+        "SC-FR-011",
+        "SC-FR-013"
+      ],
+      "rules": [
+        "SC-GR-21"
+      ],
+      "test": "SC-AT-I04",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-P01",
+      "feature": "SC-F-P01",
+      "stage": "SLICE",
+      "owner": "EP",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Découverte des partis",
+      "actor": "Joueur",
+      "acceptance": {
+        "given": "Formations chargées",
+        "when": "Comparer",
+        "then": "Statuts, orientations, implantation et admission visibles"
+      },
+      "legacyFR": [
+        "SC-FR-033",
+        "SC-FR-034"
+      ],
+      "rules": [
+        "SC-GR-03"
+      ],
+      "test": "SC-AT-P01",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-P02",
+      "feature": "SC-F-P02",
+      "stage": "SLICE",
+      "owner": "EP",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Adhésion et admission",
+      "actor": "Citoyen",
+      "acceptance": {
+        "given": "Candidat admissible",
+        "when": "Demander adhésion",
+        "then": "Acceptation ou refus motivé selon règles du parti"
+      },
+      "legacyFR": [
+        "SC-FR-033"
+      ],
+      "rules": [
+        "SC-GR-03"
+      ],
+      "test": "SC-AT-P02",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-P03",
+      "feature": "SC-F-P03",
+      "stage": "MVP",
+      "owner": "EP",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Création et reconnaissance de parti",
+      "actor": "Fondateur",
+      "acceptance": {
+        "given": "Création permise et implémentée",
+        "when": "Déposer dossier",
+        "then": "Reconnaissance seulement après procédure applicable"
+      },
+      "legacyFR": [
+        "SC-FR-033"
+      ],
+      "rules": [
+        "SC-GR-03"
+      ],
+      "test": "SC-AT-P03",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-P04",
+      "feature": "SC-F-P04",
+      "stage": "SLICE",
+      "owner": "EP",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Voie indépendante",
+      "actor": "Citoyen",
+      "acceptance": {
+        "given": "Scrutin choisi",
+        "when": "Consulter cette voie",
+        "then": "Disponibilité ou motif juridique/technique visible"
+      },
+      "legacyFR": [
+        "SC-FR-034"
+      ],
+      "rules": [
+        "SC-GR-03"
+      ],
+      "test": "SC-AT-P04",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-P05",
+      "feature": "SC-F-P05",
+      "stage": "SLICE",
+      "owner": "EP",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Investiture interne",
+      "actor": "Militant",
+      "acceptance": {
+        "given": "Sélection ouverte",
+        "when": "Soumettre dossier",
+        "then": "Investiture distincte de l'enregistrement électoral"
+      },
+      "legacyFR": [
+        "SC-FR-034"
+      ],
+      "rules": [
+        "SC-GR-03"
+      ],
+      "test": "SC-AT-P05",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-P06",
+      "feature": "SC-F-P06",
+      "stage": "MVP",
+      "owner": "EP",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Sections, congrès et élections internes",
+      "actor": "Membre",
+      "acceptance": {
+        "given": "Échéance interne",
+        "when": "Résoudre décision statutaire",
+        "then": "Fonctions et votes évoluent selon statuts"
+      },
+      "legacyFR": [
+        "SC-FR-028",
+        "SC-FR-033"
+      ],
+      "rules": [
+        "SC-GR-03"
+      ],
+      "test": "SC-AT-P06",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-P07",
+      "feature": "SC-F-P07",
+      "stage": "MVP",
+      "owner": "EP",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Finances, factions et alliances partisanes",
+      "actor": "Dirigeant",
+      "acceptance": {
+        "given": "Parti doté de comptes",
+        "when": "Former alliance ou engager dépense",
+        "then": "Accord et écritures traçables; refus possibles"
+      },
+      "legacyFR": [
+        "SC-FR-014",
+        "SC-FR-028",
+        "SC-FR-033"
+      ],
+      "rules": [
+        "SC-GR-03"
+      ],
+      "test": "SC-AT-P07",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-P08",
+      "feature": "SC-F-P08",
+      "stage": "SLICE",
+      "owner": "EP",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Éligibilité et inscription électorale",
+      "actor": "Candidat",
+      "acceptance": {
+        "given": "Dossier par voie admissible",
+        "when": "Vérifier inscription",
+        "then": "Validation ou refus motivé; une seule voie requise selon règles"
+      },
+      "legacyFR": [
+        "SC-FR-010",
+        "SC-FR-034"
+      ],
+      "rules": [
+        "SC-GR-03",
+        "SC-GR-04"
+      ],
+      "test": "SC-AT-P08",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-P09",
+      "feature": "SC-F-P09",
+      "stage": "SLICE",
+      "owner": "EP",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Calendrier et élections locales",
+      "actor": "Moteur",
+      "acceptance": {
+        "given": "Calendrier du pack fixé",
+        "when": "Atteindre échéance",
+        "then": "Scrutin ouvert selon procédure"
+      },
+      "legacyFR": [
+        "SC-FR-010",
+        "SC-FR-034"
+      ],
+      "rules": [
+        "SC-GR-04",
+        "SC-GR-05"
+      ],
+      "test": "SC-AT-P09",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-P10",
+      "feature": "SC-F-P10",
+      "stage": "SLICE",
+      "owner": "EP",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Vote et attribution des sièges",
+      "actor": "Électorat simulé",
+      "acceptance": {
+        "given": "Scrutin clos",
+        "when": "Dépouiller",
+        "then": "Résultats et sièges conformes au pack; directeur narratif sans contrôle"
+      },
+      "legacyFR": [
+        "SC-FR-010",
+        "SC-FR-027"
+      ],
+      "rules": [
+        "SC-GR-04",
+        "SC-GR-05"
+      ],
+      "test": "SC-AT-P10",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-P11",
+      "feature": "SC-F-P11",
+      "stage": "MVP",
+      "owner": "EP",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Élections régionales et nationales",
+      "actor": "Moteur",
+      "acceptance": {
+        "given": "Scrutin qualifié",
+        "when": "Résoudre élection",
+        "then": "Sièges et mandats respectent le système"
+      },
+      "legacyFR": [
+        "SC-FR-010",
+        "SC-FR-034"
+      ],
+      "rules": [
+        "SC-GR-05"
+      ],
+      "test": "SC-AT-P11",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-L01",
+      "feature": "SC-F-L01",
+      "stage": "SLICE",
+      "owner": "LG",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Composition et délibération du conseil",
+      "actor": "Élu",
+      "acceptance": {
+        "given": "Conseil constitué",
+        "when": "Ouvrir séance",
+        "then": "Vote, abstention et amendement selon règles"
+      },
+      "legacyFR": [
+        "SC-FR-011",
+        "SC-FR-012"
+      ],
+      "rules": [
+        "SC-GR-06",
+        "SC-GR-07"
+      ],
+      "test": "SC-AT-L01",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-L02",
+      "feature": "SC-F-L02",
+      "stage": "SLICE",
+      "owner": "LG",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Propositions, amendements et adoption",
+      "actor": "Élu",
+      "acceptance": {
+        "given": "Texte admissible",
+        "when": "Voter et promulguer",
+        "then": "Texte adopté historisé; rejet sans effet légal"
+      },
+      "legacyFR": [
+        "SC-FR-011"
+      ],
+      "rules": [
+        "SC-GR-07"
+      ],
+      "test": "SC-AT-L02",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-L03",
+      "feature": "SC-F-L03",
+      "stage": "SLICE",
+      "owner": "LG",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Installation de l'exécutif local",
+      "actor": "Conseil",
+      "acceptance": {
+        "given": "Procédure ouverte",
+        "when": "Élire ou désigner",
+        "then": "Exécutif et compétences correspondent au pack"
+      },
+      "legacyFR": [
+        "SC-FR-012"
+      ],
+      "rules": [
+        "SC-GR-06"
+      ],
+      "test": "SC-AT-L03",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-L04",
+      "feature": "SC-F-L04",
+      "stage": "MVP",
+      "owner": "LG",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Gouvernement et nominations nationales",
+      "actor": "Exécutif",
+      "acceptance": {
+        "given": "Nomination admissible",
+        "when": "Former ou remanier gouvernement",
+        "then": "Fonctions et incompatibilités vérifiées"
+      },
+      "legacyFR": [
+        "SC-FR-012"
+      ],
+      "rules": [
+        "SC-GR-06"
+      ],
+      "test": "SC-AT-L04",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-L05",
+      "feature": "SC-F-L05",
+      "stage": "MVP",
+      "owner": "LG",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Coalitions, confiance et contrôle",
+      "actor": "Parlementaire",
+      "acceptance": {
+        "given": "Procédure de confiance disponible",
+        "when": "Tenir vote",
+        "then": "Conséquence prévue par régime appliquée"
+      },
+      "legacyFR": [
+        "SC-FR-011",
+        "SC-FR-012"
+      ],
+      "rules": [
+        "SC-GR-07"
+      ],
+      "test": "SC-AT-L05",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-D01",
+      "feature": "SC-F-D01",
+      "stage": "SLICE",
+      "owner": "PA",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Agenda et demandes concurrentes",
+      "actor": "Élu",
+      "acceptance": {
+        "given": "Demandes simultanées",
+        "when": "Planifier",
+        "then": "Capacité temporelle respectée; demandes différées traçables"
+      },
+      "legacyFR": [
+        "SC-FR-036"
+      ],
+      "rules": [
+        "SC-GR-04",
+        "SC-GR-09",
+        "SC-GR-12"
+      ],
+      "test": "SC-AT-D01",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-D02",
+      "feature": "SC-F-D02",
+      "stage": "SLICE",
+      "owner": "PA",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Délégation aux collaborateurs",
+      "actor": "Élu",
+      "acceptance": {
+        "given": "Mission admissible",
+        "when": "Déléguer",
+        "then": "Responsable, échéance et résultat tracés; refus possible"
+      },
+      "legacyFR": [
+        "SC-FR-036"
+      ],
+      "rules": [
+        "SC-GR-09"
+      ],
+      "test": "SC-AT-D02",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-D03",
+      "feature": "SC-F-D03",
+      "stage": "SLICE",
+      "owner": "PA",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Mise en œuvre et suivi",
+      "actor": "Agent public",
+      "acceptance": {
+        "given": "Décision adoptée",
+        "when": "Exécuter étapes",
+        "then": "Avancement et blocages visibles; aucune dépense non autorisée"
+      },
+      "legacyFR": [
+        "SC-FR-015",
+        "SC-FR-036"
+      ],
+      "rules": [
+        "SC-GR-09",
+        "SC-GR-10"
+      ],
+      "test": "SC-AT-D03",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-D04",
+      "feature": "SC-F-D04",
+      "stage": "MVP",
+      "owner": "PA",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Services, effectifs et procédures",
+      "actor": "Administration",
+      "acceptance": {
+        "given": "Service avec capacité et demande",
+        "when": "Traiter dossiers",
+        "then": "Délais et qualité suivent des ressources traçables"
+      },
+      "legacyFR": [
+        "SC-FR-042"
+      ],
+      "rules": [
+        "SC-GR-09"
+      ],
+      "test": "SC-AT-D04",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-J01",
+      "feature": "SC-F-J01",
+      "stage": "MVP",
+      "owner": "JA",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Recours et contrôle de légalité",
+      "actor": "Contrôleur",
+      "acceptance": {
+        "given": "Décision contestable",
+        "when": "Déposer recours",
+        "then": "Autorité tranche; suspension selon pack"
+      },
+      "legacyFR": [
+        "SC-FR-013"
+      ],
+      "rules": [
+        "SC-GR-21"
+      ],
+      "test": "SC-AT-J01",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-J02",
+      "feature": "SC-F-J02",
+      "stage": "MVP",
+      "owner": "JA",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Audit et reddition des comptes",
+      "actor": "Contrôleur",
+      "acceptance": {
+        "given": "Écritures et actes disponibles",
+        "when": "Auditer",
+        "then": "Constats sourcés et voies de réponse enregistrés"
+      },
+      "legacyFR": [
+        "SC-FR-013",
+        "SC-FR-039"
+      ],
+      "rules": [
+        "SC-GR-21"
+      ],
+      "test": "SC-AT-J02",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-J03",
+      "feature": "SC-F-J03",
+      "stage": "EXTENSION",
+      "owner": "JA",
+      "priority": "DEFERRED",
+      "title": "Déclarations et conflits d'intérêts approfondis",
+      "actor": "Élu",
+      "acceptance": {
+        "given": "Règle déclarative applicable",
+        "when": "Déclarer un intérêt",
+        "then": "Incompatibilité et conséquence procédurale motivées"
+      },
+      "legacyFR": [
+        "SC-FR-039"
+      ],
+      "rules": [
+        "SC-GR-21"
+      ],
+      "test": "SC-AT-J03",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-F01",
+      "feature": "SC-F-F01",
+      "stage": "SLICE",
+      "owner": "PF",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Comptes et écritures équilibrées",
+      "actor": "Comptable",
+      "acceptance": {
+        "given": "Transaction admissible",
+        "when": "Comptabiliser",
+        "then": "Débits et crédits équilibrés; opération atomique"
+      },
+      "legacyFR": [
+        "SC-FR-014"
+      ],
+      "rules": [
+        "SC-GR-08"
+      ],
+      "test": "SC-AT-F01",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-F02",
+      "feature": "SC-F-F02",
+      "stage": "SLICE",
+      "owner": "PF",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Budget et autorisations de dépense",
+      "actor": "Élu",
+      "acceptance": {
+        "given": "Budget voté",
+        "when": "Engager dépense",
+        "then": "Crédit et compétence vérifiés; aucun dépassement"
+      },
+      "legacyFR": [
+        "SC-FR-015",
+        "SC-FR-042"
+      ],
+      "rules": [
+        "SC-GR-08",
+        "SC-GR-10"
+      ],
+      "test": "SC-AT-F02",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-F03",
+      "feature": "SC-F-F03",
+      "stage": "SLICE",
+      "owner": "PF",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Recettes fiscales simplifiées",
+      "actor": "Administration",
+      "acceptance": {
+        "given": "Assiette et règle valides",
+        "when": "Traiter échéance",
+        "then": "Recette rapprochée du compte débiteur"
+      },
+      "legacyFR": [
+        "SC-FR-015"
+      ],
+      "rules": [
+        "SC-GR-08"
+      ],
+      "test": "SC-AT-F03",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-F04",
+      "feature": "SC-F-F04",
+      "stage": "MVP",
+      "owner": "PF",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Dette et remboursements",
+      "actor": "Exécutif",
+      "acceptance": {
+        "given": "Emprunt autorisé",
+        "when": "Lever puis rembourser dette",
+        "then": "Principal, intérêts et échéances réconciliés"
+      },
+      "legacyFR": [
+        "SC-FR-016"
+      ],
+      "rules": [
+        "SC-GR-08"
+      ],
+      "test": "SC-AT-F04",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-F05",
+      "feature": "SC-F-F05",
+      "stage": "MVP",
+      "owner": "PF",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Marchés publics et contrats",
+      "actor": "Acheteur public",
+      "acceptance": {
+        "given": "Projet financé",
+        "when": "Attribuer marché",
+        "then": "Engagement et livraison selon étapes autorisées"
+      },
+      "legacyFR": [
+        "SC-FR-022"
+      ],
+      "rules": [
+        "SC-GR-08"
+      ],
+      "test": "SC-AT-F05",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-E01",
+      "feature": "SC-F-E01",
+      "stage": "MVP",
+      "owner": "MM",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Marchés de biens et travail",
+      "actor": "Moteur",
+      "acceptance": {
+        "given": "Offres et demandes représentées",
+        "when": "Résoudre marché",
+        "then": "Quantités, paiements et emplois cohérents"
+      },
+      "legacyFR": [
+        "SC-FR-017"
+      ],
+      "rules": [
+        "SC-GR-20"
+      ],
+      "test": "SC-AT-E01",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-E02",
+      "feature": "SC-F-E02",
+      "stage": "SLICE",
+      "owner": "MM",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Effets socio-économiques locaux",
+      "actor": "Moteur",
+      "acceptance": {
+        "given": "Politique financée et exécutée",
+        "when": "Avancer son délai",
+        "then": "Indicateurs évoluent selon règle et cause enregistrée"
+      },
+      "legacyFR": [
+        "SC-FR-020"
+      ],
+      "rules": [
+        "SC-GR-11"
+      ],
+      "test": "SC-AT-E02",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-E03",
+      "feature": "SC-F-E03",
+      "stage": "MVP",
+      "owner": "MM",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Indicateurs macro et agrégats",
+      "actor": "Économiste",
+      "acceptance": {
+        "given": "Période clôturée",
+        "when": "Calculer indicateurs",
+        "then": "Unités, sources et agrégats réconciliés"
+      },
+      "legacyFR": [
+        "SC-FR-020"
+      ],
+      "rules": [
+        "SC-GR-20"
+      ],
+      "test": "SC-AT-E03",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-E04",
+      "feature": "SC-F-E04",
+      "stage": "MVP",
+      "owner": "EE",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Production, coûts et emploi",
+      "actor": "Entreprise simulée",
+      "acceptance": {
+        "given": "Entreprise avec ressources et demande",
+        "when": "Produire et rémunérer",
+        "then": "Intrants, production, emploi et comptes cohérents"
+      },
+      "legacyFR": [
+        "SC-FR-019"
+      ],
+      "rules": [
+        "SC-GR-20"
+      ],
+      "test": "SC-AT-E04",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-E05",
+      "feature": "SC-F-E05",
+      "stage": "MVP",
+      "owner": "PD",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Revenu et consommation",
+      "actor": "Ménage simulé",
+      "acceptance": {
+        "given": "Ménage doté de revenus",
+        "when": "Consommer ou épargner",
+        "then": "Budget et flux réconciliés"
+      },
+      "legacyFR": [
+        "SC-FR-018"
+      ],
+      "rules": [
+        "SC-GR-20"
+      ],
+      "test": "SC-AT-E05",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-E06",
+      "feature": "SC-F-E06",
+      "stage": "EXTENSION",
+      "owner": "BM",
+      "priority": "DEFERRED",
+      "title": "Crédit, dépôts et politique monétaire",
+      "actor": "Banque simulée",
+      "acceptance": {
+        "given": "Régime monétaire qualifié",
+        "when": "Octroyer crédit",
+        "then": "Bilans et contraintes du régime respectés"
+      },
+      "legacyFR": [
+        "SC-FR-021"
+      ],
+      "rules": [
+        "SC-GR-20"
+      ],
+      "test": "SC-AT-E06",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-E07",
+      "feature": "SC-F-E07",
+      "stage": "EXTENSION",
+      "owner": "DT",
+      "priority": "DEFERRED",
+      "title": "Chaînes d'approvisionnement et commerce externe",
+      "actor": "Entreprise et État",
+      "acceptance": {
+        "given": "Partenaire et contrat disponibles",
+        "when": "Échanger biens",
+        "then": "Stocks, paiements et flux externes concordent"
+      },
+      "legacyFR": [
+        "SC-FR-023"
+      ],
+      "rules": [
+        "SC-GR-20"
+      ],
+      "test": "SC-AT-E07",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-A01",
+      "feature": "SC-F-A01",
+      "stage": "SLICE",
+      "owner": "PD",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Population synthétique et groupes",
+      "actor": "Moteur",
+      "acceptance": {
+        "given": "Données agrégées sourcées",
+        "when": "Générer population",
+        "then": "Totaux et cohortes réconciliés"
+      },
+      "legacyFR": [
+        "SC-FR-024"
+      ],
+      "rules": [
+        "SC-GR-11"
+      ],
+      "test": "SC-AT-A01",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-A02",
+      "feature": "SC-F-A02",
+      "stage": "SLICE",
+      "owner": "PD",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Opinions et préférences simulées",
+      "actor": "Moteur",
+      "acceptance": {
+        "given": "Événement connu d'un groupe",
+        "when": "Actualiser opinion",
+        "then": "Effet contextualisé et borné; pas de réaction universelle"
+      },
+      "legacyFR": [
+        "SC-FR-027"
+      ],
+      "rules": [
+        "SC-GR-11"
+      ],
+      "test": "SC-AT-A02",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-A03",
+      "feature": "SC-F-A03",
+      "stage": "MVP",
+      "owner": "PD",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Démographie et mobilité",
+      "actor": "Moteur",
+      "acceptance": {
+        "given": "Période échue",
+        "when": "Traiter mouvements",
+        "then": "Population finale égale initiale plus flux nets"
+      },
+      "legacyFR": [
+        "SC-FR-024"
+      ],
+      "rules": [
+        "SC-GR-11"
+      ],
+      "test": "SC-AT-A03",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-O01",
+      "feature": "SC-F-O01",
+      "stage": "SLICE",
+      "owner": "SO",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Représentation et demandes collectives",
+      "actor": "Association fictive",
+      "acceptance": {
+        "given": "Organisation avec objectif",
+        "when": "Émettre demande",
+        "then": "Demande indépendante du choix du joueur"
+      },
+      "legacyFR": [
+        "SC-FR-029"
+      ],
+      "rules": [
+        "SC-GR-12"
+      ],
+      "test": "SC-AT-O01",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-O02",
+      "feature": "SC-F-O02",
+      "stage": "MVP",
+      "owner": "SO",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Mobilisations et négociations",
+      "actor": "Organisation",
+      "acceptance": {
+        "given": "Situation et capacité admissibles",
+        "when": "Engager action collective",
+        "then": "Initiative, coût et réponse tracés"
+      },
+      "legacyFR": [
+        "SC-FR-029"
+      ],
+      "rules": [
+        "SC-GR-12"
+      ],
+      "test": "SC-AT-O02",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-M01",
+      "feature": "SC-F-M01",
+      "stage": "SLICE",
+      "owner": "MO",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Rapports et information imparfaite",
+      "actor": "Joueur",
+      "acceptance": {
+        "given": "Faits et observations de plusieurs sources",
+        "when": "Lire rapports",
+        "then": "Source, date et certitude visibles; savoir privé inaccessible"
+      },
+      "legacyFR": [
+        "SC-FR-030",
+        "SC-FR-035"
+      ],
+      "rules": [
+        "SC-GR-11",
+        "SC-GR-13"
+      ],
+      "test": "SC-AT-M01",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-M02",
+      "feature": "SC-F-M02",
+      "stage": "MVP",
+      "owner": "MO",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Couverture et réactions médiatiques",
+      "actor": "Média fictif",
+      "acceptance": {
+        "given": "Événement public",
+        "when": "Publier article simulé",
+        "then": "Récit ancré dans faits accessibles et perspective identifiable"
+      },
+      "legacyFR": [
+        "SC-FR-030"
+      ],
+      "rules": [
+        "SC-GR-13"
+      ],
+      "test": "SC-AT-M02",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-T01",
+      "feature": "SC-F-T01",
+      "stage": "SLICE",
+      "owner": "IP",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Services publics et besoins locaux",
+      "actor": "Élu local",
+      "acceptance": {
+        "given": "Service dégradé",
+        "when": "Consulter situation",
+        "then": "Capacité, besoins et autorité responsable visibles"
+      },
+      "legacyFR": [
+        "SC-FR-042"
+      ],
+      "rules": [
+        "SC-GR-10"
+      ],
+      "test": "SC-AT-T01",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-T02",
+      "feature": "SC-F-T02",
+      "stage": "SLICE",
+      "owner": "IP",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Projet local et livraison différée",
+      "actor": "Administration",
+      "acceptance": {
+        "given": "Projet autorisé et financé",
+        "when": "Avancer étapes",
+        "then": "Coûts, délais, réalisation et service rapprochés"
+      },
+      "legacyFR": [
+        "SC-FR-043"
+      ],
+      "rules": [
+        "SC-GR-10"
+      ],
+      "test": "SC-AT-T02",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-T03",
+      "feature": "SC-F-T03",
+      "stage": "MVP",
+      "owner": "IP",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Portefeuille d'infrastructures",
+      "actor": "Exécutif",
+      "acceptance": {
+        "given": "Plusieurs projets approuvés",
+        "when": "Planifier portefeuille",
+        "then": "Capacité et budget commun respectés"
+      },
+      "legacyFR": [
+        "SC-FR-043"
+      ],
+      "rules": [
+        "SC-GR-10"
+      ],
+      "test": "SC-AT-T03",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-K01",
+      "feature": "SC-F-K01",
+      "stage": "SLICE",
+      "owner": "CN",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Ambition politique et trajectoire ouverte",
+      "actor": "Joueur",
+      "acceptance": {
+        "given": "Personnage créé",
+        "when": "Choisir ambition",
+        "then": "Objectif modifiable sans promotion obligatoire"
+      },
+      "legacyFR": [
+        "SC-FR-033"
+      ],
+      "rules": [
+        "SC-GR-16"
+      ],
+      "test": "SC-AT-K01",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-K02",
+      "feature": "SC-F-K02",
+      "stage": "SLICE",
+      "owner": "CN",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Progression, perte de mandat et reprise",
+      "actor": "Joueur",
+      "acceptance": {
+        "given": "Élection perdue ou candidature refusée",
+        "when": "Reprendre partie",
+        "then": "Identité et historique persistent; actions adaptées au rôle"
+      },
+      "legacyFR": [
+        "SC-FR-033",
+        "SC-FR-034",
+        "SC-FR-037"
+      ],
+      "rules": [
+        "SC-GR-06",
+        "SC-GR-16"
+      ],
+      "test": "SC-AT-K02",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-K03",
+      "feature": "SC-F-K03",
+      "stage": "SLICE",
+      "owner": "CN",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Scènes interactives et choix contextuels",
+      "actor": "Joueur",
+      "acceptance": {
+        "given": "Scène éligible",
+        "when": "Choisir réponse",
+        "then": "Options selon contexte et compétence; refus viable"
+      },
+      "legacyFR": [
+        "SC-FR-036",
+        "SC-FR-038"
+      ],
+      "rules": [
+        "SC-GR-14",
+        "SC-GR-15"
+      ],
+      "test": "SC-AT-K03",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-K04",
+      "feature": "SC-F-K04",
+      "stage": "SLICE",
+      "owner": "CN",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Directeur narratif et storylets",
+      "actor": "Moteur",
+      "acceptance": {
+        "given": "Faits et initiatives disponibles",
+        "when": "Sélectionner scène",
+        "then": "Préconditions, disponibilité, cadence et expiration respectées; calme possible"
+      },
+      "legacyFR": [
+        "SC-FR-038"
+      ],
+      "rules": [
+        "SC-GR-14"
+      ],
+      "test": "SC-AT-K04",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-K05",
+      "feature": "SC-F-K05",
+      "stage": "SLICE",
+      "owner": "CN",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Échecs partiels et alternatives",
+      "actor": "Joueur",
+      "acceptance": {
+        "given": "Demande refusée ou projet rejeté",
+        "when": "Choisir suite",
+        "then": "Monde continue; alternative autorisée proposée"
+      },
+      "legacyFR": [
+        "SC-FR-037",
+        "SC-FR-038"
+      ],
+      "rules": [
+        "SC-GR-15"
+      ],
+      "test": "SC-AT-K05",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-K06",
+      "feature": "SC-F-K06",
+      "stage": "SLICE",
+      "owner": "CN",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Chronique et ramifications connues",
+      "actor": "Joueur",
+      "acceptance": {
+        "given": "Décision et résultat enregistrés",
+        "when": "Consulter chronique",
+        "then": "Événements connus et liens causaux visibles sans dévoiler l'avenir"
+      },
+      "legacyFR": [
+        "SC-FR-035",
+        "SC-FR-038"
+      ],
+      "rules": [
+        "SC-GR-15",
+        "SC-GR-18",
+        "SC-GR-19"
+      ],
+      "test": "SC-AT-K06",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-K07",
+      "feature": "SC-F-K07",
+      "stage": "MVP",
+      "owner": "CN",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Réputation et influence hors mandat",
+      "actor": "Joueur",
+      "acceptance": {
+        "given": "Personnage sans mandat",
+        "when": "Poursuivre activité autorisée",
+        "then": "Relations et fonctions partisanes accessibles sans pouvoirs publics"
+      },
+      "legacyFR": [
+        "SC-FR-033",
+        "SC-FR-040"
+      ],
+      "rules": [
+        "SC-GR-16"
+      ],
+      "test": "SC-AT-K07",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-K08",
+      "feature": "SC-F-K08",
+      "stage": "EXTENSION",
+      "owner": "CN",
+      "priority": "DEFERRED",
+      "title": "Dialogue génératif optionnel",
+      "actor": "Joueur",
+      "acceptance": {
+        "given": "Contexte autorisé disponible",
+        "when": "Générer réplique",
+        "then": "Texte ancré dans faits accessibles; aucune mutation; fallback hors ligne"
+      },
+      "legacyFR": [
+        "SC-FR-031"
+      ],
+      "rules": [
+        "SC-GR-14"
+      ],
+      "test": "SC-AT-K08",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-K09",
+      "feature": "SC-F-K09",
+      "stage": "EXTENSION",
+      "owner": "CN",
+      "priority": "DEFERRED",
+      "title": "Bilan historique de carrière",
+      "actor": "Joueur",
+      "acceptance": {
+        "given": "Plusieurs mandats historiques",
+        "when": "Consulter bilan",
+        "then": "Réformes, résultats et controverses reliés aux preuves simulées"
+      },
+      "legacyFR": [
+        "SC-FR-040"
+      ],
+      "rules": [
+        "SC-GR-16"
+      ],
+      "test": "SC-AT-K09",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-X01",
+      "feature": "SC-F-X01",
+      "stage": "SLICE",
+      "owner": "EC",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Incidents locaux autonomes",
+      "actor": "Moteur",
+      "acceptance": {
+        "given": "Situation locale et graine fixées",
+        "when": "Traiter incident",
+        "then": "Événement indépendant du directeur; service et demande actualisés"
+      },
+      "legacyFR": [
+        "SC-FR-038",
+        "SC-FR-047"
+      ],
+      "rules": [
+        "SC-GR-14",
+        "SC-GR-17"
+      ],
+      "test": "SC-AT-X01",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-X02",
+      "feature": "SC-F-X02",
+      "stage": "EXTENSION",
+      "owner": "EC",
+      "priority": "DEFERRED",
+      "title": "Crises environnementales et humanitaires",
+      "actor": "Exécutif",
+      "acceptance": {
+        "given": "Scénario documenté",
+        "when": "Coordonner réponse",
+        "then": "Effets et contraintes de ressources traçables"
+      },
+      "legacyFR": [
+        "SC-FR-047"
+      ],
+      "rules": [
+        "SC-GR-17"
+      ],
+      "test": "SC-AT-X02",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-H01",
+      "feature": "SC-F-H01",
+      "stage": "EXTENSION",
+      "owner": "DT",
+      "priority": "DEFERRED",
+      "title": "Relations entre États",
+      "actor": "Exécutif",
+      "acceptance": {
+        "given": "Deux États simulés",
+        "when": "Établir relation",
+        "then": "Chaque État conserve son état et ses intérêts"
+      },
+      "legacyFR": [
+        "SC-FR-044"
+      ],
+      "rules": [
+        "SC-GR-20"
+      ],
+      "test": "SC-AT-H01",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-H02",
+      "feature": "SC-F-H02",
+      "stage": "EXTENSION",
+      "owner": "DT",
+      "priority": "DEFERRED",
+      "title": "Traités et ratification",
+      "actor": "Diplomate",
+      "acceptance": {
+        "given": "Texte et autorités compétentes",
+        "when": "Négocier puis ratifier",
+        "then": "Accord en vigueur seulement après procédure"
+      },
+      "legacyFR": [
+        "SC-FR-045"
+      ],
+      "rules": [
+        "SC-GR-20"
+      ],
+      "test": "SC-AT-H02",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-H03",
+      "feature": "SC-F-H03",
+      "stage": "EXTENSION",
+      "owner": "DT",
+      "priority": "DEFERRED",
+      "title": "Organisations internationales",
+      "actor": "Délégué",
+      "acceptance": {
+        "given": "Organisation et membres définis",
+        "when": "Tenir décision",
+        "then": "Compétences et procédure de vote respectées"
+      },
+      "legacyFR": [
+        "SC-FR-046"
+      ],
+      "rules": [
+        "SC-GR-20"
+      ],
+      "test": "SC-AT-H03",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-S01",
+      "feature": "SC-F-S01",
+      "stage": "SLICE",
+      "owner": "SP",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Sauvegarde et reprise versionnées",
+      "actor": "Joueur",
+      "acceptance": {
+        "given": "Partie active",
+        "when": "Sauvegarder et relancer",
+        "then": "État restauré compatible; corruption détectée"
+      },
+      "legacyFR": [
+        "SC-FR-004"
+      ],
+      "rules": [
+        "SC-GR-18"
+      ],
+      "test": "SC-AT-S01",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-S02",
+      "feature": "SC-F-S02",
+      "stage": "SLICE",
+      "owner": "SP",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Import et export de sauvegarde",
+      "actor": "Joueur",
+      "acceptance": {
+        "given": "Sauvegarde compatible ou invalide",
+        "when": "Importer",
+        "then": "État valide restauré ou refus sans écrasement"
+      },
+      "legacyFR": [
+        "SC-FR-050"
+      ],
+      "rules": [
+        "SC-GR-18"
+      ],
+      "test": "SC-AT-S02",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-S03",
+      "feature": "SC-F-S03",
+      "stage": "SLICE",
+      "owner": "SP",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Solo hors ligne",
+      "actor": "Joueur",
+      "acceptance": {
+        "given": "Installation complète",
+        "when": "Couper réseau",
+        "then": "Fonctions solo incluses accessibles"
+      },
+      "legacyFR": [
+        "SC-FR-048"
+      ],
+      "rules": [
+        "SC-GR-18"
+      ],
+      "test": "SC-AT-S03",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-S04",
+      "feature": "SC-F-S04",
+      "stage": "EXTENSION",
+      "owner": "SP",
+      "priority": "DEFERRED",
+      "title": "Synchronisation optionnelle",
+      "actor": "Joueur",
+      "acceptance": {
+        "given": "Deux appareils avec sauvegardes",
+        "when": "Synchroniser",
+        "then": "Conflit explicite; aucune perte silencieuse"
+      },
+      "legacyFR": [
+        "SC-FR-052"
+      ],
+      "rules": [
+        "SC-GR-18"
+      ],
+      "test": "SC-AT-S04",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-S05",
+      "feature": "SC-F-S05",
+      "stage": "EXTENSION",
+      "owner": "SP",
+      "priority": "DEFERRED",
+      "title": "Éditeur de scénarios",
+      "actor": "Auteur",
+      "acceptance": {
+        "given": "Brouillon de scénario",
+        "when": "Valider et exporter",
+        "then": "Schéma compatible; erreurs expliquées"
+      },
+      "legacyFR": [
+        "SC-FR-053"
+      ],
+      "rules": [
+        "SC-GR-18"
+      ],
+      "test": "SC-AT-S05",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-S06",
+      "feature": "SC-F-S06",
+      "stage": "EXTENSION",
+      "owner": "SP",
+      "priority": "DEFERRED",
+      "title": "Extensions déclaratives isolées",
+      "actor": "Auteur",
+      "acceptance": {
+        "given": "Extension déclarative",
+        "when": "Charger",
+        "then": "Validation et capacités bornées; pas de code arbitraire"
+      },
+      "legacyFR": [
+        "SC-FR-054"
+      ],
+      "rules": [
+        "SC-GR-18"
+      ],
+      "test": "SC-AT-S06",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-S07",
+      "feature": "SC-F-S07",
+      "stage": "EXTENSION",
+      "owner": "SP",
+      "priority": "DEFERRED",
+      "title": "Multijoueur institutionnel",
+      "actor": "Joueurs",
+      "acceptance": {
+        "given": "Session et mandats distincts",
+        "when": "Soumettre commandes concurrentes",
+        "then": "Autorité et ordre déterminés; aucune duplication"
+      },
+      "legacyFR": [
+        "SC-FR-055"
+      ],
+      "rules": [
+        "SC-GR-18"
+      ],
+      "test": "SC-AT-S07",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-U01",
+      "feature": "SC-F-U01",
+      "stage": "SLICE",
+      "owner": "UX",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Interface PC et Android adaptée",
+      "actor": "Joueur",
+      "acceptance": {
+        "given": "Écran qualifié sur deux formats",
+        "when": "Parcourir tâches essentielles",
+        "then": "Toutes actions accessibles avec navigation adaptée"
+      },
+      "legacyFR": [
+        "SC-FR-049"
+      ],
+      "rules": [
+        "SC-GR-19"
+      ],
+      "test": "SC-AT-U01",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-U02",
+      "feature": "SC-F-U02",
+      "stage": "SLICE",
+      "owner": "UX",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Localisation FR/EN",
+      "actor": "Joueur",
+      "acceptance": {
+        "given": "Langue sélectionnée",
+        "when": "Changer langue",
+        "then": "Textes et formats traduits sans changer les règles"
+      },
+      "legacyFR": [
+        "SC-FR-051"
+      ],
+      "rules": [
+        "SC-GR-19"
+      ],
+      "test": "SC-AT-U02",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-U03",
+      "feature": "SC-F-U03",
+      "stage": "EXTENSION",
+      "owner": "UX",
+      "priority": "DEFERRED",
+      "title": "Mode pédagogique",
+      "actor": "Enseignant",
+      "acceptance": {
+        "given": "Scénario pédagogique validé",
+        "when": "Lancer séance",
+        "then": "Objectifs et débrief distincts d'une prédiction réelle"
+      },
+      "legacyFR": [
+        "SC-FR-056"
+      ],
+      "rules": [
+        "SC-GR-19"
+      ],
+      "test": "SC-AT-U03",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    },
+    {
+      "id": "SC-RQ-P12",
+      "feature": "SC-F-P12",
+      "stage": "SLICE",
+      "owner": "EP",
+      "priority": "P0_DESIGN_BASELINE",
+      "title": "Campagne électorale et engagements",
+      "actor": "Candidat fictif",
+      "acceptance": {
+        "given": "Candidat inscrit et fenêtre de campagne ouverte",
+        "when": "Planifier des activités fictives et gérer des engagements dans le temps autorisé",
+        "then": "Activités et engagements sont tracés, coûts distincts si applicables, autres candidats autonomes; clôture interdit toute nouvelle activité; aucun ciblage réel"
+      },
+      "legacyFR": [
+        "SC-FR-034",
+        "SC-FR-036"
+      ],
+      "rules": [
+        "SC-GR-04"
+      ],
+      "test": "SC-AT-P12",
+      "status": "DESIGN_BASELINE_NOT_QUALIFIED"
+    }
+  ],
+  "legacyFR": [
+    {
+      "id": "SC-FR-001",
+      "priority": "P0",
+      "text": "Generate versioned scenario and seed",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-W01"
+      ]
+    },
+    {
+      "id": "SC-FR-002",
+      "priority": "P0",
+      "text": "Advance independent simulation clock",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-W02"
+      ]
+    },
+    {
+      "id": "SC-FR-003",
+      "priority": "P0",
+      "text": "Reproduce logical state for identical inputs and version",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-W01",
+        "SC-RQ-W04"
+      ]
+    },
+    {
+      "id": "SC-FR-004",
+      "priority": "P0",
+      "text": "Save and restore world",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-S01"
+      ]
+    },
+    {
+      "id": "SC-FR-005",
+      "priority": "P0",
+      "text": "Schedule events and dependencies",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-W03"
+      ]
+    },
+    {
+      "id": "SC-FR-006",
+      "priority": "P0",
+      "text": "Run headless",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-W04"
+      ]
+    },
+    {
+      "id": "SC-FR-007",
+      "priority": "P0",
+      "text": "Load configurable institutional regime",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-G02",
+        "SC-RQ-I01"
+      ]
+    },
+    {
+      "id": "SC-FR-008",
+      "priority": "P0",
+      "text": "Assign offices and mandates",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-I03"
+      ]
+    },
+    {
+      "id": "SC-FR-009",
+      "priority": "P0",
+      "text": "Validate institutional authority",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-I02",
+        "SC-RQ-I03"
+      ]
+    },
+    {
+      "id": "SC-FR-010",
+      "priority": "P0",
+      "text": "Run elections and allocate seats",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-P08",
+        "SC-RQ-P09",
+        "SC-RQ-P10",
+        "SC-RQ-P11"
+      ]
+    },
+    {
+      "id": "SC-FR-011",
+      "priority": "P0",
+      "text": "Simulate legislation",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-I04",
+        "SC-RQ-L01",
+        "SC-RQ-L02",
+        "SC-RQ-L05"
+      ]
+    },
+    {
+      "id": "SC-FR-012",
+      "priority": "P0",
+      "text": "Form government and appoint officials",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-L01",
+        "SC-RQ-L03",
+        "SC-RQ-L04",
+        "SC-RQ-L05"
+      ]
+    },
+    {
+      "id": "SC-FR-013",
+      "priority": "P1",
+      "text": "Model constitutional and judicial review",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-I04",
+        "SC-RQ-J01",
+        "SC-RQ-J02"
+      ]
+    },
+    {
+      "id": "SC-FR-014",
+      "priority": "P0",
+      "text": "Maintain balanced financial accounts",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-P07",
+        "SC-RQ-F01"
+      ]
+    },
+    {
+      "id": "SC-FR-015",
+      "priority": "P0",
+      "text": "Collect taxes and execute public expenditure",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-D03",
+        "SC-RQ-F02",
+        "SC-RQ-F03"
+      ]
+    },
+    {
+      "id": "SC-FR-016",
+      "priority": "P0",
+      "text": "Manage debt and repayments",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-F04"
+      ]
+    },
+    {
+      "id": "SC-FR-017",
+      "priority": "P0",
+      "text": "Model goods and labor markets",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-E01"
+      ]
+    },
+    {
+      "id": "SC-FR-018",
+      "priority": "P0",
+      "text": "Model household income and consumption",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-E05"
+      ]
+    },
+    {
+      "id": "SC-FR-019",
+      "priority": "P0",
+      "text": "Model firm production and costs",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-E04"
+      ]
+    },
+    {
+      "id": "SC-FR-020",
+      "priority": "P0",
+      "text": "Calculate macro indicators",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-E02",
+        "SC-RQ-E03"
+      ]
+    },
+    {
+      "id": "SC-FR-021",
+      "priority": "P1",
+      "text": "Model banking and monetary policy",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-E06"
+      ]
+    },
+    {
+      "id": "SC-FR-022",
+      "priority": "P1",
+      "text": "Model public procurement",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-F05"
+      ]
+    },
+    {
+      "id": "SC-FR-023",
+      "priority": "P1",
+      "text": "Model supply chains and external trade",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-E07"
+      ]
+    },
+    {
+      "id": "SC-FR-024",
+      "priority": "P0",
+      "text": "Generate synthetic population",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-A01",
+        "SC-RQ-A03"
+      ]
+    },
+    {
+      "id": "SC-FR-025",
+      "priority": "P0",
+      "text": "Assign goals and preferences to political characters",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-C02",
+        "SC-RQ-C04"
+      ]
+    },
+    {
+      "id": "SC-FR-026",
+      "priority": "P0",
+      "text": "Persist political relationships",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-C05"
+      ]
+    },
+    {
+      "id": "SC-FR-027",
+      "priority": "P0",
+      "text": "Update opinions from events",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-C05",
+        "SC-RQ-P10",
+        "SC-RQ-A02"
+      ]
+    },
+    {
+      "id": "SC-FR-028",
+      "priority": "P0",
+      "text": "Support autonomous bounded agent decisions",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-C04",
+        "SC-RQ-C06",
+        "SC-RQ-P06",
+        "SC-RQ-P07"
+      ]
+    },
+    {
+      "id": "SC-FR-029",
+      "priority": "P1",
+      "text": "Model social organizations",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-O01",
+        "SC-RQ-O02"
+      ]
+    },
+    {
+      "id": "SC-FR-030",
+      "priority": "P1",
+      "text": "Model media and reporting",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-M01",
+        "SC-RQ-M02"
+      ]
+    },
+    {
+      "id": "SC-FR-031",
+      "priority": "P1",
+      "text": "Optional grounded generated dialogue",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-K08"
+      ]
+    },
+    {
+      "id": "SC-FR-032",
+      "priority": "P0",
+      "text": "Create playable political character",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-C01",
+        "SC-RQ-C02",
+        "SC-RQ-C03"
+      ]
+    },
+    {
+      "id": "SC-FR-033",
+      "priority": "P0",
+      "text": "Progress through political roles",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-C06",
+        "SC-RQ-P01",
+        "SC-RQ-P02",
+        "SC-RQ-P03",
+        "SC-RQ-P06",
+        "SC-RQ-P07",
+        "SC-RQ-K01",
+        "SC-RQ-K02",
+        "SC-RQ-K07"
+      ]
+    },
+    {
+      "id": "SC-FR-034",
+      "priority": "P0",
+      "text": "Contest elections and exercise mandates",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-P01",
+        "SC-RQ-P04",
+        "SC-RQ-P05",
+        "SC-RQ-P08",
+        "SC-RQ-P09",
+        "SC-RQ-P11",
+        "SC-RQ-K02",
+        "SC-RQ-P12"
+      ]
+    },
+    {
+      "id": "SC-FR-035",
+      "priority": "P0",
+      "text": "Consult reports, maps and indicators",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-G03",
+        "SC-RQ-M01",
+        "SC-RQ-K06"
+      ]
+    },
+    {
+      "id": "SC-FR-036",
+      "priority": "P0",
+      "text": "Provide agenda and contextual decisions",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-C03",
+        "SC-RQ-D01",
+        "SC-RQ-D02",
+        "SC-RQ-D03",
+        "SC-RQ-K03",
+        "SC-RQ-P12"
+      ]
+    },
+    {
+      "id": "SC-FR-037",
+      "priority": "P0",
+      "text": "Continue after election defeat",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-K02",
+        "SC-RQ-K05"
+      ]
+    },
+    {
+      "id": "SC-FR-038",
+      "priority": "P1",
+      "text": "Generate emergent narrative events",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-K03",
+        "SC-RQ-K04",
+        "SC-RQ-K05",
+        "SC-RQ-K06",
+        "SC-RQ-X01"
+      ]
+    },
+    {
+      "id": "SC-FR-039",
+      "priority": "P2",
+      "text": "Optional political disclosures and conflicts of interest, not life management",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-J02",
+        "SC-RQ-J03"
+      ]
+    },
+    {
+      "id": "SC-FR-040",
+      "priority": "P2",
+      "text": "Optional political legacy across mandates, not family simulation",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-K07",
+        "SC-RQ-K09"
+      ]
+    },
+    {
+      "id": "SC-FR-041",
+      "priority": "P0",
+      "text": "Represent administrative territories",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-G01",
+        "SC-RQ-G02",
+        "SC-RQ-G04",
+        "SC-RQ-G05"
+      ]
+    },
+    {
+      "id": "SC-FR-042",
+      "priority": "P1",
+      "text": "Manage territorial budgets and services",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-D04",
+        "SC-RQ-F02",
+        "SC-RQ-T01"
+      ]
+    },
+    {
+      "id": "SC-FR-043",
+      "priority": "P1",
+      "text": "Plan infrastructure projects",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-T02",
+        "SC-RQ-T03"
+      ]
+    },
+    {
+      "id": "SC-FR-044",
+      "priority": "P1",
+      "text": "Model multiple states and relations",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-H01"
+      ]
+    },
+    {
+      "id": "SC-FR-045",
+      "priority": "P1",
+      "text": "Negotiate and ratify treaties",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-H02"
+      ]
+    },
+    {
+      "id": "SC-FR-046",
+      "priority": "P2",
+      "text": "Model international organizations",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-H03"
+      ]
+    },
+    {
+      "id": "SC-FR-047",
+      "priority": "P2",
+      "text": "Model environmental and humanitarian crises",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-X01",
+        "SC-RQ-X02"
+      ]
+    },
+    {
+      "id": "SC-FR-048",
+      "priority": "P0",
+      "text": "Support offline solo",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-S03"
+      ]
+    },
+    {
+      "id": "SC-FR-049",
+      "priority": "P0",
+      "text": "Adapt UI to PC and Android",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-U01"
+      ]
+    },
+    {
+      "id": "SC-FR-050",
+      "priority": "P0",
+      "text": "Import and export saves",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-S02"
+      ]
+    },
+    {
+      "id": "SC-FR-051",
+      "priority": "P0",
+      "text": "Localize FR and EN",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-U02"
+      ]
+    },
+    {
+      "id": "SC-FR-052",
+      "priority": "P1",
+      "text": "Optional cross-device save sync",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-S04"
+      ]
+    },
+    {
+      "id": "SC-FR-053",
+      "priority": "P1",
+      "text": "Scenario editor",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-S05"
+      ]
+    },
+    {
+      "id": "SC-FR-054",
+      "priority": "P1",
+      "text": "Sandboxed declarative extensions",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-S06"
+      ]
+    },
+    {
+      "id": "SC-FR-055",
+      "priority": "P2",
+      "text": "Institutional multiplayer",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-S07"
+      ]
+    },
+    {
+      "id": "SC-FR-056",
+      "priority": "P2",
+      "text": "Educational mode",
+      "disposition": "RETAINED_TRACE",
+      "requirements": [
+        "SC-RQ-U03"
+      ]
+    }
+  ],
+  "nfr": [
+    {
+      "id": "NFR-01",
+      "features": [
+        "SC-F-W04",
+        "SC-F-S01"
+      ],
+      "platform": "PC Linux x64 + Windows x64, Android arm64",
+      "workload": "3 graines x 2 exécutions par plateforme; scénario versionné et commandes identiques",
+      "threshold": "hash canonique identique, 0 écart",
+      "method": "Comparaison de snapshots et événements; préciser politique numérique et versions",
+      "test": "SC-NT-01",
+      "status": "TARGET_PROPOSED_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-02",
+      "features": [
+        "SC-F-A01",
+        "SC-F-C04",
+        "SC-F-A02"
+      ],
+      "platform": "Android de référence",
+      "workload": "10 000 agents représentatifs; 120 ticks mensuels, 3 répétitions",
+      "threshold": "10 000 agents traités sans perte d'effectif",
+      "method": "Compter agents actifs, rapprochement démographique et ressources",
+      "test": "SC-NT-02",
+      "status": "TARGET_PROPOSED_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-03",
+      "features": [
+        "SC-F-W02",
+        "SC-F-W03",
+        "SC-F-W04"
+      ],
+      "platform": "Android de référence",
+      "workload": "même charge NFR-02; 12 ticks warm-up puis 120 mesurés x3",
+      "threshold": "p95 par répétition <500 ms",
+      "method": "Horloge monotone autour du tick hors rendu; enregistrer distributions et température",
+      "test": "SC-NT-03",
+      "status": "TARGET_PROPOSED_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-04",
+      "features": [
+        "SC-F-U01",
+        "SC-F-A01",
+        "SC-F-S01"
+      ],
+      "platform": "Android de référence",
+      "workload": "scénario NFR-02, navigation + 120 ticks x3",
+      "threshold": "PSS totale active <350 Mio",
+      "method": "Mesurer mémoire du processus et composants; préciser outil et fréquence avant essai",
+      "test": "SC-NT-04",
+      "status": "TARGET_PROPOSED_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-05",
+      "features": [
+        "SC-F-U01"
+      ],
+      "platform": "Android de référence",
+      "workload": "parcours UI carte, agenda, scène, conseil et budget; 60 s chacun x3",
+      "threshold": "moyenne >=30 FPS par parcours",
+      "method": "Tracer frame times, p95 et saccades; rapporter aussi minima",
+      "test": "SC-NT-05",
+      "status": "TARGET_PROPOSED_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-06",
+      "features": [
+        "SC-F-U01"
+      ],
+      "platform": "PC de référence",
+      "workload": "mêmes parcours, 60 s chacun x3",
+      "threshold": "moyenne >=60 FPS par parcours",
+      "method": "Tracer frame times et environnement graphique",
+      "test": "SC-NT-06",
+      "status": "TARGET_PROPOSED_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-07",
+      "features": [
+        "SC-F-W01",
+        "SC-F-S01"
+      ],
+      "platform": "PC + Android de référence",
+      "workload": "scénario de référence et sauvegarde 120 ticks; 5 lancements à froid par plateforme",
+      "threshold": "chaque chargement <5 s",
+      "method": "Mesurer du lancement de chargement à écran interactif; hors installation",
+      "test": "SC-NT-07",
+      "status": "TARGET_PROPOSED_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-08",
+      "features": [
+        "SC-F-S01",
+        "SC-F-S02"
+      ],
+      "platform": "PC + Android",
+      "workload": "sauvegarde/import/export; 12 points d'interruption et 3 versions de format",
+      "threshold": "0 sauvegarde partielle activée; ancienne version valide conservée",
+      "method": "Injection d'interruption et migration; vérification hash et intégrité",
+      "test": "SC-NT-08",
+      "status": "TARGET_PROPOSED_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-09",
+      "features": [
+        "SC-F-U01",
+        "SC-F-G02"
+      ],
+      "platform": "Android de référence",
+      "workload": "artefact release complet du pack pilote et ressources initiales",
+      "threshold": "taille distribuée <150 Mo (150 000 000 octets)",
+      "method": "Mesurer artefact réellement distribué et dépendances initiales; préciser packaging",
+      "test": "SC-NT-09",
+      "status": "TARGET_PROPOSED_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-10",
+      "features": [
+        "SC-F-S03",
+        "SC-F-K08"
+      ],
+      "platform": "PC + Android",
+      "workload": "installation complète; réseau coupé; parcourir tous les tests slice puis MVP solo",
+      "threshold": "100% des fonctions solo incluses accessibles",
+      "method": "Test hors ligne, aucune dépendance réseau bloquante",
+      "test": "SC-NT-10",
+      "status": "TARGET_PROPOSED_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-11",
+      "features": [
+        "SC-F-F01",
+        "SC-F-F02",
+        "SC-F-F03",
+        "SC-F-E04",
+        "SC-F-E05"
+      ],
+      "platform": "PC + Android",
+      "workload": "1000 transactions admissibles et 100 refus injectés, 3 graines",
+      "threshold": "0 écriture déséquilibrée; 0 mutation partielle",
+      "method": "Comparer journaux, devises, crédits, balances et reprises",
+      "test": "SC-NT-11",
+      "status": "TARGET_PROPOSED_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-12",
+      "features": [
+        "SC-F-S03",
+        "SC-F-S02"
+      ],
+      "platform": "PC + Android",
+      "workload": "démarrage, jeu, sauvegarde, refus de télémétrie; réseau observable",
+      "threshold": "0 collecte personnelle obligatoire",
+      "method": "Inspecter flux et consentement, absence de secrets dans journaux",
+      "test": "SC-NT-12",
+      "status": "TARGET_PROPOSED_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-13",
+      "features": [
+        "SC-F-U01",
+        "SC-F-U02"
+      ],
+      "platform": "PC + Android",
+      "workload": "6 écrans clés, zoom texte 200%, clavier PC, navigation tactile Android",
+      "threshold": "0 action critique inaccessible; 0 information uniquement colorée",
+      "method": "Inspection manuelle et tests d'accessibilité; seuils proposés",
+      "test": "SC-NT-13",
+      "status": "TARGET_PROPOSED_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-14",
+      "features": [
+        "SC-F-M01",
+        "SC-F-K06",
+        "SC-F-E02",
+        "SC-F-E03"
+      ],
+      "platform": "PC + Android",
+      "workload": "10 variations d'indicateurs issues de 3 parcours et rapports divergents",
+      "threshold": "10/10 causes, période et provenance explicables sans secret divulgué",
+      "method": "Oracle de causalité, revue humaine de la vue et du journal",
+      "test": "SC-NT-14",
+      "status": "TARGET_PROPOSED_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-15",
+      "features": [
+        "SC-F-S01",
+        "SC-F-S02"
+      ],
+      "platform": "PC + Android",
+      "workload": "12 interruptions réparties capture/écriture/publication/reprise + corruption",
+      "threshold": "0 perte de dernière sauvegarde valide",
+      "method": "Contrôles checksum, dernière génération valide, aucun résultat de power-loss prétendu",
+      "test": "SC-NT-15",
+      "status": "TARGET_PROPOSED_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-16",
+      "features": [
+        "SC-F-G02",
+        "SC-F-G05",
+        "SC-F-S05"
+      ],
+      "platform": "PC + Android",
+      "workload": "2 packs fictifs de test v1 et ajout d'un 3e pack v1; puis version v2 d'un pack existant",
+      "threshold": "0 changement de code cœur pour ajout compatible; 0 altération des parties existantes",
+      "method": "Schéma de pack, qualification des références, comparer hashes des anciennes sauvegardes; nouvelle primitive métier hors promesse sans code",
+      "test": "SC-NT-16",
+      "status": "TARGET_PROPOSED_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-17",
+      "features": [
+        "SC-F-K03",
+        "SC-F-K04",
+        "SC-F-K06"
+      ],
+      "platform": "PC + Android",
+      "workload": "ajouter 3 storylets et 2 textes FR/EN compatibles; rejouer scénarios v1 puis v2",
+      "threshold": "0 changement du moteur pour contenu déclaratif compatible; 0 changement du rejeu v1",
+      "method": "Versionner pack de contenu, vérifier préconditions/visibilité/expiration; fallback et refus données invalides",
+      "test": "SC-NT-17",
+      "status": "TARGET_PROPOSED_NOT_QUALIFIED"
+    },
+    {
+      "id": "NFR-18",
+      "features": [
+        "SC-F-S01",
+        "SC-F-S02",
+        "SC-F-W04"
+      ],
+      "platform": "PC + Android",
+      "workload": "3 sauvegardes fixture anciennes; évolution de schéma/contrat avec champ facultatif puis changement incompatible",
+      "threshold": "3/3 sauvegardes compatibles restaurées ou migration explicite; 0 écrasement silencieux; ancienne version rejouable ou limitation documentée",
+      "method": "Tests de compatibilité, migration atomique, version explicite et rollback; nouvelles règles peuvent nécessiter changement de code",
+      "test": "SC-NT-18",
+      "status": "TARGET_PROPOSED_NOT_QUALIFIED"
+    }
+  ],
+  "tests": [
+    {
+      "id": "SC-AT-G01",
+      "requirement": "SC-RQ-G01",
+      "feature": "SC-F-G01",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Catalogue chargé",
+      "when": "Ouvrir la carte",
+      "then": "Les pays disponibles, non publiés et incompatibles sont distingués",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-G02",
+      "requirement": "SC-RQ-G02",
+      "feature": "SC-F-G02",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Sources et date documentées",
+      "when": "Qualifier le pack",
+      "then": "Les règles critiques et territoires ont une provenance; pack incomplet non jouable",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-G03",
+      "requirement": "SC-RQ-G03",
+      "feature": "SC-F-G03",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Pays choisi",
+      "when": "Consulter le dossier",
+      "then": "Régime, offices, partis, indicateurs, calendrier et date sont consultables",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-G04",
+      "requirement": "SC-RQ-G04",
+      "feature": "SC-F-G04",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Pack chargé",
+      "when": "Explorer la carte",
+      "then": "Hiérarchie administrative et circonscriptions valides visibles",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-G05",
+      "requirement": "SC-RQ-G05",
+      "feature": "SC-F-G05",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G4",
+      "given": "Nouveau pack qualifié",
+      "when": "Publier",
+      "then": "Le pays devient sélectionnable sans altérer les autres sauvegardes",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-W01",
+      "requirement": "SC-RQ-W01",
+      "feature": "SC-F-W01",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Pack et graine fixés",
+      "when": "Créer la partie",
+      "then": "Identité, date, version et état initial reproductibles",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-W02",
+      "requirement": "SC-RQ-W02",
+      "feature": "SC-F-W02",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Partie active",
+      "when": "Avancer ou pauser",
+      "then": "Les échéances dues sont traitées dans un ordre stable",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-W03",
+      "requirement": "SC-RQ-W03",
+      "feature": "SC-F-W03",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Événement futur enregistré",
+      "when": "Franchir son échéance",
+      "then": "Traité une seule fois ou annulé avec motif",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-W04",
+      "requirement": "SC-RQ-W04",
+      "feature": "SC-F-W04",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Même version, état et commandes",
+      "when": "Rejouer",
+      "then": "Hashes canoniques identiques sur plateformes qualifiées",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-C01",
+      "requirement": "SC-RQ-C01",
+      "feature": "SC-F-C01",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Nouvelle partie",
+      "when": "Choisir identité et origine",
+      "then": "Personnage persistant créé sans mandat non autorisé",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-C02",
+      "requirement": "SC-RQ-C02",
+      "feature": "SC-F-C02",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Origine choisie",
+      "when": "Initialiser les aptitudes",
+      "then": "Atouts, limites et ressources lisibles",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-C03",
+      "requirement": "SC-RQ-C03",
+      "feature": "SC-F-C03",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Mode choisi",
+      "when": "Initialiser la partie",
+      "then": "Assistance et ressources changent sans modifier l'éligibilité légale",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-C04",
+      "requirement": "SC-RQ-C04",
+      "feature": "SC-F-C04",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "NPC doté d'objectif",
+      "when": "Avancer le temps",
+      "then": "Initiative possible sans commande du joueur",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-C05",
+      "requirement": "SC-RQ-C05",
+      "feature": "SC-F-C05",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Interaction enregistrée",
+      "when": "Rencontrer le NPC",
+      "then": "Réaction dépendant du souvenir et de sa provenance",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-C06",
+      "requirement": "SC-RQ-C06",
+      "feature": "SC-F-C06",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G4",
+      "given": "Mandat NPC expiré",
+      "when": "Résoudre son changement de rôle",
+      "then": "Identité et relations persistent; anciens pouvoirs retirés",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-I01",
+      "requirement": "SC-RQ-I01",
+      "feature": "SC-F-I01",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Pack qualifié",
+      "when": "Charger les règles",
+      "then": "Offices et procédures correspondent à la version du pack",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-I02",
+      "requirement": "SC-RQ-I02",
+      "feature": "SC-F-I02",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Personnage non compétent",
+      "when": "Soumettre action",
+      "then": "Refus motivé et état métier inchangé",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-I03",
+      "requirement": "SC-RQ-I03",
+      "feature": "SC-F-I03",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Mandat actif ou expiré",
+      "when": "Vérifier compétence",
+      "then": "Seules autorisations courantes s'appliquent",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-I04",
+      "requirement": "SC-RQ-I04",
+      "feature": "SC-F-I04",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "EXTENSION_GATE",
+      "given": "Projet admissible",
+      "when": "Suivre procédure spéciale",
+      "then": "Seuils et contrôles respectés; version historisée",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-P01",
+      "requirement": "SC-RQ-P01",
+      "feature": "SC-F-P01",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Formations chargées",
+      "when": "Comparer",
+      "then": "Statuts, orientations, implantation et admission visibles",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-P02",
+      "requirement": "SC-RQ-P02",
+      "feature": "SC-F-P02",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Candidat admissible",
+      "when": "Demander adhésion",
+      "then": "Acceptation ou refus motivé selon règles du parti",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-P03",
+      "requirement": "SC-RQ-P03",
+      "feature": "SC-F-P03",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G4",
+      "given": "Création permise et implémentée",
+      "when": "Déposer dossier",
+      "then": "Reconnaissance seulement après procédure applicable",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-P04",
+      "requirement": "SC-RQ-P04",
+      "feature": "SC-F-P04",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Scrutin choisi",
+      "when": "Consulter cette voie",
+      "then": "Disponibilité ou motif juridique/technique visible",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-P05",
+      "requirement": "SC-RQ-P05",
+      "feature": "SC-F-P05",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Sélection ouverte",
+      "when": "Soumettre dossier",
+      "then": "Investiture distincte de l'enregistrement électoral",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-P06",
+      "requirement": "SC-RQ-P06",
+      "feature": "SC-F-P06",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G4",
+      "given": "Échéance interne",
+      "when": "Résoudre décision statutaire",
+      "then": "Fonctions et votes évoluent selon statuts",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-P07",
+      "requirement": "SC-RQ-P07",
+      "feature": "SC-F-P07",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G4",
+      "given": "Parti doté de comptes",
+      "when": "Former alliance ou engager dépense",
+      "then": "Accord et écritures traçables; refus possibles",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-P08",
+      "requirement": "SC-RQ-P08",
+      "feature": "SC-F-P08",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Dossier par voie admissible",
+      "when": "Vérifier inscription",
+      "then": "Validation ou refus motivé; une seule voie requise selon règles",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-P09",
+      "requirement": "SC-RQ-P09",
+      "feature": "SC-F-P09",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Calendrier du pack fixé",
+      "when": "Atteindre échéance",
+      "then": "Scrutin ouvert selon procédure",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-P10",
+      "requirement": "SC-RQ-P10",
+      "feature": "SC-F-P10",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Scrutin clos",
+      "when": "Dépouiller",
+      "then": "Résultats et sièges conformes au pack; directeur narratif sans contrôle",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-P11",
+      "requirement": "SC-RQ-P11",
+      "feature": "SC-F-P11",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G4",
+      "given": "Scrutin qualifié",
+      "when": "Résoudre élection",
+      "then": "Sièges et mandats respectent le système",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-L01",
+      "requirement": "SC-RQ-L01",
+      "feature": "SC-F-L01",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Conseil constitué",
+      "when": "Ouvrir séance",
+      "then": "Vote, abstention et amendement selon règles",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-L02",
+      "requirement": "SC-RQ-L02",
+      "feature": "SC-F-L02",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Texte admissible",
+      "when": "Voter et promulguer",
+      "then": "Texte adopté historisé; rejet sans effet légal",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-L03",
+      "requirement": "SC-RQ-L03",
+      "feature": "SC-F-L03",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Procédure ouverte",
+      "when": "Élire ou désigner",
+      "then": "Exécutif et compétences correspondent au pack",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-L04",
+      "requirement": "SC-RQ-L04",
+      "feature": "SC-F-L04",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G4",
+      "given": "Nomination admissible",
+      "when": "Former ou remanier gouvernement",
+      "then": "Fonctions et incompatibilités vérifiées",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-L05",
+      "requirement": "SC-RQ-L05",
+      "feature": "SC-F-L05",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G4",
+      "given": "Procédure de confiance disponible",
+      "when": "Tenir vote",
+      "then": "Conséquence prévue par régime appliquée",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-D01",
+      "requirement": "SC-RQ-D01",
+      "feature": "SC-F-D01",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Demandes simultanées",
+      "when": "Planifier",
+      "then": "Capacité temporelle respectée; demandes différées traçables",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-D02",
+      "requirement": "SC-RQ-D02",
+      "feature": "SC-F-D02",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Mission admissible",
+      "when": "Déléguer",
+      "then": "Responsable, échéance et résultat tracés; refus possible",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-D03",
+      "requirement": "SC-RQ-D03",
+      "feature": "SC-F-D03",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Décision adoptée",
+      "when": "Exécuter étapes",
+      "then": "Avancement et blocages visibles; aucune dépense non autorisée",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-D04",
+      "requirement": "SC-RQ-D04",
+      "feature": "SC-F-D04",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G4",
+      "given": "Service avec capacité et demande",
+      "when": "Traiter dossiers",
+      "then": "Délais et qualité suivent des ressources traçables",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-J01",
+      "requirement": "SC-RQ-J01",
+      "feature": "SC-F-J01",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G4",
+      "given": "Décision contestable",
+      "when": "Déposer recours",
+      "then": "Autorité tranche; suspension selon pack",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-J02",
+      "requirement": "SC-RQ-J02",
+      "feature": "SC-F-J02",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G4",
+      "given": "Écritures et actes disponibles",
+      "when": "Auditer",
+      "then": "Constats sourcés et voies de réponse enregistrés",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-J03",
+      "requirement": "SC-RQ-J03",
+      "feature": "SC-F-J03",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "EXTENSION_GATE",
+      "given": "Règle déclarative applicable",
+      "when": "Déclarer un intérêt",
+      "then": "Incompatibilité et conséquence procédurale motivées",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-F01",
+      "requirement": "SC-RQ-F01",
+      "feature": "SC-F-F01",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Transaction admissible",
+      "when": "Comptabiliser",
+      "then": "Débits et crédits équilibrés; opération atomique",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-F02",
+      "requirement": "SC-RQ-F02",
+      "feature": "SC-F-F02",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Budget voté",
+      "when": "Engager dépense",
+      "then": "Crédit et compétence vérifiés; aucun dépassement",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-F03",
+      "requirement": "SC-RQ-F03",
+      "feature": "SC-F-F03",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Assiette et règle valides",
+      "when": "Traiter échéance",
+      "then": "Recette rapprochée du compte débiteur",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-F04",
+      "requirement": "SC-RQ-F04",
+      "feature": "SC-F-F04",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G4",
+      "given": "Emprunt autorisé",
+      "when": "Lever puis rembourser dette",
+      "then": "Principal, intérêts et échéances réconciliés",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-F05",
+      "requirement": "SC-RQ-F05",
+      "feature": "SC-F-F05",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G4",
+      "given": "Projet financé",
+      "when": "Attribuer marché",
+      "then": "Engagement et livraison selon étapes autorisées",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-E01",
+      "requirement": "SC-RQ-E01",
+      "feature": "SC-F-E01",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G4",
+      "given": "Offres et demandes représentées",
+      "when": "Résoudre marché",
+      "then": "Quantités, paiements et emplois cohérents",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-E02",
+      "requirement": "SC-RQ-E02",
+      "feature": "SC-F-E02",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Politique financée et exécutée",
+      "when": "Avancer son délai",
+      "then": "Indicateurs évoluent selon règle et cause enregistrée",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-E03",
+      "requirement": "SC-RQ-E03",
+      "feature": "SC-F-E03",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G4",
+      "given": "Période clôturée",
+      "when": "Calculer indicateurs",
+      "then": "Unités, sources et agrégats réconciliés",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-E04",
+      "requirement": "SC-RQ-E04",
+      "feature": "SC-F-E04",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G4",
+      "given": "Entreprise avec ressources et demande",
+      "when": "Produire et rémunérer",
+      "then": "Intrants, production, emploi et comptes cohérents",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-E05",
+      "requirement": "SC-RQ-E05",
+      "feature": "SC-F-E05",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G4",
+      "given": "Ménage doté de revenus",
+      "when": "Consommer ou épargner",
+      "then": "Budget et flux réconciliés",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-E06",
+      "requirement": "SC-RQ-E06",
+      "feature": "SC-F-E06",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "EXTENSION_GATE",
+      "given": "Régime monétaire qualifié",
+      "when": "Octroyer crédit",
+      "then": "Bilans et contraintes du régime respectés",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-E07",
+      "requirement": "SC-RQ-E07",
+      "feature": "SC-F-E07",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "EXTENSION_GATE",
+      "given": "Partenaire et contrat disponibles",
+      "when": "Échanger biens",
+      "then": "Stocks, paiements et flux externes concordent",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-A01",
+      "requirement": "SC-RQ-A01",
+      "feature": "SC-F-A01",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Données agrégées sourcées",
+      "when": "Générer population",
+      "then": "Totaux et cohortes réconciliés",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-A02",
+      "requirement": "SC-RQ-A02",
+      "feature": "SC-F-A02",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Événement connu d'un groupe",
+      "when": "Actualiser opinion",
+      "then": "Effet contextualisé et borné; pas de réaction universelle",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-A03",
+      "requirement": "SC-RQ-A03",
+      "feature": "SC-F-A03",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G4",
+      "given": "Période échue",
+      "when": "Traiter mouvements",
+      "then": "Population finale égale initiale plus flux nets",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-O01",
+      "requirement": "SC-RQ-O01",
+      "feature": "SC-F-O01",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Organisation avec objectif",
+      "when": "Émettre demande",
+      "then": "Demande indépendante du choix du joueur",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-O02",
+      "requirement": "SC-RQ-O02",
+      "feature": "SC-F-O02",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G4",
+      "given": "Situation et capacité admissibles",
+      "when": "Engager action collective",
+      "then": "Initiative, coût et réponse tracés",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-M01",
+      "requirement": "SC-RQ-M01",
+      "feature": "SC-F-M01",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Faits et observations de plusieurs sources",
+      "when": "Lire rapports",
+      "then": "Source, date et certitude visibles; savoir privé inaccessible",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-M02",
+      "requirement": "SC-RQ-M02",
+      "feature": "SC-F-M02",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G4",
+      "given": "Événement public",
+      "when": "Publier article simulé",
+      "then": "Récit ancré dans faits accessibles et perspective identifiable",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-T01",
+      "requirement": "SC-RQ-T01",
+      "feature": "SC-F-T01",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Service dégradé",
+      "when": "Consulter situation",
+      "then": "Capacité, besoins et autorité responsable visibles",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-T02",
+      "requirement": "SC-RQ-T02",
+      "feature": "SC-F-T02",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Projet autorisé et financé",
+      "when": "Avancer étapes",
+      "then": "Coûts, délais, réalisation et service rapprochés",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-T03",
+      "requirement": "SC-RQ-T03",
+      "feature": "SC-F-T03",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G4",
+      "given": "Plusieurs projets approuvés",
+      "when": "Planifier portefeuille",
+      "then": "Capacité et budget commun respectés",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-K01",
+      "requirement": "SC-RQ-K01",
+      "feature": "SC-F-K01",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Personnage créé",
+      "when": "Choisir ambition",
+      "then": "Objectif modifiable sans promotion obligatoire",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-K02",
+      "requirement": "SC-RQ-K02",
+      "feature": "SC-F-K02",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Élection perdue ou candidature refusée",
+      "when": "Reprendre partie",
+      "then": "Identité et historique persistent; actions adaptées au rôle",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-K03",
+      "requirement": "SC-RQ-K03",
+      "feature": "SC-F-K03",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Scène éligible",
+      "when": "Choisir réponse",
+      "then": "Options selon contexte et compétence; refus viable",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-K04",
+      "requirement": "SC-RQ-K04",
+      "feature": "SC-F-K04",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Faits et initiatives disponibles",
+      "when": "Sélectionner scène",
+      "then": "Préconditions, disponibilité, cadence et expiration respectées; calme possible",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-K05",
+      "requirement": "SC-RQ-K05",
+      "feature": "SC-F-K05",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Demande refusée ou projet rejeté",
+      "when": "Choisir suite",
+      "then": "Monde continue; alternative autorisée proposée",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-K06",
+      "requirement": "SC-RQ-K06",
+      "feature": "SC-F-K06",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Décision et résultat enregistrés",
+      "when": "Consulter chronique",
+      "then": "Événements connus et liens causaux visibles sans dévoiler l'avenir",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-K07",
+      "requirement": "SC-RQ-K07",
+      "feature": "SC-F-K07",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G4",
+      "given": "Personnage sans mandat",
+      "when": "Poursuivre activité autorisée",
+      "then": "Relations et fonctions partisanes accessibles sans pouvoirs publics",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-K08",
+      "requirement": "SC-RQ-K08",
+      "feature": "SC-F-K08",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "EXTENSION_GATE",
+      "given": "Contexte autorisé disponible",
+      "when": "Générer réplique",
+      "then": "Texte ancré dans faits accessibles; aucune mutation; fallback hors ligne",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-K09",
+      "requirement": "SC-RQ-K09",
+      "feature": "SC-F-K09",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "EXTENSION_GATE",
+      "given": "Plusieurs mandats historiques",
+      "when": "Consulter bilan",
+      "then": "Réformes, résultats et controverses reliés aux preuves simulées",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-X01",
+      "requirement": "SC-RQ-X01",
+      "feature": "SC-F-X01",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Situation locale et graine fixées",
+      "when": "Traiter incident",
+      "then": "Événement indépendant du directeur; service et demande actualisés",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-X02",
+      "requirement": "SC-RQ-X02",
+      "feature": "SC-F-X02",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "EXTENSION_GATE",
+      "given": "Scénario documenté",
+      "when": "Coordonner réponse",
+      "then": "Effets et contraintes de ressources traçables",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-H01",
+      "requirement": "SC-RQ-H01",
+      "feature": "SC-F-H01",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "EXTENSION_GATE",
+      "given": "Deux États simulés",
+      "when": "Établir relation",
+      "then": "Chaque État conserve son état et ses intérêts",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-H02",
+      "requirement": "SC-RQ-H02",
+      "feature": "SC-F-H02",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "EXTENSION_GATE",
+      "given": "Texte et autorités compétentes",
+      "when": "Négocier puis ratifier",
+      "then": "Accord en vigueur seulement après procédure",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-H03",
+      "requirement": "SC-RQ-H03",
+      "feature": "SC-F-H03",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "EXTENSION_GATE",
+      "given": "Organisation et membres définis",
+      "when": "Tenir décision",
+      "then": "Compétences et procédure de vote respectées",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-S01",
+      "requirement": "SC-RQ-S01",
+      "feature": "SC-F-S01",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Partie active",
+      "when": "Sauvegarder et relancer",
+      "then": "État restauré compatible; corruption détectée",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-S02",
+      "requirement": "SC-RQ-S02",
+      "feature": "SC-F-S02",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Sauvegarde compatible ou invalide",
+      "when": "Importer",
+      "then": "État valide restauré ou refus sans écrasement",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-S03",
+      "requirement": "SC-RQ-S03",
+      "feature": "SC-F-S03",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Installation complète",
+      "when": "Couper réseau",
+      "then": "Fonctions solo incluses accessibles",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-S04",
+      "requirement": "SC-RQ-S04",
+      "feature": "SC-F-S04",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "EXTENSION_GATE",
+      "given": "Deux appareils avec sauvegardes",
+      "when": "Synchroniser",
+      "then": "Conflit explicite; aucune perte silencieuse",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-S05",
+      "requirement": "SC-RQ-S05",
+      "feature": "SC-F-S05",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "EXTENSION_GATE",
+      "given": "Brouillon de scénario",
+      "when": "Valider et exporter",
+      "then": "Schéma compatible; erreurs expliquées",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-S06",
+      "requirement": "SC-RQ-S06",
+      "feature": "SC-F-S06",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "EXTENSION_GATE",
+      "given": "Extension déclarative",
+      "when": "Charger",
+      "then": "Validation et capacités bornées; pas de code arbitraire",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-S07",
+      "requirement": "SC-RQ-S07",
+      "feature": "SC-F-S07",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "EXTENSION_GATE",
+      "given": "Session et mandats distincts",
+      "when": "Soumettre commandes concurrentes",
+      "then": "Autorité et ordre déterminés; aucune duplication",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-U01",
+      "requirement": "SC-RQ-U01",
+      "feature": "SC-F-U01",
+      "method": "UI_INTEGRATION",
+      "gate": "G3",
+      "given": "Écran qualifié sur deux formats",
+      "when": "Parcourir tâches essentielles",
+      "then": "Toutes actions accessibles avec navigation adaptée",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-U02",
+      "requirement": "SC-RQ-U02",
+      "feature": "SC-F-U02",
+      "method": "UI_INTEGRATION",
+      "gate": "G3",
+      "given": "Langue sélectionnée",
+      "when": "Changer langue",
+      "then": "Textes et formats traduits sans changer les règles",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-U03",
+      "requirement": "SC-RQ-U03",
+      "feature": "SC-F-U03",
+      "method": "UI_INTEGRATION",
+      "gate": "EXTENSION_GATE",
+      "given": "Scénario pédagogique validé",
+      "when": "Lancer séance",
+      "then": "Objectifs et débrief distincts d'une prédiction réelle",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    },
+    {
+      "id": "SC-AT-P12",
+      "requirement": "SC-RQ-P12",
+      "feature": "SC-F-P12",
+      "method": "DOMAIN_ACCEPTANCE",
+      "gate": "G3",
+      "given": "Candidat inscrit et fenêtre de campagne ouverte",
+      "when": "Planifier des activités fictives et gérer des engagements dans le temps autorisé",
+      "then": "Activités et engagements sont tracés, coûts distincts si applicables, autres candidats autonomes; clôture interdit toute nouvelle activité; aucun ciblage réel",
+      "negative": "Vérifier le refus ou le résultat alternatif spécifié par la règle associée; préciser fixture et oracle en D01/F01.",
+      "status": "PLANNED_NOT_EXECUTED",
+      "evidence": []
+    }
+  ],
+  "verticalSliceGroups": [
+    {
+      "id": "V01",
+      "title": "Démarrage et onboarding",
+      "features": [
+        "SC-F-G01",
+        "SC-F-G02",
+        "SC-F-G03",
+        "SC-F-G04",
+        "SC-F-W01",
+        "SC-F-C01",
+        "SC-F-C02",
+        "SC-F-C03",
+        "SC-F-K01"
+      ],
+      "minimum": "1 pack réel qualifié, 1 territoire local jouable, briefing sourcé, 3 origines candidates et 1 objectif révisable; pas de pays supplémentaires exigés."
+    },
+    {
+      "id": "V02",
+      "title": "Entrée électorale",
+      "features": [
+        "SC-F-P01",
+        "SC-F-P02",
+        "SC-F-P04",
+        "SC-F-P05",
+        "SC-F-P08",
+        "SC-F-P09",
+        "SC-F-P10",
+        "SC-F-P12",
+        "SC-F-I01",
+        "SC-F-I02",
+        "SC-F-I03",
+        "SC-F-K02"
+      ],
+      "minimum": "1 type de scrutin local qualifié, voies admissibles du pack, campagne à agenda limitée, résultat et installation ou reprise. Création de parti P03 reste incrément MVP sauf arbitrage."
+    },
+    {
+      "id": "V03",
+      "title": "Gouvernance locale",
+      "features": [
+        "SC-F-L01",
+        "SC-F-L02",
+        "SC-F-L03",
+        "SC-F-F01",
+        "SC-F-F02",
+        "SC-F-F03",
+        "SC-F-D01",
+        "SC-F-D02",
+        "SC-F-D03",
+        "SC-F-T01",
+        "SC-F-T02"
+      ],
+      "minimum": "1 conseil, 1 service, 1 projet, crédit/engagement/paiement/réception, au moins une alternative et un refus; exécutif uniquement si légal."
+    },
+    {
+      "id": "V04",
+      "title": "Société et conséquence",
+      "features": [
+        "SC-F-A01",
+        "SC-F-A02",
+        "SC-F-C04",
+        "SC-F-C05",
+        "SC-F-E02",
+        "SC-F-O01",
+        "SC-F-M01",
+        "SC-F-X01"
+      ],
+      "minimum": "petites cohortes synthétiques, 4 NPC de fixture au minimum pour le parcours test, un incident et une conséquence explicable; pas de prévision réelle."
+    },
+    {
+      "id": "V05",
+      "title": "Narration et continuité",
+      "features": [
+        "SC-F-K03",
+        "SC-F-K04",
+        "SC-F-K05",
+        "SC-F-K06",
+        "SC-F-W02",
+        "SC-F-W03"
+      ],
+      "minimum": "scènes conditionnelles, au moins 3 réponses pertinentes dans un dilemme, choix refus/report, mémoire et conséquence différée; mois calme possible."
+    },
+    {
+      "id": "V06",
+      "title": "Qualité et accessibilité",
+      "features": [
+        "SC-F-W04",
+        "SC-F-S01",
+        "SC-F-S02",
+        "SC-F-S03",
+        "SC-F-U01",
+        "SC-F-U02"
+      ],
+      "minimum": "rejeu, sauvegarde/import, solo hors ligne, PC/Android, FR/EN; pas de service cloud requis."
+    }
+  ],
+  "deviceProfiles": {
+    "android": "Candidat: Android arm64, 4 Gio RAM, écran 60 Hz; modèle et OS exacts à confirmer A01/R01/Q03, aucun appareil testé.",
+    "pc": "Candidat: x64, 8 Gio RAM, graphique intégré, écran 1080p 60 Hz; références exactes à confirmer A01/R01/Q03.",
+    "note": "Profils et workloads proposés, pas appareils qualifiés; aucune performance mesurée."
+  }
+}

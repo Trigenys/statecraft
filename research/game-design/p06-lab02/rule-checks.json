@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "priorHistories": 36,
+  "seeds": 8,
+  "terminalTraces": 8208,
+  "replayMatches": 8208,
+  "invalidChoicesRejected": 288,
+  "inviteEligibleStarts": 48,
+  "inviteRestrictedStarts": 240,
+  "incidentTypes": 3,
+  "distinctNpcResponseTuples": 24,
+  "distinctMemoryLists": 216,
+  "counterfactual": {
+    "sameSeed": 42,
+    "sameActions": [
+      "listen",
+      "publish",
+      "continue"
+    ],
+    "priorFollowUpA": "listen",
+    "priorFollowUpB": "wait",
+    "noorA": "dialogue",
+    "noorB": "réserve"
+  },
+  "limitations": "Synthetic game rules only; no calibrated political behavior, no browser/mobile execution, no human test. Fixed scheduled chapters with conditional scene content, not an unrestricted storyteller."
+}
