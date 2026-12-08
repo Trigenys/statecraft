@@ -1,0 +1,52 @@
+{
+  "version": "0.1",
+  "sourceCommit": "c4060be440e542719601e1c84b3b8f1f21e01b15",
+  "status": "PROPOSED",
+  "decisions": [
+    {
+      "id": "DC-01",
+      "hotspot": "HS-02",
+      "title": "Identité, monde et cohorte",
+      "rule": "Toute identité simulée appartient à un worldId stable; personnage nommé compte comme une personne dans une cohorte. La cohorte conserve un total entier incluant les nommés; résiduel anonyme = total - nombre des nommés vivants. Les représentations pondérées décrivent uniquement le résiduel, jamais les nommés à nouveau. Une promotion anonyme→nommé ne modifie pas le total. Naissance, décès et mobilité sont des flux explicites; une migration interne conserve le total global. Réconciliation avant publication d'une phase.",
+      "mcd": "Character, Cohort, CohortMembership temporelle, DemographicFlow, RepresentativeWeight; identité synthétique, pas de personnes réelles.",
+      "limit": "Modèle de pondération et micro-macro à qualifier R03; fixtures unitaires seulement.",
+      "status": "PROPOSED_FOR_D02_DRAFT"
+    },
+    {
+      "id": "DC-02",
+      "hotspot": "HS-07",
+      "title": "Temps, mandat et version",
+      "rule": "Instants logiques entiers monotones par monde, intervalles [validFrom, validTo), null = fin ouverte. À un instant t, actif si début <= t < fin et état ACTIVE. Toute commande vérifie l'office, le territoire, la version de règle applicable et les incompatibilités au commit. Une correction crée un nouvel enregistrement/version; le résultat certifié initial reste consultable. Ne pas confondre date d'effet et date d'enregistrement.",
+      "mcd": "OfficeDefinition, Jurisdiction, Mandate, MandateStatusHistory, RuleVersion, CertifiedResultVersion, incompatibility relation; validité et enregistrement séparés.",
+      "limit": "Règles exactes des incompatibilités, suspensions, recours et offices dépendent du pack; atomicité des contraintes temporelles à qualifier D05.",
+      "status": "PROPOSED_FOR_D02_DRAFT"
+    },
+    {
+      "id": "DC-03",
+      "hotspot": "HS-06",
+      "title": "Fait, assertion et connaissance",
+      "rule": "Le fait canonique conserve sa source propriétaire. Une assertion cite un fait ou une source et peut être fausse, incertaine ou contradictoire. Une observation relie acteur ou groupe à assertion accessible, avec instant d'exposition. Une projection de joueur n'inclut que les informations publiques déjà publiées ou les observations autorisées et connues à asOf; les droits actuels sont revérifiés pour les informations protégées. Ne pas inférer un fait caché d'une assertion; le narrateur ne reçoit pas l'état omniscient.",
+      "mcd": "DomainFactRef, InformationClaim, Publication, AccessGrant, Observation, MemoryRef, ChronicleEntry. Les assertions sont distinctes des faits; référence source et visibilité.",
+      "limit": "Politiques exactes de divulgation et mémoire après perte d'accès à décider; projection filtrée conservatrice dans fixture.",
+      "status": "PROPOSED_FOR_D02_DRAFT"
+    },
+    {
+      "id": "DC-04",
+      "hotspot": "HS-09",
+      "title": "Ressources de campagne",
+      "rule": "Séparer temps, argent personnel, compte de parti/campagne et fonds publics. Recommandation tranche: activités fictives à coût de temps uniquement tant que comptabilité de campagne non qualifiée; toute activité monétaire exige compte dédié, autorisation applicable et transaction PF. Aucune utilisation automatique de fonds publics. Les engagements narratifs ne sont ni contrats ni crédits.",
+      "mcd": "CampaignActivity, CampaignCommitment, AgendaReservation, AccountOwnerRef, FinancialObligationRef optionnelle. Prévoir relations sans exiger monétisation du slice.",
+      "limit": "Choix temps seul proposé, non ratifié; conserver SC-F-P12 et critère financement si applicable. Règles pays et finance à qualifier.",
+      "status": "PROPOSED_SCOPE_DECISION"
+    },
+    {
+      "id": "DC-05",
+      "hotspot": "HS-05",
+      "title": "Convention d'ordre et de causalité",
+      "rule": "Chaque commande, fait et échéance a worldId, identifiant stable, tick, phase, version et corrélation/causalité. Fait commis avant politique, politique produit commande pour une phase autorisée ultérieure. Aucun effet par appel mutateur récursif; file ordonnée par clé logique stable et déduplication. Les limites exactes de phase, priorité et budget sont à qualifier.",
+      "mcd": "CommandReceipt, DomainEventEnvelope, ScheduledWork, CausalRef; références vers agrégats propriétaires, pas journal universel imposé.",
+      "limit": "Ne fixe pas algorithme, isolation, stockage des événements ni transaction distribuée.",
+      "status": "PROPOSED_FOR_D02_DRAFT"
+    }
+  ]
+}
