@@ -6,7 +6,7 @@
   "roadmapPath": "docs/product/ROADMAP.md",
   "currentPhase": "01",
   "nextPhase": "02",
-  "note": "Roadmap v0.3 — socle de design ratifié par l'utilisateur (PD-22), P07 livré pour revue; 89 fonctionnalités, 20 realms, 18 NFR cibles. 0/35 lots formellement acceptés selon gates; budget/capacité/pays/profondeur et qualification ouverts. 3040 h historiques à réestimer. Aucun code produit avant G2. GitHub fait foi; synchronisation Studio après intégration main.",
+  "note": "Roadmap v0.3 — PD-22 socle design intégré; 6 chantiers parallèles documentés, issues #16, #18–25. 0/35 lots formellement acceptés; 89 fonctionnalités, 20 realms, 18 NFR cibles. 3040 h historiques à réestimer, capacité non confirmée. Préparation parallèle autorisée sans franchir gates; produit après G2. Aucun travail parallèle supposé exécuté.",
   "phases": [
     {
       "id": "01",
