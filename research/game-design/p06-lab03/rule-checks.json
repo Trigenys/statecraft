@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "seeds": 10,
+  "priorHistories": 2,
+  "policies": 4,
+  "primaryRuns": 80,
+  "replayMatches": 80,
+  "primaryMonths": 960,
+  "sceneOrders": 46,
+  "seedOnlyOrders": 10,
+  "scenes": 849,
+  "quietMonths": 111,
+  "npcInitiatives": 1044,
+  "expiredRequests": 281,
+  "causalSceneChecks": 849,
+  "worldIncidentTraces": 10,
+  "historyCounterfactualSeeds": [
+    1,
+    2,
+    3,
+    4,
+    42,
+    99,
+    2026,
+    9999,
+    4294967295
+  ],
+  "allExecutedMonthsIncludingReplaysAndCounterfactuals": 2160,
+  "invalidActionsRejected": 2160,
+  "cooldownChecks": 1909,
+  "limits": "Bounded synthetic fixture, no real election, no human or browser test; policy paths not exhaustive, no LLM, no calibrated behavior."
+}
