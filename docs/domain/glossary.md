@@ -1,0 +1,22 @@
+# Glossaire D01 — candidat
+
+- **Fact** : Fait métier commis et versionné, distinct de sa représentation narrative.
+- **Claim** : Assertion attribuée à une source; pas nécessairement vraie.
+- **Observation** : Exposition datée d'un acteur à une information accessible.
+- **Mandat** : Habilitation située dans le temps, l'office et la juridiction.
+- **Investiture** : Décision interne d'une formation, distincte de l'inscription au scrutin.
+- **Résultat certifié** : Résultat versionné après procédure; ne crée pas automatiquement le mandat.
+- **Crédit** : Plafond budgétaire autorisé, pas un mouvement de trésorerie.
+- **Engagement** : Réservation de crédit liée à une obligation admissible.
+- **Paiement** : Transaction de règlement rapprochée d'une obligation et d'un compte.
+- **Réception** : Vérification d'une livraison physique distincte du paiement.
+- **Intent** : Proposition d'action d'un acteur, validée par le propriétaire.
+- **Storylet** : Template narratif à préconditions, options et visibilité versionnées.
+- **Tick** : Frontière logique d'avancement, indépendante du temps mural.
+- **Watermark** : Position cohérente des événements commis pour snapshot/reprise.
+- **Cohorte** : Groupe synthétique pondéré; identité réelle individuelle non requise.
+- **Country pack** : Ensemble versionné de références et règles sourcées, distinct de l'état simulé.
+- **Agrégat** : Frontière candidate d'invariant et de mutation; pas une table, ni service.
+- **Politique métier** : Réaction à un fait commis, produisant intention/commande au propriétaire.
+- **Projection** : Vue dérivée, éventuellement reconstruite, non autorité de mutation.
+- **Reçu** : Résultat d'une commande identifié par son ID; retry exact distinct d'un conflit.

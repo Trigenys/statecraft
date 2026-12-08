@@ -1,0 +1,2794 @@
+{
+  "version": "0.1",
+  "status": "DRAFT_FOR_REVIEW",
+  "sourceCommit": "8f60b3442c404be8428242b737962b8cc2c2637d",
+  "aggregates": [
+    {
+      "id": "AG-GT01",
+      "realm": "GT",
+      "name": "CountryPack",
+      "scope": "Catalogue, sources, version et statut de publication",
+      "key": "packId + version",
+      "invariant": "Aucun pack non qualifié activé; références de règles et territoires valides",
+      "features": [
+        "SC-F-G01",
+        "SC-F-G02",
+        "SC-F-G03",
+        "SC-F-G04",
+        "SC-F-G05"
+      ],
+      "notes": "Pays et limites immuables par version; briefing est projection",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-WT01",
+      "realm": "WT",
+      "name": "WorldSession",
+      "scope": "Identité, graine, temps, version et phase",
+      "key": "worldId",
+      "invariant": "Temps logique monotone; version de contenu épinglée",
+      "features": [
+        "SC-F-W01",
+        "SC-F-W02",
+        "SC-F-W04"
+      ],
+      "notes": "Ne détient pas toutes les entités du monde; point de coupe coordonné",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-WT02",
+      "realm": "WT",
+      "name": "ScheduledWork",
+      "scope": "Échéance, statut et corrélation",
+      "key": "worldId + scheduleId",
+      "invariant": "Une occurrence ne s'exécute qu'une fois; annulation motivée",
+      "features": [
+        "SC-F-W03"
+      ],
+      "notes": "Déclenche une commande au propriétaire; pas une mutation directe",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-CA01",
+      "realm": "CA",
+      "name": "Character",
+      "scope": "Identité, attributs, objectifs, aptitudes, disponibilité",
+      "key": "worldId + characterId",
+      "invariant": "Identité stable; capacité temporelle non négative; aucun mandat intrinsèque",
+      "features": [
+        "SC-F-C01",
+        "SC-F-C02",
+        "SC-F-C03",
+        "SC-F-C04",
+        "SC-F-C06"
+      ],
+      "notes": "Mandat CL et compte PF référencés; disponibilité à coordonner avec PA",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-CA02",
+      "realm": "CA",
+      "name": "RelationshipMemory",
+      "scope": "Relation orientée et observations datées",
+      "key": "worldId + observerId + subjectId",
+      "invariant": "Provenance et visibilité requises; pas de modification de fait passé",
+      "features": [
+        "SC-F-C05"
+      ],
+      "notes": "Une relation orientée n'est pas nécessairement réciproque",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-CL01",
+      "realm": "CL",
+      "name": "LegalRegime",
+      "scope": "Versions de règles, offices, juridictions",
+      "key": "worldId + regimeVersion",
+      "invariant": "Une version applicable par règle et intervalle; aucune règle nationale inventée",
+      "features": [
+        "SC-F-I01",
+        "SC-F-I02",
+        "SC-F-I04"
+      ],
+      "notes": "Lecture d'autorité pure; preuve et version référencées",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-CL02",
+      "realm": "CL",
+      "name": "Mandate",
+      "scope": "Titulaire, office, validité, suspension et cessation",
+      "key": "worldId + mandateId",
+      "invariant": "Pas d'incompatibilité active; autorisation limitée à compétence et temps",
+      "features": [
+        "SC-F-I03"
+      ],
+      "notes": "Conflits entre mandats exigent contrôle atomique inter-agrégats",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-EP01",
+      "realm": "EP",
+      "name": "Party",
+      "scope": "Identité, statut, organisation et décisions statutaires",
+      "key": "worldId + partyId",
+      "invariant": "Reconnaissance et statuts applicables; finances PF",
+      "features": [
+        "SC-F-P01",
+        "SC-F-P03",
+        "SC-F-P06",
+        "SC-F-P07"
+      ],
+      "notes": "Ne détient pas compte ni mandat public",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-EP02",
+      "realm": "EP",
+      "name": "Membership",
+      "scope": "Demande, admission et sortie du parti",
+      "key": "worldId + membershipId",
+      "invariant": "Admission distincte de candidature; incompatibilité selon pack",
+      "features": [
+        "SC-F-P02"
+      ],
+      "notes": "Contrôle d'unicité d'adhésion applicable à l'échelle personnage/parti",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-EP03",
+      "realm": "EP",
+      "name": "Candidacy",
+      "scope": "Voie, investiture, dossier, inscription et clôture de campagne",
+      "key": "worldId + candidacyId",
+      "invariant": "Inscription selon pack et date; voie unique admissible; campagne bornée",
+      "features": [
+        "SC-F-P04",
+        "SC-F-P05",
+        "SC-F-P08",
+        "SC-F-P12"
+      ],
+      "notes": "Agenda PA et comptes PF référencés; campagne fictive",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-EP04",
+      "realm": "EP",
+      "name": "Election",
+      "scope": "Calendrier, photographie électorale, résultat versionné",
+      "key": "worldId + electionId",
+      "invariant": "Clôture avant dépouillement; résultat certifié immuable, correction nouvelle version",
+      "features": [
+        "SC-F-P09",
+        "SC-F-P10",
+        "SC-F-P11"
+      ],
+      "notes": "Mandat activé par CL, jamais par le score électoral",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-LG01",
+      "realm": "LG",
+      "name": "AssemblySession",
+      "scope": "Composition de séance, ordre du jour, quorum",
+      "key": "worldId + sessionId",
+      "invariant": "Mandats valides et quorum au moment du vote",
+      "features": [
+        "SC-F-L01"
+      ],
+      "notes": "Projection composition depuis CL; pas de pouvoir intrinsèque",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-LG02",
+      "realm": "LG",
+      "name": "LegislativeAct",
+      "scope": "Texte versionné, amendements, votes et effet",
+      "key": "worldId + actId",
+      "invariant": "Un votant admissible par version de vote; rejet sans effet légal",
+      "features": [
+        "SC-F-L02"
+      ],
+      "notes": "Acte adopté distinct d'acte applicable et de crédit",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-LG03",
+      "realm": "LG",
+      "name": "GovernmentFormation",
+      "scope": "Décision d'installation, composition et confiance",
+      "key": "worldId + formationId",
+      "invariant": "Procédure et majorité applicables; mandat CL requis",
+      "features": [
+        "SC-F-L03",
+        "SC-F-L04",
+        "SC-F-L05"
+      ],
+      "notes": "Composition ne confère pas d'habilitation",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-PA01",
+      "realm": "PA",
+      "name": "PoliticalAgenda",
+      "scope": "Créneaux et réservations de temps",
+      "key": "worldId + agendaId",
+      "invariant": "Pas de chevauchement ni surallocation; créneau libéré sur refus",
+      "features": [
+        "SC-F-D01"
+      ],
+      "notes": "Réservation multi-agents à concevoir D05; CA possède identité",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-PA02",
+      "realm": "PA",
+      "name": "AdministrativeTask",
+      "scope": "Dossier, mission, délégation, exécution et résultat",
+      "key": "worldId + taskId",
+      "invariant": "Délégation autorisée et acceptée; résultat vérifié; échéance explicite",
+      "features": [
+        "SC-F-D02",
+        "SC-F-D03",
+        "SC-F-D04"
+      ],
+      "notes": "Paiement PF et réception IP sont des faits distincts",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-PF01",
+      "realm": "PF",
+      "name": "JournalTransaction",
+      "scope": "Écritures, postes, compte et références de règlement",
+      "key": "worldId + transactionId",
+      "invariant": "Somme débits=crédits par devise; idempotence; aucune écriture partielle",
+      "features": [
+        "SC-F-F01",
+        "SC-F-F03"
+      ],
+      "notes": "Compte/règlement: D01/D05 devront définir frontière de cohérence et solde disponible",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-PF02",
+      "realm": "PF",
+      "name": "BudgetAuthority",
+      "scope": "Crédits, engagements, obligations et consommation",
+      "key": "worldId + appropriationId",
+      "invariant": "Engagé non payé + payé net dans autorisation; paiement lié à obligation unique",
+      "features": [
+        "SC-F-F02",
+        "SC-F-F05"
+      ],
+      "notes": "Contrat et livraison distincts; atomicité crédit/ledger à qualifier",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-PF03",
+      "realm": "PF",
+      "name": "PublicDebt",
+      "scope": "Contrat de dette et échéancier",
+      "key": "worldId + debtId",
+      "invariant": "Principal et flux rapprochés, échéances uniques",
+      "features": [
+        "SC-F-F04"
+      ],
+      "notes": "Extension MVP; service de dette enregistré dans ledger PF",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-PD01",
+      "realm": "PD",
+      "name": "PopulationCohort",
+      "scope": "Effectifs, flux et préférences agrégées",
+      "key": "worldId + cohortId",
+      "invariant": "Effectifs entiers non négatifs et conservation par flux",
+      "features": [
+        "SC-F-A01",
+        "SC-F-A02",
+        "SC-F-A03"
+      ],
+      "notes": "Identité CA reliée sans double comptage; pas de ciblage réel",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-PD02",
+      "realm": "PD",
+      "name": "RepresentativeHousehold",
+      "scope": "Composition et obligations de consommation",
+      "key": "worldId + householdId",
+      "invariant": "Revenus et flux rapprochés des comptes PF",
+      "features": [
+        "SC-F-E05"
+      ],
+      "notes": "MVP; échantillon pondéré à préciser R03",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-MM01",
+      "realm": "MM",
+      "name": "LocalImpact",
+      "scope": "Impact local, modèle, unité, période et provenance",
+      "key": "worldId + impactId",
+      "invariant": "Effet explicable depuis fait commis; pas de prédiction réelle",
+      "features": [
+        "SC-F-E02"
+      ],
+      "notes": "Ne modifie pas directement population, actifs ou ledger",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-MM02",
+      "realm": "MM",
+      "name": "MarketClearing",
+      "scope": "Offres, demandes, allocations et indicateurs",
+      "key": "worldId + clearingId",
+      "invariant": "Quantités cohérentes; règlement séparé, pas double comptage",
+      "features": [
+        "SC-F-E01",
+        "SC-F-E03"
+      ],
+      "notes": "MVP; protocole de réservation/compensation requis",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-EE01",
+      "realm": "EE",
+      "name": "Enterprise",
+      "scope": "Stocks, production, emploi et obligations",
+      "key": "worldId + enterpriseId",
+      "invariant": "Stocks non négatifs; consommation d'intrants; emploi rapproché",
+      "features": [
+        "SC-F-E04"
+      ],
+      "notes": "MVP; comptes PF",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-BM01",
+      "realm": "BM",
+      "name": "CreditContract",
+      "scope": "Créance, passif et paramètres monétaires",
+      "key": "worldId + creditId",
+      "invariant": "Contrat réconcilié avec ledger; émission autorisée",
+      "features": [
+        "SC-F-E06"
+      ],
+      "notes": "Extension; régime monétaire à qualifier",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-IP01",
+      "realm": "IP",
+      "name": "PublicService",
+      "scope": "Actifs, capacité et besoins",
+      "key": "worldId + serviceId",
+      "invariant": "Capacité bornée par actifs et état physique",
+      "features": [
+        "SC-F-T01"
+      ],
+      "notes": "Effet incident par IP, demandes administratives par PA",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-IP02",
+      "realm": "IP",
+      "name": "InfrastructureProject",
+      "scope": "Autorisation, jalons, réception, portefeuille",
+      "key": "worldId + projectId",
+      "invariant": "Réception vérifiée avant augmentation de capacité",
+      "features": [
+        "SC-F-T02",
+        "SC-F-T03"
+      ],
+      "notes": "Aucun paiement implicite; portefeuille = coordination de projets",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-MO01",
+      "realm": "MO",
+      "name": "InformationClaim",
+      "scope": "Source, publication, exposition et visibilité",
+      "key": "worldId + claimId",
+      "invariant": "Assertion distincte du fait; accès selon connaissance",
+      "features": [
+        "SC-F-M01",
+        "SC-F-M02"
+      ],
+      "notes": "Projection publique/privée séparée",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-SO01",
+      "realm": "SO",
+      "name": "CollectiveOrganization",
+      "scope": "Décisions et demandes de l'organisation",
+      "key": "worldId + organizationId",
+      "invariant": "Initiative autonome et demande attribuée",
+      "features": [
+        "SC-F-O01",
+        "SC-F-O02"
+      ],
+      "notes": "Pas de parti électoral; membres référencés",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-EC01",
+      "realm": "EC",
+      "name": "Incident",
+      "scope": "Occurrence, gravité et besoins de réponse",
+      "key": "worldId + incidentId",
+      "invariant": "Occurrence indépendante de CN; flux aléatoire identifié",
+      "features": [
+        "SC-F-X01",
+        "SC-F-X02"
+      ],
+      "notes": "IP décide les dégâts sur actifs",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-CN01",
+      "realm": "CN",
+      "name": "CareerProfile",
+      "scope": "Ambition et jalons de carrière",
+      "key": "worldId + characterId",
+      "invariant": "Aucun changement de mandat par récit; continuité après échec",
+      "features": [
+        "SC-F-K01",
+        "SC-F-K02",
+        "SC-F-K05",
+        "SC-F-K07",
+        "SC-F-K09"
+      ],
+      "notes": "Progression dérivée des faits CL/EP/LG",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-CN02",
+      "realm": "CN",
+      "name": "NarrativeScene",
+      "scope": "Template versionné, participants, préconditions, choix",
+      "key": "worldId + sceneId",
+      "invariant": "Scène éligible, visibilité, expiration, budget et cooldown",
+      "features": [
+        "SC-F-K03",
+        "SC-F-K04",
+        "SC-F-K08"
+      ],
+      "notes": "Dialogue génératif facultatif, jamais source d'effet métier",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-CN03",
+      "realm": "CN",
+      "name": "KnownChronicle",
+      "scope": "Chronologie accessible et liens causaux",
+      "key": "worldId + characterId + entryId",
+      "invariant": "Fait connu, provenance, aucune branche secrète ou future",
+      "features": [
+        "SC-F-K06"
+      ],
+      "notes": "Projection reconstructible, pas source du fait",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-JA01",
+      "realm": "JA",
+      "name": "ReviewCase",
+      "scope": "Recours, preuves, jugement et remède",
+      "key": "worldId + reviewId",
+      "invariant": "Procédure applicable; historique intact; remède exécutoire seulement",
+      "features": [
+        "SC-F-J01",
+        "SC-F-J02",
+        "SC-F-J03"
+      ],
+      "notes": "MVP/extension; propriétaire exécute correction",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-DT01",
+      "realm": "DT",
+      "name": "TreatyRelation",
+      "scope": "Relations, accords, ratifications et obligations",
+      "key": "worldId + relationId",
+      "invariant": "Ratification avant effet; flux rapprochés",
+      "features": [
+        "SC-F-H01",
+        "SC-F-H02",
+        "SC-F-H03",
+        "SC-F-E07"
+      ],
+      "notes": "Extension; sous-modèles à séparer D01 ultérieur",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-SP01",
+      "realm": "SP",
+      "name": "SaveGeneration",
+      "scope": "Manifeste, watermark, checksum et version",
+      "key": "worldId + saveId",
+      "invariant": "Capture cohérente, activation atomique; ancienne sauvegarde intacte",
+      "features": [
+        "SC-F-S01",
+        "SC-F-S02",
+        "SC-F-S03",
+        "SC-F-S04"
+      ],
+      "notes": "Persistance technique, pas propriété des entités",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-SP02",
+      "realm": "SP",
+      "name": "ContentSession",
+      "scope": "Extension déclarative, session et concurrence",
+      "key": "worldId + sessionId",
+      "invariant": "Schéma/capacités autorisés; ordre autoritatif",
+      "features": [
+        "SC-F-S05",
+        "SC-F-S06",
+        "SC-F-S07"
+      ],
+      "notes": "Extension; ne pas mélanger codec et gameplay",
+      "status": "CANDIDATE_BOUNDARY"
+    },
+    {
+      "id": "AG-UX01",
+      "realm": "UX",
+      "name": "PresentationState",
+      "scope": "Navigation, langue, aide et accessibilité",
+      "key": "sessionId",
+      "invariant": "Aucun fait métier modifié directement",
+      "features": [
+        "SC-F-U01",
+        "SC-F-U02",
+        "SC-F-U03"
+      ],
+      "notes": "Projection locale; pas d'agrégat métier persistant obligatoire",
+      "status": "PROJECTION_GROUP"
+    }
+  ],
+  "cases": [
+    {
+      "id": "ES-01",
+      "feature": "SC-F-G01",
+      "realm": "GT",
+      "aggregate": "AG-GT01",
+      "actor": "Joueur",
+      "action": "ListAvailableCountries",
+      "kind": "READ",
+      "event": null,
+      "guard": "Catalogue versionné",
+      "effect": "Projeter les statuts disponibles et indisponibles",
+      "view": "CountrySelectionView",
+      "failure": "Pack absent: indisponible, pas d'activation",
+      "status": "CANDIDATE",
+      "test": "SC-AT-G01"
+    },
+    {
+      "id": "ES-02",
+      "feature": "SC-F-G02",
+      "realm": "GT",
+      "aggregate": "AG-GT01",
+      "actor": "Auteur contenu",
+      "action": "QualifyCountryPack",
+      "kind": "COMMAND",
+      "event": "CountryPackQualified",
+      "guard": "Sources, date, références et tests complets",
+      "effect": "Enregistrer la version et décision de qualification",
+      "view": "PackQualificationReport",
+      "failure": "Source critique manquante: refuser publication",
+      "status": "CANDIDATE",
+      "test": "SC-AT-G02"
+    },
+    {
+      "id": "ES-03",
+      "feature": "SC-F-G03",
+      "realm": "GT",
+      "aggregate": "AG-GT01",
+      "actor": "Joueur",
+      "action": "ReadCountryBriefing",
+      "kind": "READ",
+      "event": null,
+      "guard": "Pack accessible",
+      "effect": "Composer rapports avec dates et provenance",
+      "view": "CountryBriefingView",
+      "failure": "Donnée indisponible: marquer inconnue",
+      "status": "CANDIDATE",
+      "test": "SC-AT-G03"
+    },
+    {
+      "id": "ES-04",
+      "feature": "SC-F-G04",
+      "realm": "GT",
+      "aggregate": "AG-GT01",
+      "actor": "Joueur",
+      "action": "ReadTerritorialMap",
+      "kind": "READ",
+      "event": null,
+      "guard": "Pack versionné",
+      "effect": "Projeter limites et circonscriptions",
+      "view": "TerritoryView",
+      "failure": "Territoire inconnu: refus de sélection",
+      "status": "CANDIDATE",
+      "test": "SC-AT-G04"
+    },
+    {
+      "id": "ES-05",
+      "feature": "SC-F-W01",
+      "realm": "WT",
+      "aggregate": "AG-WT01",
+      "actor": "Joueur",
+      "action": "CreateWorld",
+      "kind": "COMMAND",
+      "event": "WorldCreated",
+      "guard": "Pack qualifié, graine, version et identifiant unique",
+      "effect": "Initialiser état cohérent ou annuler",
+      "view": "WorldSetupView",
+      "failure": "Pack incompatible: aucune partie partielle",
+      "status": "CANDIDATE",
+      "test": "SC-AT-W01"
+    },
+    {
+      "id": "ES-06",
+      "feature": "SC-F-W02",
+      "realm": "WT",
+      "aggregate": "AG-WT01",
+      "actor": "Joueur",
+      "action": "AdvanceWorldClock",
+      "kind": "COMMAND",
+      "event": "WorldPhaseAdvanced",
+      "guard": "Partie active, phase précédente terminée",
+      "effect": "Avancer horloge logique selon échéances et priorités",
+      "view": "TimeView",
+      "failure": "Échéance bloquante: ne pas sauter",
+      "status": "CANDIDATE",
+      "test": "SC-AT-W02"
+    },
+    {
+      "id": "ES-07",
+      "feature": "SC-F-W03",
+      "realm": "WT",
+      "aggregate": "AG-WT02",
+      "actor": "Propriétaire domaine",
+      "action": "ScheduleWork",
+      "kind": "COMMAND",
+      "event": "WorkScheduled",
+      "guard": "Échéance future, corrélation valide",
+      "effect": "Enregistrer occurrence unique",
+      "view": "PendingWorkView",
+      "failure": "Doublon: reçu idempotent ou conflit",
+      "status": "CANDIDATE",
+      "test": "SC-AT-W03"
+    },
+    {
+      "id": "ES-08",
+      "feature": "SC-F-W04",
+      "realm": "WT",
+      "aggregate": "AG-WT01",
+      "actor": "QA",
+      "action": "ReplayWorld",
+      "kind": "QUERY_JOB",
+      "event": null,
+      "guard": "Versions, état et commandes disponibles",
+      "effect": "Comparer état et événements canoniques, sans modifier partie source",
+      "view": "ReplayReport",
+      "failure": "Version absente: incompatibilité explicite",
+      "status": "CANDIDATE",
+      "test": "SC-AT-W04"
+    },
+    {
+      "id": "ES-09",
+      "feature": "SC-F-C01",
+      "realm": "CA",
+      "aggregate": "AG-CA01",
+      "actor": "Joueur",
+      "action": "CreateCharacter",
+      "kind": "COMMAND",
+      "event": "CharacterCreated",
+      "guard": "Identité libre dans monde actif",
+      "effect": "Créer individu sans mandat non autorisé",
+      "view": "CharacterView",
+      "failure": "Identité invalide: refus",
+      "status": "CANDIDATE",
+      "test": "SC-AT-C01"
+    },
+    {
+      "id": "ES-10",
+      "feature": "SC-F-C02",
+      "realm": "CA",
+      "aggregate": "AG-CA01",
+      "actor": "Joueur",
+      "action": "ChooseOrigin",
+      "kind": "COMMAND",
+      "event": "CharacterOriginChosen",
+      "guard": "Personnage initialisable et origine permise",
+      "effect": "Fixer aptitudes et ressources référencées",
+      "view": "OriginView",
+      "failure": "Budget personnel non autorisé: pas de crédit fictif",
+      "status": "CANDIDATE",
+      "test": "SC-AT-C02"
+    },
+    {
+      "id": "ES-11",
+      "feature": "SC-F-C03",
+      "realm": "CA",
+      "aggregate": "AG-CA01",
+      "actor": "Joueur",
+      "action": "ConfigureDifficulty",
+      "kind": "COMMAND",
+      "event": "DifficultyConfigured",
+      "guard": "Réglages admis par version",
+      "effect": "Modifier aide et conditions initiales autorisées",
+      "view": "DifficultyView",
+      "failure": "Aucune modification de droit",
+      "status": "CANDIDATE",
+      "test": "SC-AT-C03"
+    },
+    {
+      "id": "ES-12",
+      "feature": "SC-F-C04",
+      "realm": "CA",
+      "aggregate": "AG-CA01",
+      "actor": "Moteur agents",
+      "action": "AdvanceCharacterAgenda",
+      "kind": "COMMAND",
+      "event": "AgentIntentProposed",
+      "guard": "Phase agents, acteur actif, connaissance et capacité",
+      "effect": "Émettre intention, sans exécuter commande d'un autre realm",
+      "view": "VisibleInitiativeView",
+      "failure": "Intention inadmissible: aucun effet",
+      "status": "CANDIDATE",
+      "test": "SC-AT-C04"
+    },
+    {
+      "id": "ES-13",
+      "feature": "SC-F-C05",
+      "realm": "CA",
+      "aggregate": "AG-CA02",
+      "actor": "Moteur agents",
+      "action": "RecordObservedInteraction",
+      "kind": "COMMAND",
+      "event": "MemoryRecorded",
+      "guard": "Fait commis et observation accessible",
+      "effect": "Ajouter mémoire orientée avec provenance",
+      "view": "KnownRelationshipView",
+      "failure": "Fait secret: non exposé",
+      "status": "CANDIDATE",
+      "test": "SC-AT-C05"
+    },
+    {
+      "id": "ES-14",
+      "feature": "SC-F-I01",
+      "realm": "CL",
+      "aggregate": "AG-CL01",
+      "actor": "Moteur règles",
+      "action": "InstallRegimeVersion",
+      "kind": "COMMAND",
+      "event": "RegimeVersionInstalled",
+      "guard": "Référence qualifiée et intervalle valide",
+      "effect": "Installer règles du monde sans muter pack d'origine",
+      "view": "LegalRegimeView",
+      "failure": "Version ambiguë: bloquer initialisation",
+      "status": "CANDIDATE",
+      "test": "SC-AT-I01"
+    },
+    {
+      "id": "ES-15",
+      "feature": "SC-F-I02",
+      "realm": "CL",
+      "aggregate": "AG-CL01",
+      "actor": "Propriétaire domaine",
+      "action": "EvaluateAuthority",
+      "kind": "READ",
+      "event": null,
+      "guard": "Actor, mandat, action, juridiction, version, date",
+      "effect": "Retourner décision et motifs; revérifier au commit",
+      "view": "AuthorityDecision",
+      "failure": "Mandat expiré: refus",
+      "status": "CANDIDATE",
+      "test": "SC-AT-I02"
+    },
+    {
+      "id": "ES-16",
+      "feature": "SC-F-I03",
+      "realm": "CL",
+      "aggregate": "AG-CL02",
+      "actor": "Autorité du pack",
+      "action": "ActivateMandate",
+      "kind": "COMMAND",
+      "event": "MandateActivated",
+      "guard": "Résultat ou nomination recevable, procédure, incompatibilités",
+      "effect": "Activer titulaire et compétences à date effective",
+      "view": "MandateView",
+      "failure": "Installation refusée: aucun pouvoir",
+      "status": "CANDIDATE",
+      "test": "SC-AT-I03"
+    },
+    {
+      "id": "ES-17",
+      "feature": "SC-F-P01",
+      "realm": "EP",
+      "aggregate": "AG-EP01",
+      "actor": "Joueur",
+      "action": "ReadPartyDirectory",
+      "kind": "READ",
+      "event": null,
+      "guard": "Pack et état politique chargés",
+      "effect": "Projeter formations et statuts visibles",
+      "view": "PartyDirectoryView",
+      "failure": "Formations indisponibles signalées",
+      "status": "CANDIDATE",
+      "test": "SC-AT-P01"
+    },
+    {
+      "id": "ES-18",
+      "feature": "SC-F-P02",
+      "realm": "EP",
+      "aggregate": "AG-EP02",
+      "actor": "Citoyen",
+      "action": "RequestPartyAdmission",
+      "kind": "COMMAND",
+      "event": "PartyAdmissionRequested",
+      "guard": "Statuts et dossier admissibles",
+      "effect": "Créer demande, décision autonome ultérieure",
+      "view": "MembershipView",
+      "failure": "Refus: proposer voie alternative",
+      "status": "CANDIDATE",
+      "test": "SC-AT-P02"
+    },
+    {
+      "id": "ES-19",
+      "feature": "SC-F-P04",
+      "realm": "EP",
+      "aggregate": "AG-EP03",
+      "actor": "Citoyen",
+      "action": "ReadIndependentRoute",
+      "kind": "READ",
+      "event": null,
+      "guard": "Scrutin et pack valides",
+      "effect": "Projeter voie et motifs disponibilité",
+      "view": "CandidacyRouteView",
+      "failure": "Voie interdite distincte de contenu absent",
+      "status": "CANDIDATE",
+      "test": "SC-AT-P04"
+    },
+    {
+      "id": "ES-20",
+      "feature": "SC-F-P05",
+      "realm": "EP",
+      "aggregate": "AG-EP03",
+      "actor": "Membre",
+      "action": "SubmitNomination",
+      "kind": "COMMAND",
+      "event": "NominationSubmitted",
+      "guard": "Adhésion active, période et règles internes",
+      "effect": "Enregistrer candidature interne; décision séparée",
+      "view": "NominationView",
+      "failure": "Investiture refusée: pas d'inscription automatique",
+      "status": "CANDIDATE",
+      "test": "SC-AT-P05"
+    },
+    {
+      "id": "ES-21",
+      "feature": "SC-F-P08",
+      "realm": "EP",
+      "aggregate": "AG-EP03",
+      "actor": "Candidat",
+      "action": "RegisterCandidacy",
+      "kind": "COMMAND",
+      "event": "CandidacyRegistered",
+      "guard": "Voie recevable, dossier, période et autorité validés",
+      "effect": "Enregistrer inscription versionnée",
+      "view": "CandidacyView",
+      "failure": "Dossier incomplet: correction si délai",
+      "status": "CANDIDATE",
+      "test": "SC-AT-P08"
+    },
+    {
+      "id": "ES-22",
+      "feature": "SC-F-P09",
+      "realm": "EP",
+      "aggregate": "AG-EP04",
+      "actor": "Autorité électorale",
+      "action": "ScheduleElection",
+      "kind": "COMMAND",
+      "event": "ElectionScheduled",
+      "guard": "Office, circonscription, calendrier pack",
+      "effect": "Fixer échéances et procédure",
+      "view": "ElectionCalendarView",
+      "failure": "Règle manquante: scrutin non jouable",
+      "status": "CANDIDATE",
+      "test": "SC-AT-P09"
+    },
+    {
+      "id": "ES-23",
+      "feature": "SC-F-P10",
+      "realm": "EP",
+      "aggregate": "AG-EP04",
+      "actor": "Autorité électorale",
+      "action": "CertifyElectionResult",
+      "kind": "COMMAND",
+      "event": "ElectionResultCertified",
+      "guard": "Scrutin clos, photographie, dépouillement et procédure",
+      "effect": "Certifier version de résultat sans créer mandat",
+      "view": "PublicElectionResult",
+      "failure": "Contestation: attendre décision; résultat historique conservé",
+      "status": "CANDIDATE",
+      "test": "SC-AT-P10"
+    },
+    {
+      "id": "ES-24",
+      "feature": "SC-F-P12",
+      "realm": "EP",
+      "aggregate": "AG-EP03",
+      "actor": "Candidat fictif",
+      "action": "RecordCampaignActivity",
+      "kind": "COMMAND",
+      "event": "CampaignActivityRecorded",
+      "guard": "Candidat inscrit, fenêtre ouverte, créneau et financement si nécessaire",
+      "effect": "Enregistrer activité fictive et engagement daté",
+      "view": "CampaignAgendaView",
+      "failure": "Hors fenêtre ou fonds non autorisés: aucun effet",
+      "status": "CANDIDATE",
+      "test": "SC-AT-P12"
+    },
+    {
+      "id": "ES-25",
+      "feature": "SC-F-L01",
+      "realm": "LG",
+      "aggregate": "AG-LG01",
+      "actor": "Conseil",
+      "action": "OpenAssemblySession",
+      "kind": "COMMAND",
+      "event": "AssemblySessionOpened",
+      "guard": "Composition issue de CL, convocation valide",
+      "effect": "Ouvrir séance, ordre du jour, quorum",
+      "view": "CouncilView",
+      "failure": "Quorum absent: pas de vote",
+      "status": "CANDIDATE",
+      "test": "SC-AT-L01"
+    },
+    {
+      "id": "ES-26",
+      "feature": "SC-F-L02",
+      "realm": "LG",
+      "aggregate": "AG-LG02",
+      "actor": "Élu",
+      "action": "SubmitLegislativeAct",
+      "kind": "COMMAND",
+      "event": "BillSubmitted",
+      "guard": "Compétence, texte versionné, procédure",
+      "effect": "Créer acte candidat et ouvrir délibération",
+      "view": "ActView",
+      "failure": "Texte irrecevable: pas d'effet",
+      "status": "CANDIDATE",
+      "test": "SC-AT-L02"
+    },
+    {
+      "id": "ES-27",
+      "feature": "SC-F-L03",
+      "realm": "LG",
+      "aggregate": "AG-LG03",
+      "actor": "Autorité du pack",
+      "action": "DecideLocalExecutive",
+      "kind": "COMMAND",
+      "event": "OfficeAppointmentDecided",
+      "guard": "Procédure locale et décision recevables",
+      "effect": "Enregistrer décision et transmettre à CL",
+      "view": "GovernmentFormationView",
+      "failure": "Pas de compétence avant installation",
+      "status": "CANDIDATE",
+      "test": "SC-AT-L03"
+    },
+    {
+      "id": "ES-28",
+      "feature": "SC-F-D01",
+      "realm": "PA",
+      "aggregate": "AG-PA01",
+      "actor": "Joueur",
+      "action": "ReserveAgendaSlot",
+      "kind": "COMMAND",
+      "event": "AgendaSlotReserved",
+      "guard": "Créneau disponible et tâche admissible",
+      "effect": "Réserver capacité unique",
+      "view": "AgendaView",
+      "failure": "Conflit: refuser ou proposer report",
+      "status": "CANDIDATE",
+      "test": "SC-AT-D01"
+    },
+    {
+      "id": "ES-29",
+      "feature": "SC-F-D02",
+      "realm": "PA",
+      "aggregate": "AG-PA02",
+      "actor": "Élu",
+      "action": "OfferDelegation",
+      "kind": "COMMAND",
+      "event": "DelegationOffered",
+      "guard": "Tâche délégable, acteur disponible",
+      "effect": "Proposer mission, attendre acceptation",
+      "view": "TaskView",
+      "failure": "Refus: tâche reste ouverte",
+      "status": "CANDIDATE",
+      "test": "SC-AT-D02"
+    },
+    {
+      "id": "ES-30",
+      "feature": "SC-F-D03",
+      "realm": "PA",
+      "aggregate": "AG-PA02",
+      "actor": "Agent public",
+      "action": "RecordTaskOutcome",
+      "kind": "COMMAND",
+      "event": "TaskOutcomeRecorded",
+      "guard": "Mission attribuée et preuve de résultat",
+      "effect": "Clore ou bloquer selon résultat",
+      "view": "ExecutionView",
+      "failure": "Preuve absente: aucun résultat confirmé",
+      "status": "CANDIDATE",
+      "test": "SC-AT-D03"
+    },
+    {
+      "id": "ES-31",
+      "feature": "SC-F-F01",
+      "realm": "PF",
+      "aggregate": "AG-PF01",
+      "actor": "Comptable",
+      "action": "PostJournalTransaction",
+      "kind": "COMMAND",
+      "event": "JournalTransactionPosted",
+      "guard": "Écritures équilibrées, compte et obligation admissibles",
+      "effect": "Comptabiliser atomiquement et enregistrer reçu",
+      "view": "LedgerView",
+      "failure": "Déséquilibre ou doublon contradictoire: refus",
+      "status": "CANDIDATE",
+      "test": "SC-AT-F01"
+    },
+    {
+      "id": "ES-32",
+      "feature": "SC-F-F02",
+      "realm": "PF",
+      "aggregate": "AG-PF02",
+      "actor": "Ordonnateur",
+      "action": "ReserveBudgetCommitment",
+      "kind": "COMMAND",
+      "event": "CommitmentRecorded",
+      "guard": "Crédit, mandat, montant et obligation valides",
+      "effect": "Réserver crédit sans paiement",
+      "view": "BudgetView",
+      "failure": "Crédit insuffisant: aucun engagement",
+      "status": "CANDIDATE",
+      "test": "SC-AT-F02"
+    },
+    {
+      "id": "ES-33",
+      "feature": "SC-F-F03",
+      "realm": "PF",
+      "aggregate": "AG-PF01",
+      "actor": "Administration",
+      "action": "CollectTax",
+      "kind": "COMMAND",
+      "event": "TaxCollected",
+      "guard": "Assiette, échéance et règle applicables",
+      "effect": "Régler obligation via journal équilibré",
+      "view": "RevenueView",
+      "failure": "Défaut de paiement: obligation reste due",
+      "status": "CANDIDATE",
+      "test": "SC-AT-F03"
+    },
+    {
+      "id": "ES-34",
+      "feature": "SC-F-E02",
+      "realm": "MM",
+      "aggregate": "AG-MM01",
+      "actor": "Moteur économie",
+      "action": "CalculateLocalImpact",
+      "kind": "COMMAND",
+      "event": "LocalEconomicImpactPublished",
+      "guard": "Fait commis, modèle et unités versionnés",
+      "effect": "Calculer effet local traçable",
+      "view": "ImpactView",
+      "failure": "Hypothèse manquante: résultat non calculable",
+      "status": "CANDIDATE",
+      "test": "SC-AT-E02"
+    },
+    {
+      "id": "ES-35",
+      "feature": "SC-F-A01",
+      "realm": "PD",
+      "aggregate": "AG-PD01",
+      "actor": "Moteur population",
+      "action": "GenerateCohorts",
+      "kind": "COMMAND",
+      "event": "PopulationInitialized",
+      "guard": "Agrégats sourcés et règles de pondération",
+      "effect": "Initialiser cohortes et rapprochement",
+      "view": "PopulationView",
+      "failure": "Totaux incohérents: bloquer",
+      "status": "CANDIDATE",
+      "test": "SC-AT-A01"
+    },
+    {
+      "id": "ES-36",
+      "feature": "SC-F-A02",
+      "realm": "PD",
+      "aggregate": "AG-PD01",
+      "actor": "Moteur population",
+      "action": "ApplyObservedOpinionChange",
+      "kind": "COMMAND",
+      "event": "CohortOpinionUpdated",
+      "guard": "Observation accessible et règle d'effet",
+      "effect": "Modifier préférence bornée et provenance",
+      "view": "OpinionAggregateView",
+      "failure": "Aucune exposition: aucun changement",
+      "status": "CANDIDATE",
+      "test": "SC-AT-A02"
+    },
+    {
+      "id": "ES-37",
+      "feature": "SC-F-O01",
+      "realm": "SO",
+      "aggregate": "AG-SO01",
+      "actor": "Organisation",
+      "action": "SubmitCollectiveDemand",
+      "kind": "COMMAND",
+      "event": "CollectiveDemandSubmitted",
+      "guard": "Organisation active et décision interne",
+      "effect": "Enregistrer demande autonome",
+      "view": "DemandView",
+      "failure": "Irrecevable: trace et refus",
+      "status": "CANDIDATE",
+      "test": "SC-AT-O01"
+    },
+    {
+      "id": "ES-38",
+      "feature": "SC-F-M01",
+      "realm": "MO",
+      "aggregate": "AG-MO01",
+      "actor": "Joueur",
+      "action": "ReadAccessibleReports",
+      "kind": "READ",
+      "event": null,
+      "guard": "Connaissance et scope autorisés",
+      "effect": "Afficher source, date et degré d'incertitude",
+      "view": "PlayerKnowledgeView",
+      "failure": "Claim secret ou périmé: filtrer ou signaler",
+      "status": "CANDIDATE",
+      "test": "SC-AT-M01"
+    },
+    {
+      "id": "ES-39",
+      "feature": "SC-F-T01",
+      "realm": "IP",
+      "aggregate": "AG-IP01",
+      "actor": "Joueur",
+      "action": "ReadPublicServiceStatus",
+      "kind": "READ",
+      "event": null,
+      "guard": "Territoire et autorité de lecture",
+      "effect": "Projeter capacité, demande et état",
+      "view": "ServiceView",
+      "failure": "Service absent: indiquer indisponibilité",
+      "status": "CANDIDATE",
+      "test": "SC-AT-T01"
+    },
+    {
+      "id": "ES-40",
+      "feature": "SC-F-T02",
+      "realm": "IP",
+      "aggregate": "AG-IP02",
+      "actor": "Administration",
+      "action": "VerifyProjectDelivery",
+      "kind": "COMMAND",
+      "event": "InfrastructureCommissioned",
+      "guard": "Projet autorisé, jalon et preuve vérifiés",
+      "effect": "Enregistrer réception puis capacité autorisée",
+      "view": "ProjectView",
+      "failure": "Réception refusée: aucune capacité nouvelle",
+      "status": "CANDIDATE",
+      "test": "SC-AT-T02"
+    },
+    {
+      "id": "ES-41",
+      "feature": "SC-F-K01",
+      "realm": "CN",
+      "aggregate": "AG-CN01",
+      "actor": "Joueur",
+      "action": "SetCareerGoal",
+      "kind": "COMMAND",
+      "event": "CareerGoalChanged",
+      "guard": "Personnage jouable actif",
+      "effect": "Enregistrer ambition révisable",
+      "view": "CareerView",
+      "failure": "Objectif hors scope: refus expliqué",
+      "status": "CANDIDATE",
+      "test": "SC-AT-K01"
+    },
+    {
+      "id": "ES-42",
+      "feature": "SC-F-K02",
+      "realm": "CN",
+      "aggregate": "AG-CN01",
+      "actor": "Moteur carrière",
+      "action": "ReconcileCareerMilestone",
+      "kind": "COMMAND",
+      "event": "CareerMilestoneRecorded",
+      "guard": "Fait de mandat ou scrutin accessible",
+      "effect": "Enregistrer étape et alternatives",
+      "view": "CareerView",
+      "failure": "Perte du mandat: aucun reset",
+      "status": "CANDIDATE",
+      "test": "SC-AT-K02"
+    },
+    {
+      "id": "ES-43",
+      "feature": "SC-F-K03",
+      "realm": "CN",
+      "aggregate": "AG-CN02",
+      "actor": "Joueur",
+      "action": "SubmitNarrativeChoice",
+      "kind": "COMMAND",
+      "event": "NarrativeChoiceSubmitted",
+      "guard": "Scène présentée, choix encore admissible",
+      "effect": "Enregistrer intention et adresser au propriétaire",
+      "view": "SceneView",
+      "failure": "Garde périmée: refus, scène réévaluée",
+      "status": "CANDIDATE",
+      "test": "SC-AT-K03"
+    },
+    {
+      "id": "ES-44",
+      "feature": "SC-F-K04",
+      "realm": "CN",
+      "aggregate": "AG-CN02",
+      "actor": "Directeur narratif",
+      "action": "SelectEligibleStorylet",
+      "kind": "COMMAND",
+      "event": "ScenePresented",
+      "guard": "Faits commis connus, participants, expiration et cadence",
+      "effect": "Choisir scène admissible ou aucun événement",
+      "view": "SceneView",
+      "failure": "Aucune scène: calme",
+      "status": "CANDIDATE",
+      "test": "SC-AT-K04"
+    },
+    {
+      "id": "ES-45",
+      "feature": "SC-F-K05",
+      "realm": "CN",
+      "aggregate": "AG-CN01",
+      "actor": "Joueur",
+      "action": "ChooseRecoveryPath",
+      "kind": "COMMAND",
+      "event": "RecoveryPathChosen",
+      "guard": "Revers constaté et option autorisée",
+      "effect": "Enregistrer choix de suite, soumettre action au propriétaire",
+      "view": "RecoveryView",
+      "failure": "Option non disponible: alternative ou attente",
+      "status": "CANDIDATE",
+      "test": "SC-AT-K05"
+    },
+    {
+      "id": "ES-46",
+      "feature": "SC-F-K06",
+      "realm": "CN",
+      "aggregate": "AG-CN03",
+      "actor": "Moteur chronique",
+      "action": "AppendKnownChronicleEntry",
+      "kind": "COMMAND",
+      "event": "ChronicleEntryRecorded",
+      "guard": "Fait connu et lien source valides",
+      "effect": "Ajouter entrée reconstructible",
+      "view": "ChronicleView",
+      "failure": "Secret ou futur: filtrer",
+      "status": "CANDIDATE",
+      "test": "SC-AT-K06"
+    },
+    {
+      "id": "ES-47",
+      "feature": "SC-F-X01",
+      "realm": "EC",
+      "aggregate": "AG-EC01",
+      "actor": "Moteur incidents",
+      "action": "EvaluateLocalIncident",
+      "kind": "COMMAND",
+      "event": "IncidentOccurred",
+      "guard": "Phase incidents, flux aléatoire et situation",
+      "effect": "Créer occurrence selon règle; IP traite impact",
+      "view": "IncidentView",
+      "failure": "Pas d'occurrence: aucun incident forcé",
+      "status": "CANDIDATE",
+      "test": "SC-AT-X01"
+    },
+    {
+      "id": "ES-48",
+      "feature": "SC-F-S01",
+      "realm": "SP",
+      "aggregate": "AG-SP01",
+      "actor": "Joueur",
+      "action": "PublishSaveGeneration",
+      "kind": "COMMAND",
+      "event": "SaveGenerationPublished",
+      "guard": "Point de coupe, intégrité, version et écriture complète",
+      "effect": "Activer nouvelle génération atomiquement",
+      "view": "SaveView",
+      "failure": "Interruption: conserver précédente",
+      "status": "CANDIDATE",
+      "test": "SC-AT-S01"
+    },
+    {
+      "id": "ES-49",
+      "feature": "SC-F-S02",
+      "realm": "SP",
+      "aggregate": "AG-SP01",
+      "actor": "Joueur",
+      "action": "ImportValidatedSave",
+      "kind": "COMMAND",
+      "event": "SaveImported",
+      "guard": "Manifeste, intégrité, version et migration valides",
+      "effect": "Restaurer ensemble ou refuser",
+      "view": "ImportReport",
+      "failure": "Incompatible: aucune substitution",
+      "status": "CANDIDATE",
+      "test": "SC-AT-S02"
+    },
+    {
+      "id": "ES-50",
+      "feature": "SC-F-S03",
+      "realm": "SP",
+      "aggregate": "AG-SP01",
+      "actor": "Joueur",
+      "action": "StartOfflineSession",
+      "kind": "QUERY_JOB",
+      "event": null,
+      "guard": "Installation complète, réseau indisponible",
+      "effect": "Accéder à toutes capacités solo incluses",
+      "view": "OfflineSessionReport",
+      "failure": "Dépendance réseau bloquante: échec test",
+      "status": "CANDIDATE",
+      "test": "SC-AT-S03"
+    },
+    {
+      "id": "ES-51",
+      "feature": "SC-F-U01",
+      "realm": "UX",
+      "aggregate": "AG-UX01",
+      "actor": "Joueur",
+      "action": "NavigatePlayerView",
+      "kind": "READ",
+      "event": null,
+      "guard": "Projection et actions autorisées",
+      "effect": "Afficher vues adaptées clavier/tactile",
+      "view": "AccessibleView",
+      "failure": "Action non admissible: motif",
+      "status": "CANDIDATE",
+      "test": "SC-AT-U01"
+    },
+    {
+      "id": "ES-52",
+      "feature": "SC-F-U02",
+      "realm": "UX",
+      "aggregate": "AG-UX01",
+      "actor": "Joueur",
+      "action": "SetPresentationLocale",
+      "kind": "PRESENTATION",
+      "event": null,
+      "guard": "Locale supportée",
+      "effect": "Changer textes et formats, état métier intact",
+      "view": "LocalizedView",
+      "failure": "Traduction absente: fallback documenté",
+      "status": "CANDIDATE",
+      "test": "SC-AT-U02"
+    }
+  ],
+  "lifecycles": [
+    {
+      "id": "LC-01",
+      "aggregate": "AG-EP02",
+      "command": "DecidePartyAdmission",
+      "event": "PartyAdmissionDecided",
+      "from": "REQUESTED",
+      "to": "MEMBER ou REFUSED",
+      "guard": "Décision statutaire valide; refus motivé",
+      "status": "CANDIDATE_TRANSITION_DETAIL"
+    },
+    {
+      "id": "LC-02",
+      "aggregate": "AG-EP03",
+      "command": "DecideNomination",
+      "event": "NominationDecided",
+      "from": "SUBMITTED (sous-état investiture)",
+      "to": "ACCEPTED ou REFUSED",
+      "guard": "Autorité interne et période applicables; pas d'inscription automatique",
+      "status": "CANDIDATE_TRANSITION_DETAIL"
+    },
+    {
+      "id": "LC-03",
+      "aggregate": "AG-EP03",
+      "command": "CloseCampaign",
+      "event": "CampaignClosed",
+      "from": "REGISTERED, campagne ouverte",
+      "to": "REGISTERED, campagne close",
+      "guard": "Échéance atteinte; nouvelles activités refusées",
+      "status": "CANDIDATE_TRANSITION_DETAIL"
+    },
+    {
+      "id": "LC-04",
+      "aggregate": "AG-EP04",
+      "command": "OpenElection",
+      "event": "ElectionOpened",
+      "from": "SCHEDULED",
+      "to": "OPEN",
+      "guard": "Date, procédure et bureaux applicables",
+      "status": "CANDIDATE_TRANSITION_DETAIL"
+    },
+    {
+      "id": "LC-05",
+      "aggregate": "AG-EP04",
+      "command": "CloseElection",
+      "event": "ElectionClosed",
+      "from": "OPEN",
+      "to": "CLOSED",
+      "guard": "Échéance et photographie électorale figée; pas de vote après clôture",
+      "status": "CANDIDATE_TRANSITION_DETAIL"
+    },
+    {
+      "id": "LC-06",
+      "aggregate": "AG-EP04",
+      "command": "CountElection",
+      "event": "ElectionCounted",
+      "from": "CLOSED",
+      "to": "COUNTED",
+      "guard": "Votes simulés recevables et mode de scrutin versionné",
+      "status": "CANDIDATE_TRANSITION_DETAIL"
+    },
+    {
+      "id": "LC-07",
+      "aggregate": "AG-CL02",
+      "command": "EndMandate",
+      "event": "MandateEnded",
+      "from": "ACTIVE ou SUSPENDED",
+      "to": "ENDED",
+      "guard": "Terme ou cessation autorisée; pouvoirs retirés à date effective",
+      "status": "CANDIDATE_TRANSITION_DETAIL"
+    },
+    {
+      "id": "LC-08",
+      "aggregate": "AG-LG02",
+      "command": "AmendAct",
+      "event": "BillAmended",
+      "from": "DELIBERATION",
+      "to": "DELIBERATION",
+      "guard": "Amendement admissible, version suivante",
+      "status": "CANDIDATE_TRANSITION_DETAIL"
+    },
+    {
+      "id": "LC-09",
+      "aggregate": "AG-LG02",
+      "command": "DecideVote",
+      "event": "LegislativeVoteDecided",
+      "from": "DELIBERATION",
+      "to": "ADOPTED ou REJECTED",
+      "guard": "Quorum, majorité, votes admissibles; pas d'effet si rejet",
+      "status": "CANDIDATE_TRANSITION_DETAIL"
+    },
+    {
+      "id": "LC-10",
+      "aggregate": "AG-LG02",
+      "command": "EnactAct",
+      "event": "ActEnacted",
+      "from": "ADOPTED",
+      "to": "EFFECTIVE",
+      "guard": "Promulgation et date d'effet",
+      "status": "CANDIDATE_TRANSITION_DETAIL"
+    },
+    {
+      "id": "LC-11",
+      "aggregate": "AG-PF02",
+      "command": "RecordAuthorizedPayment",
+      "event": "AuthorizedPaymentPosted",
+      "from": "RESERVED ou PARTLY_PAID",
+      "to": "PARTLY_PAID ou SETTLED",
+      "guard": "Obligation, crédit et écriture équilibrée; refus atomique",
+      "status": "CANDIDATE_TRANSITION_DETAIL"
+    },
+    {
+      "id": "LC-12",
+      "aggregate": "AG-PF02",
+      "command": "RejectFinancialRequest",
+      "event": "FinancialRequestRejected",
+      "from": "REQUESTED",
+      "to": "REJECTED",
+      "guard": "Motif durable, état financier inchangé",
+      "status": "CANDIDATE_TRANSITION_DETAIL"
+    },
+    {
+      "id": "LC-13",
+      "aggregate": "AG-PA02",
+      "command": "DecideDelegation",
+      "event": "DelegationDecided",
+      "from": "OFFERED",
+      "to": "ASSIGNED ou OPEN",
+      "guard": "Réponse autonome et réservation valide",
+      "status": "CANDIDATE_TRANSITION_DETAIL"
+    },
+    {
+      "id": "LC-14",
+      "aggregate": "AG-PA02",
+      "command": "StartTask",
+      "event": "TaskStarted",
+      "from": "ASSIGNED",
+      "to": "RUNNING",
+      "guard": "Date et compétence valides",
+      "status": "CANDIDATE_TRANSITION_DETAIL"
+    },
+    {
+      "id": "LC-15",
+      "aggregate": "AG-PA02",
+      "command": "ExpireTask",
+      "event": "TaskExpired",
+      "from": "OPEN ou OFFERED",
+      "to": "EXPIRED",
+      "guard": "Échéance atteinte; aucune résolution implicite",
+      "status": "CANDIDATE_TRANSITION_DETAIL"
+    },
+    {
+      "id": "LC-16",
+      "aggregate": "AG-IP02",
+      "command": "AuthorizeProject",
+      "event": "ProjectAuthorized",
+      "from": "PROPOSED",
+      "to": "AUTHORIZED",
+      "guard": "Acte effectif et financement applicable",
+      "status": "CANDIDATE_TRANSITION_DETAIL"
+    },
+    {
+      "id": "LC-17",
+      "aggregate": "AG-IP02",
+      "command": "StartProject",
+      "event": "ProjectStarted",
+      "from": "AUTHORIZED",
+      "to": "EXECUTING",
+      "guard": "Ordre d'exécution valide",
+      "status": "CANDIDATE_TRANSITION_DETAIL"
+    },
+    {
+      "id": "LC-18",
+      "aggregate": "AG-IP02",
+      "command": "DelayProject",
+      "event": "ProjectDelayed",
+      "from": "EXECUTING",
+      "to": "DELAYED",
+      "guard": "Obstacle constaté et traçable",
+      "status": "CANDIDATE_TRANSITION_DETAIL"
+    },
+    {
+      "id": "LC-19",
+      "aggregate": "AG-CN02",
+      "command": "ResolveSceneChoice",
+      "event": "SceneResolved",
+      "from": "CHOICE_PENDING",
+      "to": "RESOLVED",
+      "guard": "Résultat propriétaire reçu; succès ou refus",
+      "status": "CANDIDATE_TRANSITION_DETAIL"
+    },
+    {
+      "id": "LC-20",
+      "aggregate": "AG-CN02",
+      "command": "ExpireScene",
+      "event": "SceneExpired",
+      "from": "CANDIDATE ou PRESENTED",
+      "to": "EXPIRED",
+      "guard": "Échéance ou refus sans commande",
+      "status": "CANDIDATE_TRANSITION_DETAIL"
+    },
+    {
+      "id": "LC-21",
+      "aggregate": "AG-SP01",
+      "command": "CaptureSave",
+      "event": "SaveCaptured",
+      "from": "REQUESTED",
+      "to": "CAPTURED",
+      "guard": "Point de coupe cohérent",
+      "status": "CANDIDATE_TRANSITION_DETAIL"
+    },
+    {
+      "id": "LC-22",
+      "aggregate": "AG-SP01",
+      "command": "ValidateSave",
+      "event": "SaveValidated",
+      "from": "CAPTURED",
+      "to": "VALIDATED",
+      "guard": "Intégrité et compatibilité",
+      "status": "CANDIDATE_TRANSITION_DETAIL"
+    }
+  ],
+  "flows": [
+    {
+      "id": "DF-01",
+      "title": "Entrée dans le monde",
+      "journeys": [
+        "SC-GJ-01"
+      ],
+      "cases": [
+        "ES-02",
+        "ES-05",
+        "ES-14",
+        "ES-35",
+        "ES-09",
+        "ES-10",
+        "ES-11",
+        "ES-41"
+      ],
+      "events": [
+        "CountryPackQualified",
+        "WorldCreated",
+        "RegimeVersionInstalled",
+        "PopulationInitialized",
+        "CharacterCreated",
+        "CharacterOriginChosen",
+        "DifficultyConfigured",
+        "CareerGoalChanged"
+      ],
+      "policy": "Initialisation coordonnée, publication uniquement après validation de tous les sous-états",
+      "failure": "Pack incomplet: zéro monde activé; reprendre à la carte",
+      "status": "EVENT_STORMING_CANDIDATE"
+    },
+    {
+      "id": "DF-02",
+      "title": "Adhésion et candidature",
+      "journeys": [
+        "SC-GJ-02"
+      ],
+      "cases": [
+        "ES-18",
+        "ES-20",
+        "ES-21"
+      ],
+      "events": [
+        "PartyAdmissionRequested",
+        "PartyAdmissionDecided",
+        "NominationSubmitted",
+        "NominationDecided",
+        "CandidacyRegistered"
+      ],
+      "policy": "Admission avant investiture, voie alternative indépendante selon pack",
+      "failure": "Refus: dossier reste historique, aucune inscription implicite",
+      "status": "EVENT_STORMING_CANDIDATE"
+    },
+    {
+      "id": "DF-03",
+      "title": "Campagne et scrutin",
+      "journeys": [
+        "SC-GJ-04"
+      ],
+      "cases": [
+        "ES-22",
+        "ES-21",
+        "ES-24",
+        "ES-23"
+      ],
+      "events": [
+        "ElectionScheduled",
+        "CandidacyRegistered",
+        "CampaignActivityRecorded",
+        "CampaignClosed",
+        "ElectionOpened",
+        "ElectionClosed",
+        "ElectionCounted",
+        "ElectionResultCertified"
+      ],
+      "policy": "Agenda et crédit validés; clôture avant dépouillement et certification",
+      "failure": "Activité hors délai: refus; scrutin clos immuable",
+      "status": "EVENT_STORMING_CANDIDATE"
+    },
+    {
+      "id": "DF-04",
+      "title": "Installation et perte de mandat",
+      "journeys": [
+        "SC-GJ-05",
+        "SC-GJ-06",
+        "SC-GJ-14"
+      ],
+      "cases": [
+        "ES-23",
+        "ES-16",
+        "ES-42",
+        "ES-45"
+      ],
+      "events": [
+        "ElectionResultCertified",
+        "MandateActivated",
+        "CareerMilestoneRecorded",
+        "MandateEnded",
+        "RecoveryPathChosen"
+      ],
+      "policy": "CL vérifie installation; expiration retire compétence avant commande suivante",
+      "failure": "Défaite: aucun mandat; identité et historique conservés",
+      "status": "EVENT_STORMING_CANDIDATE"
+    },
+    {
+      "id": "DF-05",
+      "title": "Conseil et acte applicable",
+      "journeys": [
+        "SC-GJ-07"
+      ],
+      "cases": [
+        "ES-25",
+        "ES-26",
+        "ES-27"
+      ],
+      "events": [
+        "AssemblySessionOpened",
+        "BillSubmitted",
+        "BillAmended",
+        "LegislativeVoteDecided",
+        "ActEnacted",
+        "OfficeAppointmentDecided"
+      ],
+      "policy": "Amendement versionné, quorum et majorité; installation par CL",
+      "failure": "Rejet: aucun ActEnacted, aucun crédit ouvert",
+      "status": "EVENT_STORMING_CANDIDATE"
+    },
+    {
+      "id": "DF-06",
+      "title": "Projet et règlement",
+      "journeys": [
+        "SC-GJ-08"
+      ],
+      "cases": [
+        "ES-26",
+        "ES-32",
+        "ES-29",
+        "ES-30",
+        "ES-31",
+        "ES-40",
+        "ES-34"
+      ],
+      "events": [
+        "ActEnacted",
+        "CommitmentRecorded",
+        "DelegationOffered",
+        "DelegationDecided",
+        "TaskOutcomeRecorded",
+        "AuthorizedPaymentPosted",
+        "InfrastructureCommissioned",
+        "LocalEconomicImpactPublished"
+      ],
+      "policy": "Règlement et réception indépendants, ordre selon obligation; IP modifie capacité seulement après preuve",
+      "failure": "Crédit refusé ou livraison non vérifiée: dossier bloqué, pas de capacité fictive",
+      "status": "EVENT_STORMING_CANDIDATE"
+    },
+    {
+      "id": "DF-07",
+      "title": "Agenda et mémoire",
+      "journeys": [
+        "SC-GJ-09"
+      ],
+      "cases": [
+        "ES-28",
+        "ES-29",
+        "ES-30",
+        "ES-13"
+      ],
+      "events": [
+        "AgendaSlotReserved",
+        "DelegationOffered",
+        "DelegationDecided",
+        "TaskOutcomeRecorded",
+        "MemoryRecorded"
+      ],
+      "policy": "Acceptation et créneau, souvenir uniquement si observation autorisée",
+      "failure": "Refus collaborateur: tâche ouverte, créneau libéré",
+      "status": "EVENT_STORMING_CANDIDATE"
+    },
+    {
+      "id": "DF-08",
+      "title": "Scène et initiative autonome",
+      "journeys": [
+        "SC-GJ-10",
+        "SC-GJ-16"
+      ],
+      "cases": [
+        "ES-12",
+        "ES-37",
+        "ES-44",
+        "ES-43",
+        "ES-13",
+        "ES-46"
+      ],
+      "events": [
+        "AgentIntentProposed",
+        "CollectiveDemandSubmitted",
+        "ScenePresented",
+        "NarrativeChoiceSubmitted",
+        "SceneResolved",
+        "MemoryRecorded",
+        "ChronicleEntryRecorded"
+      ],
+      "policy": "CN lit faits accessibles, adresse intention au propriétaire, résultat précède résolution",
+      "failure": "Option expirée ou secrète: refus, calme possible",
+      "status": "EVENT_STORMING_CANDIDATE"
+    },
+    {
+      "id": "DF-09",
+      "title": "Incident et opinion",
+      "journeys": [
+        "SC-GJ-11"
+      ],
+      "cases": [
+        "ES-47",
+        "ES-34",
+        "ES-36",
+        "ES-44"
+      ],
+      "events": [
+        "IncidentOccurred",
+        "LocalEconomicImpactPublished",
+        "CohortOpinionUpdated",
+        "ScenePresented"
+      ],
+      "policy": "Impact physique IP avant calcul; exposition avant opinion; scène optionnelle",
+      "failure": "Aucune scène disponible: monde évolue quand même",
+      "status": "EVENT_STORMING_CANDIDATE"
+    },
+    {
+      "id": "DF-10",
+      "title": "Sauvegarde et reprise",
+      "journeys": [
+        "SC-GJ-13"
+      ],
+      "cases": [
+        "ES-48",
+        "ES-49",
+        "ES-08"
+      ],
+      "events": [
+        "SaveCaptured",
+        "SaveValidated",
+        "SaveGenerationPublished",
+        "SaveImported"
+      ],
+      "policy": "Watermark unique, intégrité, restauration cohérente, replay sans mutation source",
+      "failure": "Interruption/corruption: précédente intacte",
+      "status": "EVENT_STORMING_CANDIDATE"
+    },
+    {
+      "id": "DF-11",
+      "title": "Recettes fiscales",
+      "journeys": [
+        "SC-GJ-08"
+      ],
+      "cases": [
+        "ES-33",
+        "ES-31"
+      ],
+      "events": [
+        "TaxCollected",
+        "JournalTransactionPosted"
+      ],
+      "policy": "Un seul mouvement ledger pour obligation fiscale; événement composite après commit",
+      "failure": "Défaut: dette fiscale reste due; aucun solde négatif implicite",
+      "status": "EVENT_STORMING_CANDIDATE"
+    },
+    {
+      "id": "DF-12",
+      "title": "Réorientation après revers",
+      "journeys": [
+        "SC-GJ-06",
+        "SC-GJ-14"
+      ],
+      "cases": [
+        "ES-42",
+        "ES-45",
+        "ES-41"
+      ],
+      "events": [
+        "CareerMilestoneRecorded",
+        "RecoveryPathChosen",
+        "CareerGoalChanged"
+      ],
+      "policy": "Échec ne réinitialise ni identité ni monde; nouveau choix selon compétence",
+      "failure": "Fonction inaccessible: alternative ou attente",
+      "status": "EVENT_STORMING_CANDIDATE"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "HS-01",
+      "owner": "GT/CL/EP",
+      "blocking": "RELEASE",
+      "question": "Quel pays, date, office et procédure électorale ?",
+      "decision": "Pack pilote et sources juridiques à ratifier; aucune fixture ne qualifie le droit réel."
+    },
+    {
+      "id": "HS-02",
+      "owner": "CA/PD",
+      "blocking": "D02",
+      "question": "Comment représenter un personnage nommé dans une population pondérée ?",
+      "decision": "Définir identité, cohorte, poids et conservation; pas de double comptage."
+    },
+    {
+      "id": "HS-03",
+      "owner": "PF/PA/IP",
+      "blocking": "D03/D05",
+      "question": "Quelle unité atomique entre crédit, règlement, obligation et livraison ?",
+      "decision": "Invariants et protocole de réservation/commit/compensation; compte autoritatif unique."
+    },
+    {
+      "id": "HS-04",
+      "owner": "CA/PA",
+      "blocking": "D03/D05",
+      "question": "Comment réserver temps et délégation simultanément ?",
+      "decision": "Identifier réservation unique, concurrence, refus et expiration; ne pas dupliquer capacité."
+    },
+    {
+      "id": "HS-05",
+      "owner": "WT/ALL",
+      "blocking": "D03/A02",
+      "question": "Ordre exact des phases et limites des chaînes d'événements ?",
+      "decision": "Définir phase/tick, ordre stable, event watermark, budget borné et reprise; ne pas appeler récursivement."
+    },
+    {
+      "id": "HS-06",
+      "owner": "CN/MO/CA",
+      "blocking": "D02/A02",
+      "question": "Que sait chaque acteur et à quelle date ?",
+      "decision": "Séparer fait, claim, observation et autorisation; projection de chronique filtrée."
+    },
+    {
+      "id": "HS-07",
+      "owner": "CL/LG/EP",
+      "blocking": "D02/D05",
+      "question": "Mandats incompatibles et contestation de résultat ?",
+      "decision": "Contraintes temporelles inter-entités, versions de résultat, remède propriétaire."
+    },
+    {
+      "id": "HS-08",
+      "owner": "SP/WT",
+      "blocking": "D03/D05",
+      "question": "Quelles données persistées, reconstruites ou archivées ?",
+      "decision": "Point de coupe canonique; distinguer ledger, historique métier et journal technique; version/compatibilité."
+    },
+    {
+      "id": "HS-09",
+      "owner": "PF/EP/CA",
+      "blocking": "D02",
+      "question": "Argent de campagne dès slice ou temps seul ?",
+      "decision": "Comptes personnels, partisans et publics distincts si montants utilisés; choisir profondeur avant schéma."
+    },
+    {
+      "id": "HS-10",
+      "owner": "PRODUCT",
+      "blocking": "G1",
+      "question": "Budget/capacité, périmètre, recherche et art direction ?",
+      "decision": "P01–03 et P07/C01 non formellement acceptés, aucun passage G1."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Fact",
+      "definition": "Fait métier commis et versionné, distinct de sa représentation narrative."
+    },
+    {
+      "term": "Claim",
+      "definition": "Assertion attribuée à une source; pas nécessairement vraie."
+    },
+    {
+      "term": "Observation",
+      "definition": "Exposition datée d'un acteur à une information accessible."
+    },
+    {
+      "term": "Mandat",
+      "definition": "Habilitation située dans le temps, l'office et la juridiction."
+    },
+    {
+      "term": "Investiture",
+      "definition": "Décision interne d'une formation, distincte de l'inscription au scrutin."
+    },
+    {
+      "term": "Résultat certifié",
+      "definition": "Résultat versionné après procédure; ne crée pas automatiquement le mandat."
+    },
+    {
+      "term": "Crédit",
+      "definition": "Plafond budgétaire autorisé, pas un mouvement de trésorerie."
+    },
+    {
+      "term": "Engagement",
+      "definition": "Réservation de crédit liée à une obligation admissible."
+    },
+    {
+      "term": "Paiement",
+      "definition": "Transaction de règlement rapprochée d'une obligation et d'un compte."
+    },
+    {
+      "term": "Réception",
+      "definition": "Vérification d'une livraison physique distincte du paiement."
+    },
+    {
+      "term": "Intent",
+      "definition": "Proposition d'action d'un acteur, validée par le propriétaire."
+    },
+    {
+      "term": "Storylet",
+      "definition": "Template narratif à préconditions, options et visibilité versionnées."
+    },
+    {
+      "term": "Tick",
+      "definition": "Frontière logique d'avancement, indépendante du temps mural."
+    },
+    {
+      "term": "Watermark",
+      "definition": "Position cohérente des événements commis pour snapshot/reprise."
+    },
+    {
+      "term": "Cohorte",
+      "definition": "Groupe synthétique pondéré; identité réelle individuelle non requise."
+    },
+    {
+      "term": "Country pack",
+      "definition": "Ensemble versionné de références et règles sourcées, distinct de l'état simulé."
+    },
+    {
+      "term": "Agrégat",
+      "definition": "Frontière candidate d'invariant et de mutation; pas une table, ni service."
+    },
+    {
+      "term": "Politique métier",
+      "definition": "Réaction à un fait commis, produisant intention/commande au propriétaire."
+    },
+    {
+      "term": "Projection",
+      "definition": "Vue dérivée, éventuellement reconstruite, non autorité de mutation."
+    },
+    {
+      "term": "Reçu",
+      "definition": "Résultat d'une commande identifié par son ID; retry exact distinct d'un conflit."
+    }
+  ],
+  "sourceMachines": [
+    {
+      "id": "SM-01",
+      "owner": "EP",
+      "name": "Affiliation",
+      "states": [
+        "NONE",
+        "REQUESTED",
+        "MEMBER",
+        "REFUSED",
+        "EXITED"
+      ],
+      "transitions": [
+        [
+          "NONE",
+          "REQUESTED",
+          "Demande admissible"
+        ],
+        [
+          "REQUESTED",
+          "MEMBER",
+          "Admission statutaire"
+        ],
+        [
+          "REQUESTED",
+          "REFUSED",
+          "Refus motivé"
+        ],
+        [
+          "REFUSED",
+          "REQUESTED",
+          "Nouvelle demande permise"
+        ],
+        [
+          "MEMBER",
+          "EXITED",
+          "Démission ou exclusion selon statuts"
+        ],
+        [
+          "EXITED",
+          "REQUESTED",
+          "Nouvelle voie admissible"
+        ]
+      ],
+      "initial": "NONE"
+    },
+    {
+      "id": "SM-02",
+      "owner": "EP",
+      "name": "Candidature",
+      "states": [
+        "DRAFT",
+        "SUBMITTED",
+        "REGISTERED",
+        "REJECTED",
+        "WITHDRAWN",
+        "CLOSED"
+      ],
+      "transitions": [
+        [
+          "DRAFT",
+          "SUBMITTED",
+          "Dossier avant échéance"
+        ],
+        [
+          "SUBMITTED",
+          "REGISTERED",
+          "Conditions et voie validées"
+        ],
+        [
+          "SUBMITTED",
+          "REJECTED",
+          "Condition manquante"
+        ],
+        [
+          "REJECTED",
+          "DRAFT",
+          "Correction encore permise"
+        ],
+        [
+          "REGISTERED",
+          "WITHDRAWN",
+          "Retrait autorisé"
+        ],
+        [
+          "REGISTERED",
+          "CLOSED",
+          "Clôture du scrutin"
+        ]
+      ],
+      "initial": "DRAFT"
+    },
+    {
+      "id": "SM-03",
+      "owner": "EP",
+      "name": "Scrutin",
+      "states": [
+        "SCHEDULED",
+        "OPEN",
+        "CLOSED",
+        "COUNTED",
+        "CERTIFIED",
+        "DISPUTED",
+        "CANCELLED"
+      ],
+      "transitions": [
+        [
+          "SCHEDULED",
+          "OPEN",
+          "Date et procédure"
+        ],
+        [
+          "OPEN",
+          "CLOSED",
+          "Clôture"
+        ],
+        [
+          "CLOSED",
+          "COUNTED",
+          "Dépouillement"
+        ],
+        [
+          "COUNTED",
+          "CERTIFIED",
+          "Certification applicable"
+        ],
+        [
+          "COUNTED",
+          "DISPUTED",
+          "Contestation recevable"
+        ],
+        [
+          "DISPUTED",
+          "COUNTED",
+          "Nouveau dépouillement autorisé"
+        ],
+        [
+          "DISPUTED",
+          "CANCELLED",
+          "Annulation autorisée"
+        ],
+        [
+          "CERTIFIED",
+          "DISPUTED",
+          "Recours applicable sans effacer résultat initial"
+        ]
+      ],
+      "initial": "SCHEDULED"
+    },
+    {
+      "id": "SM-04",
+      "owner": "CL",
+      "name": "Mandat",
+      "states": [
+        "PENDING",
+        "ACTIVE",
+        "SUSPENDED",
+        "ENDED"
+      ],
+      "transitions": [
+        [
+          "PENDING",
+          "ACTIVE",
+          "Installation légale"
+        ],
+        [
+          "PENDING",
+          "ENDED",
+          "Installation impossible"
+        ],
+        [
+          "ACTIVE",
+          "SUSPENDED",
+          "Suspension autorisée"
+        ],
+        [
+          "SUSPENDED",
+          "ACTIVE",
+          "Levée applicable"
+        ],
+        [
+          "ACTIVE",
+          "ENDED",
+          "Terme ou cessation légale"
+        ],
+        [
+          "SUSPENDED",
+          "ENDED",
+          "Cessation légale"
+        ]
+      ],
+      "initial": "PENDING"
+    },
+    {
+      "id": "SM-05",
+      "owner": "LG",
+      "name": "Acte délibératif",
+      "states": [
+        "DRAFT",
+        "SUBMITTED",
+        "DELIBERATION",
+        "ADOPTED",
+        "REJECTED",
+        "EFFECTIVE",
+        "WITHDRAWN"
+      ],
+      "transitions": [
+        [
+          "DRAFT",
+          "SUBMITTED",
+          "Recevabilité"
+        ],
+        [
+          "SUBMITTED",
+          "DELIBERATION",
+          "Inscription à ordre du jour"
+        ],
+        [
+          "DELIBERATION",
+          "DELIBERATION",
+          "Amendement versionné"
+        ],
+        [
+          "DELIBERATION",
+          "ADOPTED",
+          "Majorité requise"
+        ],
+        [
+          "DELIBERATION",
+          "REJECTED",
+          "Seuil non atteint"
+        ],
+        [
+          "DELIBERATION",
+          "WITHDRAWN",
+          "Retrait permis"
+        ],
+        [
+          "ADOPTED",
+          "EFFECTIVE",
+          "Promulgation et date applicables"
+        ]
+      ],
+      "initial": "DRAFT"
+    },
+    {
+      "id": "SM-06",
+      "owner": "PF",
+      "name": "Engagement budgétaire",
+      "states": [
+        "REQUESTED",
+        "RESERVED",
+        "REJECTED",
+        "PARTLY_PAID",
+        "SETTLED",
+        "CANCELLED"
+      ],
+      "transitions": [
+        [
+          "REQUESTED",
+          "RESERVED",
+          "Crédit et autorité"
+        ],
+        [
+          "REQUESTED",
+          "REJECTED",
+          "Refus atomique"
+        ],
+        [
+          "RESERVED",
+          "PARTLY_PAID",
+          "Paiement partiel"
+        ],
+        [
+          "PARTLY_PAID",
+          "PARTLY_PAID",
+          "Paiement partiel valide"
+        ],
+        [
+          "RESERVED",
+          "SETTLED",
+          "Règlement total"
+        ],
+        [
+          "PARTLY_PAID",
+          "SETTLED",
+          "Solde réglé"
+        ],
+        [
+          "RESERVED",
+          "CANCELLED",
+          "Libération autorisée"
+        ],
+        [
+          "PARTLY_PAID",
+          "CANCELLED",
+          "Annulation du reliquat uniquement"
+        ]
+      ],
+      "initial": "REQUESTED"
+    },
+    {
+      "id": "SM-07",
+      "owner": "PA",
+      "name": "Tâche et délégation",
+      "states": [
+        "OPEN",
+        "OFFERED",
+        "ASSIGNED",
+        "RUNNING",
+        "BLOCKED",
+        "DONE",
+        "EXPIRED",
+        "CANCELLED"
+      ],
+      "transitions": [
+        [
+          "OPEN",
+          "OFFERED",
+          "Proposition"
+        ],
+        [
+          "OFFERED",
+          "OPEN",
+          "Refus du collaborateur"
+        ],
+        [
+          "OFFERED",
+          "ASSIGNED",
+          "Acceptation et créneau"
+        ],
+        [
+          "ASSIGNED",
+          "RUNNING",
+          "Début autorisé"
+        ],
+        [
+          "RUNNING",
+          "BLOCKED",
+          "Obstacle"
+        ],
+        [
+          "BLOCKED",
+          "RUNNING",
+          "Reprise"
+        ],
+        [
+          "RUNNING",
+          "DONE",
+          "Résultat vérifié"
+        ],
+        [
+          "OPEN",
+          "EXPIRED",
+          "Échéance"
+        ],
+        [
+          "OFFERED",
+          "EXPIRED",
+          "Échéance"
+        ],
+        [
+          "ASSIGNED",
+          "CANCELLED",
+          "Annulation autorisée"
+        ],
+        [
+          "BLOCKED",
+          "CANCELLED",
+          "Annulation autorisée"
+        ]
+      ],
+      "initial": "OPEN"
+    },
+    {
+      "id": "SM-08",
+      "owner": "IP",
+      "name": "Projet physique",
+      "states": [
+        "PROPOSED",
+        "AUTHORIZED",
+        "EXECUTING",
+        "DELAYED",
+        "RECEIVED",
+        "REJECTED",
+        "CANCELLED"
+      ],
+      "transitions": [
+        [
+          "PROPOSED",
+          "AUTHORIZED",
+          "Acte et financement"
+        ],
+        [
+          "PROPOSED",
+          "REJECTED",
+          "Refus"
+        ],
+        [
+          "AUTHORIZED",
+          "EXECUTING",
+          "Ordre de service"
+        ],
+        [
+          "EXECUTING",
+          "DELAYED",
+          "Obstacle"
+        ],
+        [
+          "DELAYED",
+          "EXECUTING",
+          "Reprise"
+        ],
+        [
+          "EXECUTING",
+          "RECEIVED",
+          "Livraison vérifiée"
+        ],
+        [
+          "EXECUTING",
+          "CANCELLED",
+          "Arrêt légal"
+        ],
+        [
+          "DELAYED",
+          "CANCELLED",
+          "Arrêt légal"
+        ]
+      ],
+      "initial": "PROPOSED"
+    },
+    {
+      "id": "SM-09",
+      "owner": "CN",
+      "name": "Scène narrative",
+      "states": [
+        "CANDIDATE",
+        "PRESENTED",
+        "CHOICE_PENDING",
+        "RESOLVED",
+        "EXPIRED",
+        "WITHDRAWN"
+      ],
+      "transitions": [
+        [
+          "CANDIDATE",
+          "PRESENTED",
+          "Préconditions et budget narratif"
+        ],
+        [
+          "CANDIDATE",
+          "EXPIRED",
+          "Échéance"
+        ],
+        [
+          "PRESENTED",
+          "CHOICE_PENDING",
+          "Choix soumis au propriétaire"
+        ],
+        [
+          "PRESENTED",
+          "EXPIRED",
+          "Échéance ou refus sans commande"
+        ],
+        [
+          "CHOICE_PENDING",
+          "RESOLVED",
+          "Résultat métier reçu, succès ou refus"
+        ],
+        [
+          "PRESENTED",
+          "WITHDRAWN",
+          "Précondition disparue"
+        ]
+      ],
+      "initial": "CANDIDATE"
+    },
+    {
+      "id": "SM-10",
+      "owner": "SP",
+      "name": "Sauvegarde",
+      "states": [
+        "REQUESTED",
+        "CAPTURED",
+        "VALIDATED",
+        "PUBLISHED",
+        "REJECTED"
+      ],
+      "transitions": [
+        [
+          "REQUESTED",
+          "CAPTURED",
+          "Point de coupe cohérent"
+        ],
+        [
+          "CAPTURED",
+          "VALIDATED",
+          "Intégrité et compatibilité"
+        ],
+        [
+          "CAPTURED",
+          "REJECTED",
+          "Validation échouée"
+        ],
+        [
+          "VALIDATED",
+          "PUBLISHED",
+          "Publication atomique"
+        ],
+        [
+          "VALIDATED",
+          "REJECTED",
+          "Écriture échouée"
+        ]
+      ],
+      "initial": "REQUESTED"
+    }
+  ],
+  "deferredFeatures": [
+    {
+      "feature": "SC-F-G05",
+      "aggregate": "AG-GT01",
+      "stage": "MVP",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-C06",
+      "aggregate": "AG-CA01",
+      "stage": "MVP",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-I04",
+      "aggregate": "AG-CL01",
+      "stage": "EXTENSION",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-P03",
+      "aggregate": "AG-EP01",
+      "stage": "MVP",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-P06",
+      "aggregate": "AG-EP01",
+      "stage": "MVP",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-P07",
+      "aggregate": "AG-EP01",
+      "stage": "MVP",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-P11",
+      "aggregate": "AG-EP04",
+      "stage": "MVP",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-L04",
+      "aggregate": "AG-LG03",
+      "stage": "MVP",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-L05",
+      "aggregate": "AG-LG03",
+      "stage": "MVP",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-D04",
+      "aggregate": "AG-PA02",
+      "stage": "MVP",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-J01",
+      "aggregate": "AG-JA01",
+      "stage": "MVP",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-J02",
+      "aggregate": "AG-JA01",
+      "stage": "MVP",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-J03",
+      "aggregate": "AG-JA01",
+      "stage": "EXTENSION",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-F04",
+      "aggregate": "AG-PF03",
+      "stage": "MVP",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-F05",
+      "aggregate": "AG-PF02",
+      "stage": "MVP",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-E01",
+      "aggregate": "AG-MM02",
+      "stage": "MVP",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-E03",
+      "aggregate": "AG-MM02",
+      "stage": "MVP",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-E04",
+      "aggregate": "AG-EE01",
+      "stage": "MVP",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-E05",
+      "aggregate": "AG-PD02",
+      "stage": "MVP",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-E06",
+      "aggregate": "AG-BM01",
+      "stage": "EXTENSION",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-E07",
+      "aggregate": "AG-DT01",
+      "stage": "EXTENSION",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-A03",
+      "aggregate": "AG-PD01",
+      "stage": "MVP",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-O02",
+      "aggregate": "AG-SO01",
+      "stage": "MVP",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-M02",
+      "aggregate": "AG-MO01",
+      "stage": "MVP",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-T03",
+      "aggregate": "AG-IP02",
+      "stage": "MVP",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-K07",
+      "aggregate": "AG-CN01",
+      "stage": "MVP",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-K08",
+      "aggregate": "AG-CN02",
+      "stage": "EXTENSION",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-K09",
+      "aggregate": "AG-CN01",
+      "stage": "EXTENSION",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-X02",
+      "aggregate": "AG-EC01",
+      "stage": "EXTENSION",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-H01",
+      "aggregate": "AG-DT01",
+      "stage": "EXTENSION",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-H02",
+      "aggregate": "AG-DT01",
+      "stage": "EXTENSION",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-H03",
+      "aggregate": "AG-DT01",
+      "stage": "EXTENSION",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-S04",
+      "aggregate": "AG-SP01",
+      "stage": "EXTENSION",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-S05",
+      "aggregate": "AG-SP02",
+      "stage": "EXTENSION",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-S06",
+      "aggregate": "AG-SP02",
+      "stage": "EXTENSION",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-S07",
+      "aggregate": "AG-SP02",
+      "stage": "EXTENSION",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    },
+    {
+      "feature": "SC-F-U03",
+      "aggregate": "AG-UX01",
+      "stage": "EXTENSION",
+      "disposition": "BOUNDARY_MAPPED_DETAILED_EVENT_STORMING_DEFERRED"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+flowchart LR
+ A["Acteur"] --> C["Commande / intention"]
+ C --> G{"Garde métier"}
+ G -->|Refus| F["Reçu motivé / état préservé"]
+ G -->|Admis| R["Agrégat propriétaire"]
+ R --> E["Fait commis"]
+ E --> P["Politique / échéance"]
+ P --> Q["File de commandes suivante"]
+ Q --> C
+ E --> V["Projection filtrée"]
+ V --> N["Directeur narratif"]
+ N --> A
