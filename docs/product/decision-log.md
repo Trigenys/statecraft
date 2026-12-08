@@ -26,6 +26,8 @@
 | PD-19 | Périmètre géographique | Ouvert | Six continents habités si l'Amérique est divisée en Nord/Sud ; sélection finale des pays, date de référence, vrais ou fictifs acteurs à ratifier | P04/P05/P06 |
 | PD-20 | Impact de périmètre | Ouvert | Le monde réel remplace la vision de produit à république fictive unique ; distinguer pays pilote de production et fixture Asteria ; reforecast obligatoire avant gel du MVP | GDD/SRS/ROADMAP/BACKLOG à réviser en P04–P07 |
 
+| PD-21 | Narration interactive | Orientation approuvée par l'utilisateur | Inspiration Detroit, scènes conditionnelles et ramifications, simulation déterministe conservée ; priorité P0 proposée à ratifier P04/P07 | research/market/horizontal-gameplay-inspiration.md |
+
 ## Contrôle de cohérence
 GDD 30–60 min vs backlog Q01 15–30 min (PD-07) ; la tranche verticale exige perte de mandat alors que le POC multi-rôles n'a pas d'élection. Les NFR restent cibles. Les 20 contextes et 56 FR sont préliminaires. Ne pas écraser GDD/SRS avant revue P06/P07. La qualification P01 ne se substitue ni au benchmark P02 ni à l'étude scientifique P03.
 ## Critères P01
