@@ -1,149 +1,176 @@
-# D02 — MCD global v0.1
-10/12/2026 · #27 · brouillon empilé sur D01 cdae9b03854fdab2f3eb320610468779f3927234. Aucun gel D02/G1. Périmètre complet de conception, 20 realms et UX transverse exclue du MCD métier. Les cardinalités sont exprimées aux extrémités : A (1) — B (0..N) signifie chaque B a exactement un A, chaque A peut avoir zéro à N B. N:N représente association conceptuelle, pas table imposée. L'identité logique n'est pas une clé physique.
-
-## Conventions
-Toutes les entités world-scoped appartiennent exactement à WorldSession par identité logique, et les associations inter-entités world-scoped exigent le même worldId, sauf référence de contenu versionnée. WorldCountry distingue pays dans un monde; références territoriales doivent appartenir au pack de ce pays. Les liens génériques sourceRef/ownerRef sont des unions conceptuelles typées à expliciter D03, jamais des FK polymorphes imposées.
+# D02 — MCD global v0.2
+10/12/2026 · #27 · candidat après audit transversal. Cardinalités aux extrémités : A (1) — B (0..N) signifie chaque B a un A; chaque A zéro à N B. Toutes les entités world-scoped appartiennent exactement à WorldSession par identité logique, et les associations inter-entités world-scoped exigent le même worldId, sauf référence de contenu versionnée. WorldCountry distingue pays dans un monde; références territoriales doivent appartenir au pack de ce pays. Les liens génériques sourceRef/ownerRef sont des unions conceptuelles typées à expliciter D03, jamais des FK polymorphes imposées.
 
 ## Blocs
-- MCD-A Institutions: CL, EP, LG, JA — 28 concepts candidats. Voir mcd-a.md.
-- MCD-B Économie: PF, MM, EE, BM, IP, DT — 36 concepts candidats. Voir mcd-b.md.
-- MCD-C Société: PD, CA, SO, MO, CN, EC — 28 concepts candidats. Voir mcd-c.md.
-- MCD-D Monde et intégration: WT, GT, PA, SP — 23 concepts candidats. Voir mcd-d.md.
+- MCD-A Institutions: 33 concepts.
+- MCD-B Économie: 45 concepts.
+- MCD-C Société: 32 concepts.
+- MCD-D Monde et intégration: 26 concepts.
 
-## Règles de gestion transversales
-- **RG-01 (GT/WT)** : Les versions de pack, sources et règles sont épinglées; publication nouvelle version n'altère pas ancienne partie.
-- **RG-02 (WT)** : Instants logiques monotones; intervalle [début,fin), fin ouverte permise; date effet ≠ date enregistrement.
-- **RG-03 (PD/CA)** : Somme population nommée + résiduel anonyme = total; aucune double appartenance active incompatible; flux internes conservent effectif global.
-- **RG-04 (CA/MO)** : Relation orientée unique par monde/observateur/sujet; pas d'auto-relation. Modificateur unique par observation, paire, règle/version et dimension; mémoire distincte, expiration temporelle.
-- **RG-05 (MO/CN)** : Fait, assertion, exposition et droit d'accès distincts. Une projection connue ne révèle pas de faits cachés ou futurs; recalcul selon asOf.
-- **RG-06 (EP/CL)** : Candidature et investiture distinctes; résultat certifié versionné, installation légale séparée; aucun vote après clôture.
-- **RG-07 (CL/LG)** : Mandats incompatibles interdits sur chevauchement applicable; quorum, majorité, compétence et version de règle avant acte.
-- **RG-08 (PF)** : Journal équilibré par devise; montant non négatif, écriture immuable; correction référencée. Aucune duplication de solde dans autre realm.
-- **RG-09 (PF/PA/IP)** : Crédit, engagement, obligation, paiement, réception distincts; montant autorisé et réconciliation; réception vérifiée avant capacité.
-- **RG-10 (CA/PA/EP)** : Réservation de temps non chevauchante et affectation active unique; campagne bornée; financement facultatif selon périmètre, comptes séparés.
-- **RG-11 (MM/EE/PD)** : Offre/demande, allocation, stock, obligation et livraison distingués; quantités et règlements rapprochés; aucune consommation fictive.
-- **RG-12 (WT/CN)** : Causalité multiple, délais, rétroactions et no-effect autorisés; aucune causalité vers passé; narration ne fabrique pas un fait autoritatif.
-- **RG-13 (SP)** : Capture à watermark cohérent, versions/intégrité; activation atomique; ancienne sauvegarde intacte.
-- **RG-14 (JA)** : Jugement exécutoire avant remède; preuve et historique conservés, propriétaire applique correction.
-- **RG-15 (DT/BM)** : Accords et contrats selon règles qualifiées; effets et règlements distincts; aucun double registre monétaire.
-- **RG-16 (ALL)** : Identités logiques stables et références typées; projections reconstructibles non sources de vérité; politique de rétention D03/D05.
+## Règles
+- RG-01 (GT/WT): Les versions de pack, sources et règles sont épinglées; publication nouvelle version n'altère pas ancienne partie.
+- RG-02 (WT): Instants logiques monotones; intervalle [début,fin), fin ouverte permise; date effet ≠ date enregistrement.
+- RG-03 (PD/CA): Somme population nommée + résiduel anonyme = total; aucune double appartenance active incompatible; flux internes conservent effectif global.
+- RG-04 (CA/MO): Relation orientée unique par monde/observateur/sujet; pas d'auto-relation. Modificateur unique par observation, paire, règle/version et dimension; mémoire distincte, expiration temporelle.
+- RG-05 (MO/CN): Fait, assertion, exposition et droit d'accès distincts. Une projection connue ne révèle pas de faits cachés ou futurs; recalcul selon asOf.
+- RG-06 (EP/CL): Candidature et investiture distinctes; résultat certifié versionné, installation légale séparée; aucun vote après clôture.
+- RG-07 (CL/LG): Mandats incompatibles interdits sur chevauchement applicable; quorum, majorité, compétence et version de règle avant acte.
+- RG-08 (PF): Journal équilibré par devise; montant non négatif, écriture immuable; correction référencée. Aucune duplication de solde dans autre realm.
+- RG-09 (PF/PA/IP): Crédit, engagement, obligation, paiement, réception distincts; montant autorisé et réconciliation; réception vérifiée avant capacité.
+- RG-10 (CA/PA/EP): Réservation de temps non chevauchante et affectation active unique; campagne bornée; financement facultatif selon périmètre, comptes séparés.
+- RG-11 (MM/EE/PD): Offre/demande, allocation, stock, obligation et livraison distingués; quantités et règlements rapprochés; aucune consommation fictive.
+- RG-12 (WT/CN): Causalité multiple, délais, rétroactions et no-effect autorisés; aucune causalité vers passé; narration ne fabrique pas un fait autoritatif.
+- RG-13 (SP): Capture à watermark cohérent, versions/intégrité; activation atomique; ancienne sauvegarde intacte.
+- RG-14 (JA): Jugement exécutoire avant remède; preuve et historique conservés, propriétaire applique correction.
+- RG-15 (DT/BM): Accords et contrats selon règles qualifiées; effets et règlements distincts; aucun double registre monétaire.
+- RG-16 (ALL): Identités logiques stables et références typées; projections reconstructibles non sources de vérité; politique de rétention D03/D05.
+- RG-17 (EP): Photographie électorale figée; résultat par option et sièges réconciliés; seuils et modes de scrutin issus du pack.
+- RG-18 (LG): Chaque vote référence un objet versionné et une autorité active; unicité acteur/objet/tour; aucune source incompatible avec type.
+- RG-19 (PF): Titulaire de compte et source d'obligation typés; une source primaire et aucune source obligatoire étrangère à sa catégorie; allocation de paiement plafonnée au dû.
+- RG-20 (PD): Poids de composition du ménage anonyme par cohorte; aucune personne nommée dans le résiduel; couverture partielle explicitée.
+- RG-21 (PA): Offre, affectation et créneau distincts; au plus une affectation active par tâche selon règle; non-chevauchement par acteur.
+- RG-22 (EE/MM): Mouvements physiques et allocations de livraison bornés, unités versionnées; règlement ne vaut pas livraison.
+- RG-23 (CA/MO): Le bénéficiaire d'accès est explicite; la jauge courante est une projection, une évaluation significative peut être conservée avec ses raisons; aucune action automatique par seuil.
+- RG-24 (IP): Capacité des services dérivée des contributions physiques non dupliquées; impact sur actif décidé par IP et lié aux causes.
+- RG-25 (DT/SP/GT): Participation, couverture géographique et dépendances de sauvegarde versionnées; les associations dérivées ne sont pas persistées en doublon.
 
-## Inventaire canonique
-- **WorldSession** (WT) — Partie persistante et frontière temporelle. Identité : worldId. Attributs conceptuels : logicalTime, phase, seed, engineVersion.
-- **WorldCountry** (WT) — Instance nationale dans le monde; un pays actif pilote, plusieurs en extension. Identité : worldId + countryInstanceId. Attributs conceptuels : scenarioDate, status.
-- **ScheduledEvent** (WT) — Échéance durable vers commande propriétaire. Identité : worldId + scheduleId. Attributs conceptuels : dueTime, phase, priority, status, causationRef.
-- **CommandReceipt** (WT) — Résultat idempotent et corrélé d'une commande. Identité : worldId + commandId. Attributs conceptuels : payloadFingerprint, status, reason, committedAt.
-- **DomainFact** (WT) — Référence stable de fait métier significatif; source propriétaire. Identité : worldId + factId. Attributs conceptuels : sourceRealm, sourceRef, occurredAt, recordedAt, ruleVersion.
-- **CausalLink** (WT) — Association causale entre faits; causes multiples. Identité : worldId + causeRef + effectRef + relationKind. Attributs conceptuels : relationKind, evidenceRef, ruleVersion.
-- **CountryPackManifest** (GT) — Version de contenu qualifiée, distincte du monde simulé. Identité : packId + version. Attributs conceptuels : scenarioDate, status, manifestHash.
-- **Territory** (GT) — Territoire de référence et hiérarchie administrative. Identité : packId + version + territoryId. Attributs conceptuels : name, kind, validInterval.
-- **BoundaryVersion** (GT) — Limites et validité du découpage. Identité : packId + version + boundaryId. Attributs conceptuels : validInterval, sourceRef.
-- **Constituency** (GT) — Circonscription versionnée. Identité : packId + version + constituencyId. Attributs conceptuels : kind, validInterval.
-- **ReferenceDataset** (GT) — Jeu de données de référence, provenance et licence. Identité : datasetId + version. Attributs conceptuels : asOf, sourceRef, license, quality.
-- **Cohort** (PD) — Population agrégée incluant les nommés. Identité : worldId + cohortId. Attributs conceptuels : total, territoryRef, category.
-- **Household** (PD) — Représentation de ménage anonyme, poids résiduel. Identité : worldId + householdId. Attributs conceptuels : weight, compositionRef.
-- **DemographicFlow** (PD) — Naissance, décès ou mobilité; rapprochement des cohortes. Identité : worldId + flowId. Attributs conceptuels : kind, count, effectiveAt.
-- **CohortMembership** (PD) — Appartenance temporelle d'un nommé à une cohorte. Identité : worldId + characterId + membershipPeriodId. Attributs conceptuels : validInterval.
-- **OpinionObservation** (PD) — Observation d'une information par un groupe synthétique. Identité : worldId + observationId. Attributs conceptuels : observedAt, claimRef, sourceRef.
-- **Character** (CA) — Personnage fictif stable, indépendamment des rôles. Identité : worldId + characterId. Attributs conceptuels : origin, traits, lifeStatus.
-- **Goal** (CA) — Objectif propre d'un acteur. Identité : worldId + goalId. Attributs conceptuels : kind, status, priority.
-- **Relationship** (CA) — Relation orientée entre deux personnages. Identité : worldId + observerId + subjectId. Attributs conceptuels : baseProfile, createdAt.
-- **Memory** (CA) — Souvenir significatif d'un acteur, distinct de sa contribution active. Identité : worldId + memoryId. Attributs conceptuels : observedAt, sourceRef, significance.
-- **AgentIntent** (CA) — Intention autonome non équivalente à une action réussie. Identité : worldId + intentId. Attributs conceptuels : status, expiresAt, actionRef.
-- **RelationshipModifier** (CA) — Contribution dimensionnelle issue d'une observation et règle. Identité : worldId + modifierId. Attributs conceptuels : dimension, amplitude, createdAt, persistencePolicy, ruleVersion.
-- **ActorObservation** (CA) — Exposition datée d'un acteur à une assertion ou fait accessible. Identité : worldId + observationId. Attributs conceptuels : observedAt, sourceRef, visibility.
-- **RuleVersion** (CL) — Règle applicable versionnée et sourcée. Identité : worldId + ruleId + version. Attributs conceptuels : validInterval, recordedAt, sourceRef.
-- **OfficeDefinition** (CL) — Office et compétences institutionnelles. Identité : worldId + officeId + version. Attributs conceptuels : kind, termRuleRef, validInterval.
-- **Mandate** (CL) — Habilitation d'un titulaire pour office et juridiction. Identité : worldId + mandateId. Attributs conceptuels : validInterval, status.
-- **MandateStatusHistory** (CL) — Évolution de statut, suspension, cessation. Identité : worldId + mandateId + changeId. Attributs conceptuels : effectiveAt, recordedAt, reasonRef.
-- **Jurisdiction** (CL) — Périmètre juridique et territorial. Identité : worldId + jurisdictionId. Attributs conceptuels : territoryRef, validInterval.
-- **OfficeIncompatibility** (CL) — Contrainte d'incompatibilité entre offices. Identité : worldId + ruleVersionRef + officePairId. Attributs conceptuels : validInterval, conditionRef.
-- **Party** (EP) — Organisation politique et statut. Identité : worldId + partyId. Attributs conceptuels : recognitionStatus, statuteVersion.
-- **Membership** (EP) — Affiliation et historique d'admission. Identité : worldId + membershipId. Attributs conceptuels : validInterval, status.
-- **Nomination** (EP) — Investiture interne distincte de candidature. Identité : worldId + nominationId. Attributs conceptuels : status, decidedAt.
-- **Candidacy** (EP) — Inscription à un scrutin, voie et dossier. Identité : worldId + candidacyId. Attributs conceptuels : route, status, registeredAt.
-- **Election** (EP) — Scrutin et calendrier, photographie figée. Identité : worldId + electionId. Attributs conceptuels : openAt, closeAt, status, ruleVersionRef.
-- **Ballot** (EP) — Vote simulé ou lot anonyme; identité d'électeur secrète non nécessaire. Identité : worldId + ballotId. Attributs conceptuels : choiceRef, weight, validity.
-- **CertifiedResult** (EP) — Version de résultat certifié, non réécrite. Identité : worldId + electionId + resultVersion. Attributs conceptuels : certifiedAt, status, ruleVersionRef.
-- **CampaignActivity** (EP) — Activité fictive bornée par candidature et agenda. Identité : worldId + activityId. Attributs conceptuels : window, status, resourceRef.
-- **CampaignCommitment** (EP) — Engagement narratif, non dette ou loi. Identité : worldId + pledgeId. Attributs conceptuels : promisedAt, status, dueAt.
-- **PartyDecision** (EP) — Décision interne, congrès, alliance ou reconnaissance. Identité : worldId + decisionId. Attributs conceptuels : kind, statuteVersion, status.
-- **Assembly** (LG) — Institution délibérante. Identité : worldId + assemblyId. Attributs conceptuels : jurisdictionRef, kind.
-- **Session** (LG) — Séance, ordre du jour et procédure. Identité : worldId + sessionId. Attributs conceptuels : opensAt, status, quorumRef.
-- **Bill** (LG) — Texte et versions délibératives. Identité : worldId + billId + version. Attributs conceptuels : status, submittedAt.
-- **Amendment** (LG) — Proposition de modification traçable. Identité : worldId + amendmentId. Attributs conceptuels : status, proposedAt.
-- **Vote** (LG) — Expression d'un votant admissible sur objet versionné. Identité : worldId + voteId. Attributs conceptuels : choice, castAt.
-- **EnactedAct** (LG) — Acte adopté et applicable, distinct du projet. Identité : worldId + actId + version. Attributs conceptuels : adoptedAt, effectiveAt, status.
-- **GovernmentComposition** (LG) — Décision de formation et composition versionnée. Identité : worldId + formationId + version. Attributs conceptuels : status, effectiveAt.
-- **Agenda** (PA) — Agenda d'un acteur, capacité de planification. Identité : worldId + agendaId. Attributs conceptuels : window, capacity.
-- **Task** (PA) — Mission ou dossier exécutable. Identité : worldId + taskId. Attributs conceptuels : status, dueAt, authorityRef.
-- **Delegation** (PA) — Offre de mission et décision du destinataire. Identité : worldId + offerId. Attributs conceptuels : offeredAt, expiresAt, status.
-- **Case** (PA) — Dossier administratif et suivi. Identité : worldId + caseId. Attributs conceptuels : kind, status, openedAt.
-- **ExecutionPlan** (PA) — Plan d'exécution de décision. Identité : worldId + planId. Attributs conceptuels : version, status.
-- **TaskOutcome** (PA) — Résultat vérifié et preuve. Identité : worldId + outcomeId. Attributs conceptuels : status, completedAt, proofRef.
-- **AgendaReservation** (PA) — Créneau réservé atomiquement avec affectation. Identité : worldId + reservationId. Attributs conceptuels : interval, status.
-- **CaseFile** (JA) — Dossier de recours ou contrôle. Identité : worldId + reviewId. Attributs conceptuels : kind, status, filedAt.
-- **AuditFinding** (JA) — Constat sourcé et contradictoire. Identité : worldId + findingId. Attributs conceptuels : status, recordedAt.
-- **Judgment** (JA) — Jugement et exécutabilité. Identité : worldId + judgmentId + version. Attributs conceptuels : effectiveAt, status.
-- **Remedy** (JA) — Mesure ordonnée, application par propriétaire. Identité : worldId + remedyId. Attributs conceptuels : kind, status, effectiveAt.
-- **InterestDisclosure** (JA) — Déclaration d'intérêts et procédure applicable. Identité : worldId + disclosureId. Attributs conceptuels : submittedAt, visibility, status.
-- **Account** (PF) — Compte monétaire unique, propriétaire et devise. Identité : worldId + accountId. Attributs conceptuels : currency, ownerRef, status.
-- **JournalEntry** (PF) — Transaction comptable immuable et corrélée. Identité : worldId + journalEntryId. Attributs conceptuels : currency, postedAt, obligationRef.
-- **Posting** (PF) — Ligne débit ou crédit vers compte. Identité : worldId + journalEntryId + lineId. Attributs conceptuels : side, amount.
-- **Appropriation** (PF) — Autorisation budgétaire versionnée. Identité : worldId + appropriationId. Attributs conceptuels : limit, currency, validInterval.
-- **Commitment** (PF) — Réservation de crédit, non paiement. Identité : worldId + commitmentId. Attributs conceptuels : amount, status.
-- **TaxAssessment** (PF) — Obligation fiscale et période. Identité : worldId + assessmentId. Attributs conceptuels : amount, currency, dueAt, status.
-- **PublicDebt** (PF) — Contrat de dette et échéances. Identité : worldId + debtId. Attributs conceptuels : principal, currency, termsRef.
-- **FinancialObligation** (PF) — Obligation contractuelle, fiscale ou salariale. Identité : worldId + obligationId. Attributs conceptuels : amount, currency, dueAt, status.
-- **PaymentAllocation** (PF) — Rapprochement paiement/obligation; partiels possibles. Identité : worldId + allocationId. Attributs conceptuels : amount, currency.
-- **ProcurementContract** (PF) — Attribution et obligation contractuelle publique. Identité : worldId + procurementId. Attributs conceptuels : status, procedureRef.
-- **Market** (MM) — Marché par type, territoire et unité. Identité : worldId + marketId. Attributs conceptuels : kind, unit, status.
-- **Order** (MM) — Offre ou demande admissible, référence acteur. Identité : worldId + orderId. Attributs conceptuels : side, quantity, unit, period.
-- **ClearingResult** (MM) — Résolution versionnée d'une période. Identité : worldId + clearingId. Attributs conceptuels : period, modelVersion, status.
-- **PriceObservation** (MM) — Prix observé et période. Identité : worldId + priceObservationId. Attributs conceptuels : value, unit, currency.
-- **EconomicIndicator** (MM) — Mesure publiée avec provenance, pas solde autoritatif. Identité : worldId + indicatorId + period + version. Attributs conceptuels : value, unit, modelVersion, quality.
-- **PolicyImpact** (MM) — Effet local attribué et modélisé. Identité : worldId + impactId. Attributs conceptuels : unit, period, value, modelVersion.
-- **MarketAllocation** (MM) — Allocation réservée, règlement et livraison distincts. Identité : worldId + allocationId. Attributs conceptuels : quantity, status.
-- **Enterprise** (EE) — Unité productive autonome. Identité : worldId + enterpriseId. Attributs conceptuels : kind, status, territoryRef.
-- **Inventory** (EE) — Stock par produit/unité. Identité : worldId + enterpriseId + itemId. Attributs conceptuels : quantity, unit.
-- **ProductionBatch** (EE) — Consommation d'intrants et production. Identité : worldId + batchId. Attributs conceptuels : period, status.
-- **EmploymentContract** (EE) — Contrat de travail et effectif représenté. Identité : worldId + employmentId. Attributs conceptuels : validInterval, status, weight.
-- **WageObligation** (EE) — Obligation salariale source, référence obligation PF. Identité : worldId + wageId. Attributs conceptuels : period, amount, currency.
-- **Bank** (BM) — Institution financière du régime simulé. Identité : worldId + bankId. Attributs conceptuels : status, regimeRef.
-- **CreditContract** (BM) — Contrat financier et passif/actif rapproché. Identité : worldId + creditId. Attributs conceptuels : termsRef, status, currency.
-- **MonetaryPolicy** (BM) — Paramètres monétaires applicables. Identité : worldId + monetaryPolicyId + version. Attributs conceptuels : validInterval, ruleRef.
-- **SettlementInstruction** (BM) — Instruction de règlement au ledger PF. Identité : worldId + instructionId. Attributs conceptuels : status, obligationRef.
-- **PublicAsset** (IP) — Équipement public physique. Identité : worldId + assetId. Attributs conceptuels : kind, condition, territoryRef.
-- **PublicService** (IP) — Service et capacité issue des actifs. Identité : worldId + serviceId. Attributs conceptuels : kind, capacityUnit.
-- **DemandEstimate** (IP) — Estimation datée du besoin. Identité : worldId + estimateId. Attributs conceptuels : quantity, unit, period.
-- **InfrastructureProject** (IP) — Projet physique, autorisation et état. Identité : worldId + projectId. Attributs conceptuels : status, actRef.
-- **DeliveryMilestone** (IP) — Jalon de réception avec preuve. Identité : worldId + milestoneId. Attributs conceptuels : status, verifiedAt.
-- **Publication** (MO) — Publication datée et attribuée. Identité : worldId + publicationId. Attributs conceptuels : publishedAt, visibility.
-- **InformationClaim** (MO) — Assertion pouvant être incertaine ou fausse. Identité : worldId + claimId. Attributs conceptuels : kind, confidence, sourceRef.
-- **AccessGrant** (MO) — Droit de consulter une information protégée. Identité : worldId + grantId. Attributs conceptuels : validInterval, scope.
-- **Organization** (SO) — Organisation collective non partisane. Identité : worldId + organizationId. Attributs conceptuels : kind, status.
-- **CollectiveDemand** (SO) — Demande attribuée et échéance. Identité : worldId + demandId. Attributs conceptuels : status, expiresAt.
-- **OrganizationDecision** (SO) — Décision interne et action collective. Identité : worldId + decisionId. Attributs conceptuels : kind, status, decidedAt.
-- **OrganizationMembership** (SO) — Adhésion temporelle à association. Identité : worldId + organizationId + characterId + periodId. Attributs conceptuels : validInterval, status.
-- **StateRelation** (DT) — Relation orientée entre États simulés. Identité : worldId + relationId. Attributs conceptuels : status, validInterval.
-- **Treaty** (DT) — Texte et conditions d'effet. Identité : worldId + treatyId + version. Attributs conceptuels : status, effectiveAt.
-- **Ratification** (DT) — Décision par autorité compétente. Identité : worldId + ratificationId. Attributs conceptuels : status, decidedAt.
-- **CrossBorderContract** (DT) — Obligations de flux externes. Identité : worldId + contractId. Attributs conceptuels : status, termsRef.
-- **InternationalOrganization** (DT) — Organisation interétatique et statuts. Identité : worldId + organizationId. Attributs conceptuels : statuteVersion, status.
-- **Incident** (EC) — Occurrence exogène sourcée. Identité : worldId + incidentId. Attributs conceptuels : kind, severity, occurredAt.
-- **Hazard** (EC) — Danger et modèle de survenance. Identité : worldId + hazardId + version. Attributs conceptuels : modelVersion, exposureRef.
-- **CrisisState** (EC) — Évolution d'une crise. Identité : worldId + crisisId. Attributs conceptuels : status, period.
-- **ResponseNeed** (EC) — Besoin de réponse identifié. Identité : worldId + needId. Attributs conceptuels : kind, quantity, unit, deadline.
-- **CareerGoal** (CN) — Ambition modifiable du personnage joueur. Identité : worldId + goalId. Attributs conceptuels : status, kind.
-- **StoryletTemplate** (CN) — Scène déclarative versionnée. Identité : packId + version + storyletId. Attributs conceptuels : preconditions, visibility, options.
-- **SceneInstance** (CN) — Occurrence de scène et statut. Identité : worldId + sceneId. Attributs conceptuels : expiresAt, status, templateRef.
-- **ChoiceProposal** (CN) — Choix et intention adressée au propriétaire. Identité : worldId + choiceId. Attributs conceptuels : status, commandRef.
-- **ChronicleEntry** (CN) — Entrée connue et significative, dérivée ou conservée selon politique. Identité : worldId + entryId. Attributs conceptuels : observedAt, factRef.
-- **SaveEnvelope** (SP) — Génération validée, versions et watermark. Identité : worldId + saveId. Attributs conceptuels : integrity, watermark, status.
-- **SnapshotComponent** (SP) — Composant de capture à point cohérent. Identité : worldId + saveId + componentId. Attributs conceptuels : realm, version, integrity.
-- **MigrationRecord** (SP) — Migration validée et provenance. Identité : worldId + migrationId. Attributs conceptuels : fromVersion, toVersion, status.
-- **SessionRef** (SP) — Session de jeu ou synchronisation. Identité : worldId + sessionId. Attributs conceptuels : status, mode.
-- **ReplayManifest** (SP) — Versions, état initial et référence commandes pour rejeu. Identité : worldId + replayId. Attributs conceptuels : engineVersion, contentVersion, seed.
+## Concepts
+- **WorldSession** (WT) — Partie persistante et frontière temporelle. Identité : worldId. Attributs : logicalTime, phase, seed, engineVersion.
+- **WorldCountry** (WT) — Instance nationale dans le monde; un pays actif pilote, plusieurs en extension. Identité : worldId + countryInstanceId. Attributs : scenarioDate, status.
+- **ScheduledEvent** (WT) — Échéance durable vers commande propriétaire. Identité : worldId + scheduleId. Attributs : dueTime, phase, priority, status, causationRef.
+- **CommandReceipt** (WT) — Résultat idempotent et corrélé d'une commande. Identité : worldId + commandId. Attributs : payloadFingerprint, status, reason, committedAt.
+- **DomainFact** (WT) — Référence stable de fait métier significatif; source propriétaire. Identité : worldId + factId. Attributs : sourceRealm, sourceRef, occurredAt, recordedAt, ruleVersion.
+- **CausalLink** (WT) — Association causale entre faits; causes multiples. Identité : worldId + causeRef + effectRef + relationKind. Attributs : relationKind, evidenceRef, ruleVersion.
+- **CountryPackManifest** (GT) — Version de contenu qualifiée, distincte du monde simulé. Identité : packId + version. Attributs : scenarioDate, status, manifestHash.
+- **Territory** (GT) — Territoire de référence et hiérarchie administrative. Identité : packId + version + territoryId. Attributs : name, kind, validInterval.
+- **BoundaryVersion** (GT) — Limites et validité du découpage. Identité : packId + version + boundaryId. Attributs : validInterval, sourceRef.
+- **Constituency** (GT) — Circonscription versionnée. Identité : packId + version + constituencyId. Attributs : kind, validInterval.
+- **ReferenceDataset** (GT) — Jeu de données de référence, provenance et licence. Identité : datasetId + version. Attributs : asOf, sourceRef, license, quality.
+- **Cohort** (PD) — Population agrégée incluant les nommés. Identité : worldId + cohortId. Attributs : total, territoryRef, category.
+- **Household** (PD) — Représentation de ménage anonyme, poids résiduel. Identité : worldId + householdId. Attributs : weight, compositionRef.
+- **DemographicFlow** (PD) — Naissance, décès ou mobilité; rapprochement des cohortes. Identité : worldId + flowId. Attributs : kind, count, effectiveAt.
+- **CohortMembership** (PD) — Appartenance temporelle d'un nommé à une cohorte. Identité : worldId + characterId + membershipPeriodId. Attributs : validInterval.
+- **OpinionObservation** (PD) — Observation d'une information par un groupe synthétique. Identité : worldId + observationId. Attributs : observedAt, claimRef, sourceRef.
+- **Character** (CA) — Personnage fictif stable, indépendamment des rôles. Identité : worldId + characterId. Attributs : origin, traits, lifeStatus.
+- **Goal** (CA) — Objectif propre d'un acteur. Identité : worldId + goalId. Attributs : kind, status, priority.
+- **Relationship** (CA) — Relation orientée entre deux personnages. Identité : worldId + observerId + subjectId. Attributs : baseProfile, createdAt.
+- **Memory** (CA) — Souvenir significatif d'un acteur, distinct de sa contribution active. Identité : worldId + memoryId. Attributs : observedAt, sourceRef, significance.
+- **AgentIntent** (CA) — Intention autonome non équivalente à une action réussie. Identité : worldId + intentId. Attributs : status, expiresAt, actionRef.
+- **RelationshipModifier** (CA) — Contribution dimensionnelle issue d'une observation et règle. Identité : worldId + modifierId. Attributs : dimension, amplitude, createdAt, persistencePolicy, ruleVersion.
+- **ActorObservation** (CA) — Exposition datée d'un acteur à une assertion ou fait accessible. Identité : worldId + observationId. Attributs : observedAt, sourceRef, visibility.
+- **RuleVersion** (CL) — Règle applicable versionnée et sourcée. Identité : worldId + ruleId + version. Attributs : validInterval, recordedAt, sourceRef.
+- **OfficeDefinition** (CL) — Office et compétences institutionnelles. Identité : worldId + officeId + version. Attributs : kind, termRuleRef, validInterval.
+- **Mandate** (CL) — Habilitation d'un titulaire pour office et juridiction. Identité : worldId + mandateId. Attributs : validInterval, status.
+- **MandateStatusHistory** (CL) — Évolution de statut, suspension, cessation. Identité : worldId + mandateId + changeId. Attributs : effectiveAt, recordedAt, reasonRef.
+- **Jurisdiction** (CL) — Périmètre juridique et territorial. Identité : worldId + jurisdictionId. Attributs : territoryRef, validInterval.
+- **OfficeIncompatibility** (CL) — Contrainte d'incompatibilité entre offices. Identité : worldId + ruleVersionRef + officePairId. Attributs : validInterval, conditionRef.
+- **Party** (EP) — Organisation politique et statut. Identité : worldId + partyId. Attributs : recognitionStatus, statuteVersion.
+- **Membership** (EP) — Affiliation et historique d'admission. Identité : worldId + membershipId. Attributs : validInterval, status.
+- **Nomination** (EP) — Investiture interne distincte de candidature. Identité : worldId + nominationId. Attributs : status, decidedAt.
+- **Candidacy** (EP) — Inscription à un scrutin, voie et dossier. Identité : worldId + candidacyId. Attributs : route, status, registeredAt.
+- **Election** (EP) — Scrutin et calendrier, photographie figée. Identité : worldId + electionId. Attributs : openAt, closeAt, status, ruleVersionRef.
+- **Ballot** (EP) — Vote simulé ou lot anonyme; identité d'électeur secrète non nécessaire. Identité : worldId + ballotId. Attributs : choiceRef, weight, validity.
+- **CertifiedResult** (EP) — Version de résultat certifié, non réécrite. Identité : worldId + electionId + resultVersion. Attributs : certifiedAt, status, ruleVersionRef.
+- **CampaignActivity** (EP) — Activité fictive bornée par candidature et agenda. Identité : worldId + activityId. Attributs : window, status, resourceRef.
+- **CampaignCommitment** (EP) — Engagement narratif, non dette ou loi. Identité : worldId + pledgeId. Attributs : promisedAt, status, dueAt.
+- **PartyDecision** (EP) — Décision interne, congrès, alliance ou reconnaissance. Identité : worldId + decisionId. Attributs : kind, statuteVersion, status.
+- **Assembly** (LG) — Institution délibérante. Identité : worldId + assemblyId. Attributs : jurisdictionRef, kind.
+- **Session** (LG) — Séance, ordre du jour et procédure. Identité : worldId + sessionId. Attributs : opensAt, status, quorumRef.
+- **Bill** (LG) — Texte et versions délibératives. Identité : worldId + billId + version. Attributs : status, submittedAt.
+- **Amendment** (LG) — Proposition de modification traçable. Identité : worldId + amendmentId. Attributs : status, proposedAt.
+- **Vote** (LG) — Expression d'un votant admissible sur objet versionné. Identité : worldId + voteId. Attributs : choice, castAt.
+- **EnactedAct** (LG) — Acte adopté et applicable, distinct du projet. Identité : worldId + actId + version. Attributs : adoptedAt, effectiveAt, status.
+- **GovernmentComposition** (LG) — Décision de formation et composition versionnée. Identité : worldId + formationId + version. Attributs : status, effectiveAt.
+- **Agenda** (PA) — Agenda d'un acteur, capacité de planification. Identité : worldId + agendaId. Attributs : window, capacity.
+- **Task** (PA) — Mission ou dossier exécutable. Identité : worldId + taskId. Attributs : status, dueAt, authorityRef.
+- **Delegation** (PA) — Offre de mission et décision du destinataire. Identité : worldId + offerId. Attributs : offeredAt, expiresAt, status.
+- **Case** (PA) — Dossier administratif et suivi. Identité : worldId + caseId. Attributs : kind, status, openedAt.
+- **ExecutionPlan** (PA) — Plan d'exécution de décision. Identité : worldId + planId. Attributs : version, status.
+- **TaskOutcome** (PA) — Résultat vérifié et preuve. Identité : worldId + outcomeId. Attributs : status, completedAt, proofRef.
+- **AgendaReservation** (PA) — Créneau réservé atomiquement avec affectation. Identité : worldId + reservationId. Attributs : interval, status.
+- **CaseFile** (JA) — Dossier de recours ou contrôle. Identité : worldId + reviewId. Attributs : kind, status, filedAt.
+- **AuditFinding** (JA) — Constat sourcé et contradictoire. Identité : worldId + findingId. Attributs : status, recordedAt.
+- **Judgment** (JA) — Jugement et exécutabilité. Identité : worldId + judgmentId + version. Attributs : effectiveAt, status.
+- **Remedy** (JA) — Mesure ordonnée, application par propriétaire. Identité : worldId + remedyId. Attributs : kind, status, effectiveAt.
+- **InterestDisclosure** (JA) — Déclaration d'intérêts et procédure applicable. Identité : worldId + disclosureId. Attributs : submittedAt, visibility, status.
+- **Account** (PF) — Compte monétaire unique, propriétaire et devise. Identité : worldId + accountId. Attributs : currency, ownerRef, status.
+- **JournalEntry** (PF) — Transaction comptable immuable et corrélée. Identité : worldId + journalEntryId. Attributs : currency, postedAt, obligationRef.
+- **Posting** (PF) — Ligne débit ou crédit vers compte. Identité : worldId + journalEntryId + lineId. Attributs : side, amount.
+- **Appropriation** (PF) — Autorisation budgétaire versionnée. Identité : worldId + appropriationId. Attributs : limit, currency, validInterval.
+- **Commitment** (PF) — Réservation de crédit, non paiement. Identité : worldId + commitmentId. Attributs : amount, status.
+- **TaxAssessment** (PF) — Obligation fiscale et période. Identité : worldId + assessmentId. Attributs : amount, currency, dueAt, status.
+- **PublicDebt** (PF) — Contrat de dette et échéances. Identité : worldId + debtId. Attributs : principal, currency, termsRef.
+- **FinancialObligation** (PF) — Obligation contractuelle, fiscale ou salariale. Identité : worldId + obligationId. Attributs : amount, currency, dueAt, status.
+- **PaymentAllocation** (PF) — Rapprochement paiement/obligation; partiels possibles. Identité : worldId + allocationId. Attributs : amount, currency.
+- **ProcurementContract** (PF) — Attribution et obligation contractuelle publique. Identité : worldId + procurementId. Attributs : status, procedureRef.
+- **Market** (MM) — Marché par type, territoire et unité. Identité : worldId + marketId. Attributs : kind, unit, status.
+- **Order** (MM) — Offre ou demande admissible, référence acteur. Identité : worldId + orderId. Attributs : side, quantity, unit, period.
+- **ClearingResult** (MM) — Résolution versionnée d'une période. Identité : worldId + clearingId. Attributs : period, modelVersion, status.
+- **PriceObservation** (MM) — Prix observé et période. Identité : worldId + priceObservationId. Attributs : value, unit, currency.
+- **EconomicIndicator** (MM) — Mesure publiée avec provenance, pas solde autoritatif. Identité : worldId + indicatorId + period + version. Attributs : value, unit, modelVersion, quality.
+- **PolicyImpact** (MM) — Effet local attribué et modélisé. Identité : worldId + impactId. Attributs : unit, period, value, modelVersion.
+- **MarketAllocation** (MM) — Allocation réservée, règlement et livraison distincts. Identité : worldId + allocationId. Attributs : quantity, status.
+- **Enterprise** (EE) — Unité productive autonome. Identité : worldId + enterpriseId. Attributs : kind, status, territoryRef.
+- **Inventory** (EE) — Stock par produit/unité. Identité : worldId + enterpriseId + itemId. Attributs : quantity, unit.
+- **ProductionBatch** (EE) — Consommation d'intrants et production. Identité : worldId + batchId. Attributs : period, status.
+- **EmploymentContract** (EE) — Contrat de travail et effectif représenté. Identité : worldId + employmentId. Attributs : validInterval, status, weight.
+- **WageObligation** (EE) — Obligation salariale source, référence obligation PF. Identité : worldId + wageId. Attributs : period, amount, currency.
+- **Bank** (BM) — Institution financière du régime simulé. Identité : worldId + bankId. Attributs : status, regimeRef.
+- **CreditContract** (BM) — Contrat financier et passif/actif rapproché. Identité : worldId + creditId. Attributs : termsRef, status, currency.
+- **MonetaryPolicy** (BM) — Paramètres monétaires applicables. Identité : worldId + monetaryPolicyId + version. Attributs : validInterval, ruleRef.
+- **SettlementInstruction** (BM) — Instruction de règlement au ledger PF. Identité : worldId + instructionId. Attributs : status, obligationRef.
+- **PublicAsset** (IP) — Équipement public physique. Identité : worldId + assetId. Attributs : kind, condition, territoryRef.
+- **PublicService** (IP) — Service et capacité issue des actifs. Identité : worldId + serviceId. Attributs : kind, capacityUnit.
+- **DemandEstimate** (IP) — Estimation datée du besoin. Identité : worldId + estimateId. Attributs : quantity, unit, period.
+- **InfrastructureProject** (IP) — Projet physique, autorisation et état. Identité : worldId + projectId. Attributs : status, actRef.
+- **DeliveryMilestone** (IP) — Jalon de réception avec preuve. Identité : worldId + milestoneId. Attributs : status, verifiedAt.
+- **Publication** (MO) — Publication datée et attribuée. Identité : worldId + publicationId. Attributs : publishedAt, visibility.
+- **InformationClaim** (MO) — Assertion pouvant être incertaine ou fausse. Identité : worldId + claimId. Attributs : kind, confidence, sourceRef.
+- **AccessGrant** (MO) — Droit de consulter une information protégée. Identité : worldId + grantId. Attributs : validInterval, scope.
+- **Organization** (SO) — Organisation collective non partisane. Identité : worldId + organizationId. Attributs : kind, status.
+- **CollectiveDemand** (SO) — Demande attribuée et échéance. Identité : worldId + demandId. Attributs : status, expiresAt.
+- **OrganizationDecision** (SO) — Décision interne et action collective. Identité : worldId + decisionId. Attributs : kind, status, decidedAt.
+- **OrganizationMembership** (SO) — Adhésion temporelle à association. Identité : worldId + organizationId + characterId + periodId. Attributs : validInterval, status.
+- **StateRelation** (DT) — Relation orientée entre États simulés. Identité : worldId + relationId. Attributs : status, validInterval.
+- **Treaty** (DT) — Texte et conditions d'effet. Identité : worldId + treatyId + version. Attributs : status, effectiveAt.
+- **Ratification** (DT) — Décision par autorité compétente. Identité : worldId + ratificationId. Attributs : status, decidedAt.
+- **CrossBorderContract** (DT) — Obligations de flux externes. Identité : worldId + contractId. Attributs : status, termsRef.
+- **InternationalOrganization** (DT) — Organisation interétatique et statuts. Identité : worldId + organizationId. Attributs : statuteVersion, status.
+- **Incident** (EC) — Occurrence exogène sourcée. Identité : worldId + incidentId. Attributs : kind, severity, occurredAt.
+- **Hazard** (EC) — Danger et modèle de survenance. Identité : worldId + hazardId + version. Attributs : modelVersion, exposureRef.
+- **CrisisState** (EC) — Évolution d'une crise. Identité : worldId + crisisId. Attributs : status, period.
+- **ResponseNeed** (EC) — Besoin de réponse identifié. Identité : worldId + needId. Attributs : kind, quantity, unit, deadline.
+- **CareerGoal** (CN) — Ambition modifiable du personnage joueur. Identité : worldId + goalId. Attributs : status, kind.
+- **StoryletTemplate** (CN) — Scène déclarative versionnée. Identité : packId + version + storyletId. Attributs : preconditions, visibility, options.
+- **SceneInstance** (CN) — Occurrence de scène et statut. Identité : worldId + sceneId. Attributs : expiresAt, status, templateRef.
+- **ChoiceProposal** (CN) — Choix et intention adressée au propriétaire. Identité : worldId + choiceId. Attributs : status, commandRef.
+- **ChronicleEntry** (CN) — Entrée connue et significative, dérivée ou conservée selon politique. Identité : worldId + entryId. Attributs : observedAt, factRef.
+- **SaveEnvelope** (SP) — Génération validée, versions et watermark. Identité : worldId + saveId. Attributs : integrity, watermark, status.
+- **SnapshotComponent** (SP) — Composant de capture à point cohérent. Identité : worldId + saveId + componentId. Attributs : realm, version, integrity.
+- **MigrationRecord** (SP) — Migration validée et provenance. Identité : worldId + migrationId. Attributs : fromVersion, toVersion, status.
+- **SessionRef** (SP) — Session de jeu ou synchronisation. Identité : worldId + sessionId. Attributs : status, mode.
+- **ReplayManifest** (SP) — Versions, état initial et référence commandes pour rejeu. Identité : worldId + replayId. Attributs : engineVersion, contentVersion, seed.
+- **HouseholdCohortWeight** (PD) — Composante de population anonyme représentée par ménage, poids par cohorte. Identité : worldId + householdId + cohortId. Attributs : representedPersons, validInterval.
+- **ElectorateSnapshot** (EP) — Photographie figée des effectifs admissibles et préférences au scrutin. Identité : worldId + electionId + snapshotVersion. Attributs : asOf, ruleVersionRef, status.
+- **ElectionOption** (EP) — Option admissible de scrutin: candidat, liste, blanc ou autre selon pack. Identité : worldId + electionId + optionId. Attributs : kind, status.
+- **ResultAllocation** (EP) — Décompte et attribution de sièges par option, reliés au résultat certifié. Identité : worldId + electionId + resultVersion + allocationId. Attributs : votes, seats, allocationRuleRef.
+- **PartyStatuteVersion** (EP) — Statuts applicables et règles internes historiques. Identité : worldId + partyId + version. Attributs : validInterval, ruleRef.
+- **VoteSubject** (LG) — Objet de vote versionné: texte, amendement, confiance, nomination ou autre procédure. Identité : worldId + subjectId + version. Attributs : kind, status, ruleVersionRef.
+- **TaskAssignment** (PA) — Affectation effective d'une mission, distincte de l'offre et réservation. Identité : worldId + assignmentId. Attributs : validInterval, status.
+- **AccountOwner** (PF) — Identité logique typée du titulaire de compte, référence à propriétaire métier unique. Identité : worldId + ownerId. Attributs : ownerKind, sourceRef.
+- **ObligationSource** (PF) — Provenance typée d'obligation, sans multiplier les soldes ou créer obligation fictive. Identité : worldId + obligationId + sourceId. Attributs : sourceKind, sourceRef.
+- **ProductDefinition** (EE) — Catalogue versionné des biens et services et unités compatibles. Identité : packId + version + productId. Attributs : name, unit, category.
+- **ProductionMovement** (EE) — Quantité d'intrant consommé ou de produit généré, traçable par lot. Identité : worldId + movementId. Attributs : direction, quantity, unit.
+- **AllocationDelivery** (MM) — Preuve de livraison ou exécution d'une allocation, distincte du règlement PF. Identité : worldId + deliveryId. Attributs : quantity, unit, status, effectiveAt.
+- **InformationRecipient** (MO) — Sujet d'accès typé acteur, rôle ou groupe; droits applicables à date. Identité : worldId + recipientId. Attributs : kind, subjectRef.
+- **AssetCapacityContribution** (IP) — Part de capacité d'un actif allouée à un service, datée et bornée. Identité : worldId + contributionId. Attributs : capacity, unit, validInterval.
+- **AssetIncidentImpact** (IP) — Impact physique décidé par IP sur actif, attribué à incident et modèle. Identité : worldId + impactId. Attributs : delta, unit, effectiveAt, modelVersion.
+- **TreatyParty** (DT) — Participation temporelle à une version de traité. Identité : worldId + treatyId + version + countryInstanceId. Attributs : status, validInterval.
+- **InternationalMembership** (DT) — Adhésion temporelle à organisation internationale. Identité : worldId + membershipId. Attributs : status, validInterval.
+- **SceneParticipant** (CN) — Participation et rôle dans scène; accès et disponibilité. Identité : worldId + sceneId + characterId. Attributs : role, status.
+- **RelationshipAssessment** (CA) — Évaluation décisionnelle significative d'une relation en contexte; non nécessaire pour chaque tick. Identité : worldId + assessmentId. Attributs : asOf, contextRef, decisionRef, ruleVersion.
+- **TerritorialCoverage** (GT) — Association versionnée territoire-circonscription, potentiellement partielle. Identité : packId + version + coverageId. Attributs : validInterval, coverageRef.
+- **SaveVersionBinding** (SP) — Version exacte de moteur, pack, règle ou format référencée par génération. Identité : worldId + saveId + bindingId. Attributs : kind, version, contentHash.
 
 ## Associations transversales
 - CountryPackManifest (1) — initialise — WorldCountry (0..N). Version de pack épinglée, aucun changement silencieux.
@@ -167,7 +194,7 @@ Toutes les entités world-scoped appartiennent exactement à WorldSession par id
 - CertifiedResult (0..1) — source élective — Mandate (0..N). Mandats non électifs via décision; résultat seul insuffisant.
 - AgendaReservation (0..1) — réserve — CampaignActivity (0..1). Référence PA; activité exécutée exige réservation si applicable.
 - Jurisdiction (1) — situe — Assembly (0..N). Institution compétente.
-- Mandate (1) — autorise — Vote (0..N). Élu habilité au moment pertinent.
+- Mandate (1) — autorise — Vote (0..N). Mandat valable au moment du vote; unicité par objet/acteur, non par simple mandat.
 - GovernmentComposition (0..N) — référence — Mandate (0..N). Composition ne confère pas d'autorité.
 - Character (1) — possède — Agenda (0..N). Capacité réservée par PA.
 - Character (1) — destinataire — Delegation (0..N). Acceptation et disponibilité requises.
@@ -181,7 +208,7 @@ Toutes les entités world-scoped appartiennent exactement à WorldSession par id
 - DomainFact (0..N) — explique — PolicyImpact (0..N). Causes multiples et hypothèses distinguées.
 - Household (0..1) — représente anonyme — EmploymentContract (0..N). Alternative nommé Character, sans double comptage.
 - Character (0..1) — emploie nommé — EmploymentContract (0..N). Exclusivité de représentation à qualifier.
-- WageObligation (1) — rapproche — FinancialObligation (0..1). Pas de deuxième mouvement monétaire.
+- WageObligation (0..1) — rapproche — FinancialObligation (0..1). Une obligation salariale référence son obligation PF; autres obligations sans source salariale.
 - SettlementInstruction (0..1) — référence — FinancialObligation (0..N). Ledger PF autoritatif.
 - WorldCountry (1) — applique — MonetaryPolicy (0..N). Version et intervalle.
 - InfrastructureProject (0..1) — finance contrat — ProcurementContract (0..N). Projet et procédure.
@@ -190,134 +217,134 @@ Toutes les entités world-scoped appartiennent exactement à WorldSession par id
 - WorldCountry (1) — État source — StateRelation (0..N). Relation orientée entre États distincts.
 - WorldCountry (1) — État cible — StateRelation (0..N). Pas de relation à soi-même.
 - WorldCountry (1) — décide — Ratification (0..N). Autorité et procédure qualifiées.
-- Treaty (0..N) — parties — WorldCountry (0..N). Signataires, adhésion et temporalité à préciser.
-- InternationalOrganization (0..N) — membres — WorldCountry (0..N). Statuts et validité.
-- Incident (0..N) — affecte — PublicAsset (0..N). IP décide effet réel, pas EC directement.
+- Treaty (0..N) — parties — WorldCountry (0..N). Signataires, adhésion et temporalité à préciser. Relation dérivée; ne pas persister en parallèle. [Dérivée via MC-TreatyParty]
+- InternationalOrganization (0..N) — membres — WorldCountry (0..N). Statuts et validité. Relation dérivée; ne pas persister en parallèle. [Dérivée via MC-InternationalMembership]
+- Incident (0..N) — affecte — PublicAsset (0..N). IP décide effet réel, pas EC directement. Relation dérivée; ne pas persister en parallèle. [Dérivée via MC-AssetIncidentImpact]
 - Character (1) — ambition — CareerGoal (0..N). Objectif joueur, non mandat.
-- SceneInstance (0..N) — participants — Character (0..N). Disponibilité et connaissance.
+- SceneInstance (0..N) — participants — Character (0..N). Disponibilité et connaissance. Relation dérivée; ne pas persister en parallèle. [Dérivée via MC-SceneParticipant]
 - CommandReceipt (0..1) — résout soumission — ChoiceProposal (0..1). Reçu distinct de résultat futur.
 - Character (1) — connaît — ChronicleEntry (0..N). Filtrage par observation et droits.
 - DomainFact (1) — documente — ChronicleEntry (0..N). Source significative, aucune branche cachée.
 - WorldSession (1) — capture — SaveEnvelope (0..N). Génération validée et point de coupe.
 - WorldSession (1) — ouvre — SessionRef (0..N). Session de jeu, pas source d'autorité.
 - WorldSession (1) — rejoue — ReplayManifest (0..N). Versions, commandes, état initial.
+- Character (1) — exécute — TaskAssignment (0..N). Compétence et disponibilité au commit.
+- ProductDefinition (0..1) — objet — Market (0..N). Marché du travail peut utiliser autre unité.
+- Incident (1) — explique — AssetIncidentImpact (0..N). Lien causal versionné; impact non automatique.
+- WorldCountry (1) — participe — TreatyParty (0..N). Entrée/sortie selon règle.
+- WorldCountry (1) — adhère — InternationalMembership (0..N). État simulé du même monde.
+- Character (1) — intervient — SceneParticipant (0..N). Disponibilité et connaissance.
 
-## Disposition des concepts sources
-- WT.WorldId → VALUE (MC-WorldSession) : Identité logique, pas une entité distincte.
-- WT.ScenarioVersionRef → REFERENCE (MC-CountryPackManifest) : Référence à contenu épinglé via WorldCountry.
-- WT.Tick → VALUE (MC-WorldSession) : Temps logique et phase.
-- WT.ScheduledEvent → ENTITY_CANDIDATE (MC-ScheduledEvent) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- WT.RandomStreamKey → VALUE (MC-WorldSession) : Identité/version de flux; état RNG à préciser D03.
-- GT.CountryPackManifest → ENTITY_CANDIDATE (MC-CountryPackManifest) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- GT.Territory → ENTITY_CANDIDATE (MC-Territory) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- GT.BoundaryVersion → ENTITY_CANDIDATE (MC-BoundaryVersion) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- GT.ConstituencyRef → REFERENCE (MC-Constituency) : Référence versionnée de circonscription.
-- GT.ReferenceDataset → ENTITY_CANDIDATE (MC-ReferenceDataset) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- PD.Cohort → ENTITY_CANDIDATE (MC-Cohort) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- PD.Household → ENTITY_CANDIDATE (MC-Household) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- PD.DemographicFlow → ENTITY_CANDIDATE (MC-DemographicFlow) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- PD.Preference → VALUE (MC-Cohort) : Préférences synthétiques, distribution/paramètres à qualifier R03.
-- PD.OpinionObservation → ENTITY_CANDIDATE (MC-OpinionObservation) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- CA.Character → ENTITY_CANDIDATE (MC-Character) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- CA.Goal → ENTITY_CANDIDATE (MC-Goal) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- CA.Skill → VALUE (MC-Character) : Compétences dans profil; pas d'identité autonome à ce stade.
-- CA.Relationship → ENTITY_CANDIDATE (MC-Relationship) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- CA.Memory → ENTITY_CANDIDATE (MC-Memory) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- CA.AgentIntent → ENTITY_CANDIDATE (MC-AgentIntent) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- CL.RuleVersion → ENTITY_CANDIDATE (MC-RuleVersion) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- CL.OfficeDefinition → ENTITY_CANDIDATE (MC-OfficeDefinition) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- CL.Mandate → ENTITY_CANDIDATE (MC-Mandate) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- CL.Jurisdiction → ENTITY_CANDIDATE (MC-Jurisdiction) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- CL.AuthorityDecision → PROJECTION (MC-RuleVersion) : Décision dérivée à asOf depuis règles, mandats et juridiction; reçu si commande.
-- EP.Party → ENTITY_CANDIDATE (MC-Party) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- EP.Membership → ENTITY_CANDIDATE (MC-Membership) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- EP.Nomination → ENTITY_CANDIDATE (MC-Nomination) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- EP.Candidacy → ENTITY_CANDIDATE (MC-Candidacy) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- EP.Election → ENTITY_CANDIDATE (MC-Election) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- EP.Ballot → ENTITY_CANDIDATE (MC-Ballot) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- EP.CertifiedResult → ENTITY_CANDIDATE (MC-CertifiedResult) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- LG.Assembly → ENTITY_CANDIDATE (MC-Assembly) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- LG.Session → ENTITY_CANDIDATE (MC-Session) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- LG.Bill → ENTITY_CANDIDATE (MC-Bill) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- LG.Amendment → ENTITY_CANDIDATE (MC-Amendment) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- LG.Vote → ENTITY_CANDIDATE (MC-Vote) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- LG.EnactedAct → ENTITY_CANDIDATE (MC-EnactedAct) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- LG.GovernmentComposition → ENTITY_CANDIDATE (MC-GovernmentComposition) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- PA.Agenda → ENTITY_CANDIDATE (MC-Agenda) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- PA.Task → ENTITY_CANDIDATE (MC-Task) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- PA.Delegation → ENTITY_CANDIDATE (MC-Delegation) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- PA.Case → ENTITY_CANDIDATE (MC-Case) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- PA.ExecutionPlan → ENTITY_CANDIDATE (MC-ExecutionPlan) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- PA.TaskOutcome → ENTITY_CANDIDATE (MC-TaskOutcome) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- JA.CaseFile → ENTITY_CANDIDATE (MC-CaseFile) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- JA.EvidenceRef → REFERENCE (MC-DomainFact) : Référence probante versionnée, accès contrôlé.
-- JA.AuditFinding → ENTITY_CANDIDATE (MC-AuditFinding) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- JA.Judgment → ENTITY_CANDIDATE (MC-Judgment) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- JA.Remedy → ENTITY_CANDIDATE (MC-Remedy) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- PF.Account → ENTITY_CANDIDATE (MC-Account) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- PF.JournalEntry → ENTITY_CANDIDATE (MC-JournalEntry) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- PF.Posting → ENTITY_CANDIDATE (MC-Posting) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- PF.Appropriation → ENTITY_CANDIDATE (MC-Appropriation) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- PF.Commitment → ENTITY_CANDIDATE (MC-Commitment) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- PF.TaxAssessment → ENTITY_CANDIDATE (MC-TaxAssessment) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- PF.PublicDebt → ENTITY_CANDIDATE (MC-PublicDebt) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- MM.Market → ENTITY_CANDIDATE (MC-Market) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- MM.Order → ENTITY_CANDIDATE (MC-Order) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- MM.ClearingResult → ENTITY_CANDIDATE (MC-ClearingResult) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- MM.PriceObservation → ENTITY_CANDIDATE (MC-PriceObservation) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- MM.EconomicIndicator → ENTITY_CANDIDATE (MC-EconomicIndicator) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- MM.PolicyImpact → ENTITY_CANDIDATE (MC-PolicyImpact) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- EE.Enterprise → ENTITY_CANDIDATE (MC-Enterprise) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- EE.Inventory → ENTITY_CANDIDATE (MC-Inventory) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- EE.ProductionBatch → ENTITY_CANDIDATE (MC-ProductionBatch) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- EE.EmploymentContract → ENTITY_CANDIDATE (MC-EmploymentContract) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- EE.WageObligation → ENTITY_CANDIDATE (MC-WageObligation) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- BM.Bank → ENTITY_CANDIDATE (MC-Bank) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- BM.CreditContract → ENTITY_CANDIDATE (MC-CreditContract) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- BM.DepositLiabilityRef → REFERENCE (MC-Account) : Passif rapproché du compte PF, pas deuxième solde.
-- BM.MonetaryPolicy → ENTITY_CANDIDATE (MC-MonetaryPolicy) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- BM.SettlementInstruction → ENTITY_CANDIDATE (MC-SettlementInstruction) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- IP.PublicAsset → ENTITY_CANDIDATE (MC-PublicAsset) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- IP.ServiceCapacity → VALUE (MC-PublicService) : Capacité dérivée des actifs et état physique; valeur datée.
-- IP.DemandEstimate → ENTITY_CANDIDATE (MC-DemandEstimate) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- IP.InfrastructureProject → ENTITY_CANDIDATE (MC-InfrastructureProject) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- IP.DeliveryMilestone → ENTITY_CANDIDATE (MC-DeliveryMilestone) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- MO.Publication → ENTITY_CANDIDATE (MC-Publication) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- MO.InformationClaim → ENTITY_CANDIDATE (MC-InformationClaim) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- MO.SourceRef → REFERENCE (MC-ReferenceDataset) : Source réelle ou fait simulé, provenance typée; peut référencer DomainFact.
-- MO.AccessGrant → ENTITY_CANDIDATE (MC-AccessGrant) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- MO.ReportProjection → PROJECTION (MC-InformationClaim) : Vue reconstruite filtrée par connaissance/accès.
-- SO.Organization → ENTITY_CANDIDATE (MC-Organization) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- SO.MembershipRef → REFERENCE (MC-OrganizationMembership) : Association temporelle, identité source conservée.
-- SO.CollectiveDemand → ENTITY_CANDIDATE (MC-CollectiveDemand) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- SO.OrganizationDecision → ENTITY_CANDIDATE (MC-OrganizationDecision) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- DT.StateRelation → ENTITY_CANDIDATE (MC-StateRelation) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- DT.Treaty → ENTITY_CANDIDATE (MC-Treaty) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- DT.Ratification → ENTITY_CANDIDATE (MC-Ratification) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- DT.CrossBorderContract → ENTITY_CANDIDATE (MC-CrossBorderContract) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- DT.InternationalOrganization → ENTITY_CANDIDATE (MC-InternationalOrganization) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- EC.Incident → ENTITY_CANDIDATE (MC-Incident) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- EC.Hazard → ENTITY_CANDIDATE (MC-Hazard) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- EC.CrisisState → ENTITY_CANDIDATE (MC-CrisisState) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- EC.ResponseNeed → ENTITY_CANDIDATE (MC-ResponseNeed) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- CN.CareerGoal → ENTITY_CANDIDATE (MC-CareerGoal) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- CN.StoryletTemplate → ENTITY_CANDIDATE (MC-StoryletTemplate) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- CN.SceneInstance → ENTITY_CANDIDATE (MC-SceneInstance) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- CN.ChoiceProposal → ENTITY_CANDIDATE (MC-ChoiceProposal) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- CN.ChronicleEntry → ENTITY_CANDIDATE (MC-ChronicleEntry) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- SP.SaveEnvelope → ENTITY_CANDIDATE (MC-SaveEnvelope) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- SP.SnapshotRef → REFERENCE (MC-SnapshotComponent) : Référence à composant de sauvegarde cohérent.
-- SP.MigrationRecord → ENTITY_CANDIDATE (MC-MigrationRecord) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- SP.SessionRef → ENTITY_CANDIDATE (MC-SessionRef) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- SP.ReplayManifest → ENTITY_CANDIDATE (MC-ReplayManifest) : Concept doté d'une identité logique et d'un cycle de vie candidat.
-- UX.ViewState → PRESENTATION : État interface local non autoritatif; persistance technique optionnelle.
-- UX.Locale → PRESENTATION : Préférence locale, ne change pas les règles métier.
-- UX.PresentationPreference → PRESENTATION : Préférence d'affichage, hors MCD métier.
+## Dispositions sources
+- WT.WorldId: VALUE, MC-WorldSession — Identité logique, pas une entité distincte.
+- WT.ScenarioVersionRef: REFERENCE, MC-CountryPackManifest — Référence à contenu épinglé via WorldCountry.
+- WT.Tick: VALUE, MC-WorldSession — Temps logique et phase.
+- WT.ScheduledEvent: ENTITY_CANDIDATE, MC-ScheduledEvent — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- WT.RandomStreamKey: VALUE, MC-WorldSession — Identité/version de flux; état RNG à préciser D03.
+- GT.CountryPackManifest: ENTITY_CANDIDATE, MC-CountryPackManifest — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- GT.Territory: ENTITY_CANDIDATE, MC-Territory — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- GT.BoundaryVersion: ENTITY_CANDIDATE, MC-BoundaryVersion — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- GT.ConstituencyRef: REFERENCE, MC-Constituency — Référence versionnée de circonscription.
+- GT.ReferenceDataset: ENTITY_CANDIDATE, MC-ReferenceDataset — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- PD.Cohort: ENTITY_CANDIDATE, MC-Cohort — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- PD.Household: ENTITY_CANDIDATE, MC-Household — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- PD.DemographicFlow: ENTITY_CANDIDATE, MC-DemographicFlow — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- PD.Preference: VALUE, MC-Cohort — Préférences synthétiques, distribution/paramètres à qualifier R03.
+- PD.OpinionObservation: ENTITY_CANDIDATE, MC-OpinionObservation — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- CA.Character: ENTITY_CANDIDATE, MC-Character — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- CA.Goal: ENTITY_CANDIDATE, MC-Goal — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- CA.Skill: VALUE, MC-Character — Compétences dans profil; pas d'identité autonome à ce stade.
+- CA.Relationship: ENTITY_CANDIDATE, MC-Relationship — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- CA.Memory: ENTITY_CANDIDATE, MC-Memory — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- CA.AgentIntent: ENTITY_CANDIDATE, MC-AgentIntent — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- CL.RuleVersion: ENTITY_CANDIDATE, MC-RuleVersion — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- CL.OfficeDefinition: ENTITY_CANDIDATE, MC-OfficeDefinition — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- CL.Mandate: ENTITY_CANDIDATE, MC-Mandate — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- CL.Jurisdiction: ENTITY_CANDIDATE, MC-Jurisdiction — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- CL.AuthorityDecision: PROJECTION, MC-RuleVersion — Décision dérivée à asOf depuis règles, mandats et juridiction; reçu si commande.
+- EP.Party: ENTITY_CANDIDATE, MC-Party — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- EP.Membership: ENTITY_CANDIDATE, MC-Membership — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- EP.Nomination: ENTITY_CANDIDATE, MC-Nomination — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- EP.Candidacy: ENTITY_CANDIDATE, MC-Candidacy — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- EP.Election: ENTITY_CANDIDATE, MC-Election — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- EP.Ballot: ENTITY_CANDIDATE, MC-Ballot — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- EP.CertifiedResult: ENTITY_CANDIDATE, MC-CertifiedResult — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- LG.Assembly: ENTITY_CANDIDATE, MC-Assembly — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- LG.Session: ENTITY_CANDIDATE, MC-Session — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- LG.Bill: ENTITY_CANDIDATE, MC-Bill — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- LG.Amendment: ENTITY_CANDIDATE, MC-Amendment — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- LG.Vote: ENTITY_CANDIDATE, MC-Vote — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- LG.EnactedAct: ENTITY_CANDIDATE, MC-EnactedAct — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- LG.GovernmentComposition: ENTITY_CANDIDATE, MC-GovernmentComposition — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- PA.Agenda: ENTITY_CANDIDATE, MC-Agenda — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- PA.Task: ENTITY_CANDIDATE, MC-Task — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- PA.Delegation: ENTITY_CANDIDATE, MC-Delegation — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- PA.Case: ENTITY_CANDIDATE, MC-Case — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- PA.ExecutionPlan: ENTITY_CANDIDATE, MC-ExecutionPlan — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- PA.TaskOutcome: ENTITY_CANDIDATE, MC-TaskOutcome — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- JA.CaseFile: ENTITY_CANDIDATE, MC-CaseFile — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- JA.EvidenceRef: REFERENCE, MC-DomainFact — Référence probante versionnée, accès contrôlé.
+- JA.AuditFinding: ENTITY_CANDIDATE, MC-AuditFinding — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- JA.Judgment: ENTITY_CANDIDATE, MC-Judgment — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- JA.Remedy: ENTITY_CANDIDATE, MC-Remedy — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- PF.Account: ENTITY_CANDIDATE, MC-Account — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- PF.JournalEntry: ENTITY_CANDIDATE, MC-JournalEntry — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- PF.Posting: ENTITY_CANDIDATE, MC-Posting — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- PF.Appropriation: ENTITY_CANDIDATE, MC-Appropriation — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- PF.Commitment: ENTITY_CANDIDATE, MC-Commitment — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- PF.TaxAssessment: ENTITY_CANDIDATE, MC-TaxAssessment — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- PF.PublicDebt: ENTITY_CANDIDATE, MC-PublicDebt — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- MM.Market: ENTITY_CANDIDATE, MC-Market — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- MM.Order: ENTITY_CANDIDATE, MC-Order — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- MM.ClearingResult: ENTITY_CANDIDATE, MC-ClearingResult — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- MM.PriceObservation: ENTITY_CANDIDATE, MC-PriceObservation — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- MM.EconomicIndicator: ENTITY_CANDIDATE, MC-EconomicIndicator — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- MM.PolicyImpact: ENTITY_CANDIDATE, MC-PolicyImpact — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- EE.Enterprise: ENTITY_CANDIDATE, MC-Enterprise — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- EE.Inventory: ENTITY_CANDIDATE, MC-Inventory — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- EE.ProductionBatch: ENTITY_CANDIDATE, MC-ProductionBatch — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- EE.EmploymentContract: ENTITY_CANDIDATE, MC-EmploymentContract — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- EE.WageObligation: ENTITY_CANDIDATE, MC-WageObligation — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- BM.Bank: ENTITY_CANDIDATE, MC-Bank — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- BM.CreditContract: ENTITY_CANDIDATE, MC-CreditContract — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- BM.DepositLiabilityRef: REFERENCE, MC-Account — Passif rapproché du compte PF, pas deuxième solde.
+- BM.MonetaryPolicy: ENTITY_CANDIDATE, MC-MonetaryPolicy — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- BM.SettlementInstruction: ENTITY_CANDIDATE, MC-SettlementInstruction — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- IP.PublicAsset: ENTITY_CANDIDATE, MC-PublicAsset — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- IP.ServiceCapacity: VALUE, MC-PublicService — Capacité dérivée des actifs et état physique; valeur datée.
+- IP.DemandEstimate: ENTITY_CANDIDATE, MC-DemandEstimate — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- IP.InfrastructureProject: ENTITY_CANDIDATE, MC-InfrastructureProject — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- IP.DeliveryMilestone: ENTITY_CANDIDATE, MC-DeliveryMilestone — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- MO.Publication: ENTITY_CANDIDATE, MC-Publication — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- MO.InformationClaim: ENTITY_CANDIDATE, MC-InformationClaim — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- MO.SourceRef: REFERENCE, MC-ReferenceDataset — Source réelle ou fait simulé, provenance typée; peut référencer DomainFact.
+- MO.AccessGrant: ENTITY_CANDIDATE, MC-AccessGrant — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- MO.ReportProjection: PROJECTION, MC-InformationClaim — Vue reconstruite filtrée par connaissance/accès.
+- SO.Organization: ENTITY_CANDIDATE, MC-Organization — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- SO.MembershipRef: REFERENCE, MC-OrganizationMembership — Association temporelle, identité source conservée.
+- SO.CollectiveDemand: ENTITY_CANDIDATE, MC-CollectiveDemand — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- SO.OrganizationDecision: ENTITY_CANDIDATE, MC-OrganizationDecision — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- DT.StateRelation: ENTITY_CANDIDATE, MC-StateRelation — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- DT.Treaty: ENTITY_CANDIDATE, MC-Treaty — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- DT.Ratification: ENTITY_CANDIDATE, MC-Ratification — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- DT.CrossBorderContract: ENTITY_CANDIDATE, MC-CrossBorderContract — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- DT.InternationalOrganization: ENTITY_CANDIDATE, MC-InternationalOrganization — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- EC.Incident: ENTITY_CANDIDATE, MC-Incident — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- EC.Hazard: ENTITY_CANDIDATE, MC-Hazard — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- EC.CrisisState: ENTITY_CANDIDATE, MC-CrisisState — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- EC.ResponseNeed: ENTITY_CANDIDATE, MC-ResponseNeed — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- CN.CareerGoal: ENTITY_CANDIDATE, MC-CareerGoal — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- CN.StoryletTemplate: ENTITY_CANDIDATE, MC-StoryletTemplate — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- CN.SceneInstance: ENTITY_CANDIDATE, MC-SceneInstance — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- CN.ChoiceProposal: ENTITY_CANDIDATE, MC-ChoiceProposal — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- CN.ChronicleEntry: ENTITY_CANDIDATE, MC-ChronicleEntry — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- SP.SaveEnvelope: ENTITY_CANDIDATE, MC-SaveEnvelope — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- SP.SnapshotRef: REFERENCE, MC-SnapshotComponent — Référence à composant de sauvegarde cohérent.
+- SP.MigrationRecord: ENTITY_CANDIDATE, MC-MigrationRecord — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- SP.SessionRef: ENTITY_CANDIDATE, MC-SessionRef — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- SP.ReplayManifest: ENTITY_CANDIDATE, MC-ReplayManifest — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- UX.ViewState: PRESENTATION, hors modèle — État interface local non autoritatif; persistance technique optionnelle.
+- UX.Locale: PRESENTATION, hors modèle — Préférence locale, ne change pas les règles métier.
+- UX.PresentationPreference: PRESENTATION, hors modèle — Préférence d'affichage, hors MCD métier.
 
-## Limites
-- No physical tables, types, indexes, SQL or database choice.
-- Cardinality candidates, not legal qualification; actual country rules and period constraints remain open.
-- D01 PR not merged and G1 not passed; stacked preparation only.
-- Household weighting, generic typed references, monetary units, exact relation decay, secret ballot model, settlement atomicity and retained history require review.
-- Cross-realm associations represent conceptual semantics, not runtime calls or FK schema.
-Les relations dérivées et valeurs de jauge ne sont pas déclarées tables. Les 14 tests REL/CD et les tests SQL restent à exécuter au lot pertinent.
+Voir mcd-audit.md; D01 et D02 non acceptés. Aucun MLD ni SQL. Les 136 concepts ne sont pas un nombre de tables.

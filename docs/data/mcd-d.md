@@ -1,31 +1,32 @@
-# MCD-D — Monde et intégration
-Brouillon conceptuel, source cdae9b03854fdab2f3eb320610468779f3927234. Realms WT, GT, PA, SP. temps, packs, références, échéances, réservation, sauvegardes et vues
-
-## Concepts propriétaires
-- **WorldSession** (WT) — Partie persistante et frontière temporelle. Identité : worldId. Attributs conceptuels : logicalTime, phase, seed, engineVersion.
-- **WorldCountry** (WT) — Instance nationale dans le monde; un pays actif pilote, plusieurs en extension. Identité : worldId + countryInstanceId. Attributs conceptuels : scenarioDate, status.
-- **ScheduledEvent** (WT) — Échéance durable vers commande propriétaire. Identité : worldId + scheduleId. Attributs conceptuels : dueTime, phase, priority, status, causationRef.
-- **CommandReceipt** (WT) — Résultat idempotent et corrélé d'une commande. Identité : worldId + commandId. Attributs conceptuels : payloadFingerprint, status, reason, committedAt.
-- **DomainFact** (WT) — Référence stable de fait métier significatif; source propriétaire. Identité : worldId + factId. Attributs conceptuels : sourceRealm, sourceRef, occurredAt, recordedAt, ruleVersion.
-- **CausalLink** (WT) — Association causale entre faits; causes multiples. Identité : worldId + causeRef + effectRef + relationKind. Attributs conceptuels : relationKind, evidenceRef, ruleVersion.
-- **CountryPackManifest** (GT) — Version de contenu qualifiée, distincte du monde simulé. Identité : packId + version. Attributs conceptuels : scenarioDate, status, manifestHash.
-- **Territory** (GT) — Territoire de référence et hiérarchie administrative. Identité : packId + version + territoryId. Attributs conceptuels : name, kind, validInterval.
-- **BoundaryVersion** (GT) — Limites et validité du découpage. Identité : packId + version + boundaryId. Attributs conceptuels : validInterval, sourceRef.
-- **Constituency** (GT) — Circonscription versionnée. Identité : packId + version + constituencyId. Attributs conceptuels : kind, validInterval.
-- **ReferenceDataset** (GT) — Jeu de données de référence, provenance et licence. Identité : datasetId + version. Attributs conceptuels : asOf, sourceRef, license, quality.
-- **Agenda** (PA) — Agenda d'un acteur, capacité de planification. Identité : worldId + agendaId. Attributs conceptuels : window, capacity.
-- **Task** (PA) — Mission ou dossier exécutable. Identité : worldId + taskId. Attributs conceptuels : status, dueAt, authorityRef.
-- **Delegation** (PA) — Offre de mission et décision du destinataire. Identité : worldId + offerId. Attributs conceptuels : offeredAt, expiresAt, status.
-- **Case** (PA) — Dossier administratif et suivi. Identité : worldId + caseId. Attributs conceptuels : kind, status, openedAt.
-- **ExecutionPlan** (PA) — Plan d'exécution de décision. Identité : worldId + planId. Attributs conceptuels : version, status.
-- **TaskOutcome** (PA) — Résultat vérifié et preuve. Identité : worldId + outcomeId. Attributs conceptuels : status, completedAt, proofRef.
-- **AgendaReservation** (PA) — Créneau réservé atomiquement avec affectation. Identité : worldId + reservationId. Attributs conceptuels : interval, status.
-- **SaveEnvelope** (SP) — Génération validée, versions et watermark. Identité : worldId + saveId. Attributs conceptuels : integrity, watermark, status.
-- **SnapshotComponent** (SP) — Composant de capture à point cohérent. Identité : worldId + saveId + componentId. Attributs conceptuels : realm, version, integrity.
-- **MigrationRecord** (SP) — Migration validée et provenance. Identité : worldId + migrationId. Attributs conceptuels : fromVersion, toVersion, status.
-- **SessionRef** (SP) — Session de jeu ou synchronisation. Identité : worldId + sessionId. Attributs conceptuels : status, mode.
-- **ReplayManifest** (SP) — Versions, état initial et référence commandes pour rejeu. Identité : worldId + replayId. Attributs conceptuels : engineVersion, contentVersion, seed.
-
+# MCD-D — Monde et intégration v0.2
+temps, packs, références, échéances, réservation, sauvegardes et vues
+## Concepts
+- **WorldSession** (WT) — Partie persistante et frontière temporelle. Identité : worldId. Attributs : logicalTime, phase, seed, engineVersion.
+- **WorldCountry** (WT) — Instance nationale dans le monde; un pays actif pilote, plusieurs en extension. Identité : worldId + countryInstanceId. Attributs : scenarioDate, status.
+- **ScheduledEvent** (WT) — Échéance durable vers commande propriétaire. Identité : worldId + scheduleId. Attributs : dueTime, phase, priority, status, causationRef.
+- **CommandReceipt** (WT) — Résultat idempotent et corrélé d'une commande. Identité : worldId + commandId. Attributs : payloadFingerprint, status, reason, committedAt.
+- **DomainFact** (WT) — Référence stable de fait métier significatif; source propriétaire. Identité : worldId + factId. Attributs : sourceRealm, sourceRef, occurredAt, recordedAt, ruleVersion.
+- **CausalLink** (WT) — Association causale entre faits; causes multiples. Identité : worldId + causeRef + effectRef + relationKind. Attributs : relationKind, evidenceRef, ruleVersion.
+- **CountryPackManifest** (GT) — Version de contenu qualifiée, distincte du monde simulé. Identité : packId + version. Attributs : scenarioDate, status, manifestHash.
+- **Territory** (GT) — Territoire de référence et hiérarchie administrative. Identité : packId + version + territoryId. Attributs : name, kind, validInterval.
+- **BoundaryVersion** (GT) — Limites et validité du découpage. Identité : packId + version + boundaryId. Attributs : validInterval, sourceRef.
+- **Constituency** (GT) — Circonscription versionnée. Identité : packId + version + constituencyId. Attributs : kind, validInterval.
+- **ReferenceDataset** (GT) — Jeu de données de référence, provenance et licence. Identité : datasetId + version. Attributs : asOf, sourceRef, license, quality.
+- **Agenda** (PA) — Agenda d'un acteur, capacité de planification. Identité : worldId + agendaId. Attributs : window, capacity.
+- **Task** (PA) — Mission ou dossier exécutable. Identité : worldId + taskId. Attributs : status, dueAt, authorityRef.
+- **Delegation** (PA) — Offre de mission et décision du destinataire. Identité : worldId + offerId. Attributs : offeredAt, expiresAt, status.
+- **Case** (PA) — Dossier administratif et suivi. Identité : worldId + caseId. Attributs : kind, status, openedAt.
+- **ExecutionPlan** (PA) — Plan d'exécution de décision. Identité : worldId + planId. Attributs : version, status.
+- **TaskOutcome** (PA) — Résultat vérifié et preuve. Identité : worldId + outcomeId. Attributs : status, completedAt, proofRef.
+- **AgendaReservation** (PA) — Créneau réservé atomiquement avec affectation. Identité : worldId + reservationId. Attributs : interval, status.
+- **SaveEnvelope** (SP) — Génération validée, versions et watermark. Identité : worldId + saveId. Attributs : integrity, watermark, status.
+- **SnapshotComponent** (SP) — Composant de capture à point cohérent. Identité : worldId + saveId + componentId. Attributs : realm, version, integrity.
+- **MigrationRecord** (SP) — Migration validée et provenance. Identité : worldId + migrationId. Attributs : fromVersion, toVersion, status.
+- **SessionRef** (SP) — Session de jeu ou synchronisation. Identité : worldId + sessionId. Attributs : status, mode.
+- **ReplayManifest** (SP) — Versions, état initial et référence commandes pour rejeu. Identité : worldId + replayId. Attributs : engineVersion, contentVersion, seed.
+- **TaskAssignment** (PA) — Affectation effective d'une mission, distincte de l'offre et réservation. Identité : worldId + assignmentId. Attributs : validInterval, status.
+- **TerritorialCoverage** (GT) — Association versionnée territoire-circonscription, potentiellement partielle. Identité : packId + version + coverageId. Attributs : validInterval, coverageRef.
+- **SaveVersionBinding** (SP) — Version exacte de moteur, pack, règle ou format référencée par génération. Identité : worldId + saveId + bindingId. Attributs : kind, version, contentHash.
 ## Associations internes
 - WorldSession (1) — contient — WorldCountry (1..N). Un pays actif en tranche; extension multi-pays distincte.
 - CountryPackManifest (1) — initialise — WorldCountry (0..N). Version de pack épinglée, aucun changement silencieux.
@@ -33,7 +34,7 @@ Brouillon conceptuel, source cdae9b03854fdab2f3eb320610468779f3927234. Realms WT
 - Territory (0..1) — parent administratif — Territory (0..N). Pas de cycle; parent dans même pack/version.
 - Territory (1) — délimite — BoundaryVersion (0..N). Intervalles applicables et provenance.
 - CountryPackManifest (1) — définit — Constituency (0..N). Circonscription versionnée.
-- Territory (0..N) — compose — Constituency (0..N). Association de périmètre, pas égalité territoire/circonscription.
+- Territory (0..N) — compose — Constituency (0..N). Association de périmètre, pas égalité territoire/circonscription. Relation dérivée; ne pas persister en parallèle. [Dérivée via MC-TerritorialCoverage]
 - CountryPackManifest (0..N) — s'appuie sur — ReferenceDataset (1..N). Version et licence; relation de provenance.
 - WorldSession (1) — planifie — ScheduledEvent (0..N). Échéance unique par occurrence.
 - WorldSession (1) — enregistre — CommandReceipt (0..N). Exact retry ou conflit; aucun double effet.
@@ -51,9 +52,14 @@ Brouillon conceptuel, source cdae9b03854fdab2f3eb320610468779f3927234. Realms WT
 - SaveEnvelope (1) — migre — MigrationRecord (0..N). Ancienne génération préservée; nouvelle référence.
 - WorldSession (1) — ouvre — SessionRef (0..N). Session de jeu, pas source d'autorité.
 - WorldSession (1) — rejoue — ReplayManifest (0..N). Versions, commandes, état initial.
-- ReplayManifest (0..1) — référence — SaveEnvelope (0..N). Rejeu et sauvegarde distincts.
-
-## Références externes (ne pas répliquer les entités)
+- ReplayManifest (0..N) — référence — SaveEnvelope (0..N). Une sauvegarde peut servir de référence à plusieurs replays; replay peut comparer plusieurs générations.
+- Task (1) — affecte — TaskAssignment (0..N). Au plus une affectation active selon règle.
+- Delegation (0..1) — origine — TaskAssignment (0..1). Affectation directe ou offre acceptée.
+- TaskAssignment (0..1) — réserve — AgendaReservation (0..N). Réservation et affectation atomiques dans PA.
+- Territory (1) — couvre — TerritorialCoverage (0..N). Même pack/version.
+- Constituency (1) — délimite — TerritorialCoverage (1..N). Au moins une couverture à qualification.
+- SaveEnvelope (1) — épingle — SaveVersionBinding (1..N). Toutes versions requises; pas de référence flottante.
+## Références externes
 - WorldCountry (1) — contient — Cohort (0..N). Effectifs par instance nationale.
 - Territory (1) — localise — Cohort (0..N). Territoire du pack référencé par WorldCountry.
 - DomainFact (0..1) — objet fait — ActorObservation (0..N). Exclusivité ou référence probante combinée à préciser.
@@ -74,9 +80,10 @@ Brouillon conceptuel, source cdae9b03854fdab2f3eb320610468779f3927234. Realms WT
 - WorldCountry (1) — État source — StateRelation (0..N). Relation orientée entre États distincts.
 - WorldCountry (1) — État cible — StateRelation (0..N). Pas de relation à soi-même.
 - WorldCountry (1) — décide — Ratification (0..N). Autorité et procédure qualifiées.
-- Treaty (0..N) — parties — WorldCountry (0..N). Signataires, adhésion et temporalité à préciser.
-- InternationalOrganization (0..N) — membres — WorldCountry (0..N). Statuts et validité.
+- Treaty (0..N) — parties — WorldCountry (0..N). Signataires, adhésion et temporalité à préciser. Relation dérivée; ne pas persister en parallèle. [Dérivée via MC-TreatyParty]
+- InternationalOrganization (0..N) — membres — WorldCountry (0..N). Statuts et validité. Relation dérivée; ne pas persister en parallèle. [Dérivée via MC-InternationalMembership]
 - CommandReceipt (0..1) — résout soumission — ChoiceProposal (0..1). Reçu distinct de résultat futur.
 - DomainFact (1) — documente — ChronicleEntry (0..N). Source significative, aucune branche cachée.
-
-Voir mcd-global.md, mcd-model.json et règles communes. Cardinalités non ratifiées.
+- Character (1) — exécute — TaskAssignment (0..N). Compétence et disponibilité au commit.
+- WorldCountry (1) — participe — TreatyParty (0..N). Entrée/sortie selon règle.
+- WorldCountry (1) — adhère — InternationalMembership (0..N). État simulé du même monde.

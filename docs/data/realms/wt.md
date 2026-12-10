@@ -1,13 +1,11 @@
-# WT — World & Time
-MCD candidat, propriétaire logique WT.
-
-- **WorldSession** (WT) — Partie persistante et frontière temporelle. Identité : worldId. Attributs conceptuels : logicalTime, phase, seed, engineVersion.
-- **WorldCountry** (WT) — Instance nationale dans le monde; un pays actif pilote, plusieurs en extension. Identité : worldId + countryInstanceId. Attributs conceptuels : scenarioDate, status.
-- **ScheduledEvent** (WT) — Échéance durable vers commande propriétaire. Identité : worldId + scheduleId. Attributs conceptuels : dueTime, phase, priority, status, causationRef.
-- **CommandReceipt** (WT) — Résultat idempotent et corrélé d'une commande. Identité : worldId + commandId. Attributs conceptuels : payloadFingerprint, status, reason, committedAt.
-- **DomainFact** (WT) — Référence stable de fait métier significatif; source propriétaire. Identité : worldId + factId. Attributs conceptuels : sourceRealm, sourceRef, occurredAt, recordedAt, ruleVersion.
-- **CausalLink** (WT) — Association causale entre faits; causes multiples. Identité : worldId + causeRef + effectRef + relationKind. Attributs conceptuels : relationKind, evidenceRef, ruleVersion.
-
+# WT — World & Time v0.2
+## Concepts
+- **WorldSession** (WT) — Partie persistante et frontière temporelle. Identité : worldId. Attributs : logicalTime, phase, seed, engineVersion.
+- **WorldCountry** (WT) — Instance nationale dans le monde; un pays actif pilote, plusieurs en extension. Identité : worldId + countryInstanceId. Attributs : scenarioDate, status.
+- **ScheduledEvent** (WT) — Échéance durable vers commande propriétaire. Identité : worldId + scheduleId. Attributs : dueTime, phase, priority, status, causationRef.
+- **CommandReceipt** (WT) — Résultat idempotent et corrélé d'une commande. Identité : worldId + commandId. Attributs : payloadFingerprint, status, reason, committedAt.
+- **DomainFact** (WT) — Référence stable de fait métier significatif; source propriétaire. Identité : worldId + factId. Attributs : sourceRealm, sourceRef, occurredAt, recordedAt, ruleVersion.
+- **CausalLink** (WT) — Association causale entre faits; causes multiples. Identité : worldId + causeRef + effectRef + relationKind. Attributs : relationKind, evidenceRef, ruleVersion.
 ## Associations
 - WorldSession (1) — contient — WorldCountry (1..N). Un pays actif en tranche; extension multi-pays distincte.
 - CountryPackManifest (1) — initialise — WorldCountry (0..N). Version de pack épinglée, aucun changement silencieux.
@@ -28,15 +26,16 @@ MCD candidat, propriétaire logique WT.
 - WorldCountry (1) — État source — StateRelation (0..N). Relation orientée entre États distincts.
 - WorldCountry (1) — État cible — StateRelation (0..N). Pas de relation à soi-même.
 - WorldCountry (1) — décide — Ratification (0..N). Autorité et procédure qualifiées.
-- Treaty (0..N) — parties — WorldCountry (0..N). Signataires, adhésion et temporalité à préciser.
-- InternationalOrganization (0..N) — membres — WorldCountry (0..N). Statuts et validité.
+- Treaty (0..N) — parties — WorldCountry (0..N). Signataires, adhésion et temporalité à préciser. Relation dérivée; ne pas persister en parallèle. [Dérivée via MC-TreatyParty]
+- InternationalOrganization (0..N) — membres — WorldCountry (0..N). Statuts et validité. Relation dérivée; ne pas persister en parallèle. [Dérivée via MC-InternationalMembership]
 - CommandReceipt (0..1) — résout soumission — ChoiceProposal (0..1). Reçu distinct de résultat futur.
 - DomainFact (1) — documente — ChronicleEntry (0..N). Source significative, aucune branche cachée.
 - WorldSession (1) — capture — SaveEnvelope (0..N). Génération validée et point de coupe.
 - WorldSession (1) — ouvre — SessionRef (0..N). Session de jeu, pas source d'autorité.
 - WorldSession (1) — rejoue — ReplayManifest (0..N). Versions, commandes, état initial.
-
-## Concepts initiaux
+- WorldCountry (1) — participe — TreatyParty (0..N). Entrée/sortie selon règle.
+- WorldCountry (1) — adhère — InternationalMembership (0..N). État simulé du même monde.
+## Dispositions initiales
 - WT.WorldId: VALUE — Identité logique, pas une entité distincte.
 - WT.ScenarioVersionRef: REFERENCE — Référence à contenu épinglé via WorldCountry.
 - WT.Tick: VALUE — Temps logique et phase.

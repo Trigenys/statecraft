@@ -2,23 +2,19 @@
   "status": "PASS",
   "sourceConcepts": 110,
   "sourceDispositions": 110,
-  "entityCandidates": 115,
-  "associations": 154,
-  "ruleCandidates": 16,
+  "entityCandidates": 136,
+  "associations": 196,
+  "derivedAssociations": 7,
+  "ruleCandidates": 25,
   "blocks": {
-    "MCD-A": 28,
-    "MCD-B": 36,
-    "MCD-C": 28,
-    "MCD-D": 23
+    "MCD-A": 33,
+    "MCD-B": 45,
+    "MCD-C": 32,
+    "MCD-D": 26
   },
   "realmCoverage": 20,
-  "crossRealmAssociations": 55,
-  "dispositionCounts": {
-    "VALUE": 6,
-    "REFERENCE": 7,
-    "ENTITY_CANDIDATE": 92,
-    "PROJECTION": 2,
-    "PRESENTATION": 3
-  },
-  "limits": "Structural checks only. Concept count does not equal table count. Semantics, cardinality validity, missing associations and constraints still require cross-domain review."
+  "crossRealmAssociations": 61,
+  "orphanEntities": 0,
+  "auditCorrections": 35,
+  "limits": "Structural checks only; semantic review and conditional cardinalities remain open."
 }

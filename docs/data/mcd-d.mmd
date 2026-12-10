@@ -5,7 +5,6 @@ erDiagram
   Territory o|--o{ Territory : "parent administratif"
   Territory ||--o{ BoundaryVersion : "délimite"
   CountryPackManifest ||--o{ Constituency : "définit"
-  Territory o{--o{ Constituency : "compose"
   CountryPackManifest o{--|{ ReferenceDataset : "s'appuie sur"
   WorldSession ||--o{ ScheduledEvent : "planifie"
   WorldSession ||--o{ CommandReceipt : "enregistre"
@@ -23,5 +22,11 @@ erDiagram
   SaveEnvelope ||--o{ MigrationRecord : "migre"
   WorldSession ||--o{ SessionRef : "ouvre"
   WorldSession ||--o{ ReplayManifest : "rejoue"
-  ReplayManifest o|--o{ SaveEnvelope : "référence"
-%% 2..N shown as one-or-more; exact minima are specified in model and CSV.
+  ReplayManifest o{--o{ SaveEnvelope : "référence"
+  Task ||--o{ TaskAssignment : "affecte"
+  Delegation o|--o| TaskAssignment : "origine"
+  TaskAssignment o|--o{ AgendaReservation : "réserve"
+  Territory ||--o{ TerritorialCoverage : "couvre"
+  Constituency ||--|{ TerritorialCoverage : "délimite"
+  SaveEnvelope ||--|{ SaveVersionBinding : "épingle"
+%% 2..N exact in JSON; derived links omitted.

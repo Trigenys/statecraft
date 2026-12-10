@@ -1,5 +1,5 @@
 {
-  "version": "0.1",
+  "version": "0.2",
   "status": "D02_DRAFT_NOT_ACCEPTED",
   "sourceCommit": "cdae9b03854fdab2f3eb320610468779f3927234",
   "scopeRule": "Toutes les entités world-scoped appartiennent exactement à WorldSession par identité logique, et les associations inter-entités world-scoped exigent le même worldId, sauf référence de contenu versionnée. WorldCountry distingue pays dans un monde; références territoriales doivent appartenir au pack de ce pays. Les liens génériques sourceRef/ownerRef sont des unions conceptuelles typées à expliciter D03, jamais des FK polymorphes imposées.",
@@ -1577,6 +1577,292 @@
       ],
       "status": "CANDIDATE_CONCEPT",
       "scope": "WORLD"
+    },
+    {
+      "id": "MC-HouseholdCohortWeight",
+      "name": "HouseholdCohortWeight",
+      "realm": "PD",
+      "identity": "worldId + householdId + cohortId",
+      "definition": "Composante de population anonyme représentée par ménage, poids par cohorte",
+      "attributes": [
+        "representedPersons",
+        "validInterval"
+      ],
+      "status": "CANDIDATE_CONCEPT",
+      "scope": "WORLD"
+    },
+    {
+      "id": "MC-ElectorateSnapshot",
+      "name": "ElectorateSnapshot",
+      "realm": "EP",
+      "identity": "worldId + electionId + snapshotVersion",
+      "definition": "Photographie figée des effectifs admissibles et préférences au scrutin",
+      "attributes": [
+        "asOf",
+        "ruleVersionRef",
+        "status"
+      ],
+      "status": "CANDIDATE_CONCEPT",
+      "scope": "WORLD"
+    },
+    {
+      "id": "MC-ElectionOption",
+      "name": "ElectionOption",
+      "realm": "EP",
+      "identity": "worldId + electionId + optionId",
+      "definition": "Option admissible de scrutin: candidat, liste, blanc ou autre selon pack",
+      "attributes": [
+        "kind",
+        "status"
+      ],
+      "status": "CANDIDATE_CONCEPT",
+      "scope": "WORLD"
+    },
+    {
+      "id": "MC-ResultAllocation",
+      "name": "ResultAllocation",
+      "realm": "EP",
+      "identity": "worldId + electionId + resultVersion + allocationId",
+      "definition": "Décompte et attribution de sièges par option, reliés au résultat certifié",
+      "attributes": [
+        "votes",
+        "seats",
+        "allocationRuleRef"
+      ],
+      "status": "CANDIDATE_CONCEPT",
+      "scope": "WORLD"
+    },
+    {
+      "id": "MC-PartyStatuteVersion",
+      "name": "PartyStatuteVersion",
+      "realm": "EP",
+      "identity": "worldId + partyId + version",
+      "definition": "Statuts applicables et règles internes historiques",
+      "attributes": [
+        "validInterval",
+        "ruleRef"
+      ],
+      "status": "CANDIDATE_CONCEPT",
+      "scope": "WORLD"
+    },
+    {
+      "id": "MC-VoteSubject",
+      "name": "VoteSubject",
+      "realm": "LG",
+      "identity": "worldId + subjectId + version",
+      "definition": "Objet de vote versionné: texte, amendement, confiance, nomination ou autre procédure",
+      "attributes": [
+        "kind",
+        "status",
+        "ruleVersionRef"
+      ],
+      "status": "CANDIDATE_CONCEPT",
+      "scope": "WORLD"
+    },
+    {
+      "id": "MC-TaskAssignment",
+      "name": "TaskAssignment",
+      "realm": "PA",
+      "identity": "worldId + assignmentId",
+      "definition": "Affectation effective d'une mission, distincte de l'offre et réservation",
+      "attributes": [
+        "validInterval",
+        "status"
+      ],
+      "status": "CANDIDATE_CONCEPT",
+      "scope": "WORLD"
+    },
+    {
+      "id": "MC-AccountOwner",
+      "name": "AccountOwner",
+      "realm": "PF",
+      "identity": "worldId + ownerId",
+      "definition": "Identité logique typée du titulaire de compte, référence à propriétaire métier unique",
+      "attributes": [
+        "ownerKind",
+        "sourceRef"
+      ],
+      "status": "CANDIDATE_CONCEPT",
+      "scope": "WORLD"
+    },
+    {
+      "id": "MC-ObligationSource",
+      "name": "ObligationSource",
+      "realm": "PF",
+      "identity": "worldId + obligationId + sourceId",
+      "definition": "Provenance typée d'obligation, sans multiplier les soldes ou créer obligation fictive",
+      "attributes": [
+        "sourceKind",
+        "sourceRef"
+      ],
+      "status": "CANDIDATE_CONCEPT",
+      "scope": "WORLD"
+    },
+    {
+      "id": "MC-ProductDefinition",
+      "name": "ProductDefinition",
+      "realm": "EE",
+      "identity": "packId + version + productId",
+      "definition": "Catalogue versionné des biens et services et unités compatibles",
+      "attributes": [
+        "name",
+        "unit",
+        "category"
+      ],
+      "status": "CANDIDATE_CONCEPT",
+      "scope": "VERSIONED_REFERENCE"
+    },
+    {
+      "id": "MC-ProductionMovement",
+      "name": "ProductionMovement",
+      "realm": "EE",
+      "identity": "worldId + movementId",
+      "definition": "Quantité d'intrant consommé ou de produit généré, traçable par lot",
+      "attributes": [
+        "direction",
+        "quantity",
+        "unit"
+      ],
+      "status": "CANDIDATE_CONCEPT",
+      "scope": "WORLD"
+    },
+    {
+      "id": "MC-AllocationDelivery",
+      "name": "AllocationDelivery",
+      "realm": "MM",
+      "identity": "worldId + deliveryId",
+      "definition": "Preuve de livraison ou exécution d'une allocation, distincte du règlement PF",
+      "attributes": [
+        "quantity",
+        "unit",
+        "status",
+        "effectiveAt"
+      ],
+      "status": "CANDIDATE_CONCEPT",
+      "scope": "WORLD"
+    },
+    {
+      "id": "MC-InformationRecipient",
+      "name": "InformationRecipient",
+      "realm": "MO",
+      "identity": "worldId + recipientId",
+      "definition": "Sujet d'accès typé acteur, rôle ou groupe; droits applicables à date",
+      "attributes": [
+        "kind",
+        "subjectRef"
+      ],
+      "status": "CANDIDATE_CONCEPT",
+      "scope": "WORLD"
+    },
+    {
+      "id": "MC-AssetCapacityContribution",
+      "name": "AssetCapacityContribution",
+      "realm": "IP",
+      "identity": "worldId + contributionId",
+      "definition": "Part de capacité d'un actif allouée à un service, datée et bornée",
+      "attributes": [
+        "capacity",
+        "unit",
+        "validInterval"
+      ],
+      "status": "CANDIDATE_CONCEPT",
+      "scope": "WORLD"
+    },
+    {
+      "id": "MC-AssetIncidentImpact",
+      "name": "AssetIncidentImpact",
+      "realm": "IP",
+      "identity": "worldId + impactId",
+      "definition": "Impact physique décidé par IP sur actif, attribué à incident et modèle",
+      "attributes": [
+        "delta",
+        "unit",
+        "effectiveAt",
+        "modelVersion"
+      ],
+      "status": "CANDIDATE_CONCEPT",
+      "scope": "WORLD"
+    },
+    {
+      "id": "MC-TreatyParty",
+      "name": "TreatyParty",
+      "realm": "DT",
+      "identity": "worldId + treatyId + version + countryInstanceId",
+      "definition": "Participation temporelle à une version de traité",
+      "attributes": [
+        "status",
+        "validInterval"
+      ],
+      "status": "CANDIDATE_CONCEPT",
+      "scope": "WORLD"
+    },
+    {
+      "id": "MC-InternationalMembership",
+      "name": "InternationalMembership",
+      "realm": "DT",
+      "identity": "worldId + membershipId",
+      "definition": "Adhésion temporelle à organisation internationale",
+      "attributes": [
+        "status",
+        "validInterval"
+      ],
+      "status": "CANDIDATE_CONCEPT",
+      "scope": "WORLD"
+    },
+    {
+      "id": "MC-SceneParticipant",
+      "name": "SceneParticipant",
+      "realm": "CN",
+      "identity": "worldId + sceneId + characterId",
+      "definition": "Participation et rôle dans scène; accès et disponibilité",
+      "attributes": [
+        "role",
+        "status"
+      ],
+      "status": "CANDIDATE_CONCEPT",
+      "scope": "WORLD"
+    },
+    {
+      "id": "MC-RelationshipAssessment",
+      "name": "RelationshipAssessment",
+      "realm": "CA",
+      "identity": "worldId + assessmentId",
+      "definition": "Évaluation décisionnelle significative d'une relation en contexte; non nécessaire pour chaque tick",
+      "attributes": [
+        "asOf",
+        "contextRef",
+        "decisionRef",
+        "ruleVersion"
+      ],
+      "status": "CANDIDATE_CONCEPT",
+      "scope": "WORLD"
+    },
+    {
+      "id": "MC-TerritorialCoverage",
+      "name": "TerritorialCoverage",
+      "realm": "GT",
+      "identity": "packId + version + coverageId",
+      "definition": "Association versionnée territoire-circonscription, potentiellement partielle",
+      "attributes": [
+        "validInterval",
+        "coverageRef"
+      ],
+      "status": "CANDIDATE_CONCEPT",
+      "scope": "VERSIONED_REFERENCE"
+    },
+    {
+      "id": "MC-SaveVersionBinding",
+      "name": "SaveVersionBinding",
+      "realm": "SP",
+      "identity": "worldId + saveId + bindingId",
+      "definition": "Version exacte de moteur, pack, règle ou format référencée par génération",
+      "attributes": [
+        "kind",
+        "version",
+        "contentHash"
+      ],
+      "status": "CANDIDATE_CONCEPT",
+      "scope": "WORLD"
     }
   ],
   "sourceConceptDispositions": [
@@ -2419,8 +2705,9 @@
       "cardLeft": "0..N",
       "cardRight": "0..N",
       "role": "compose",
-      "rule": "Association de périmètre, pas égalité territoire/circonscription.",
-      "status": "CANDIDATE_CARDINALITY"
+      "rule": "Association de périmètre, pas égalité territoire/circonscription. Relation dérivée; ne pas persister en parallèle.",
+      "status": "DERIVED_ASSOCIATION",
+      "derivedVia": "MC-TerritorialCoverage"
     },
     {
       "id": "MA-008",
@@ -2506,11 +2793,12 @@
       "id": "MA-016",
       "left": "MC-Cohort",
       "right": "MC-Household",
-      "cardLeft": "1",
+      "cardLeft": "0..N",
       "cardRight": "0..N",
       "role": "représente résiduel",
-      "rule": "Pondération anonyme; nommés exclus du résiduel.",
-      "status": "CANDIDATE_CARDINALITY"
+      "rule": "Ménage représentatif peut couvrir plusieurs catégories de cohortes; poids de chaque composante via HouseholdCohortWeight; pas de double comptage. Relation dérivée; ne pas persister en parallèle.",
+      "status": "DERIVED_ASSOCIATION",
+      "derivedVia": "MC-HouseholdCohortWeight"
     },
     {
       "id": "MA-017",
@@ -2899,7 +3187,7 @@
       "cardLeft": "1",
       "cardRight": "0..N",
       "role": "reçoit",
-      "rule": "Vote secret ou lot anonyme; poids à qualifier.",
+      "rule": "Vote ou lot anonyme, option versionnée; aucun lien vers identité individuelle d'électeur.",
       "status": "CANDIDATE_CARDINALITY"
     },
     {
@@ -3006,10 +3294,10 @@
       "id": "MA-066",
       "left": "MC-Session",
       "right": "MC-Bill",
-      "cardLeft": "0..1",
+      "cardLeft": "0..N",
       "cardRight": "0..N",
       "role": "délibère",
-      "rule": "Projet peut exister avant séance.",
+      "rule": "Un texte peut être examiné dans plusieurs séances; chaque examen est contextualisé par version et ordre du jour.",
       "status": "CANDIDATE_CARDINALITY"
     },
     {
@@ -3039,17 +3327,17 @@
       "cardLeft": "1",
       "cardRight": "0..N",
       "role": "autorise",
-      "rule": "Élu habilité au moment pertinent.",
+      "rule": "Mandat valable au moment du vote; unicité par objet/acteur, non par simple mandat.",
       "status": "CANDIDATE_CARDINALITY"
     },
     {
       "id": "MA-070",
       "left": "MC-Bill",
       "right": "MC-Vote",
-      "cardLeft": "1",
+      "cardLeft": "0..1",
       "cardRight": "0..N",
       "role": "objet",
-      "rule": "Pas de double vote par objet/votant/version.",
+      "rule": "Vote sur projet si applicable; autres objets (amendement/confiance/nomination) via objet de vote explicite.",
       "status": "CANDIDATE_CARDINALITY"
     },
     {
@@ -3276,30 +3564,30 @@
       "id": "MA-093",
       "left": "MC-TaxAssessment",
       "right": "MC-FinancialObligation",
-      "cardLeft": "1",
+      "cardLeft": "0..1",
       "cardRight": "0..1",
       "role": "génère",
-      "rule": "Une obligation source stable; détail échéances à qualifier.",
+      "rule": "Une obligation fiscale a une assiette source; les autres catégories d'obligations n'en ont pas.",
       "status": "CANDIDATE_CARDINALITY"
     },
     {
       "id": "MA-094",
       "left": "MC-PublicDebt",
       "right": "MC-FinancialObligation",
-      "cardLeft": "1",
+      "cardLeft": "0..1",
       "cardRight": "0..N",
       "role": "échéance",
-      "rule": "Principal et intérêts distincts.",
+      "rule": "Échéance de dette si applicable; autres obligations sans dette publique.",
       "status": "CANDIDATE_CARDINALITY"
     },
     {
       "id": "MA-095",
       "left": "MC-ProcurementContract",
       "right": "MC-FinancialObligation",
-      "cardLeft": "1",
+      "cardLeft": "0..1",
       "cardRight": "0..N",
       "role": "engendre",
-      "rule": "Contrat distinct d'engagement/paiement.",
+      "rule": "Obligation contractuelle publique si applicable; autres obligations indépendantes.",
       "status": "CANDIDATE_CARDINALITY"
     },
     {
@@ -3476,10 +3764,10 @@
       "id": "MA-113",
       "left": "MC-WageObligation",
       "right": "MC-FinancialObligation",
-      "cardLeft": "1",
+      "cardLeft": "0..1",
       "cardRight": "0..1",
       "role": "rapproche",
-      "rule": "Pas de deuxième mouvement monétaire.",
+      "rule": "Une obligation salariale référence son obligation PF; autres obligations sans source salariale.",
       "status": "CANDIDATE_CARDINALITY"
     },
     {
@@ -3529,8 +3817,9 @@
       "cardLeft": "0..N",
       "cardRight": "0..N",
       "role": "s'appuie sur",
-      "rule": "Allocation de capacité à qualifier.",
-      "status": "CANDIDATE_CARDINALITY"
+      "rule": "Allocation de capacité à qualifier. Relation dérivée; ne pas persister en parallèle.",
+      "status": "DERIVED_ASSOCIATION",
+      "derivedVia": "MC-AssetCapacityContribution"
     },
     {
       "id": "MA-119",
@@ -3547,9 +3836,9 @@
       "left": "MC-InfrastructureProject",
       "right": "MC-DeliveryMilestone",
       "cardLeft": "1",
-      "cardRight": "1..N",
+      "cardRight": "0..N",
       "role": "livre",
-      "rule": "Réception vérifiée avant effet physique.",
+      "rule": "Projet brouillon sans jalon possible; projet autorisé nécessite au moins un jalon de réception.",
       "status": "CANDIDATE_CARDINALITY"
     },
     {
@@ -3576,10 +3865,10 @@
       "id": "MA-123",
       "left": "MC-Publication",
       "right": "MC-InformationClaim",
-      "cardLeft": "1",
+      "cardLeft": "0..1",
       "cardRight": "1..N",
       "role": "contient",
-      "rule": "Assertions attribuées; publication non preuve automatique.",
+      "rule": "Assertion peut être connue avant publication ou rester privée; si publiée, une publication source par occurrence d'assertion.",
       "status": "CANDIDATE_CARDINALITY"
     },
     {
@@ -3669,7 +3958,7 @@
       "cardLeft": "1",
       "cardRight": "0..N",
       "role": "requiert",
-      "rule": "Conditions cumulatives selon traité.",
+      "rule": "Ratification se rapporte à une version déterminée du traité; aucune propagation automatique à nouvelle version.",
       "status": "CANDIDATE_CARDINALITY"
     },
     {
@@ -3689,8 +3978,9 @@
       "cardLeft": "0..N",
       "cardRight": "0..N",
       "role": "parties",
-      "rule": "Signataires, adhésion et temporalité à préciser.",
-      "status": "CANDIDATE_CARDINALITY"
+      "rule": "Signataires, adhésion et temporalité à préciser. Relation dérivée; ne pas persister en parallèle.",
+      "status": "DERIVED_ASSOCIATION",
+      "derivedVia": "MC-TreatyParty"
     },
     {
       "id": "MA-135",
@@ -3709,8 +3999,9 @@
       "cardLeft": "0..N",
       "cardRight": "0..N",
       "role": "membres",
-      "rule": "Statuts et validité.",
-      "status": "CANDIDATE_CARDINALITY"
+      "rule": "Statuts et validité. Relation dérivée; ne pas persister en parallèle.",
+      "status": "DERIVED_ASSOCIATION",
+      "derivedVia": "MC-InternationalMembership"
     },
     {
       "id": "MA-137",
@@ -3759,8 +4050,9 @@
       "cardLeft": "0..N",
       "cardRight": "0..N",
       "role": "affecte",
-      "rule": "IP décide effet réel, pas EC directement.",
-      "status": "CANDIDATE_CARDINALITY"
+      "rule": "IP décide effet réel, pas EC directement. Relation dérivée; ne pas persister en parallèle.",
+      "status": "DERIVED_ASSOCIATION",
+      "derivedVia": "MC-AssetIncidentImpact"
     },
     {
       "id": "MA-142",
@@ -3789,8 +4081,9 @@
       "cardLeft": "0..N",
       "cardRight": "0..N",
       "role": "participants",
-      "rule": "Disponibilité et connaissance.",
-      "status": "CANDIDATE_CARDINALITY"
+      "rule": "Disponibilité et connaissance. Relation dérivée; ne pas persister en parallèle.",
+      "status": "DERIVED_ASSOCIATION",
+      "derivedVia": "MC-SceneParticipant"
     },
     {
       "id": "MA-145",
@@ -3886,10 +4179,430 @@
       "id": "MA-154",
       "left": "MC-ReplayManifest",
       "right": "MC-SaveEnvelope",
-      "cardLeft": "0..1",
+      "cardLeft": "0..N",
       "cardRight": "0..N",
       "role": "référence",
-      "rule": "Rejeu et sauvegarde distincts.",
+      "rule": "Une sauvegarde peut servir de référence à plusieurs replays; replay peut comparer plusieurs générations.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-155",
+      "left": "MC-Household",
+      "right": "MC-HouseholdCohortWeight",
+      "cardLeft": "1",
+      "cardRight": "1..N",
+      "role": "compose",
+      "rule": "Poids réparti par composante, somme cohérente au ménage.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-156",
+      "left": "MC-Cohort",
+      "right": "MC-HouseholdCohortWeight",
+      "cardLeft": "1",
+      "cardRight": "0..N",
+      "role": "pondère",
+      "rule": "Somme des poids anonymes cohérente au résiduel selon couverture.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-157",
+      "left": "MC-Election",
+      "right": "MC-ElectorateSnapshot",
+      "cardLeft": "1",
+      "cardRight": "0..N",
+      "role": "fige",
+      "rule": "Une photographie utilisée par version de résultat, avant décompte.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-158",
+      "left": "MC-ElectorateSnapshot",
+      "right": "MC-CertifiedResult",
+      "cardLeft": "1",
+      "cardRight": "0..N",
+      "role": "fonde",
+      "rule": "Version figée; pas de révision silencieuse de la population électorale.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-159",
+      "left": "MC-Election",
+      "right": "MC-ElectionOption",
+      "cardLeft": "1",
+      "cardRight": "0..N",
+      "role": "propose",
+      "rule": "Minimum exigé à ouverture; brouillon peut n'avoir aucune option.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-160",
+      "left": "MC-ElectionOption",
+      "right": "MC-Ballot",
+      "cardLeft": "0..1",
+      "cardRight": "0..N",
+      "role": "choix",
+      "rule": "Option absente seulement pour bulletin invalide selon règle.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-161",
+      "left": "MC-CertifiedResult",
+      "right": "MC-ResultAllocation",
+      "cardLeft": "1",
+      "cardRight": "1..N",
+      "role": "détaille",
+      "rule": "Attributions par option et règle; sommes réconciliées.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-162",
+      "left": "MC-ElectionOption",
+      "right": "MC-ResultAllocation",
+      "cardLeft": "1",
+      "cardRight": "0..N",
+      "role": "attribue",
+      "rule": "Même scrutin/version compatible.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-163",
+      "left": "MC-Candidacy",
+      "right": "MC-ElectionOption",
+      "cardLeft": "0..N",
+      "cardRight": "0..N",
+      "role": "représente",
+      "rule": "Liste ou candidat selon pack; association ordonnée à préciser.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-164",
+      "left": "MC-Party",
+      "right": "MC-PartyStatuteVersion",
+      "cardLeft": "1",
+      "cardRight": "1..N",
+      "role": "versionne",
+      "rule": "Au plus une version applicable à un instant donné.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-165",
+      "left": "MC-PartyStatuteVersion",
+      "right": "MC-PartyDecision",
+      "cardLeft": "1",
+      "cardRight": "0..N",
+      "role": "régit",
+      "rule": "Décision selon version applicable.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-166",
+      "left": "MC-VoteSubject",
+      "right": "MC-Vote",
+      "cardLeft": "1",
+      "cardRight": "0..N",
+      "role": "soumet",
+      "rule": "Chaque vote a exactement un objet versionné.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-167",
+      "left": "MC-Bill",
+      "right": "MC-VoteSubject",
+      "cardLeft": "0..1",
+      "cardRight": "0..N",
+      "role": "texte",
+      "rule": "Type d'objet et source compatibles.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-168",
+      "left": "MC-Amendment",
+      "right": "MC-VoteSubject",
+      "cardLeft": "0..1",
+      "cardRight": "0..N",
+      "role": "amendement",
+      "rule": "Type d'objet et source compatibles.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-169",
+      "left": "MC-GovernmentComposition",
+      "right": "MC-VoteSubject",
+      "cardLeft": "0..1",
+      "cardRight": "0..N",
+      "role": "confiance ou nomination",
+      "rule": "Source et procédure applicables.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-170",
+      "left": "MC-Task",
+      "right": "MC-TaskAssignment",
+      "cardLeft": "1",
+      "cardRight": "0..N",
+      "role": "affecte",
+      "rule": "Au plus une affectation active selon règle.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-171",
+      "left": "MC-Character",
+      "right": "MC-TaskAssignment",
+      "cardLeft": "1",
+      "cardRight": "0..N",
+      "role": "exécute",
+      "rule": "Compétence et disponibilité au commit.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-172",
+      "left": "MC-Delegation",
+      "right": "MC-TaskAssignment",
+      "cardLeft": "0..1",
+      "cardRight": "0..1",
+      "role": "origine",
+      "rule": "Affectation directe ou offre acceptée.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-173",
+      "left": "MC-TaskAssignment",
+      "right": "MC-AgendaReservation",
+      "cardLeft": "0..1",
+      "cardRight": "0..N",
+      "role": "réserve",
+      "rule": "Réservation et affectation atomiques dans PA.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-174",
+      "left": "MC-AccountOwner",
+      "right": "MC-Account",
+      "cardLeft": "1",
+      "cardRight": "0..N",
+      "role": "possède",
+      "rule": "Titulaire typé unique; compte distinct par finalité/devise si nécessaire.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-175",
+      "left": "MC-FinancialObligation",
+      "right": "MC-ObligationSource",
+      "cardLeft": "1",
+      "cardRight": "1..N",
+      "role": "provient",
+      "rule": "Sources typées et cohérentes; une source primaire canonique.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-176",
+      "left": "MC-ProductDefinition",
+      "right": "MC-Inventory",
+      "cardLeft": "1",
+      "cardRight": "0..N",
+      "role": "identifie",
+      "rule": "Unité et version de catalogue compatibles.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-177",
+      "left": "MC-ProductionBatch",
+      "right": "MC-ProductionMovement",
+      "cardLeft": "1",
+      "cardRight": "1..N",
+      "role": "trace",
+      "rule": "Mouvements intrant/produit; conservation selon modèle.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-178",
+      "left": "MC-ProductDefinition",
+      "right": "MC-ProductionMovement",
+      "cardLeft": "1",
+      "cardRight": "0..N",
+      "role": "quantifie",
+      "rule": "Unités compatibles.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-179",
+      "left": "MC-ProductDefinition",
+      "right": "MC-Market",
+      "cardLeft": "0..1",
+      "cardRight": "0..N",
+      "role": "objet",
+      "rule": "Marché du travail peut utiliser autre unité.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-180",
+      "left": "MC-MarketAllocation",
+      "right": "MC-AllocationDelivery",
+      "cardLeft": "1",
+      "cardRight": "0..N",
+      "role": "confirme",
+      "rule": "Quantités livrées cumulées bornées par allocation.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-181",
+      "left": "MC-InformationRecipient",
+      "right": "MC-AccessGrant",
+      "cardLeft": "1",
+      "cardRight": "0..N",
+      "role": "bénéficie",
+      "rule": "Destinataire explicite et type contrôlé.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-182",
+      "left": "MC-PublicService",
+      "right": "MC-AssetCapacityContribution",
+      "cardLeft": "1",
+      "cardRight": "0..N",
+      "role": "agrège",
+      "rule": "Capacité dérivée des contributions admissibles.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-183",
+      "left": "MC-PublicAsset",
+      "right": "MC-AssetCapacityContribution",
+      "cardLeft": "1",
+      "cardRight": "0..N",
+      "role": "contribue",
+      "rule": "Allocation totale bornée par capacité physique.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-184",
+      "left": "MC-PublicAsset",
+      "right": "MC-AssetIncidentImpact",
+      "cardLeft": "1",
+      "cardRight": "0..N",
+      "role": "subit",
+      "rule": "IP seul confirme l'impact.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-185",
+      "left": "MC-Incident",
+      "right": "MC-AssetIncidentImpact",
+      "cardLeft": "1",
+      "cardRight": "0..N",
+      "role": "explique",
+      "rule": "Lien causal versionné; impact non automatique.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-186",
+      "left": "MC-Treaty",
+      "right": "MC-TreatyParty",
+      "cardLeft": "1",
+      "cardRight": "0..N",
+      "role": "définit",
+      "rule": "Version et statut de participation.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-187",
+      "left": "MC-WorldCountry",
+      "right": "MC-TreatyParty",
+      "cardLeft": "1",
+      "cardRight": "0..N",
+      "role": "participe",
+      "rule": "Entrée/sortie selon règle.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-188",
+      "left": "MC-InternationalOrganization",
+      "right": "MC-InternationalMembership",
+      "cardLeft": "1",
+      "cardRight": "0..N",
+      "role": "admet",
+      "rule": "Adhésion versionnée.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-189",
+      "left": "MC-WorldCountry",
+      "right": "MC-InternationalMembership",
+      "cardLeft": "1",
+      "cardRight": "0..N",
+      "role": "adhère",
+      "rule": "État simulé du même monde.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-190",
+      "left": "MC-SceneInstance",
+      "right": "MC-SceneParticipant",
+      "cardLeft": "1",
+      "cardRight": "0..N",
+      "role": "inclut",
+      "rule": "Participants éligibles à présentation.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-191",
+      "left": "MC-Character",
+      "right": "MC-SceneParticipant",
+      "cardLeft": "1",
+      "cardRight": "0..N",
+      "role": "intervient",
+      "rule": "Disponibilité et connaissance.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-192",
+      "left": "MC-Relationship",
+      "right": "MC-RelationshipAssessment",
+      "cardLeft": "1",
+      "cardRight": "0..N",
+      "role": "évalue",
+      "rule": "Évaluation significative optionnelle, score courant reconstructible.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-193",
+      "left": "MC-ActorObservation",
+      "right": "MC-RelationshipAssessment",
+      "cardLeft": "0..N",
+      "cardRight": "0..N",
+      "role": "éclaire",
+      "rule": "Plusieurs observations possibles, pas cause unique.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-194",
+      "left": "MC-Territory",
+      "right": "MC-TerritorialCoverage",
+      "cardLeft": "1",
+      "cardRight": "0..N",
+      "role": "couvre",
+      "rule": "Même pack/version.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-195",
+      "left": "MC-Constituency",
+      "right": "MC-TerritorialCoverage",
+      "cardLeft": "1",
+      "cardRight": "1..N",
+      "role": "délimite",
+      "rule": "Au moins une couverture à qualification.",
+      "status": "CANDIDATE_CARDINALITY"
+    },
+    {
+      "id": "MA-196",
+      "left": "MC-SaveEnvelope",
+      "right": "MC-SaveVersionBinding",
+      "cardLeft": "1",
+      "cardRight": "1..N",
+      "role": "épingle",
+      "rule": "Toutes versions requises; pas de référence flottante.",
       "status": "CANDIDATE_CARDINALITY"
     }
   ],
@@ -3989,6 +4702,60 @@
       "owner": "ALL",
       "rule": "Identités logiques stables et références typées; projections reconstructibles non sources de vérité; politique de rétention D03/D05.",
       "status": "CANDIDATE"
+    },
+    {
+      "id": "RG-17",
+      "owner": "EP",
+      "rule": "Photographie électorale figée; résultat par option et sièges réconciliés; seuils et modes de scrutin issus du pack.",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "RG-18",
+      "owner": "LG",
+      "rule": "Chaque vote référence un objet versionné et une autorité active; unicité acteur/objet/tour; aucune source incompatible avec type.",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "RG-19",
+      "owner": "PF",
+      "rule": "Titulaire de compte et source d'obligation typés; une source primaire et aucune source obligatoire étrangère à sa catégorie; allocation de paiement plafonnée au dû.",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "RG-20",
+      "owner": "PD",
+      "rule": "Poids de composition du ménage anonyme par cohorte; aucune personne nommée dans le résiduel; couverture partielle explicitée.",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "RG-21",
+      "owner": "PA",
+      "rule": "Offre, affectation et créneau distincts; au plus une affectation active par tâche selon règle; non-chevauchement par acteur.",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "RG-22",
+      "owner": "EE/MM",
+      "rule": "Mouvements physiques et allocations de livraison bornés, unités versionnées; règlement ne vaut pas livraison.",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "RG-23",
+      "owner": "CA/MO",
+      "rule": "Le bénéficiaire d'accès est explicite; la jauge courante est une projection, une évaluation significative peut être conservée avec ses raisons; aucune action automatique par seuil.",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "RG-24",
+      "owner": "IP",
+      "rule": "Capacité des services dérivée des contributions physiques non dupliquées; impact sur actif décidé par IP et lié aux causes.",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "RG-25",
+      "owner": "DT/SP/GT",
+      "rule": "Participation, couverture géographique et dépendances de sauvegarde versionnées; les associations dérivées ne sont pas persistées en doublon.",
+      "status": "CANDIDATE"
     }
   ],
   "blocks": [
@@ -4069,5 +4836,199 @@
     "D01 PR not merged and G1 not passed; stacked preparation only.",
     "Household weighting, generic typed references, monetary units, exact relation decay, secret ballot model, settlement atomicity and retained history require review.",
     "Cross-realm associations represent conceptual semantics, not runtime calls or FK schema."
-  ]
+  ],
+  "audit": {
+    "sourceCommit": "fe35ff7aed14b6d443e40e26e009877200d8c548",
+    "fixes": [
+      {
+        "id": "MA-066",
+        "kind": "CARDINALITY_OR_SEMANTICS",
+        "why": "Délibération multi-séances."
+      },
+      {
+        "id": "MA-093",
+        "kind": "CARDINALITY_OR_SEMANTICS",
+        "why": "Évite de rendre toute obligation fiscale."
+      },
+      {
+        "id": "MA-113",
+        "kind": "CARDINALITY_OR_SEMANTICS",
+        "why": "Évite de rendre toute obligation salariale."
+      },
+      {
+        "id": "MA-095",
+        "kind": "CARDINALITY_OR_SEMANTICS",
+        "why": "Évite source marché public obligatoire pour toute dette."
+      },
+      {
+        "id": "MA-094",
+        "kind": "CARDINALITY_OR_SEMANTICS",
+        "why": "Évite source dette obligatoire."
+      },
+      {
+        "id": "MA-120",
+        "kind": "CARDINALITY_OR_SEMANTICS",
+        "why": "Minimum conditionnel selon état."
+      },
+      {
+        "id": "MA-016",
+        "kind": "CARDINALITY_OR_SEMANTICS",
+        "why": "Ménage non limité à une cohorte démographique."
+      },
+      {
+        "id": "MA-123",
+        "kind": "CARDINALITY_OR_SEMANTICS",
+        "why": "Information privée et faits non publiés."
+      },
+      {
+        "id": "MA-154",
+        "kind": "CARDINALITY_OR_SEMANTICS",
+        "why": "Rejeu non exclusif."
+      },
+      {
+        "id": "MA-055",
+        "kind": "CARDINALITY_OR_SEMANTICS",
+        "why": "Secret et choix de scrutin."
+      },
+      {
+        "id": "MA-070",
+        "kind": "CARDINALITY_OR_SEMANTICS",
+        "why": "Vote non limité à une loi."
+      },
+      {
+        "id": "MA-069",
+        "kind": "CARDINALITY_OR_SEMANTICS",
+        "why": "Évite double vote par mandats multiples."
+      },
+      {
+        "id": "MA-132",
+        "kind": "CARDINALITY_OR_SEMANTICS",
+        "why": "Version juridique."
+      },
+      {
+        "id": "MC-HouseholdCohortWeight",
+        "kind": "MISSING_CONCEPT",
+        "why": "Composante de population anonyme représentée par ménage, poids par cohorte"
+      },
+      {
+        "id": "MC-ElectorateSnapshot",
+        "kind": "MISSING_CONCEPT",
+        "why": "Photographie figée des effectifs admissibles et préférences au scrutin"
+      },
+      {
+        "id": "MC-ElectionOption",
+        "kind": "MISSING_CONCEPT",
+        "why": "Option admissible de scrutin: candidat, liste, blanc ou autre selon pack"
+      },
+      {
+        "id": "MC-ResultAllocation",
+        "kind": "MISSING_CONCEPT",
+        "why": "Décompte et attribution de sièges par option, reliés au résultat certifié"
+      },
+      {
+        "id": "MC-PartyStatuteVersion",
+        "kind": "MISSING_CONCEPT",
+        "why": "Statuts applicables et règles internes historiques"
+      },
+      {
+        "id": "MC-VoteSubject",
+        "kind": "MISSING_CONCEPT",
+        "why": "Objet de vote versionné: texte, amendement, confiance, nomination ou autre procédure"
+      },
+      {
+        "id": "MC-TaskAssignment",
+        "kind": "MISSING_CONCEPT",
+        "why": "Affectation effective d'une mission, distincte de l'offre et réservation"
+      },
+      {
+        "id": "MC-AccountOwner",
+        "kind": "MISSING_CONCEPT",
+        "why": "Identité logique typée du titulaire de compte, référence à propriétaire métier unique"
+      },
+      {
+        "id": "MC-ObligationSource",
+        "kind": "MISSING_CONCEPT",
+        "why": "Provenance typée d'obligation, sans multiplier les soldes ou créer obligation fictive"
+      },
+      {
+        "id": "MC-ProductDefinition",
+        "kind": "MISSING_CONCEPT",
+        "why": "Catalogue versionné des biens et services et unités compatibles"
+      },
+      {
+        "id": "MC-ProductionMovement",
+        "kind": "MISSING_CONCEPT",
+        "why": "Quantité d'intrant consommé ou de produit généré, traçable par lot"
+      },
+      {
+        "id": "MC-AllocationDelivery",
+        "kind": "MISSING_CONCEPT",
+        "why": "Preuve de livraison ou exécution d'une allocation, distincte du règlement PF"
+      },
+      {
+        "id": "MC-InformationRecipient",
+        "kind": "MISSING_CONCEPT",
+        "why": "Sujet d'accès typé acteur, rôle ou groupe; droits applicables à date"
+      },
+      {
+        "id": "MC-AssetCapacityContribution",
+        "kind": "MISSING_CONCEPT",
+        "why": "Part de capacité d'un actif allouée à un service, datée et bornée"
+      },
+      {
+        "id": "MC-AssetIncidentImpact",
+        "kind": "MISSING_CONCEPT",
+        "why": "Impact physique décidé par IP sur actif, attribué à incident et modèle"
+      },
+      {
+        "id": "MC-TreatyParty",
+        "kind": "MISSING_CONCEPT",
+        "why": "Participation temporelle à une version de traité"
+      },
+      {
+        "id": "MC-InternationalMembership",
+        "kind": "MISSING_CONCEPT",
+        "why": "Adhésion temporelle à organisation internationale"
+      },
+      {
+        "id": "MC-SceneParticipant",
+        "kind": "MISSING_CONCEPT",
+        "why": "Participation et rôle dans scène; accès et disponibilité"
+      },
+      {
+        "id": "MC-RelationshipAssessment",
+        "kind": "MISSING_CONCEPT",
+        "why": "Évaluation décisionnelle significative d'une relation en contexte; non nécessaire pour chaque tick"
+      },
+      {
+        "id": "MC-TerritorialCoverage",
+        "kind": "MISSING_CONCEPT",
+        "why": "Association versionnée territoire-circonscription, potentiellement partielle"
+      },
+      {
+        "id": "MC-SaveVersionBinding",
+        "kind": "MISSING_CONCEPT",
+        "why": "Version exacte de moteur, pack, règle ou format référencée par génération"
+      },
+      {
+        "id": "MA-055",
+        "kind": "CARDINALITY_OR_SEMANTICS",
+        "why": "Clarification."
+      }
+    ],
+    "derivedAssociations": [
+      "MA-007",
+      "MA-016",
+      "MA-118",
+      "MA-134",
+      "MA-136",
+      "MA-141",
+      "MA-144"
+    ],
+    "limitations": [
+      "Exact country law, quantitative weighting and cardinality conditional on pack remain open.",
+      "Typed unions and polymorphic source alternatives require explicit logical normalization in D03.",
+      "No SQL, no physical schema, no claim of independent semantic acceptance."
+    ]
+  }
 }

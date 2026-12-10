@@ -1,5 +1,4 @@
 erDiagram
-  Cohort ||--o{ Household : "représente résiduel"
   Character ||--o{ CohortMembership : "appartenance"
   Cohort ||--o{ CohortMembership : "regroupe"
   Cohort o|--o{ DemographicFlow : "origine"
@@ -15,7 +14,7 @@ erDiagram
   Character ||--o{ ActorObservation : "observe"
   Character ||--o{ AgentIntent : "propose"
   InformationClaim o|--o{ ActorObservation : "objet assertion"
-  Publication ||--|{ InformationClaim : "contient"
+  Publication o|--|{ InformationClaim : "contient"
   InformationClaim ||--o{ AccessGrant : "autorise"
   InformationClaim ||--o{ OpinionObservation : "expose"
   Organization ||--o{ OrganizationMembership : "admet"
@@ -28,7 +27,13 @@ erDiagram
   Incident o|--o{ ResponseNeed : "déclenche"
   Character ||--o{ CareerGoal : "ambition"
   StoryletTemplate ||--o{ SceneInstance : "instancie"
-  SceneInstance o{--o{ Character : "participants"
   SceneInstance ||--o{ ChoiceProposal : "propose"
   Character ||--o{ ChronicleEntry : "connaît"
-%% 2..N shown as one-or-more; exact minima are specified in model and CSV.
+  Household ||--|{ HouseholdCohortWeight : "compose"
+  Cohort ||--o{ HouseholdCohortWeight : "pondère"
+  InformationRecipient ||--o{ AccessGrant : "bénéficie"
+  SceneInstance ||--o{ SceneParticipant : "inclut"
+  Character ||--o{ SceneParticipant : "intervient"
+  Relationship ||--o{ RelationshipAssessment : "évalue"
+  ActorObservation o{--o{ RelationshipAssessment : "éclaire"
+%% 2..N exact in JSON; derived links omitted.
