@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "sourceConcepts": 110,
+  "sourceDispositions": 110,
+  "entityCandidates": 115,
+  "associations": 154,
+  "ruleCandidates": 16,
+  "blocks": {
+    "MCD-A": 28,
+    "MCD-B": 36,
+    "MCD-C": 28,
+    "MCD-D": 23
+  },
+  "realmCoverage": 20,
+  "crossRealmAssociations": 55,
+  "dispositionCounts": {
+    "VALUE": 6,
+    "REFERENCE": 7,
+    "ENTITY_CANDIDATE": 92,
+    "PROJECTION": 2,
+    "PRESENTATION": 3
+  },
+  "limits": "Structural checks only. Concept count does not equal table count. Semantics, cardinality validity, missing associations and constraints still require cross-domain review."
+}
