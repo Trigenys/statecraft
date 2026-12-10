@@ -1,0 +1,54 @@
+# EP — Elections & Parties v0.2
+## Concepts
+- **Party** (EP) — Organisation politique et statut. Identité : worldId + partyId. Attributs : recognitionStatus, statuteVersion.
+- **Membership** (EP) — Affiliation et historique d'admission. Identité : worldId + membershipId. Attributs : validInterval, status.
+- **Nomination** (EP) — Investiture interne distincte de candidature. Identité : worldId + nominationId. Attributs : status, decidedAt.
+- **Candidacy** (EP) — Inscription à un scrutin, voie et dossier. Identité : worldId + candidacyId. Attributs : route, status, registeredAt.
+- **Election** (EP) — Scrutin et calendrier, photographie figée. Identité : worldId + electionId. Attributs : openAt, closeAt, status, ruleVersionRef.
+- **Ballot** (EP) — Vote simulé ou lot anonyme; identité d'électeur secrète non nécessaire. Identité : worldId + ballotId. Attributs : choiceRef, weight, validity.
+- **CertifiedResult** (EP) — Version de résultat certifié, non réécrite. Identité : worldId + electionId + resultVersion. Attributs : certifiedAt, status, ruleVersionRef.
+- **CampaignActivity** (EP) — Activité fictive bornée par candidature et agenda. Identité : worldId + activityId. Attributs : window, status, resourceRef.
+- **CampaignCommitment** (EP) — Engagement narratif, non dette ou loi. Identité : worldId + pledgeId. Attributs : promisedAt, status, dueAt.
+- **PartyDecision** (EP) — Décision interne, congrès, alliance ou reconnaissance. Identité : worldId + decisionId. Attributs : kind, statuteVersion, status.
+- **ElectorateSnapshot** (EP) — Photographie figée des effectifs admissibles et préférences au scrutin. Identité : worldId + electionId + snapshotVersion. Attributs : asOf, ruleVersionRef, status.
+- **ElectionOption** (EP) — Option admissible de scrutin: candidat, liste, blanc ou autre selon pack. Identité : worldId + electionId + optionId. Attributs : kind, status.
+- **ResultAllocation** (EP) — Décompte et attribution de sièges par option, reliés au résultat certifié. Identité : worldId + electionId + resultVersion + allocationId. Attributs : votes, seats, allocationRuleRef.
+- **PartyStatuteVersion** (EP) — Statuts applicables et règles internes historiques. Identité : worldId + partyId + version. Attributs : validInterval, ruleRef.
+## Associations
+- WorldCountry (1) — reconnaît — Party (0..N). Statut selon procédure.
+- Party (1) — admet — Membership (0..N). Adhésion temporelle.
+- Character (1) — adhère — Membership (0..N). Exclusivité selon pack, pas universelle.
+- Party (1) — investit — Nomination (0..N). Décision distincte de candidature.
+- Character (1) — sollicite — Nomination (0..N). Période et statut.
+- Character (1) — se présente — Candidacy (0..N). Voie autorisée.
+- Nomination (0..1) — justifie — Candidacy (0..N). Indépendant sans nomination; restriction d'usage selon pack.
+- Election (1) — inscrit — Candidacy (0..N). Échéance et éligibilité.
+- OfficeDefinition (1) — renouvelle — Election (0..N). Type de scrutin et office.
+- Constituency (1) — délimite — Election (0..N). Version et périmètre figés.
+- Election (1) — reçoit — Ballot (0..N). Vote ou lot anonyme, option versionnée; aucun lien vers identité individuelle d'électeur.
+- Election (1) — certifie — CertifiedResult (0..N). Versions immuables; au plus une version applicable.
+- CertifiedResult (0..1) — source élective — Mandate (0..N). Mandats non électifs via décision; résultat seul insuffisant.
+- Candidacy (1) — planifie — CampaignActivity (0..N). Fenêtre campagne et agenda.
+- Candidacy (1) — promet — CampaignCommitment (0..N). Engagement narratif, pas dette.
+- CampaignActivity (0..1) — exprime — CampaignCommitment (0..N). Promesse attribuée et datée.
+- AgendaReservation (0..1) — réserve — CampaignActivity (0..1). Référence PA; activité exécutée exige réservation si applicable.
+- Party (1) — décide — PartyDecision (0..N). Statut, congrès et décision interne.
+- PartyDecision (0..N) — associe — Party (0..N). Alliance multilatérale exige décisions concordantes.
+- CampaignActivity (0..1) — coût facultatif — FinancialObligation (0..N). Pas d'argent obligatoire dans tranche; fonds séparés.
+- Election (1) — fige — ElectorateSnapshot (0..N). Une photographie utilisée par version de résultat, avant décompte.
+- ElectorateSnapshot (1) — fonde — CertifiedResult (0..N). Version figée; pas de révision silencieuse de la population électorale.
+- Election (1) — propose — ElectionOption (0..N). Minimum exigé à ouverture; brouillon peut n'avoir aucune option.
+- ElectionOption (0..1) — choix — Ballot (0..N). Option absente seulement pour bulletin invalide selon règle.
+- CertifiedResult (1) — détaille — ResultAllocation (1..N). Attributions par option et règle; sommes réconciliées.
+- ElectionOption (1) — attribue — ResultAllocation (0..N). Même scrutin/version compatible.
+- Candidacy (0..N) — représente — ElectionOption (0..N). Liste ou candidat selon pack; association ordonnée à préciser.
+- Party (1) — versionne — PartyStatuteVersion (1..N). Au plus une version applicable à un instant donné.
+- PartyStatuteVersion (1) — régit — PartyDecision (0..N). Décision selon version applicable.
+## Dispositions initiales
+- EP.Party: ENTITY_CANDIDATE — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- EP.Membership: ENTITY_CANDIDATE — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- EP.Nomination: ENTITY_CANDIDATE — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- EP.Candidacy: ENTITY_CANDIDATE — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- EP.Election: ENTITY_CANDIDATE — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- EP.Ballot: ENTITY_CANDIDATE — Concept doté d'une identité logique et d'un cycle de vie candidat.
+- EP.CertifiedResult: ENTITY_CANDIDATE — Concept doté d'une identité logique et d'un cycle de vie candidat.

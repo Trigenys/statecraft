@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "sourceConcepts": 110,
+  "sourceDispositions": 110,
+  "entityCandidates": 136,
+  "associations": 196,
+  "derivedAssociations": 7,
+  "ruleCandidates": 25,
+  "blocks": {
+    "MCD-A": 33,
+    "MCD-B": 45,
+    "MCD-C": 32,
+    "MCD-D": 26
+  },
+  "realmCoverage": 20,
+  "crossRealmAssociations": 61,
+  "orphanEntities": 0,
+  "auditCorrections": 35,
+  "limits": "Structural checks only; semantic review and conditional cardinalities remain open."
+}
