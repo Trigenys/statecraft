@@ -1,6 +1,4 @@
-# PA — modèle logique candidat
-
-Source MCD v0.2 ; D03 non accepté.
+# PA — modèle logique candidat v0.2
 
 ## agenda
 PK: world_id, agenda_id
@@ -9,11 +7,12 @@ PK: world_id, agenda_id
 - `agenda_id` : ID / REQUIRED — MC-Agenda.agendaId
 - `window_from` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-Agenda.window
 - `window_to` : LOGICAL_INSTANT / OPTIONAL — MC-Agenda.window
-- `capacity` : EXACT_NUMBER / TO_QUALIFY — MC-Agenda.capacity
+- `capacity` : EXACT_NUMBER / REQUIRED_CANDIDATE — MC-Agenda.capacity ; {"rule":"nonnegative exact quantity; precision, units and strictly positive cases owner-qualified","source":"D03 candidate intrinsic logical domain"}
 - `character_073_character_id` : ID / REQUIRED — MA-073
 
 - FK MA-073: (world_id, character_073_character_id) → character(world_id, character_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 - Contrainte candidate : window_to absent ou strictement supérieur à window_from
 
 ## task
@@ -21,7 +20,7 @@ PK: world_id, task_id
 
 - `world_id` : ID / REQUIRED — MC-Task.worldId
 - `task_id` : ID / REQUIRED — MC-Task.taskId
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-Task.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Task.status ; {"values":["OPEN","OFFERED","ASSIGNED","RUNNING","BLOCKED","DONE","EXPIRED","CANCELLED"],"source":"docs/domain/state-machines.md"}
 - `due_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Task.dueAt
 - `authority_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-Task.authorityRef
 - `case_078_case_id` : ID / OPTIONAL_GROUP — MA-078
@@ -30,6 +29,7 @@ PK: world_id, task_id
 - FK MA-078: (world_id, case_078_case_id) → case(world_id, case_id) optionnelle
 - FK MA-080: (world_id, execution_plan_080_plan_id) → execution_plan(world_id, plan_id) optionnelle
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 
 
 ## delegation
@@ -48,6 +48,7 @@ PK: world_id, offer_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 
+
 ## case
 PK: world_id, case_id
 
@@ -60,18 +61,20 @@ PK: world_id, case_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 
+
 ## execution_plan
 PK: world_id, plan_id
 
 - `world_id` : ID / REQUIRED — MC-ExecutionPlan.worldId
 - `plan_id` : ID / REQUIRED — MC-ExecutionPlan.planId
-- `version` : VERSION_TOKEN / TO_QUALIFY — MC-ExecutionPlan.version
+- `version` : VERSION_TOKEN / REQUIRED_CANDIDATE — MC-ExecutionPlan.version ; {"rule":"nonempty immutable version token; owner resolution required","source":"D03 candidate intrinsic logical domain"}
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-ExecutionPlan.status
 - `enacted_act_079_act_id` : ID / REQUIRED — MA-079
 - `enacted_act_079_version` : VERSION_TOKEN / REQUIRED — MA-079
 
 - FK MA-079: (world_id, enacted_act_079_act_id, enacted_act_079_version) → enacted_act(world_id, act_id, version) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 
 
 ## task_outcome
@@ -86,6 +89,7 @@ PK: world_id, outcome_id
 
 - FK MA-081: (world_id, task_081_task_id) → task(world_id, task_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 
 
 ## agenda_reservation
@@ -104,6 +108,7 @@ PK: world_id, reservation_id
 - FK MA-075: (world_id, task_075_task_id) → task(world_id, task_id) optionnelle
 - FK MA-173: (world_id, task_assignment_173_assignment_id) → task_assignment(world_id, assignment_id) optionnelle
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 - Contrainte candidate : interval_to absent ou strictement supérieur à interval_from
 
 ## task_assignment
@@ -122,4 +127,5 @@ PK: world_id, assignment_id
 - FK MA-171: (world_id, character_171_character_id) → character(world_id, character_id) requise
 - FK MA-172: (world_id, delegation_172_offer_id) → delegation(world_id, offer_id) optionnelle
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- UNIQUE candidate: (world_id, delegation_172_offer_id) — MA-172
 - Contrainte candidate : valid_interval_to absent ou strictement supérieur à valid_interval_from

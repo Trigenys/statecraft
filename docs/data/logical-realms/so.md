@@ -1,6 +1,4 @@
-# SO — modèle logique candidat
-
-Source MCD v0.2 ; D03 non accepté.
+# SO — modèle logique candidat v0.2
 
 ## organization
 PK: world_id, organization_id
@@ -11,6 +9,7 @@ PK: world_id, organization_id
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-Organization.status
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 
 
 ## collective_demand
@@ -24,6 +23,7 @@ PK: world_id, demand_id
 
 - FK MA-129: (world_id, organization_129_organization_id) → organization(world_id, organization_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 
 
 ## organization_decision
@@ -40,6 +40,7 @@ PK: world_id, decision_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 
+
 ## organization_membership
 PK: world_id, organization_id, character_id, period_id
 
@@ -54,4 +55,5 @@ PK: world_id, organization_id, character_id, period_id
 - FK MA-126: (world_id, organization_id) → organization(world_id, organization_id) requise
 - FK MA-127: (world_id, character_id) → character(world_id, character_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 - Contrainte candidate : valid_interval_to absent ou strictement supérieur à valid_interval_from

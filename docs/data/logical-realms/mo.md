@@ -1,6 +1,4 @@
-# MO — modèle logique candidat
-
-Source MCD v0.2 ; D03 non accepté.
+# MO — modèle logique candidat v0.2
 
 ## publication
 PK: world_id, publication_id
@@ -11,6 +9,7 @@ PK: world_id, publication_id
 - `visibility` : DOMAIN_CODE / TO_QUALIFY — MC-Publication.visibility
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 
 
 ## information_claim
@@ -27,6 +26,7 @@ PK: world_id, claim_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 
+
 ## access_grant
 PK: world_id, grant_id
 
@@ -41,6 +41,7 @@ PK: world_id, grant_id
 - FK MA-124: (world_id, information_claim_124_claim_id) → information_claim(world_id, claim_id) requise
 - FK MA-181: (world_id, information_recipient_181_recipient_id) → information_recipient(world_id, recipient_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 - Contrainte candidate : valid_interval_to absent ou strictement supérieur à valid_interval_from
 
 ## information_recipient
@@ -49,7 +50,16 @@ PK: world_id, recipient_id
 - `world_id` : ID / REQUIRED — MC-InformationRecipient.worldId
 - `recipient_id` : ID / REQUIRED — MC-InformationRecipient.recipientId
 - `kind` : DOMAIN_CODE / TO_QUALIFY — MC-InformationRecipient.kind
-- `subject_ref` : DISCRIMINATED_REFERENCE_PENDING / TO_QUALIFY — MC-InformationRecipient.subjectRef
+- `alt_character_character_id` : ID / OPTIONAL_GROUP — MC-InformationRecipient.subjectRef:character
+- `alt_organization_organization_id` : ID / OPTIONAL_GROUP — MC-InformationRecipient.subjectRef:organization
+- `alt_cohort_cohort_id` : ID / OPTIONAL_GROUP — MC-InformationRecipient.subjectRef:cohort
+- `alt_office_definition_office_id` : ID / OPTIONAL_GROUP — MC-InformationRecipient.subjectRef:office_definition
+- `alt_office_definition_version` : VERSION_TOKEN / OPTIONAL_GROUP — MC-InformationRecipient.subjectRef:office_definition
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- FK MC-InformationRecipient.subjectRef:character: (world_id, alt_character_character_id) → character(world_id, character_id) optionnelle
+- FK MC-InformationRecipient.subjectRef:organization: (world_id, alt_organization_organization_id) → organization(world_id, organization_id) optionnelle
+- FK MC-InformationRecipient.subjectRef:cohort: (world_id, alt_cohort_cohort_id) → cohort(world_id, cohort_id) optionnelle
+- FK MC-InformationRecipient.subjectRef:office_definition: (world_id, alt_office_definition_office_id, alt_office_definition_version) → office_definition(world_id, office_id, version) optionnelle
+
 

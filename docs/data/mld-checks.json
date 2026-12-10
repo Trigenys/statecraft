@@ -1,1940 +1,2072 @@
 {
-  "sourceCommit": "279fc47740af72015465f9c006320df319c281ab",
-  "checks": 483,
-  "passed": 483,
+  "sourceCommit": "e9a0664ca4ba744bba513acfb246124e877b07b1",
+  "checks": 516,
+  "passed": 516,
   "results": [
-    {
-      "name": "136 conceptual entities",
-      "pass": true
-    },
     {
       "name": "20 realms",
       "pass": true
     },
     {
-      "name": "196 unique associations",
+      "name": "136 concepts",
       "pass": true
     },
     {
-      "name": "seven original derived links not stored",
+      "name": "196 associations",
       "pass": true
     },
     {
-      "name": "25 rules traced",
+      "name": "25 rules",
       "pass": true
     },
     {
-      "name": "110 source concepts traced",
+      "name": "110 source labels",
       "pass": true
     },
     {
-      "name": "unique relation names",
+      "name": "7 original derived",
       "pass": true
     },
     {
-      "name": "world_session field names and PK",
+      "name": "world_session PK",
       "pass": true
     },
     {
-      "name": "world_country field names and PK",
+      "name": "world_country PK",
       "pass": true
     },
     {
-      "name": "world_country FK MA-001 world_session",
+      "name": "world_country FK MA-001",
       "pass": true
     },
     {
-      "name": "world_country FK MA-002 country_pack_manifest",
+      "name": "world_country FK MA-002",
       "pass": true
     },
     {
-      "name": "scheduled_event field names and PK",
+      "name": "scheduled_event PK",
       "pass": true
     },
     {
-      "name": "scheduled_event FK MA-009 world_session",
+      "name": "scheduled_event FK MA-009",
       "pass": true
     },
     {
-      "name": "command_receipt field names and PK",
+      "name": "scheduled_event FK MC-ScheduledEvent.causationRef",
       "pass": true
     },
     {
-      "name": "command_receipt FK MA-010 world_session",
+      "name": "command_receipt PK",
       "pass": true
     },
     {
-      "name": "domain_fact field names and PK",
+      "name": "command_receipt FK MA-010",
       "pass": true
     },
     {
-      "name": "domain_fact FK MA-011 world_session",
+      "name": "domain_fact PK",
       "pass": true
     },
     {
-      "name": "causal_link field names and PK",
+      "name": "domain_fact FK MA-011",
       "pass": true
     },
     {
-      "name": "causal_link FK MA-012 domain_fact",
+      "name": "domain_fact FK MC-DomainFact.ruleVersion",
       "pass": true
     },
     {
-      "name": "causal_link FK MA-013 domain_fact",
+      "name": "causal_link PK",
       "pass": true
     },
     {
-      "name": "causal_link FK SCOPE-WORLD world_session",
+      "name": "causal_link FK MA-012",
       "pass": true
     },
     {
-      "name": "country_pack_manifest field names and PK",
+      "name": "causal_link FK MA-013",
       "pass": true
     },
     {
-      "name": "territory field names and PK",
+      "name": "causal_link FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "territory FK MA-003 country_pack_manifest",
+      "name": "causal_link FK MC-CausalLink.ruleVersion",
       "pass": true
     },
     {
-      "name": "territory FK MA-004 territory",
+      "name": "country_pack_manifest PK",
       "pass": true
     },
     {
-      "name": "boundary_version field names and PK",
+      "name": "territory PK",
       "pass": true
     },
     {
-      "name": "boundary_version FK MA-005 territory",
+      "name": "territory FK MA-003",
       "pass": true
     },
     {
-      "name": "constituency field names and PK",
+      "name": "territory FK MA-004",
       "pass": true
     },
     {
-      "name": "constituency FK MA-006 country_pack_manifest",
+      "name": "boundary_version PK",
       "pass": true
     },
     {
-      "name": "reference_dataset field names and PK",
+      "name": "boundary_version FK MA-005",
       "pass": true
     },
     {
-      "name": "cohort field names and PK",
+      "name": "constituency PK",
       "pass": true
     },
     {
-      "name": "cohort FK MA-014 world_country",
+      "name": "constituency FK MA-006",
       "pass": true
     },
     {
-      "name": "cohort FK MA-015 territory",
+      "name": "reference_dataset PK",
       "pass": true
     },
     {
-      "name": "cohort FK SCOPE-WORLD world_session",
+      "name": "cohort PK",
       "pass": true
     },
     {
-      "name": "household field names and PK",
+      "name": "cohort FK MA-014",
       "pass": true
     },
     {
-      "name": "household FK SCOPE-WORLD world_session",
+      "name": "cohort FK MA-015",
       "pass": true
     },
     {
-      "name": "demographic_flow field names and PK",
+      "name": "cohort FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "demographic_flow FK MA-019 cohort",
+      "name": "household PK",
       "pass": true
     },
     {
-      "name": "demographic_flow FK MA-020 cohort",
+      "name": "household FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "demographic_flow FK SCOPE-WORLD world_session",
+      "name": "demographic_flow PK",
       "pass": true
     },
     {
-      "name": "cohort_membership field names and PK",
+      "name": "demographic_flow FK MA-019",
       "pass": true
     },
     {
-      "name": "cohort_membership FK MA-017 character",
+      "name": "demographic_flow FK MA-020",
       "pass": true
     },
     {
-      "name": "cohort_membership FK MA-018 cohort",
+      "name": "demographic_flow FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "cohort_membership FK SCOPE-WORLD world_session",
+      "name": "cohort_membership PK",
       "pass": true
     },
     {
-      "name": "opinion_observation field names and PK",
+      "name": "cohort_membership FK MA-017",
       "pass": true
     },
     {
-      "name": "opinion_observation FK MA-021 cohort",
+      "name": "cohort_membership FK MA-018",
       "pass": true
     },
     {
-      "name": "opinion_observation FK MA-125 information_claim",
+      "name": "cohort_membership FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "opinion_observation FK SCOPE-WORLD world_session",
+      "name": "opinion_observation PK",
       "pass": true
     },
     {
-      "name": "character field names and PK",
+      "name": "opinion_observation FK MA-021",
       "pass": true
     },
     {
-      "name": "character FK SCOPE-WORLD world_session",
+      "name": "opinion_observation FK MA-125",
       "pass": true
     },
     {
-      "name": "goal field names and PK",
+      "name": "opinion_observation FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "goal FK MA-022 character",
+      "name": "character PK",
       "pass": true
     },
     {
-      "name": "goal FK SCOPE-WORLD world_session",
+      "name": "character FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "relationship field names and PK",
+      "name": "goal PK",
       "pass": true
     },
     {
-      "name": "relationship FK MA-023 character",
+      "name": "goal FK MA-022",
       "pass": true
     },
     {
-      "name": "relationship FK MA-024 character",
+      "name": "goal FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "relationship FK SCOPE-WORLD world_session",
+      "name": "relationship PK",
       "pass": true
     },
     {
-      "name": "memory field names and PK",
+      "name": "relationship FK MA-023",
       "pass": true
     },
     {
-      "name": "memory FK MA-028 character",
+      "name": "relationship FK MA-024",
       "pass": true
     },
     {
-      "name": "memory FK MA-029 actor_observation",
+      "name": "relationship FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "memory FK SCOPE-WORLD world_session",
+      "name": "memory PK",
       "pass": true
     },
     {
-      "name": "agent_intent field names and PK",
+      "name": "memory FK MA-028",
       "pass": true
     },
     {
-      "name": "agent_intent FK MA-031 character",
+      "name": "memory FK MA-029",
       "pass": true
     },
     {
-      "name": "agent_intent FK SCOPE-WORLD world_session",
+      "name": "memory FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "relationship_modifier field names and PK",
+      "name": "agent_intent PK",
       "pass": true
     },
     {
-      "name": "relationship_modifier FK MA-025 relationship",
+      "name": "agent_intent FK MA-031",
       "pass": true
     },
     {
-      "name": "relationship_modifier FK MA-026 actor_observation",
+      "name": "agent_intent FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "relationship_modifier FK MA-027 rule_version",
+      "name": "relationship_modifier PK",
       "pass": true
     },
     {
-      "name": "relationship_modifier FK SCOPE-WORLD world_session",
+      "name": "relationship_modifier FK MA-025",
       "pass": true
     },
     {
-      "name": "actor_observation field names and PK",
+      "name": "relationship_modifier FK MA-026",
       "pass": true
     },
     {
-      "name": "actor_observation FK MA-030 character",
+      "name": "relationship_modifier FK MA-027",
       "pass": true
     },
     {
-      "name": "actor_observation FK MA-032 information_claim",
+      "name": "relationship_modifier FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "actor_observation FK MA-033 domain_fact",
+      "name": "relationship_modifier unique RG-04/REL-08",
       "pass": true
     },
     {
-      "name": "actor_observation FK SCOPE-WORLD world_session",
+      "name": "actor_observation PK",
       "pass": true
     },
     {
-      "name": "rule_version field names and PK",
+      "name": "actor_observation FK MA-030",
       "pass": true
     },
     {
-      "name": "rule_version FK MA-034 world_country",
+      "name": "actor_observation FK MA-032",
       "pass": true
     },
     {
-      "name": "rule_version FK SCOPE-WORLD world_session",
+      "name": "actor_observation FK MA-033",
       "pass": true
     },
     {
-      "name": "office_definition field names and PK",
+      "name": "actor_observation FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "office_definition FK MA-035 world_country",
+      "name": "rule_version PK",
       "pass": true
     },
     {
-      "name": "office_definition FK SCOPE-WORLD world_session",
+      "name": "rule_version FK MA-034",
       "pass": true
     },
     {
-      "name": "mandate field names and PK",
+      "name": "rule_version FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "mandate FK MA-038 character",
+      "name": "office_definition PK",
       "pass": true
     },
     {
-      "name": "mandate FK MA-039 office_definition",
+      "name": "office_definition FK MA-035",
       "pass": true
     },
     {
-      "name": "mandate FK MA-040 jurisdiction",
+      "name": "office_definition FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "mandate FK MA-057 certified_result",
+      "name": "office_definition FK MC-OfficeDefinition.termRuleRef",
       "pass": true
     },
     {
-      "name": "mandate FK SCOPE-WORLD world_session",
+      "name": "mandate PK",
       "pass": true
     },
     {
-      "name": "mandate_status_history field names and PK",
+      "name": "mandate FK MA-038",
       "pass": true
     },
     {
-      "name": "mandate_status_history FK MA-041 mandate",
+      "name": "mandate FK MA-039",
       "pass": true
     },
     {
-      "name": "mandate_status_history FK SCOPE-WORLD world_session",
+      "name": "mandate FK MA-040",
       "pass": true
     },
     {
-      "name": "jurisdiction field names and PK",
+      "name": "mandate FK MA-057",
       "pass": true
     },
     {
-      "name": "jurisdiction FK MA-036 world_country",
+      "name": "mandate FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "jurisdiction FK SCOPE-WORLD world_session",
+      "name": "mandate_status_history PK",
       "pass": true
     },
     {
-      "name": "office_incompatibility field names and PK",
+      "name": "mandate_status_history FK MA-041",
       "pass": true
     },
     {
-      "name": "office_incompatibility FK MA-042 office_definition",
+      "name": "mandate_status_history FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "office_incompatibility FK MA-043 office_definition",
+      "name": "jurisdiction PK",
       "pass": true
     },
     {
-      "name": "office_incompatibility FK MA-044 rule_version",
+      "name": "jurisdiction FK MA-036",
       "pass": true
     },
     {
-      "name": "office_incompatibility FK SCOPE-WORLD world_session",
+      "name": "jurisdiction FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "party field names and PK",
+      "name": "office_incompatibility PK",
       "pass": true
     },
     {
-      "name": "party FK MA-045 world_country",
+      "name": "office_incompatibility FK MA-042",
       "pass": true
     },
     {
-      "name": "party FK SCOPE-WORLD world_session",
+      "name": "office_incompatibility FK MA-043",
       "pass": true
     },
     {
-      "name": "membership field names and PK",
+      "name": "office_incompatibility FK MA-044",
       "pass": true
     },
     {
-      "name": "membership FK MA-046 party",
+      "name": "office_incompatibility FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "membership FK MA-047 character",
+      "name": "party PK",
       "pass": true
     },
     {
-      "name": "membership FK SCOPE-WORLD world_session",
+      "name": "party FK MA-045",
       "pass": true
     },
     {
-      "name": "nomination field names and PK",
+      "name": "party FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "nomination FK MA-048 party",
+      "name": "membership PK",
       "pass": true
     },
     {
-      "name": "nomination FK MA-049 character",
+      "name": "membership FK MA-046",
       "pass": true
     },
     {
-      "name": "nomination FK SCOPE-WORLD world_session",
+      "name": "membership FK MA-047",
       "pass": true
     },
     {
-      "name": "candidacy field names and PK",
+      "name": "membership FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "candidacy FK MA-050 character",
+      "name": "nomination PK",
       "pass": true
     },
     {
-      "name": "candidacy FK MA-051 nomination",
+      "name": "nomination FK MA-048",
       "pass": true
     },
     {
-      "name": "candidacy FK MA-052 election",
+      "name": "nomination FK MA-049",
       "pass": true
     },
     {
-      "name": "candidacy FK SCOPE-WORLD world_session",
+      "name": "nomination FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "election field names and PK",
+      "name": "candidacy PK",
       "pass": true
     },
     {
-      "name": "election FK MA-053 office_definition",
+      "name": "candidacy FK MA-050",
       "pass": true
     },
     {
-      "name": "election FK MA-054 constituency",
+      "name": "candidacy FK MA-051",
       "pass": true
     },
     {
-      "name": "election FK SCOPE-WORLD world_session",
+      "name": "candidacy FK MA-052",
       "pass": true
     },
     {
-      "name": "ballot field names and PK",
+      "name": "candidacy FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "ballot FK MA-055 election",
+      "name": "election PK",
       "pass": true
     },
     {
-      "name": "ballot FK MA-160 election_option",
+      "name": "election FK MA-053",
       "pass": true
     },
     {
-      "name": "ballot FK SCOPE-WORLD world_session",
+      "name": "election FK MA-054",
       "pass": true
     },
     {
-      "name": "certified_result field names and PK",
+      "name": "election FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "certified_result FK MA-056 election",
+      "name": "election FK MC-Election.ruleVersionRef",
       "pass": true
     },
     {
-      "name": "certified_result FK MA-158 electorate_snapshot",
+      "name": "ballot PK",
       "pass": true
     },
     {
-      "name": "certified_result FK SCOPE-WORLD world_session",
+      "name": "ballot FK MA-055",
       "pass": true
     },
     {
-      "name": "campaign_activity field names and PK",
+      "name": "ballot FK MA-160",
       "pass": true
     },
     {
-      "name": "campaign_activity FK MA-058 candidacy",
+      "name": "ballot FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "campaign_activity FK MA-061 agenda_reservation",
+      "name": "certified_result PK",
       "pass": true
     },
     {
-      "name": "campaign_activity FK SCOPE-WORLD world_session",
+      "name": "certified_result FK MA-056",
       "pass": true
     },
     {
-      "name": "campaign_commitment field names and PK",
+      "name": "certified_result FK MA-158",
       "pass": true
     },
     {
-      "name": "campaign_commitment FK MA-059 candidacy",
+      "name": "certified_result FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "campaign_commitment FK MA-060 campaign_activity",
+      "name": "certified_result FK MC-CertifiedResult.ruleVersionRef",
       "pass": true
     },
     {
-      "name": "campaign_commitment FK SCOPE-WORLD world_session",
+      "name": "campaign_activity PK",
       "pass": true
     },
     {
-      "name": "party_decision field names and PK",
+      "name": "campaign_activity FK MA-058",
       "pass": true
     },
     {
-      "name": "party_decision FK MA-062 party",
+      "name": "campaign_activity FK MA-061",
       "pass": true
     },
     {
-      "name": "party_decision FK MA-165 party_statute_version",
+      "name": "campaign_activity FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "party_decision FK SCOPE-WORLD world_session",
+      "name": "campaign_activity unique MA-061",
       "pass": true
     },
     {
-      "name": "assembly field names and PK",
+      "name": "campaign_commitment PK",
       "pass": true
     },
     {
-      "name": "assembly FK MA-064 jurisdiction",
+      "name": "campaign_commitment FK MA-059",
       "pass": true
     },
     {
-      "name": "assembly FK SCOPE-WORLD world_session",
+      "name": "campaign_commitment FK MA-060",
       "pass": true
     },
     {
-      "name": "session field names and PK",
+      "name": "campaign_commitment FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "session FK MA-065 assembly",
+      "name": "party_decision PK",
       "pass": true
     },
     {
-      "name": "session FK SCOPE-WORLD world_session",
+      "name": "party_decision FK MA-062",
       "pass": true
     },
     {
-      "name": "bill field names and PK",
+      "name": "party_decision FK MA-165",
       "pass": true
     },
     {
-      "name": "bill FK SCOPE-WORLD world_session",
+      "name": "party_decision FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "amendment field names and PK",
+      "name": "assembly PK",
       "pass": true
     },
     {
-      "name": "amendment FK MA-067 bill",
+      "name": "assembly FK MA-064",
       "pass": true
     },
     {
-      "name": "amendment FK SCOPE-WORLD world_session",
+      "name": "assembly FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "vote field names and PK",
+      "name": "session PK",
       "pass": true
     },
     {
-      "name": "vote FK MA-068 session",
+      "name": "session FK MA-065",
       "pass": true
     },
     {
-      "name": "vote FK MA-069 mandate",
+      "name": "session FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "vote FK MA-166 vote_subject",
+      "name": "bill PK",
       "pass": true
     },
     {
-      "name": "vote FK SCOPE-WORLD world_session",
+      "name": "bill FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "enacted_act field names and PK",
+      "name": "amendment PK",
       "pass": true
     },
     {
-      "name": "enacted_act FK MA-071 bill",
+      "name": "amendment FK MA-067",
       "pass": true
     },
     {
-      "name": "enacted_act FK SCOPE-WORLD world_session",
+      "name": "amendment FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "government_composition field names and PK",
+      "name": "vote PK",
       "pass": true
     },
     {
-      "name": "government_composition FK SCOPE-WORLD world_session",
+      "name": "vote FK MA-068",
       "pass": true
     },
     {
-      "name": "agenda field names and PK",
+      "name": "vote FK MA-069",
       "pass": true
     },
     {
-      "name": "agenda FK MA-073 character",
+      "name": "vote FK MA-166",
       "pass": true
     },
     {
-      "name": "agenda FK SCOPE-WORLD world_session",
+      "name": "vote FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "task field names and PK",
+      "name": "enacted_act PK",
       "pass": true
     },
     {
-      "name": "task FK MA-078 case",
+      "name": "enacted_act FK MA-071",
       "pass": true
     },
     {
-      "name": "task FK MA-080 execution_plan",
+      "name": "enacted_act FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "task FK SCOPE-WORLD world_session",
+      "name": "government_composition PK",
       "pass": true
     },
     {
-      "name": "delegation field names and PK",
+      "name": "government_composition FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "delegation FK MA-076 task",
+      "name": "agenda PK",
       "pass": true
     },
     {
-      "name": "delegation FK MA-077 character",
+      "name": "agenda FK MA-073",
       "pass": true
     },
     {
-      "name": "delegation FK SCOPE-WORLD world_session",
+      "name": "agenda FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "case field names and PK",
+      "name": "task PK",
       "pass": true
     },
     {
-      "name": "case FK SCOPE-WORLD world_session",
+      "name": "task FK MA-078",
       "pass": true
     },
     {
-      "name": "execution_plan field names and PK",
+      "name": "task FK MA-080",
       "pass": true
     },
     {
-      "name": "execution_plan FK MA-079 enacted_act",
+      "name": "task FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "execution_plan FK SCOPE-WORLD world_session",
+      "name": "delegation PK",
       "pass": true
     },
     {
-      "name": "task_outcome field names and PK",
+      "name": "delegation FK MA-076",
       "pass": true
     },
     {
-      "name": "task_outcome FK MA-081 task",
+      "name": "delegation FK MA-077",
       "pass": true
     },
     {
-      "name": "task_outcome FK SCOPE-WORLD world_session",
+      "name": "delegation FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "agenda_reservation field names and PK",
+      "name": "case PK",
       "pass": true
     },
     {
-      "name": "agenda_reservation FK MA-074 agenda",
+      "name": "case FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "agenda_reservation FK MA-075 task",
+      "name": "execution_plan PK",
       "pass": true
     },
     {
-      "name": "agenda_reservation FK MA-173 task_assignment",
+      "name": "execution_plan FK MA-079",
       "pass": true
     },
     {
-      "name": "agenda_reservation FK SCOPE-WORLD world_session",
+      "name": "execution_plan FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "case_file field names and PK",
+      "name": "task_outcome PK",
       "pass": true
     },
     {
-      "name": "case_file FK SCOPE-WORLD world_session",
+      "name": "task_outcome FK MA-081",
       "pass": true
     },
     {
-      "name": "audit_finding field names and PK",
+      "name": "task_outcome FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "audit_finding FK MA-082 case_file",
+      "name": "agenda_reservation PK",
       "pass": true
     },
     {
-      "name": "audit_finding FK SCOPE-WORLD world_session",
+      "name": "agenda_reservation FK MA-074",
       "pass": true
     },
     {
-      "name": "judgment field names and PK",
+      "name": "agenda_reservation FK MA-075",
       "pass": true
     },
     {
-      "name": "judgment FK MA-083 case_file",
+      "name": "agenda_reservation FK MA-173",
       "pass": true
     },
     {
-      "name": "judgment FK SCOPE-WORLD world_session",
+      "name": "agenda_reservation FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "remedy field names and PK",
+      "name": "case_file PK",
       "pass": true
     },
     {
-      "name": "remedy FK MA-084 judgment",
+      "name": "case_file FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "remedy FK SCOPE-WORLD world_session",
+      "name": "audit_finding PK",
       "pass": true
     },
     {
-      "name": "interest_disclosure field names and PK",
+      "name": "audit_finding FK MA-082",
       "pass": true
     },
     {
-      "name": "interest_disclosure FK MA-085 character",
+      "name": "audit_finding FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "interest_disclosure FK SCOPE-WORLD world_session",
+      "name": "judgment PK",
       "pass": true
     },
     {
-      "name": "account field names and PK",
+      "name": "judgment FK MA-083",
       "pass": true
     },
     {
-      "name": "account FK MA-174 account_owner",
+      "name": "judgment FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "account FK SCOPE-WORLD world_session",
+      "name": "remedy PK",
       "pass": true
     },
     {
-      "name": "journal_entry field names and PK",
+      "name": "remedy FK MA-084",
       "pass": true
     },
     {
-      "name": "journal_entry FK SCOPE-WORLD world_session",
+      "name": "remedy FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "posting field names and PK",
+      "name": "interest_disclosure PK",
       "pass": true
     },
     {
-      "name": "posting FK MA-086 account",
+      "name": "interest_disclosure FK MA-085",
       "pass": true
     },
     {
-      "name": "posting FK MA-087 journal_entry",
+      "name": "interest_disclosure FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "posting FK SCOPE-WORLD world_session",
+      "name": "account PK",
       "pass": true
     },
     {
-      "name": "appropriation field names and PK",
+      "name": "account FK MA-174",
       "pass": true
     },
     {
-      "name": "appropriation FK MA-088 enacted_act",
+      "name": "account FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "appropriation FK SCOPE-WORLD world_session",
+      "name": "journal_entry PK",
       "pass": true
     },
     {
-      "name": "commitment field names and PK",
+      "name": "journal_entry FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "commitment FK MA-089 appropriation",
+      "name": "posting PK",
       "pass": true
     },
     {
-      "name": "commitment FK MA-096 task",
+      "name": "posting FK MA-086",
       "pass": true
     },
     {
-      "name": "commitment FK SCOPE-WORLD world_session",
+      "name": "posting FK MA-087",
       "pass": true
     },
     {
-      "name": "tax_assessment field names and PK",
+      "name": "posting FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "tax_assessment FK SCOPE-WORLD world_session",
+      "name": "appropriation PK",
       "pass": true
     },
     {
-      "name": "public_debt field names and PK",
+      "name": "appropriation FK MA-088",
       "pass": true
     },
     {
-      "name": "public_debt FK SCOPE-WORLD world_session",
+      "name": "appropriation FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "financial_obligation field names and PK",
+      "name": "commitment PK",
       "pass": true
     },
     {
-      "name": "financial_obligation FK MA-090 commitment",
+      "name": "commitment FK MA-089",
       "pass": true
     },
     {
-      "name": "financial_obligation FK MA-093 tax_assessment",
+      "name": "commitment FK MA-096",
       "pass": true
     },
     {
-      "name": "financial_obligation FK MA-094 public_debt",
+      "name": "commitment FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "financial_obligation FK MA-095 procurement_contract",
+      "name": "tax_assessment PK",
       "pass": true
     },
     {
-      "name": "financial_obligation FK MA-097 campaign_activity",
+      "name": "tax_assessment FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "financial_obligation FK MA-103 market_allocation",
+      "name": "public_debt PK",
       "pass": true
     },
     {
-      "name": "financial_obligation FK MA-113 wage_obligation",
+      "name": "public_debt FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "financial_obligation FK MA-116 settlement_instruction",
+      "name": "financial_obligation PK",
       "pass": true
     },
     {
-      "name": "financial_obligation FK SCOPE-WORLD world_session",
+      "name": "financial_obligation FK MA-090",
       "pass": true
     },
     {
-      "name": "payment_allocation field names and PK",
+      "name": "financial_obligation FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "payment_allocation FK MA-091 financial_obligation",
+      "name": "payment_allocation PK",
       "pass": true
     },
     {
-      "name": "payment_allocation FK MA-092 journal_entry",
+      "name": "payment_allocation FK MA-091",
       "pass": true
     },
     {
-      "name": "payment_allocation FK SCOPE-WORLD world_session",
+      "name": "payment_allocation FK MA-092",
       "pass": true
     },
     {
-      "name": "procurement_contract field names and PK",
+      "name": "payment_allocation FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "procurement_contract FK MA-122 infrastructure_project",
+      "name": "procurement_contract PK",
       "pass": true
     },
     {
-      "name": "procurement_contract FK SCOPE-WORLD world_session",
+      "name": "procurement_contract FK MA-122",
       "pass": true
     },
     {
-      "name": "market field names and PK",
+      "name": "procurement_contract FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "market FK MA-179 product_definition",
+      "name": "procurement_contract FK MC-ProcurementContract.procedureRef",
       "pass": true
     },
     {
-      "name": "market FK SCOPE-WORLD world_session",
+      "name": "market PK",
       "pass": true
     },
     {
-      "name": "order field names and PK",
+      "name": "market FK MA-179",
       "pass": true
     },
     {
-      "name": "order FK MA-098 market",
+      "name": "market FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "order FK SCOPE-WORLD world_session",
+      "name": "order PK",
       "pass": true
     },
     {
-      "name": "clearing_result field names and PK",
+      "name": "order FK MA-098",
       "pass": true
     },
     {
-      "name": "clearing_result FK MA-099 market",
+      "name": "order FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "clearing_result FK SCOPE-WORLD world_session",
+      "name": "clearing_result PK",
       "pass": true
     },
     {
-      "name": "price_observation field names and PK",
+      "name": "clearing_result FK MA-099",
       "pass": true
     },
     {
-      "name": "price_observation FK MA-104 market",
+      "name": "clearing_result FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "price_observation FK SCOPE-WORLD world_session",
+      "name": "price_observation PK",
       "pass": true
     },
     {
-      "name": "economic_indicator field names and PK",
+      "name": "price_observation FK MA-104",
       "pass": true
     },
     {
-      "name": "economic_indicator FK MA-105 world_country",
+      "name": "price_observation FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "economic_indicator FK SCOPE-WORLD world_session",
+      "name": "economic_indicator PK",
       "pass": true
     },
     {
-      "name": "policy_impact field names and PK",
+      "name": "economic_indicator FK MA-105",
       "pass": true
     },
     {
-      "name": "policy_impact FK SCOPE-WORLD world_session",
+      "name": "economic_indicator FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "market_allocation field names and PK",
+      "name": "policy_impact PK",
       "pass": true
     },
     {
-      "name": "market_allocation FK MA-100 clearing_result",
+      "name": "policy_impact FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "market_allocation FK MA-101 order",
+      "name": "market_allocation PK",
       "pass": true
     },
     {
-      "name": "market_allocation FK MA-102 order",
+      "name": "market_allocation FK MA-100",
       "pass": true
     },
     {
-      "name": "market_allocation FK SCOPE-WORLD world_session",
+      "name": "market_allocation FK MA-101",
       "pass": true
     },
     {
-      "name": "enterprise field names and PK",
+      "name": "market_allocation FK MA-102",
       "pass": true
     },
     {
-      "name": "enterprise FK SCOPE-WORLD world_session",
+      "name": "market_allocation FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "inventory field names and PK",
+      "name": "enterprise PK",
       "pass": true
     },
     {
-      "name": "inventory FK MA-107 enterprise",
+      "name": "enterprise FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "inventory FK MA-176 product_definition",
+      "name": "enterprise FK MC-Enterprise.territoryRef",
       "pass": true
     },
     {
-      "name": "inventory FK SCOPE-WORLD world_session",
+      "name": "inventory PK",
       "pass": true
     },
     {
-      "name": "production_batch field names and PK",
+      "name": "inventory FK MA-107",
       "pass": true
     },
     {
-      "name": "production_batch FK MA-108 enterprise",
+      "name": "inventory FK MA-176",
       "pass": true
     },
     {
-      "name": "production_batch FK SCOPE-WORLD world_session",
+      "name": "inventory FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "employment_contract field names and PK",
+      "name": "production_batch PK",
       "pass": true
     },
     {
-      "name": "employment_contract FK MA-109 enterprise",
+      "name": "production_batch FK MA-108",
       "pass": true
     },
     {
-      "name": "employment_contract FK MA-110 household",
+      "name": "production_batch FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "employment_contract FK MA-111 character",
+      "name": "employment_contract PK",
       "pass": true
     },
     {
-      "name": "employment_contract FK SCOPE-WORLD world_session",
+      "name": "employment_contract FK MA-109",
       "pass": true
     },
     {
-      "name": "wage_obligation field names and PK",
+      "name": "employment_contract FK MA-110",
       "pass": true
     },
     {
-      "name": "wage_obligation FK MA-112 employment_contract",
+      "name": "employment_contract FK MA-111",
       "pass": true
     },
     {
-      "name": "wage_obligation FK SCOPE-WORLD world_session",
+      "name": "employment_contract FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "bank field names and PK",
+      "name": "wage_obligation PK",
       "pass": true
     },
     {
-      "name": "bank FK SCOPE-WORLD world_session",
+      "name": "wage_obligation FK MA-112",
       "pass": true
     },
     {
-      "name": "credit_contract field names and PK",
+      "name": "wage_obligation FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "credit_contract FK MA-114 bank",
+      "name": "bank PK",
       "pass": true
     },
     {
-      "name": "credit_contract FK SCOPE-WORLD world_session",
+      "name": "bank FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "monetary_policy field names and PK",
+      "name": "bank FK MC-Bank.regimeRef",
       "pass": true
     },
     {
-      "name": "monetary_policy FK MA-117 world_country",
+      "name": "credit_contract PK",
       "pass": true
     },
     {
-      "name": "monetary_policy FK SCOPE-WORLD world_session",
+      "name": "credit_contract FK MA-114",
       "pass": true
     },
     {
-      "name": "settlement_instruction field names and PK",
+      "name": "credit_contract FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "settlement_instruction FK MA-115 credit_contract",
+      "name": "monetary_policy PK",
       "pass": true
     },
     {
-      "name": "settlement_instruction FK SCOPE-WORLD world_session",
+      "name": "monetary_policy FK MA-117",
       "pass": true
     },
     {
-      "name": "public_asset field names and PK",
+      "name": "monetary_policy FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "public_asset FK SCOPE-WORLD world_session",
+      "name": "monetary_policy FK MC-MonetaryPolicy.ruleRef",
       "pass": true
     },
     {
-      "name": "public_service field names and PK",
+      "name": "settlement_instruction PK",
       "pass": true
     },
     {
-      "name": "public_service FK SCOPE-WORLD world_session",
+      "name": "settlement_instruction FK MA-115",
       "pass": true
     },
     {
-      "name": "demand_estimate field names and PK",
+      "name": "settlement_instruction FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "demand_estimate FK MA-119 public_service",
+      "name": "public_asset PK",
       "pass": true
     },
     {
-      "name": "demand_estimate FK SCOPE-WORLD world_session",
+      "name": "public_asset FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "infrastructure_project field names and PK",
+      "name": "public_asset FK MC-PublicAsset.territoryRef",
       "pass": true
     },
     {
-      "name": "infrastructure_project FK SCOPE-WORLD world_session",
+      "name": "public_service PK",
       "pass": true
     },
     {
-      "name": "delivery_milestone field names and PK",
+      "name": "public_service FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "delivery_milestone FK MA-120 infrastructure_project",
+      "name": "demand_estimate PK",
       "pass": true
     },
     {
-      "name": "delivery_milestone FK SCOPE-WORLD world_session",
+      "name": "demand_estimate FK MA-119",
       "pass": true
     },
     {
-      "name": "publication field names and PK",
+      "name": "demand_estimate FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "publication FK SCOPE-WORLD world_session",
+      "name": "infrastructure_project PK",
       "pass": true
     },
     {
-      "name": "information_claim field names and PK",
+      "name": "infrastructure_project FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "information_claim FK MA-123 publication",
+      "name": "infrastructure_project FK MC-InfrastructureProject.actRef",
       "pass": true
     },
     {
-      "name": "information_claim FK SCOPE-WORLD world_session",
+      "name": "delivery_milestone PK",
       "pass": true
     },
     {
-      "name": "access_grant field names and PK",
+      "name": "delivery_milestone FK MA-120",
       "pass": true
     },
     {
-      "name": "access_grant FK MA-124 information_claim",
+      "name": "delivery_milestone FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "access_grant FK MA-181 information_recipient",
+      "name": "publication PK",
       "pass": true
     },
     {
-      "name": "access_grant FK SCOPE-WORLD world_session",
+      "name": "publication FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "organization field names and PK",
+      "name": "information_claim PK",
       "pass": true
     },
     {
-      "name": "organization FK SCOPE-WORLD world_session",
+      "name": "information_claim FK MA-123",
       "pass": true
     },
     {
-      "name": "collective_demand field names and PK",
+      "name": "information_claim FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "collective_demand FK MA-129 organization",
+      "name": "access_grant PK",
       "pass": true
     },
     {
-      "name": "collective_demand FK SCOPE-WORLD world_session",
+      "name": "access_grant FK MA-124",
       "pass": true
     },
     {
-      "name": "organization_decision field names and PK",
+      "name": "access_grant FK MA-181",
       "pass": true
     },
     {
-      "name": "organization_decision FK MA-128 organization",
+      "name": "access_grant FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "organization_decision FK SCOPE-WORLD world_session",
+      "name": "organization PK",
       "pass": true
     },
     {
-      "name": "organization_membership field names and PK",
+      "name": "organization FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "organization_membership FK MA-126 organization",
+      "name": "collective_demand PK",
       "pass": true
     },
     {
-      "name": "organization_membership FK MA-127 character",
+      "name": "collective_demand FK MA-129",
       "pass": true
     },
     {
-      "name": "organization_membership FK SCOPE-WORLD world_session",
+      "name": "collective_demand FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "state_relation field names and PK",
+      "name": "organization_decision PK",
       "pass": true
     },
     {
-      "name": "state_relation FK MA-130 world_country",
+      "name": "organization_decision FK MA-128",
       "pass": true
     },
     {
-      "name": "state_relation FK MA-131 world_country",
+      "name": "organization_decision FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "state_relation FK SCOPE-WORLD world_session",
+      "name": "organization_membership PK",
       "pass": true
     },
     {
-      "name": "treaty field names and PK",
+      "name": "organization_membership FK MA-126",
       "pass": true
     },
     {
-      "name": "treaty FK SCOPE-WORLD world_session",
+      "name": "organization_membership FK MA-127",
       "pass": true
     },
     {
-      "name": "ratification field names and PK",
+      "name": "organization_membership FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "ratification FK MA-132 treaty",
+      "name": "state_relation PK",
       "pass": true
     },
     {
-      "name": "ratification FK MA-133 world_country",
+      "name": "state_relation FK MA-130",
       "pass": true
     },
     {
-      "name": "ratification FK SCOPE-WORLD world_session",
+      "name": "state_relation FK MA-131",
       "pass": true
     },
     {
-      "name": "cross_border_contract field names and PK",
+      "name": "state_relation FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "cross_border_contract FK MA-135 treaty",
+      "name": "treaty PK",
       "pass": true
     },
     {
-      "name": "cross_border_contract FK SCOPE-WORLD world_session",
+      "name": "treaty FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "international_organization field names and PK",
+      "name": "ratification PK",
       "pass": true
     },
     {
-      "name": "international_organization FK SCOPE-WORLD world_session",
+      "name": "ratification FK MA-132",
       "pass": true
     },
     {
-      "name": "incident field names and PK",
+      "name": "ratification FK MA-133",
       "pass": true
     },
     {
-      "name": "incident FK MA-137 hazard",
+      "name": "ratification FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "incident FK SCOPE-WORLD world_session",
+      "name": "cross_border_contract PK",
       "pass": true
     },
     {
-      "name": "hazard field names and PK",
+      "name": "cross_border_contract FK MA-135",
       "pass": true
     },
     {
-      "name": "hazard FK SCOPE-WORLD world_session",
+      "name": "cross_border_contract FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "crisis_state field names and PK",
+      "name": "international_organization PK",
       "pass": true
     },
     {
-      "name": "crisis_state FK SCOPE-WORLD world_session",
+      "name": "international_organization FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "response_need field names and PK",
+      "name": "incident PK",
       "pass": true
     },
     {
-      "name": "response_need FK MA-139 crisis_state",
+      "name": "incident FK MA-137",
       "pass": true
     },
     {
-      "name": "response_need FK MA-140 incident",
+      "name": "incident FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "response_need FK SCOPE-WORLD world_session",
+      "name": "hazard PK",
       "pass": true
     },
     {
-      "name": "career_goal field names and PK",
+      "name": "hazard FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "career_goal FK MA-142 character",
+      "name": "crisis_state PK",
       "pass": true
     },
     {
-      "name": "career_goal FK SCOPE-WORLD world_session",
+      "name": "crisis_state FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "storylet_template field names and PK",
+      "name": "response_need PK",
       "pass": true
     },
     {
-      "name": "scene_instance field names and PK",
+      "name": "response_need FK MA-139",
       "pass": true
     },
     {
-      "name": "scene_instance FK MA-143 storylet_template",
+      "name": "response_need FK MA-140",
       "pass": true
     },
     {
-      "name": "scene_instance FK SCOPE-WORLD world_session",
+      "name": "response_need FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "choice_proposal field names and PK",
+      "name": "career_goal PK",
       "pass": true
     },
     {
-      "name": "choice_proposal FK MA-145 scene_instance",
+      "name": "career_goal FK MA-142",
       "pass": true
     },
     {
-      "name": "choice_proposal FK MA-146 command_receipt",
+      "name": "career_goal FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "choice_proposal FK SCOPE-WORLD world_session",
+      "name": "storylet_template PK",
       "pass": true
     },
     {
-      "name": "chronicle_entry field names and PK",
+      "name": "scene_instance PK",
       "pass": true
     },
     {
-      "name": "chronicle_entry FK MA-147 character",
+      "name": "scene_instance FK MA-143",
       "pass": true
     },
     {
-      "name": "chronicle_entry FK MA-148 domain_fact",
+      "name": "scene_instance FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "chronicle_entry FK SCOPE-WORLD world_session",
+      "name": "choice_proposal PK",
       "pass": true
     },
     {
-      "name": "save_envelope field names and PK",
+      "name": "choice_proposal FK MA-145",
       "pass": true
     },
     {
-      "name": "save_envelope FK MA-149 world_session",
+      "name": "choice_proposal FK MA-146",
       "pass": true
     },
     {
-      "name": "snapshot_component field names and PK",
+      "name": "choice_proposal FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "snapshot_component FK MA-150 save_envelope",
+      "name": "choice_proposal unique MA-146",
       "pass": true
     },
     {
-      "name": "snapshot_component FK SCOPE-WORLD world_session",
+      "name": "chronicle_entry PK",
       "pass": true
     },
     {
-      "name": "migration_record field names and PK",
+      "name": "chronicle_entry FK MA-147",
       "pass": true
     },
     {
-      "name": "migration_record FK MA-151 save_envelope",
+      "name": "chronicle_entry FK MA-148",
       "pass": true
     },
     {
-      "name": "migration_record FK SCOPE-WORLD world_session",
+      "name": "chronicle_entry FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "session_ref field names and PK",
+      "name": "save_envelope PK",
       "pass": true
     },
     {
-      "name": "session_ref FK MA-152 world_session",
+      "name": "save_envelope FK MA-149",
       "pass": true
     },
     {
-      "name": "replay_manifest field names and PK",
+      "name": "snapshot_component PK",
       "pass": true
     },
     {
-      "name": "replay_manifest FK MA-153 world_session",
+      "name": "snapshot_component FK MA-150",
       "pass": true
     },
     {
-      "name": "household_cohort_weight field names and PK",
+      "name": "snapshot_component FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "household_cohort_weight FK MA-155 household",
+      "name": "migration_record PK",
       "pass": true
     },
     {
-      "name": "household_cohort_weight FK MA-156 cohort",
+      "name": "migration_record FK MA-151",
       "pass": true
     },
     {
-      "name": "household_cohort_weight FK SCOPE-WORLD world_session",
+      "name": "migration_record FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "electorate_snapshot field names and PK",
+      "name": "session_ref PK",
       "pass": true
     },
     {
-      "name": "electorate_snapshot FK MA-157 election",
+      "name": "session_ref FK MA-152",
       "pass": true
     },
     {
-      "name": "electorate_snapshot FK SCOPE-WORLD world_session",
+      "name": "replay_manifest PK",
       "pass": true
     },
     {
-      "name": "election_option field names and PK",
+      "name": "replay_manifest FK MA-153",
       "pass": true
     },
     {
-      "name": "election_option FK MA-159 election",
+      "name": "household_cohort_weight PK",
       "pass": true
     },
     {
-      "name": "election_option FK SCOPE-WORLD world_session",
+      "name": "household_cohort_weight FK MA-155",
       "pass": true
     },
     {
-      "name": "result_allocation field names and PK",
+      "name": "household_cohort_weight FK MA-156",
       "pass": true
     },
     {
-      "name": "result_allocation FK MA-161 certified_result",
+      "name": "household_cohort_weight FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "result_allocation FK MA-162 election_option",
+      "name": "electorate_snapshot PK",
       "pass": true
     },
     {
-      "name": "result_allocation FK SCOPE-WORLD world_session",
+      "name": "electorate_snapshot FK MA-157",
       "pass": true
     },
     {
-      "name": "party_statute_version field names and PK",
+      "name": "electorate_snapshot FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "party_statute_version FK MA-164 party",
+      "name": "electorate_snapshot FK MC-ElectorateSnapshot.ruleVersionRef",
       "pass": true
     },
     {
-      "name": "party_statute_version FK SCOPE-WORLD world_session",
+      "name": "election_option PK",
       "pass": true
     },
     {
-      "name": "vote_subject field names and PK",
+      "name": "election_option FK MA-159",
       "pass": true
     },
     {
-      "name": "vote_subject FK MA-167 bill",
+      "name": "election_option FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "vote_subject FK MA-168 amendment",
+      "name": "result_allocation PK",
       "pass": true
     },
     {
-      "name": "vote_subject FK MA-169 government_composition",
+      "name": "result_allocation FK MA-161",
       "pass": true
     },
     {
-      "name": "vote_subject FK SCOPE-WORLD world_session",
+      "name": "result_allocation FK MA-162",
       "pass": true
     },
     {
-      "name": "task_assignment field names and PK",
+      "name": "result_allocation FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "task_assignment FK MA-170 task",
+      "name": "result_allocation FK MC-ResultAllocation.allocationRuleRef",
       "pass": true
     },
     {
-      "name": "task_assignment FK MA-171 character",
+      "name": "party_statute_version PK",
       "pass": true
     },
     {
-      "name": "task_assignment FK MA-172 delegation",
+      "name": "party_statute_version FK MA-164",
       "pass": true
     },
     {
-      "name": "task_assignment FK SCOPE-WORLD world_session",
+      "name": "party_statute_version FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "account_owner field names and PK",
+      "name": "party_statute_version FK MC-PartyStatuteVersion.ruleRef",
       "pass": true
     },
     {
-      "name": "account_owner FK SCOPE-WORLD world_session",
+      "name": "vote_subject PK",
       "pass": true
     },
     {
-      "name": "obligation_source field names and PK",
+      "name": "vote_subject FK MA-167",
       "pass": true
     },
     {
-      "name": "obligation_source FK MA-175 financial_obligation",
+      "name": "vote_subject FK MA-168",
       "pass": true
     },
     {
-      "name": "obligation_source FK SCOPE-WORLD world_session",
+      "name": "vote_subject FK MA-169",
       "pass": true
     },
     {
-      "name": "product_definition field names and PK",
+      "name": "vote_subject FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "production_movement field names and PK",
+      "name": "vote_subject FK MC-VoteSubject.ruleVersionRef",
       "pass": true
     },
     {
-      "name": "production_movement FK MA-177 production_batch",
+      "name": "task_assignment PK",
       "pass": true
     },
     {
-      "name": "production_movement FK MA-178 product_definition",
+      "name": "task_assignment FK MA-170",
       "pass": true
     },
     {
-      "name": "production_movement FK SCOPE-WORLD world_session",
+      "name": "task_assignment FK MA-171",
       "pass": true
     },
     {
-      "name": "allocation_delivery field names and PK",
+      "name": "task_assignment FK MA-172",
       "pass": true
     },
     {
-      "name": "allocation_delivery FK MA-180 market_allocation",
+      "name": "task_assignment FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "allocation_delivery FK SCOPE-WORLD world_session",
+      "name": "task_assignment unique MA-172",
       "pass": true
     },
     {
-      "name": "information_recipient field names and PK",
+      "name": "account_owner PK",
       "pass": true
     },
     {
-      "name": "information_recipient FK SCOPE-WORLD world_session",
+      "name": "account_owner FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "asset_capacity_contribution field names and PK",
+      "name": "account_owner FK MC-AccountOwner.sourceRef:character",
       "pass": true
     },
     {
-      "name": "asset_capacity_contribution FK MA-182 public_service",
+      "name": "account_owner FK MC-AccountOwner.sourceRef:party",
       "pass": true
     },
     {
-      "name": "asset_capacity_contribution FK MA-183 public_asset",
+      "name": "account_owner FK MC-AccountOwner.sourceRef:enterprise",
       "pass": true
     },
     {
-      "name": "asset_capacity_contribution FK SCOPE-WORLD world_session",
+      "name": "account_owner FK MC-AccountOwner.sourceRef:bank",
       "pass": true
     },
     {
-      "name": "asset_incident_impact field names and PK",
+      "name": "account_owner FK MC-AccountOwner.sourceRef:world_country",
       "pass": true
     },
     {
-      "name": "asset_incident_impact FK MA-184 public_asset",
+      "name": "account_owner FK MC-AccountOwner.sourceRef:organization",
       "pass": true
     },
     {
-      "name": "asset_incident_impact FK MA-185 incident",
+      "name": "account_owner typed union",
       "pass": true
     },
     {
-      "name": "asset_incident_impact FK SCOPE-WORLD world_session",
+      "name": "obligation_source PK",
       "pass": true
     },
     {
-      "name": "treaty_party field names and PK",
+      "name": "obligation_source FK MA-175",
       "pass": true
     },
     {
-      "name": "treaty_party FK MA-186 treaty",
+      "name": "obligation_source FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "treaty_party FK MA-187 world_country",
+      "name": "obligation_source FK MC-ObligationSource.sourceRef:tax_assessment",
       "pass": true
     },
     {
-      "name": "treaty_party FK SCOPE-WORLD world_session",
+      "name": "obligation_source FK MC-ObligationSource.sourceRef:public_debt",
       "pass": true
     },
     {
-      "name": "international_membership field names and PK",
+      "name": "obligation_source FK MC-ObligationSource.sourceRef:procurement_contract",
       "pass": true
     },
     {
-      "name": "international_membership FK MA-188 international_organization",
+      "name": "obligation_source FK MC-ObligationSource.sourceRef:wage_obligation",
       "pass": true
     },
     {
-      "name": "international_membership FK MA-189 world_country",
+      "name": "obligation_source FK MC-ObligationSource.sourceRef:campaign_activity",
       "pass": true
     },
     {
-      "name": "international_membership FK SCOPE-WORLD world_session",
+      "name": "obligation_source FK MC-ObligationSource.sourceRef:market_allocation",
       "pass": true
     },
     {
-      "name": "scene_participant field names and PK",
+      "name": "obligation_source FK MC-ObligationSource.sourceRef:settlement_instruction",
       "pass": true
     },
     {
-      "name": "scene_participant FK MA-190 scene_instance",
+      "name": "obligation_source typed union",
       "pass": true
     },
     {
-      "name": "scene_participant FK MA-191 character",
+      "name": "product_definition PK",
       "pass": true
     },
     {
-      "name": "scene_participant FK SCOPE-WORLD world_session",
+      "name": "production_movement PK",
       "pass": true
     },
     {
-      "name": "relationship_assessment field names and PK",
+      "name": "production_movement FK MA-177",
       "pass": true
     },
     {
-      "name": "relationship_assessment FK MA-192 relationship",
+      "name": "production_movement FK MA-178",
       "pass": true
     },
     {
-      "name": "relationship_assessment FK SCOPE-WORLD world_session",
+      "name": "production_movement FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "territorial_coverage field names and PK",
+      "name": "allocation_delivery PK",
       "pass": true
     },
     {
-      "name": "territorial_coverage FK MA-194 territory",
+      "name": "allocation_delivery FK MA-180",
       "pass": true
     },
     {
-      "name": "territorial_coverage FK MA-195 constituency",
+      "name": "allocation_delivery FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "save_version_binding field names and PK",
+      "name": "information_recipient PK",
       "pass": true
     },
     {
-      "name": "save_version_binding FK MA-196 save_envelope",
+      "name": "information_recipient FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "save_version_binding FK SCOPE-WORLD world_session",
+      "name": "information_recipient FK MC-InformationRecipient.subjectRef:character",
       "pass": true
     },
     {
-      "name": "link_ma_008_country_pack_manifest_reference_dataset field names and PK",
+      "name": "information_recipient FK MC-InformationRecipient.subjectRef:organization",
       "pass": true
     },
     {
-      "name": "link_ma_008_country_pack_manifest_reference_dataset FK MA-008 country_pack_manifest",
+      "name": "information_recipient FK MC-InformationRecipient.subjectRef:cohort",
       "pass": true
     },
     {
-      "name": "link_ma_008_country_pack_manifest_reference_dataset FK MA-008 reference_dataset",
+      "name": "information_recipient FK MC-InformationRecipient.subjectRef:office_definition",
       "pass": true
     },
     {
-      "name": "link_ma_037_territory_jurisdiction field names and PK",
+      "name": "information_recipient typed union",
       "pass": true
     },
     {
-      "name": "link_ma_037_territory_jurisdiction FK MA-037 territory",
+      "name": "asset_capacity_contribution PK",
       "pass": true
     },
     {
-      "name": "link_ma_037_territory_jurisdiction FK MA-037 jurisdiction",
+      "name": "asset_capacity_contribution FK MA-182",
       "pass": true
     },
     {
-      "name": "link_ma_037_territory_jurisdiction FK SCOPE-WORLD world_session",
+      "name": "asset_capacity_contribution FK MA-183",
       "pass": true
     },
     {
-      "name": "link_ma_063_party_decision_party field names and PK",
+      "name": "asset_capacity_contribution FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "link_ma_063_party_decision_party FK MA-063 party_decision",
+      "name": "asset_incident_impact PK",
       "pass": true
     },
     {
-      "name": "link_ma_063_party_decision_party FK MA-063 party",
+      "name": "asset_incident_impact FK MA-184",
       "pass": true
     },
     {
-      "name": "link_ma_063_party_decision_party FK SCOPE-WORLD world_session",
+      "name": "asset_incident_impact FK MA-185",
       "pass": true
     },
     {
-      "name": "link_ma_066_session_bill field names and PK",
+      "name": "asset_incident_impact FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "link_ma_066_session_bill FK MA-066 session",
+      "name": "treaty_party PK",
       "pass": true
     },
     {
-      "name": "link_ma_066_session_bill FK MA-066 bill",
+      "name": "treaty_party FK MA-186",
       "pass": true
     },
     {
-      "name": "link_ma_066_session_bill FK SCOPE-WORLD world_session",
+      "name": "treaty_party FK MA-187",
       "pass": true
     },
     {
-      "name": "link_ma_072_government_composition_mandate field names and PK",
+      "name": "treaty_party FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "link_ma_072_government_composition_mandate FK MA-072 government_composition",
+      "name": "international_membership PK",
       "pass": true
     },
     {
-      "name": "link_ma_072_government_composition_mandate FK MA-072 mandate",
+      "name": "international_membership FK MA-188",
       "pass": true
     },
     {
-      "name": "link_ma_072_government_composition_mandate FK SCOPE-WORLD world_session",
+      "name": "international_membership FK MA-189",
       "pass": true
     },
     {
-      "name": "link_ma_106_domain_fact_policy_impact field names and PK",
+      "name": "international_membership FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "link_ma_106_domain_fact_policy_impact FK MA-106 domain_fact",
+      "name": "scene_participant PK",
       "pass": true
     },
     {
-      "name": "link_ma_106_domain_fact_policy_impact FK MA-106 policy_impact",
+      "name": "scene_participant FK MA-190",
       "pass": true
     },
     {
-      "name": "link_ma_106_domain_fact_policy_impact FK SCOPE-WORLD world_session",
+      "name": "scene_participant FK MA-191",
       "pass": true
     },
     {
-      "name": "link_ma_121_infrastructure_project_public_asset field names and PK",
+      "name": "scene_participant FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "link_ma_121_infrastructure_project_public_asset FK MA-121 infrastructure_project",
+      "name": "relationship_assessment PK",
       "pass": true
     },
     {
-      "name": "link_ma_121_infrastructure_project_public_asset FK MA-121 public_asset",
+      "name": "relationship_assessment FK MA-192",
       "pass": true
     },
     {
-      "name": "link_ma_121_infrastructure_project_public_asset FK SCOPE-WORLD world_session",
+      "name": "relationship_assessment FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "link_ma_138_incident_crisis_state field names and PK",
+      "name": "relationship_assessment FK MC-RelationshipAssessment.ruleVersion",
       "pass": true
     },
     {
-      "name": "link_ma_138_incident_crisis_state FK MA-138 incident",
+      "name": "territorial_coverage PK",
       "pass": true
     },
     {
-      "name": "link_ma_138_incident_crisis_state FK MA-138 crisis_state",
+      "name": "territorial_coverage FK MA-194",
       "pass": true
     },
     {
-      "name": "link_ma_138_incident_crisis_state FK SCOPE-WORLD world_session",
+      "name": "territorial_coverage FK MA-195",
       "pass": true
     },
     {
-      "name": "link_ma_154_replay_manifest_save_envelope field names and PK",
+      "name": "save_version_binding PK",
       "pass": true
     },
     {
-      "name": "link_ma_154_replay_manifest_save_envelope FK MA-154 replay_manifest",
+      "name": "save_version_binding FK MA-196",
       "pass": true
     },
     {
-      "name": "link_ma_154_replay_manifest_save_envelope FK MA-154 save_envelope",
+      "name": "save_version_binding FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "link_ma_154_replay_manifest_save_envelope FK SCOPE-WORLD world_session",
+      "name": "link_ma_008_country_pack_manifest_reference_dataset PK",
       "pass": true
     },
     {
-      "name": "link_ma_163_candidacy_election_option field names and PK",
+      "name": "link_ma_008_country_pack_manifest_reference_dataset FK MA-008",
       "pass": true
     },
     {
-      "name": "link_ma_163_candidacy_election_option FK MA-163 candidacy",
+      "name": "link_ma_008_country_pack_manifest_reference_dataset FK MA-008",
       "pass": true
     },
     {
-      "name": "link_ma_163_candidacy_election_option FK MA-163 election_option",
+      "name": "link_ma_037_territory_jurisdiction PK",
       "pass": true
     },
     {
-      "name": "link_ma_163_candidacy_election_option FK SCOPE-WORLD world_session",
+      "name": "link_ma_037_territory_jurisdiction FK MA-037",
       "pass": true
     },
     {
-      "name": "link_ma_193_actor_observation_relationship_assessment field names and PK",
+      "name": "link_ma_037_territory_jurisdiction FK MA-037",
       "pass": true
     },
     {
-      "name": "link_ma_193_actor_observation_relationship_assessment FK MA-193 actor_observation",
+      "name": "link_ma_037_territory_jurisdiction FK SCOPE-WORLD",
       "pass": true
     },
     {
-      "name": "link_ma_193_actor_observation_relationship_assessment FK MA-193 relationship_assessment",
+      "name": "link_ma_063_party_decision_party PK",
       "pass": true
     },
     {
-      "name": "link_ma_193_actor_observation_relationship_assessment FK SCOPE-WORLD world_session",
+      "name": "link_ma_063_party_decision_party FK MA-063",
+      "pass": true
+    },
+    {
+      "name": "link_ma_063_party_decision_party FK MA-063",
+      "pass": true
+    },
+    {
+      "name": "link_ma_063_party_decision_party FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "link_ma_066_session_bill PK",
+      "pass": true
+    },
+    {
+      "name": "link_ma_066_session_bill FK MA-066",
+      "pass": true
+    },
+    {
+      "name": "link_ma_066_session_bill FK MA-066",
+      "pass": true
+    },
+    {
+      "name": "link_ma_066_session_bill FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "link_ma_072_government_composition_mandate PK",
+      "pass": true
+    },
+    {
+      "name": "link_ma_072_government_composition_mandate FK MA-072",
+      "pass": true
+    },
+    {
+      "name": "link_ma_072_government_composition_mandate FK MA-072",
+      "pass": true
+    },
+    {
+      "name": "link_ma_072_government_composition_mandate FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "link_ma_106_domain_fact_policy_impact PK",
+      "pass": true
+    },
+    {
+      "name": "link_ma_106_domain_fact_policy_impact FK MA-106",
+      "pass": true
+    },
+    {
+      "name": "link_ma_106_domain_fact_policy_impact FK MA-106",
+      "pass": true
+    },
+    {
+      "name": "link_ma_106_domain_fact_policy_impact FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "link_ma_121_infrastructure_project_public_asset PK",
+      "pass": true
+    },
+    {
+      "name": "link_ma_121_infrastructure_project_public_asset FK MA-121",
+      "pass": true
+    },
+    {
+      "name": "link_ma_121_infrastructure_project_public_asset FK MA-121",
+      "pass": true
+    },
+    {
+      "name": "link_ma_121_infrastructure_project_public_asset FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "link_ma_138_incident_crisis_state PK",
+      "pass": true
+    },
+    {
+      "name": "link_ma_138_incident_crisis_state FK MA-138",
+      "pass": true
+    },
+    {
+      "name": "link_ma_138_incident_crisis_state FK MA-138",
+      "pass": true
+    },
+    {
+      "name": "link_ma_138_incident_crisis_state FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "link_ma_154_replay_manifest_save_envelope PK",
+      "pass": true
+    },
+    {
+      "name": "link_ma_154_replay_manifest_save_envelope FK MA-154",
+      "pass": true
+    },
+    {
+      "name": "link_ma_154_replay_manifest_save_envelope FK MA-154",
+      "pass": true
+    },
+    {
+      "name": "link_ma_154_replay_manifest_save_envelope FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "link_ma_163_candidacy_election_option PK",
+      "pass": true
+    },
+    {
+      "name": "link_ma_163_candidacy_election_option FK MA-163",
+      "pass": true
+    },
+    {
+      "name": "link_ma_163_candidacy_election_option FK MA-163",
+      "pass": true
+    },
+    {
+      "name": "link_ma_163_candidacy_election_option FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "link_ma_193_actor_observation_relationship_assessment PK",
+      "pass": true
+    },
+    {
+      "name": "link_ma_193_actor_observation_relationship_assessment FK MA-193",
+      "pass": true
+    },
+    {
+      "name": "link_ma_193_actor_observation_relationship_assessment FK MA-193",
+      "pass": true
+    },
+    {
+      "name": "link_ma_193_actor_observation_relationship_assessment FK SCOPE-WORLD",
       "pass": true
     }
   ],
-  "limitations": "Executed structural assertions in JS during authoring; no native CI or business proof."
+  "limitations": "Authoring JS structural checks, no native CI or business proof."
 }

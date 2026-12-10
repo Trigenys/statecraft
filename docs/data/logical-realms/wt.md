@@ -1,15 +1,14 @@
-# WT — modèle logique candidat
-
-Source MCD v0.2 ; D03 non accepté.
+# WT — modèle logique candidat v0.2
 
 ## world_session
 PK: world_id
 
 - `world_id` : ID / REQUIRED — MC-WorldSession.worldId
-- `logical_time` : LOGICAL_INSTANT / TO_QUALIFY — MC-WorldSession.logicalTime
+- `logical_time` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-WorldSession.logicalTime ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
 - `phase` : DOMAIN_CODE / TO_QUALIFY — MC-WorldSession.phase
-- `seed` : SEED / TO_QUALIFY — MC-WorldSession.seed
-- `engine_version` : VERSION_TOKEN / TO_QUALIFY — MC-WorldSession.engineVersion
+- `seed` : SEED / REQUIRED_CANDIDATE — MC-WorldSession.seed ; {"rule":"stable deterministic seed token; width not fixed","source":"D03 candidate intrinsic logical domain"}
+- `engine_version` : VERSION_TOKEN / REQUIRED_CANDIDATE — MC-WorldSession.engineVersion ; {"rule":"nonempty immutable version token; owner resolution required","source":"D03 candidate intrinsic logical domain"}
+
 
 
 
@@ -19,7 +18,7 @@ PK: world_id, country_instance_id
 
 - `world_id` : ID / REQUIRED — MC-WorldCountry.worldId
 - `country_instance_id` : ID / REQUIRED — MC-WorldCountry.countryInstanceId
-- `scenario_date` : CALENDAR_DATE / TO_QUALIFY — MC-WorldCountry.scenarioDate
+- `scenario_date` : CALENDAR_DATE / REQUIRED_CANDIDATE — MC-WorldCountry.scenarioDate ; {"rule":"calendar date separate from logical tick","source":"D03 candidate intrinsic logical domain"}
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-WorldCountry.status
 - `country_pack_manifest_002_pack_id` : ID / REQUIRED — MA-002
 - `country_pack_manifest_002_version` : VERSION_TOKEN / REQUIRED — MA-002
@@ -28,18 +27,22 @@ PK: world_id, country_instance_id
 - FK MA-002: (country_pack_manifest_002_pack_id, country_pack_manifest_002_version) → country_pack_manifest(pack_id, version) requise
 
 
+
 ## scheduled_event
 PK: world_id, schedule_id
 
 - `world_id` : ID / REQUIRED — MC-ScheduledEvent.worldId
 - `schedule_id` : ID / REQUIRED — MC-ScheduledEvent.scheduleId
-- `due_time` : LOGICAL_INSTANT / TO_QUALIFY — MC-ScheduledEvent.dueTime
+- `due_time` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-ScheduledEvent.dueTime ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
 - `phase` : DOMAIN_CODE / TO_QUALIFY — MC-ScheduledEvent.phase
-- `priority` : SIGNED_INTEGER / TO_QUALIFY — MC-ScheduledEvent.priority
+- `priority` : SIGNED_INTEGER / REQUIRED_CANDIDATE — MC-ScheduledEvent.priority ; {"rule":"integer; owner bounds pending","source":"D03 candidate intrinsic logical domain"}
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-ScheduledEvent.status
-- `causation_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-ScheduledEvent.causationRef
+- `causation_fact_id` : ID / OPTIONAL_GROUP — MC-ScheduledEvent.causationRef
+- `sequence` : NONNEG_INTEGER / REQUIRED_CANDIDATE — D03-AUDIT
 
 - FK MA-009: (world_id) → world_session(world_id) requise
+- FK MC-ScheduledEvent.causationRef: (world_id, causation_fact_id) → domain_fact(world_id, fact_id) optionnelle
+
 
 
 ## command_receipt
@@ -47,12 +50,13 @@ PK: world_id, command_id
 
 - `world_id` : ID / REQUIRED — MC-CommandReceipt.worldId
 - `command_id` : ID / REQUIRED — MC-CommandReceipt.commandId
-- `payload_fingerprint` : DIGEST / TO_QUALIFY — MC-CommandReceipt.payloadFingerprint
+- `payload_fingerprint` : DIGEST / REQUIRED_CANDIDATE — MC-CommandReceipt.payloadFingerprint ; {"rule":"digest with explicit algorithm/version; format pending","source":"D03 candidate intrinsic logical domain"}
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-CommandReceipt.status
-- `reason` : TEXT / TO_QUALIFY — MC-CommandReceipt.reason
+- `reason` : TEXT / OPTIONAL — MC-CommandReceipt.reason ; {"rule":"diagnostic reason conditional on outcome","source":"D03 candidate intrinsic logical domain"}
 - `committed_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-CommandReceipt.committedAt
 
 - FK MA-010: (world_id) → world_session(world_id) requise
+
 
 
 ## domain_fact
@@ -60,13 +64,16 @@ PK: world_id, fact_id
 
 - `world_id` : ID / REQUIRED — MC-DomainFact.worldId
 - `fact_id` : ID / REQUIRED — MC-DomainFact.factId
-- `source_realm` : DOMAIN_CODE / TO_QUALIFY — MC-DomainFact.sourceRealm
+- `source_realm` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-DomainFact.sourceRealm ; {"values":["WT","GT","PD","CA","CL","EP","LG","PA","JA","PF","MM","EE","BM","IP","MO","SO","DT","EC","CN","SP"],"source":"MCD realm list","rule":"one of 20 realm codes"}
 - `source_ref` : DISCRIMINATED_REFERENCE_PENDING / TO_QUALIFY — MC-DomainFact.sourceRef
-- `occurred_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-DomainFact.occurredAt
-- `recorded_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-DomainFact.recordedAt
-- `rule_version` : VERSION_TOKEN / TO_QUALIFY — MC-DomainFact.ruleVersion
+- `occurred_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-DomainFact.occurredAt ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
+- `recorded_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-DomainFact.recordedAt ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
+- `rule_version_rule_id` : ID / OPTIONAL_GROUP — MC-DomainFact.ruleVersion
+- `rule_version_version` : VERSION_TOKEN / OPTIONAL_GROUP — MC-DomainFact.ruleVersion
 
 - FK MA-011: (world_id) → world_session(world_id) requise
+- FK MC-DomainFact.ruleVersion: (world_id, rule_version_rule_id, rule_version_version) → rule_version(world_id, rule_id, version) optionnelle
+
 
 
 ## causal_link
@@ -77,9 +84,12 @@ PK: world_id, cause_ref, effect_ref, relation_kind
 - `effect_ref` : ID / REQUIRED — MC-CausalLink.effectRef
 - `relation_kind` : DOMAIN_CODE / REQUIRED — MC-CausalLink.relationKind
 - `evidence_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-CausalLink.evidenceRef
-- `rule_version` : VERSION_TOKEN / TO_QUALIFY — MC-CausalLink.ruleVersion
+- `rule_version_rule_id` : ID / OPTIONAL_GROUP — MC-CausalLink.ruleVersion
+- `rule_version_version` : VERSION_TOKEN / OPTIONAL_GROUP — MC-CausalLink.ruleVersion
 
 - FK MA-012: (world_id, cause_ref) → domain_fact(world_id, fact_id) requise
 - FK MA-013: (world_id, effect_ref) → domain_fact(world_id, fact_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- FK MC-CausalLink.ruleVersion: (world_id, rule_version_rule_id, rule_version_version) → rule_version(world_id, rule_id, version) optionnelle
 
+- Contrainte candidate : cause_ref != effect_ref; strict causal order of committed events, not wall-clock

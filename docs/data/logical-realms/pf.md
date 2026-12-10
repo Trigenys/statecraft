@@ -1,13 +1,11 @@
-# PF — modèle logique candidat
-
-Source MCD v0.2 ; D03 non accepté.
+# PF — modèle logique candidat v0.2
 
 ## account
 PK: world_id, account_id
 
 - `world_id` : ID / REQUIRED — MC-Account.worldId
 - `account_id` : ID / REQUIRED — MC-Account.accountId
-- `currency` : CURRENCY_CODE / TO_QUALIFY — MC-Account.currency
+- `currency` : CURRENCY_CODE / REQUIRED_CANDIDATE — MC-Account.currency ; {"rule":"versioned currency identifier; same currency unless explicit FX contract","source":"D03 candidate intrinsic logical domain"}
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-Account.status
 - `account_owner_owner_id` : ID / REQUIRED — MA-174
 
@@ -15,16 +13,17 @@ PK: world_id, account_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 
+
 ## journal_entry
 PK: world_id, journal_entry_id
 
 - `world_id` : ID / REQUIRED — MC-JournalEntry.worldId
 - `journal_entry_id` : ID / REQUIRED — MC-JournalEntry.journalEntryId
-- `currency` : CURRENCY_CODE / TO_QUALIFY — MC-JournalEntry.currency
-- `posted_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-JournalEntry.postedAt
-- `obligation_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-JournalEntry.obligationRef
+- `currency` : CURRENCY_CODE / REQUIRED_CANDIDATE — MC-JournalEntry.currency ; {"rule":"versioned currency identifier; same currency unless explicit FX contract","source":"D03 candidate intrinsic logical domain"}
+- `posted_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-JournalEntry.postedAt ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 
 
 ## posting
@@ -34,7 +33,7 @@ PK: world_id, journal_entry_id, line_id
 - `journal_entry_id` : ID / REQUIRED — MC-Posting.journalEntryId
 - `line_id` : ID / REQUIRED — MC-Posting.lineId
 - `side` : DOMAIN_CODE / TO_QUALIFY — MC-Posting.side
-- `amount` : MONEY_EXACT / TO_QUALIFY — MC-Posting.amount
+- `amount` : MONEY_EXACT / REQUIRED_CANDIDATE — MC-Posting.amount ; {"rule":"nonnegative exact amount; currency scale/rounding and compensation rules pending","source":"D03 candidate intrinsic logical domain"}
 - `account_086_account_id` : ID / REQUIRED — MA-086
 
 - FK MA-086: (world_id, account_086_account_id) → account(world_id, account_id) requise
@@ -42,13 +41,14 @@ PK: world_id, journal_entry_id, line_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 
+
 ## appropriation
 PK: world_id, appropriation_id
 
 - `world_id` : ID / REQUIRED — MC-Appropriation.worldId
 - `appropriation_id` : ID / REQUIRED — MC-Appropriation.appropriationId
-- `limit` : MONEY_EXACT / TO_QUALIFY — MC-Appropriation.limit
-- `currency` : CURRENCY_CODE / TO_QUALIFY — MC-Appropriation.currency
+- `limit` : MONEY_EXACT / REQUIRED_CANDIDATE — MC-Appropriation.limit ; {"rule":"nonnegative exact amount; currency scale/rounding and compensation rules pending","source":"D03 candidate intrinsic logical domain"}
+- `currency` : CURRENCY_CODE / REQUIRED_CANDIDATE — MC-Appropriation.currency ; {"rule":"versioned currency identifier; same currency unless explicit FX contract","source":"D03 candidate intrinsic logical domain"}
 - `valid_interval_from` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-Appropriation.validInterval
 - `valid_interval_to` : LOGICAL_INSTANT / OPTIONAL — MC-Appropriation.validInterval
 - `enacted_act_088_act_id` : ID / REQUIRED — MA-088
@@ -56,6 +56,7 @@ PK: world_id, appropriation_id
 
 - FK MA-088: (world_id, enacted_act_088_act_id, enacted_act_088_version) → enacted_act(world_id, act_id, version) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 - Contrainte candidate : valid_interval_to absent ou strictement supérieur à valid_interval_from
 
 ## commitment
@@ -63,8 +64,8 @@ PK: world_id, commitment_id
 
 - `world_id` : ID / REQUIRED — MC-Commitment.worldId
 - `commitment_id` : ID / REQUIRED — MC-Commitment.commitmentId
-- `amount` : MONEY_EXACT / TO_QUALIFY — MC-Commitment.amount
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-Commitment.status
+- `amount` : MONEY_EXACT / REQUIRED_CANDIDATE — MC-Commitment.amount ; {"rule":"nonnegative exact amount; currency scale/rounding and compensation rules pending","source":"D03 candidate intrinsic logical domain"}
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Commitment.status ; {"values":["REQUESTED","RESERVED","REJECTED","PARTLY_PAID","SETTLED","CANCELLED"],"source":"docs/domain/state-machines.md"}
 - `appropriation_089_appropriation_id` : ID / REQUIRED — MA-089
 - `task_096_task_id` : ID / OPTIONAL_GROUP — MA-096
 
@@ -73,17 +74,19 @@ PK: world_id, commitment_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 
+
 ## tax_assessment
 PK: world_id, assessment_id
 
 - `world_id` : ID / REQUIRED — MC-TaxAssessment.worldId
 - `assessment_id` : ID / REQUIRED — MC-TaxAssessment.assessmentId
-- `amount` : MONEY_EXACT / TO_QUALIFY — MC-TaxAssessment.amount
-- `currency` : CURRENCY_CODE / TO_QUALIFY — MC-TaxAssessment.currency
+- `amount` : MONEY_EXACT / REQUIRED_CANDIDATE — MC-TaxAssessment.amount ; {"rule":"nonnegative exact amount; currency scale/rounding and compensation rules pending","source":"D03 candidate intrinsic logical domain"}
+- `currency` : CURRENCY_CODE / REQUIRED_CANDIDATE — MC-TaxAssessment.currency ; {"rule":"versioned currency identifier; same currency unless explicit FX contract","source":"D03 candidate intrinsic logical domain"}
 - `due_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-TaxAssessment.dueAt
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-TaxAssessment.status
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 
 
 ## public_debt
@@ -91,11 +94,12 @@ PK: world_id, debt_id
 
 - `world_id` : ID / REQUIRED — MC-PublicDebt.worldId
 - `debt_id` : ID / REQUIRED — MC-PublicDebt.debtId
-- `principal` : MONEY_EXACT / TO_QUALIFY — MC-PublicDebt.principal
-- `currency` : CURRENCY_CODE / TO_QUALIFY — MC-PublicDebt.currency
+- `principal` : MONEY_EXACT / REQUIRED_CANDIDATE — MC-PublicDebt.principal ; {"rule":"nonnegative exact amount; currency scale/rounding and compensation rules pending","source":"D03 candidate intrinsic logical domain"}
+- `currency` : CURRENCY_CODE / REQUIRED_CANDIDATE — MC-PublicDebt.currency ; {"rule":"versioned currency identifier; same currency unless explicit FX contract","source":"D03 candidate intrinsic logical domain"}
 - `terms_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-PublicDebt.termsRef
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 
 
 ## financial_obligation
@@ -103,37 +107,24 @@ PK: world_id, obligation_id
 
 - `world_id` : ID / REQUIRED — MC-FinancialObligation.worldId
 - `obligation_id` : ID / REQUIRED — MC-FinancialObligation.obligationId
-- `amount` : MONEY_EXACT / TO_QUALIFY — MC-FinancialObligation.amount
-- `currency` : CURRENCY_CODE / TO_QUALIFY — MC-FinancialObligation.currency
+- `amount` : MONEY_EXACT / REQUIRED_CANDIDATE — MC-FinancialObligation.amount ; {"rule":"nonnegative exact amount; currency scale/rounding and compensation rules pending","source":"D03 candidate intrinsic logical domain"}
+- `currency` : CURRENCY_CODE / REQUIRED_CANDIDATE — MC-FinancialObligation.currency ; {"rule":"versioned currency identifier; same currency unless explicit FX contract","source":"D03 candidate intrinsic logical domain"}
 - `due_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-FinancialObligation.dueAt
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-FinancialObligation.status
 - `commitment_090_commitment_id` : ID / OPTIONAL_GROUP — MA-090
-- `tax_assessment_093_assessment_id` : ID / OPTIONAL_GROUP — MA-093
-- `public_debt_094_debt_id` : ID / OPTIONAL_GROUP — MA-094
-- `procurement_contract_095_procurement_id` : ID / OPTIONAL_GROUP — MA-095
-- `campaign_activity_097_activity_id` : ID / OPTIONAL_GROUP — MA-097
-- `market_allocation_103_allocation_id` : ID / OPTIONAL_GROUP — MA-103
-- `wage_obligation_113_wage_id` : ID / OPTIONAL_GROUP — MA-113
-- `settlement_instruction_116_instruction_id` : ID / OPTIONAL_GROUP — MA-116
 
 - FK MA-090: (world_id, commitment_090_commitment_id) → commitment(world_id, commitment_id) optionnelle
-- FK MA-093: (world_id, tax_assessment_093_assessment_id) → tax_assessment(world_id, assessment_id) optionnelle
-- FK MA-094: (world_id, public_debt_094_debt_id) → public_debt(world_id, debt_id) optionnelle
-- FK MA-095: (world_id, procurement_contract_095_procurement_id) → procurement_contract(world_id, procurement_id) optionnelle
-- FK MA-097: (world_id, campaign_activity_097_activity_id) → campaign_activity(world_id, activity_id) optionnelle
-- FK MA-103: (world_id, market_allocation_103_allocation_id) → market_allocation(world_id, allocation_id) optionnelle
-- FK MA-113: (world_id, wage_obligation_113_wage_id) → wage_obligation(world_id, wage_id) optionnelle
-- FK MA-116: (world_id, settlement_instruction_116_instruction_id) → settlement_instruction(world_id, instruction_id) optionnelle
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
+- Contrainte candidate : RG-19 exactly one primary provenance; sum effective allocations <= due; no balance duplication
 
 ## payment_allocation
 PK: world_id, allocation_id
 
 - `world_id` : ID / REQUIRED — MC-PaymentAllocation.worldId
 - `allocation_id` : ID / REQUIRED — MC-PaymentAllocation.allocationId
-- `amount` : MONEY_EXACT / TO_QUALIFY — MC-PaymentAllocation.amount
-- `currency` : CURRENCY_CODE / TO_QUALIFY — MC-PaymentAllocation.currency
+- `amount` : MONEY_EXACT / REQUIRED_CANDIDATE — MC-PaymentAllocation.amount ; {"rule":"nonnegative exact amount; currency scale/rounding and compensation rules pending","source":"D03 candidate intrinsic logical domain"}
+- `currency` : CURRENCY_CODE / REQUIRED_CANDIDATE — MC-PaymentAllocation.currency ; {"rule":"versioned currency identifier; same currency unless explicit FX contract","source":"D03 candidate intrinsic logical domain"}
 - `financial_obligation_091_obligation_id` : ID / REQUIRED — MA-091
 - `journal_entry_092_journal_entry_id` : ID / REQUIRED — MA-092
 
@@ -142,17 +133,21 @@ PK: world_id, allocation_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 
+
 ## procurement_contract
 PK: world_id, procurement_id
 
 - `world_id` : ID / REQUIRED — MC-ProcurementContract.worldId
 - `procurement_id` : ID / REQUIRED — MC-ProcurementContract.procurementId
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-ProcurementContract.status
-- `procedure_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-ProcurementContract.procedureRef
 - `infrastructure_project_122_project_id` : ID / OPTIONAL_GROUP — MA-122
+- `procedure_rule_id` : ID / OPTIONAL_GROUP — MC-ProcurementContract.procedureRef
+- `procedure_version` : VERSION_TOKEN / OPTIONAL_GROUP — MC-ProcurementContract.procedureRef
 
 - FK MA-122: (world_id, infrastructure_project_122_project_id) → infrastructure_project(world_id, project_id) optionnelle
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- FK MC-ProcurementContract.procedureRef: (world_id, procedure_rule_id, procedure_version) → rule_version(world_id, rule_id, version) optionnelle
+
 
 
 ## account_owner
@@ -161,9 +156,21 @@ PK: world_id, owner_id
 - `world_id` : ID / REQUIRED — MC-AccountOwner.worldId
 - `owner_id` : ID / REQUIRED — MC-AccountOwner.ownerId
 - `owner_kind` : DOMAIN_CODE / TO_QUALIFY — MC-AccountOwner.ownerKind
-- `source_ref` : DISCRIMINATED_REFERENCE_PENDING / TO_QUALIFY — MC-AccountOwner.sourceRef
+- `alt_character_character_id` : ID / OPTIONAL_GROUP — MC-AccountOwner.sourceRef:character
+- `alt_party_party_id` : ID / OPTIONAL_GROUP — MC-AccountOwner.sourceRef:party
+- `alt_enterprise_enterprise_id` : ID / OPTIONAL_GROUP — MC-AccountOwner.sourceRef:enterprise
+- `alt_bank_bank_id` : ID / OPTIONAL_GROUP — MC-AccountOwner.sourceRef:bank
+- `alt_world_country_country_instance_id` : ID / OPTIONAL_GROUP — MC-AccountOwner.sourceRef:world_country
+- `alt_organization_organization_id` : ID / OPTIONAL_GROUP — MC-AccountOwner.sourceRef:organization
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- FK MC-AccountOwner.sourceRef:character: (world_id, alt_character_character_id) → character(world_id, character_id) optionnelle
+- FK MC-AccountOwner.sourceRef:party: (world_id, alt_party_party_id) → party(world_id, party_id) optionnelle
+- FK MC-AccountOwner.sourceRef:enterprise: (world_id, alt_enterprise_enterprise_id) → enterprise(world_id, enterprise_id) optionnelle
+- FK MC-AccountOwner.sourceRef:bank: (world_id, alt_bank_bank_id) → bank(world_id, bank_id) optionnelle
+- FK MC-AccountOwner.sourceRef:world_country: (world_id, alt_world_country_country_instance_id) → world_country(world_id, country_instance_id) optionnelle
+- FK MC-AccountOwner.sourceRef:organization: (world_id, alt_organization_organization_id) → organization(world_id, organization_id) optionnelle
+
 
 
 ## obligation_source
@@ -173,8 +180,23 @@ PK: world_id, obligation_id, source_id
 - `obligation_id` : ID / REQUIRED — MC-ObligationSource.obligationId
 - `source_id` : ID / REQUIRED — MC-ObligationSource.sourceId
 - `source_kind` : DOMAIN_CODE / TO_QUALIFY — MC-ObligationSource.sourceKind
-- `source_ref` : DISCRIMINATED_REFERENCE_PENDING / TO_QUALIFY — MC-ObligationSource.sourceRef
+- `source_role` : DOMAIN_CODE / REQUIRED_CANDIDATE — D03-AUDIT
+- `alt_tax_assessment_assessment_id` : ID / OPTIONAL_GROUP — MC-ObligationSource.sourceRef:tax_assessment
+- `alt_public_debt_debt_id` : ID / OPTIONAL_GROUP — MC-ObligationSource.sourceRef:public_debt
+- `alt_procurement_contract_procurement_id` : ID / OPTIONAL_GROUP — MC-ObligationSource.sourceRef:procurement_contract
+- `alt_wage_obligation_wage_id` : ID / OPTIONAL_GROUP — MC-ObligationSource.sourceRef:wage_obligation
+- `alt_campaign_activity_activity_id` : ID / OPTIONAL_GROUP — MC-ObligationSource.sourceRef:campaign_activity
+- `alt_market_allocation_allocation_id` : ID / OPTIONAL_GROUP — MC-ObligationSource.sourceRef:market_allocation
+- `alt_settlement_instruction_instruction_id` : ID / OPTIONAL_GROUP — MC-ObligationSource.sourceRef:settlement_instruction
 
 - FK MA-175: (world_id, obligation_id) → financial_obligation(world_id, obligation_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- FK MC-ObligationSource.sourceRef:tax_assessment: (world_id, alt_tax_assessment_assessment_id) → tax_assessment(world_id, assessment_id) optionnelle
+- FK MC-ObligationSource.sourceRef:public_debt: (world_id, alt_public_debt_debt_id) → public_debt(world_id, debt_id) optionnelle
+- FK MC-ObligationSource.sourceRef:procurement_contract: (world_id, alt_procurement_contract_procurement_id) → procurement_contract(world_id, procurement_id) optionnelle
+- FK MC-ObligationSource.sourceRef:wage_obligation: (world_id, alt_wage_obligation_wage_id) → wage_obligation(world_id, wage_id) optionnelle
+- FK MC-ObligationSource.sourceRef:campaign_activity: (world_id, alt_campaign_activity_activity_id) → campaign_activity(world_id, activity_id) optionnelle
+- FK MC-ObligationSource.sourceRef:market_allocation: (world_id, alt_market_allocation_allocation_id) → market_allocation(world_id, allocation_id) optionnelle
+- FK MC-ObligationSource.sourceRef:settlement_instruction: (world_id, alt_settlement_instruction_instruction_id) → settlement_instruction(world_id, instruction_id) optionnelle
+
 

@@ -1,8 +1,8 @@
-# D03 — MLD global v0.1
+# D03 — MLD global v0.2
 
 Statut : candidat, non accepté. Source D02 279fc47740af72015465f9c006320df319c281ab. D01/D02 non fusionnés. Aucun SQL, choix moteur ou migration.
 
-147 relations candidates (136 entités et 11 associations N:N), 909 champs logiques, 196 dispositions d'associations, 25 règles, 20 realms. Sept associations dérivées D02 et MA-070 proposée dérivée ne sont pas matérialisées.
+147 relations candidates (136 entités et 11 associations N:N), 935 champs logiques, 196 dispositions d'associations, 25 règles, 20 realms. Sept associations dérivées D02, MA-070 et sept liens de provenance financière proposés dérivés ne sont pas matérialisés en doublon. Voir mld-audit.md pour les arbitrages.
 
 ## Conventions
 - Clés composites avec world_id partagé; références de catalogue par version exacte, jamais le dernier pack implicite. Les liens world→pack doivent être compatibles avec le WorldCountry propriétaire; contrôle inter-relation à qualifier.
@@ -213,3 +213,7 @@ Proposition D03 : chaque alternative confirmée sera un groupe de clés typées 
 
 ## Qualification
 Le registre des règles est tracé dans mld-model.json; le contrôle structurel ne prouve ni 3NF complète, ni cardinalités légales, ni atomicité, ni exclusion temporelle. Les groupes de références et présences ouverts, les identités pays, les unités, les codes, les périodes et la conservation restent à qualifier avant clôture D03. Voir mld-open-items.csv. Les règles 1..N/2..N sont conservées dans mld-associations.csv.
+
+## Audit v0.2
+
+Voir [mld-audit.md](mld-audit.md). Les unions AccountOwner, ObligationSource et InformationRecipient disposent de clés typées candidates exclusives; leur exhaustivité et les contraintes de cycle de vie restent ouvertes. Les domaines intrinsèques qualifiés restent des propositions.

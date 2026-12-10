@@ -1,5 +1,5 @@
 {
-  "version": "0.1",
+  "version": "0.2",
   "status": "D03_DRAFT_NOT_ACCEPTED",
   "sourceCommit": "279fc47740af72015465f9c006320df319c281ab",
   "scope": "Logical candidate only; no physical schema; D01/D02 and country rules pending.",
@@ -23,9 +23,13 @@
         {
           "name": "logical_time",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-WorldSession.logicalTime",
-          "meaning": "logicalTime — Partie persistante et frontière temporelle"
+          "meaning": "logicalTime — Partie persistante et frontière temporelle",
+          "domain": {
+            "rule": "nonnegative logical instant in same world; ordering check where applicable",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "phase",
@@ -37,16 +41,24 @@
         {
           "name": "seed",
           "type": "SEED",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-WorldSession.seed",
-          "meaning": "seed — Partie persistante et frontière temporelle"
+          "meaning": "seed — Partie persistante et frontière temporelle",
+          "domain": {
+            "rule": "stable deterministic seed token; width not fixed",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "engine_version",
           "type": "VERSION_TOKEN",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-WorldSession.engineVersion",
-          "meaning": "engineVersion — Partie persistante et frontière temporelle"
+          "meaning": "engineVersion — Partie persistante et frontière temporelle",
+          "domain": {
+            "rule": "nonempty immutable version token; owner resolution required",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         }
       ],
       "foreignKeys": [],
@@ -80,9 +92,13 @@
         {
           "name": "scenario_date",
           "type": "CALENDAR_DATE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-WorldCountry.scenarioDate",
-          "meaning": "scenarioDate — Instance nationale dans le monde; un pays actif pilote, plusieurs en extension"
+          "meaning": "scenarioDate — Instance nationale dans le monde; un pays actif pilote, plusieurs en extension",
+          "domain": {
+            "rule": "calendar date separate from logical tick",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "status",
@@ -166,9 +182,13 @@
         {
           "name": "due_time",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ScheduledEvent.dueTime",
-          "meaning": "dueTime — Échéance durable vers commande propriétaire"
+          "meaning": "dueTime — Échéance durable vers commande propriétaire",
+          "domain": {
+            "rule": "nonnegative logical instant in same world; ordering check where applicable",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "phase",
@@ -180,9 +200,13 @@
         {
           "name": "priority",
           "type": "SIGNED_INTEGER",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ScheduledEvent.priority",
-          "meaning": "priority — Échéance durable vers commande propriétaire"
+          "meaning": "priority — Échéance durable vers commande propriétaire",
+          "domain": {
+            "rule": "integer; owner bounds pending",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "status",
@@ -192,11 +216,18 @@
           "meaning": "status — Échéance durable vers commande propriétaire"
         },
         {
-          "name": "causation_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
+          "name": "causation_fact_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
           "source": "MC-ScheduledEvent.causationRef",
-          "meaning": "causationRef — Échéance durable vers commande propriétaire"
+          "meaning": "domain_fact.fact_id"
+        },
+        {
+          "name": "sequence",
+          "type": "NONNEG_INTEGER",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "D03-AUDIT",
+          "meaning": "DC-09 stable order tie-breaker within world"
         }
       ],
       "foreignKeys": [
@@ -212,6 +243,21 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Same world / exact referenced pack version; optional group excludes shared scope keys."
+        },
+        {
+          "association": "MC-ScheduledEvent.causationRef",
+          "columns": [
+            "world_id",
+            "causation_fact_id"
+          ],
+          "target": "domain_fact",
+          "targetColumns": [
+            "world_id",
+            "fact_id"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
         }
       ],
       "unique": [],
@@ -244,9 +290,13 @@
         {
           "name": "payload_fingerprint",
           "type": "DIGEST",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-CommandReceipt.payloadFingerprint",
-          "meaning": "payloadFingerprint — Résultat idempotent et corrélé d'une commande"
+          "meaning": "payloadFingerprint — Résultat idempotent et corrélé d'une commande",
+          "domain": {
+            "rule": "digest with explicit algorithm/version; format pending",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "status",
@@ -258,9 +308,13 @@
         {
           "name": "reason",
           "type": "TEXT",
-          "presence": "TO_QUALIFY",
+          "presence": "OPTIONAL",
           "source": "MC-CommandReceipt.reason",
-          "meaning": "reason — Résultat idempotent et corrélé d'une commande"
+          "meaning": "reason — Résultat idempotent et corrélé d'une commande",
+          "domain": {
+            "rule": "diagnostic reason conditional on outcome",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "committed_at",
@@ -315,9 +369,35 @@
         {
           "name": "source_realm",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-DomainFact.sourceRealm",
-          "meaning": "sourceRealm — Référence stable de fait métier significatif; source propriétaire"
+          "meaning": "sourceRealm — Référence stable de fait métier significatif; source propriétaire",
+          "domain": {
+            "values": [
+              "WT",
+              "GT",
+              "PD",
+              "CA",
+              "CL",
+              "EP",
+              "LG",
+              "PA",
+              "JA",
+              "PF",
+              "MM",
+              "EE",
+              "BM",
+              "IP",
+              "MO",
+              "SO",
+              "DT",
+              "EC",
+              "CN",
+              "SP"
+            ],
+            "source": "MCD realm list",
+            "rule": "one of 20 realm codes"
+          }
         },
         {
           "name": "source_ref",
@@ -329,23 +409,38 @@
         {
           "name": "occurred_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-DomainFact.occurredAt",
-          "meaning": "occurredAt — Référence stable de fait métier significatif; source propriétaire"
+          "meaning": "occurredAt — Référence stable de fait métier significatif; source propriétaire",
+          "domain": {
+            "rule": "nonnegative logical instant in same world; ordering check where applicable",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "recorded_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-DomainFact.recordedAt",
-          "meaning": "recordedAt — Référence stable de fait métier significatif; source propriétaire"
+          "meaning": "recordedAt — Référence stable de fait métier significatif; source propriétaire",
+          "domain": {
+            "rule": "nonnegative logical instant in same world; ordering check where applicable",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
-          "name": "rule_version",
-          "type": "VERSION_TOKEN",
-          "presence": "TO_QUALIFY",
+          "name": "rule_version_rule_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
           "source": "MC-DomainFact.ruleVersion",
-          "meaning": "ruleVersion — Référence stable de fait métier significatif; source propriétaire"
+          "meaning": "rule_version.rule_id"
+        },
+        {
+          "name": "rule_version_version",
+          "type": "VERSION_TOKEN",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-DomainFact.ruleVersion",
+          "meaning": "rule_version.version"
         }
       ],
       "foreignKeys": [
@@ -361,6 +456,23 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Same world / exact referenced pack version; optional group excludes shared scope keys."
+        },
+        {
+          "association": "MC-DomainFact.ruleVersion",
+          "columns": [
+            "world_id",
+            "rule_version_rule_id",
+            "rule_version_version"
+          ],
+          "target": "rule_version",
+          "targetColumns": [
+            "world_id",
+            "rule_id",
+            "version"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
         }
       ],
       "unique": [],
@@ -414,11 +526,18 @@
           "meaning": "evidenceRef — Association causale entre faits; causes multiples"
         },
         {
-          "name": "rule_version",
-          "type": "VERSION_TOKEN",
-          "presence": "TO_QUALIFY",
+          "name": "rule_version_rule_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
           "source": "MC-CausalLink.ruleVersion",
-          "meaning": "ruleVersion — Association causale entre faits; causes multiples"
+          "meaning": "rule_version.rule_id"
+        },
+        {
+          "name": "rule_version_version",
+          "type": "VERSION_TOKEN",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-CausalLink.ruleVersion",
+          "meaning": "rule_version.version"
         }
       ],
       "foreignKeys": [
@@ -464,10 +583,29 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Root membership; not an additional MCD association"
+        },
+        {
+          "association": "MC-CausalLink.ruleVersion",
+          "columns": [
+            "world_id",
+            "rule_version_rule_id",
+            "rule_version_version"
+          ],
+          "target": "rule_version",
+          "targetColumns": [
+            "world_id",
+            "rule_id",
+            "version"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "cause_ref != effect_ref; strict causal order of committed events, not wall-clock"
+      ]
     },
     {
       "name": "country_pack_manifest",
@@ -496,9 +634,13 @@
         {
           "name": "scenario_date",
           "type": "CALENDAR_DATE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-CountryPackManifest.scenarioDate",
-          "meaning": "scenarioDate — Version de contenu qualifiée, distincte du monde simulé"
+          "meaning": "scenarioDate — Version de contenu qualifiée, distincte du monde simulé",
+          "domain": {
+            "rule": "calendar date separate from logical tick",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "status",
@@ -510,9 +652,13 @@
         {
           "name": "manifest_hash",
           "type": "DIGEST",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-CountryPackManifest.manifestHash",
-          "meaning": "manifestHash — Version de contenu qualifiée, distincte du monde simulé"
+          "meaning": "manifestHash — Version de contenu qualifiée, distincte du monde simulé",
+          "domain": {
+            "rule": "digest with explicit algorithm/version; format pending",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         }
       ],
       "foreignKeys": [],
@@ -554,9 +700,13 @@
         {
           "name": "name",
           "type": "TEXT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Territory.name",
-          "meaning": "name — Territoire de référence et hiérarchie administrative"
+          "meaning": "name — Territoire de référence et hiérarchie administrative",
+          "domain": {
+            "rule": "nonempty label; not identifier",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "kind",
@@ -871,9 +1021,13 @@
         {
           "name": "total",
           "type": "NONNEG_INTEGER",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Cohort.total",
-          "meaning": "total — Population agrégée incluant les nommés"
+          "meaning": "total — Population agrégée incluant les nommés",
+          "domain": {
+            "rule": "integer >= 0; owner-specific caps pending",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "category",
@@ -988,16 +1142,13 @@
         {
           "name": "weight",
           "type": "EXACT_NUMBER",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Household.weight",
-          "meaning": "weight — Représentation de ménage anonyme, poids résiduel"
-        },
-        {
-          "name": "composition_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
-          "source": "MC-Household.compositionRef",
-          "meaning": "compositionRef — Représentation de ménage anonyme, poids résiduel"
+          "meaning": "weight — Représentation de ménage anonyme, poids résiduel",
+          "domain": {
+            "rule": "nonnegative exact quantity; precision, units and strictly positive cases owner-qualified",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         }
       ],
       "foreignKeys": [
@@ -1052,9 +1203,13 @@
         {
           "name": "count",
           "type": "NONNEG_INTEGER",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-DemographicFlow.count",
-          "meaning": "count — Naissance, décès ou mobilité; rapprochement des cohortes"
+          "meaning": "count — Naissance, décès ou mobilité; rapprochement des cohortes",
+          "domain": {
+            "rule": "integer >= 0; owner-specific caps pending",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "effective_at",
@@ -1257,9 +1412,13 @@
         {
           "name": "observed_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-OpinionObservation.observedAt",
-          "meaning": "observedAt — Observation d'une information par un groupe synthétique"
+          "meaning": "observedAt — Observation d'une information par un groupe synthétique",
+          "domain": {
+            "rule": "nonnegative logical instant in same world; ordering check where applicable",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "source_ref",
@@ -1436,9 +1595,13 @@
         {
           "name": "priority",
           "type": "SIGNED_INTEGER",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Goal.priority",
-          "meaning": "priority — Objectif propre d'un acteur"
+          "meaning": "priority — Objectif propre d'un acteur",
+          "domain": {
+            "rule": "integer; owner bounds pending",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "character_022_character_id",
@@ -1514,18 +1677,43 @@
           "meaning": "Composant identité subjectId"
         },
         {
-          "name": "base_profile",
-          "type": "STRUCTURED_VALUE_PENDING",
-          "presence": "TO_QUALIFY",
-          "source": "MC-Relationship.baseProfile",
-          "meaning": "baseProfile — Relation orientée entre deux personnages"
-        },
-        {
           "name": "created_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Relationship.createdAt",
-          "meaning": "createdAt — Relation orientée entre deux personnages"
+          "meaning": "createdAt — Relation orientée entre deux personnages",
+          "domain": {
+            "rule": "nonnegative logical instant in same world; ordering check where applicable",
+            "source": "D03 candidate intrinsic logical domain"
+          }
+        },
+        {
+          "name": "base_affinity",
+          "type": "BOUNDED_SCORE",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "REL-01..08",
+          "meaning": "Baseline score in [0,100]; calibration pending"
+        },
+        {
+          "name": "base_trust",
+          "type": "BOUNDED_SCORE",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "REL-01..08",
+          "meaning": "Baseline score in [0,100]; calibration pending"
+        },
+        {
+          "name": "base_competence_respect",
+          "type": "BOUNDED_SCORE",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "REL-01..08",
+          "meaning": "Baseline score in [0,100]; calibration pending"
+        },
+        {
+          "name": "base_ideological_compatibility",
+          "type": "BOUNDED_SCORE",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "REL-01..08",
+          "meaning": "Baseline score in [0,100]; calibration pending"
         }
       ],
       "foreignKeys": [
@@ -1574,7 +1762,9 @@
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "observer_id != subject_id; all four baseline axes 0..100; gauge is projection"
+      ]
     },
     {
       "name": "memory",
@@ -1603,16 +1793,13 @@
         {
           "name": "observed_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Memory.observedAt",
-          "meaning": "observedAt — Souvenir significatif d'un acteur, distinct de sa contribution active"
-        },
-        {
-          "name": "source_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
-          "source": "MC-Memory.sourceRef",
-          "meaning": "sourceRef — Souvenir significatif d'un acteur, distinct de sa contribution active"
+          "meaning": "observedAt — Souvenir significatif d'un acteur, distinct de sa contribution active",
+          "domain": {
+            "rule": "nonnegative logical instant in same world; ordering check where applicable",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "significance",
@@ -1811,9 +1998,13 @@
         {
           "name": "created_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-RelationshipModifier.createdAt",
-          "meaning": "createdAt — Contribution dimensionnelle issue d'une observation et règle"
+          "meaning": "createdAt — Contribution dimensionnelle issue d'une observation et règle",
+          "domain": {
+            "rule": "nonnegative logical instant in same world; ordering check where applicable",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "persistence_policy",
@@ -1856,6 +2047,13 @@
           "presence": "REQUIRED",
           "source": "MA-027",
           "meaning": "pondère: RuleVersion.version"
+        },
+        {
+          "name": "category",
+          "type": "DOMAIN_CODE",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "D03-AUDIT",
+          "meaning": "REL-04 category for duplicate/cumulative contribution limits"
         }
       ],
       "foreignKeys": [
@@ -1922,7 +2120,21 @@
           "scopeRule": "Root membership; not an additional MCD association"
         }
       ],
-      "unique": [],
+      "unique": [
+        {
+          "columns": [
+            "world_id",
+            "relationship_025_observer_id",
+            "relationship_025_subject_id",
+            "actor_observation_026_observation_id",
+            "rule_version_027_rule_id",
+            "rule_version_027_version",
+            "dimension"
+          ],
+          "when": "always",
+          "source": "RG-04/REL-08"
+        }
+      ],
       "checks": []
     },
     {
@@ -1952,16 +2164,13 @@
         {
           "name": "observed_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ActorObservation.observedAt",
-          "meaning": "observedAt — Exposition datée d'un acteur à une assertion ou fait accessible"
-        },
-        {
-          "name": "source_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
-          "source": "MC-ActorObservation.sourceRef",
-          "meaning": "sourceRef — Exposition datée d'un acteur à une assertion ou fait accessible"
+          "meaning": "observedAt — Exposition datée d'un acteur à une assertion ou fait accessible",
+          "domain": {
+            "rule": "nonnegative logical instant in same world; ordering check where applicable",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "visibility",
@@ -2053,7 +2262,9 @@
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "Exactly one primary object (claim or fact) per observed occurrence; permission at observation and projection"
+      ]
     },
     {
       "name": "rule_version",
@@ -2104,9 +2315,13 @@
         {
           "name": "recorded_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-RuleVersion.recordedAt",
-          "meaning": "recordedAt — Règle applicable versionnée et sourcée"
+          "meaning": "recordedAt — Règle applicable versionnée et sourcée",
+          "domain": {
+            "rule": "nonnegative logical instant in same world; ordering check where applicable",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "source_ref",
@@ -2198,13 +2413,6 @@
           "meaning": "kind — Office et compétences institutionnelles"
         },
         {
-          "name": "term_rule_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
-          "source": "MC-OfficeDefinition.termRuleRef",
-          "meaning": "termRuleRef — Office et compétences institutionnelles"
-        },
-        {
           "name": "valid_interval_from",
           "type": "LOGICAL_INSTANT",
           "presence": "REQUIRED_CANDIDATE",
@@ -2224,6 +2432,20 @@
           "presence": "REQUIRED",
           "source": "MA-035",
           "meaning": "institue: WorldCountry.countryInstanceId"
+        },
+        {
+          "name": "term_rule_rule_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-OfficeDefinition.termRuleRef",
+          "meaning": "rule_version.rule_id"
+        },
+        {
+          "name": "term_rule_version",
+          "type": "VERSION_TOKEN",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-OfficeDefinition.termRuleRef",
+          "meaning": "rule_version.version"
         }
       ],
       "foreignKeys": [
@@ -2254,6 +2476,23 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Root membership; not an additional MCD association"
+        },
+        {
+          "association": "MC-OfficeDefinition.termRuleRef",
+          "columns": [
+            "world_id",
+            "term_rule_rule_id",
+            "term_rule_version"
+          ],
+          "target": "rule_version",
+          "targetColumns": [
+            "world_id",
+            "rule_id",
+            "version"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
         }
       ],
       "unique": [],
@@ -2302,9 +2541,18 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Mandate.status",
-          "meaning": "status — Habilitation d'un titulaire pour office et juridiction"
+          "meaning": "status — Habilitation d'un titulaire pour office et juridiction",
+          "domain": {
+            "values": [
+              "PENDING",
+              "ACTIVE",
+              "SUSPENDED",
+              "ENDED"
+            ],
+            "source": "docs/domain/state-machines.md"
+          }
         },
         {
           "name": "character_038_character_id",
@@ -2475,9 +2723,13 @@
         {
           "name": "recorded_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-MandateStatusHistory.recordedAt",
-          "meaning": "recordedAt — Évolution de statut, suspension, cessation"
+          "meaning": "recordedAt — Évolution de statut, suspension, cessation",
+          "domain": {
+            "rule": "nonnegative logical instant in same world; ordering check where applicable",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "reason_ref",
@@ -2485,6 +2737,22 @@
           "presence": "TO_QUALIFY",
           "source": "MC-MandateStatusHistory.reasonRef",
           "meaning": "reasonRef — Évolution de statut, suspension, cessation"
+        },
+        {
+          "name": "resulting_status",
+          "type": "DOMAIN_CODE",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "D03-AUDIT",
+          "meaning": "SM-04 resulting status of history transition",
+          "domain": {
+            "values": [
+              "PENDING",
+              "ACTIVE",
+              "SUSPENDED",
+              "ENDED"
+            ],
+            "source": "SM-04"
+          }
         }
       ],
       "foreignKeys": [
@@ -2543,13 +2811,6 @@
           "presence": "REQUIRED",
           "source": "MC-Jurisdiction.jurisdictionId",
           "meaning": "Composant identité jurisdictionId"
-        },
-        {
-          "name": "territory_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
-          "source": "MC-Jurisdiction.territoryRef",
-          "meaning": "territoryRef — Périmètre juridique et territorial"
         },
         {
           "name": "valid_interval_from",
@@ -2803,9 +3064,13 @@
         {
           "name": "statute_version",
           "type": "VERSION_TOKEN",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Party.statuteVersion",
-          "meaning": "statuteVersion — Organisation politique et statut"
+          "meaning": "statuteVersion — Organisation politique et statut",
+          "domain": {
+            "rule": "nonempty immutable version token; owner resolution required",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "world_country_045_country_instance_id",
@@ -3093,9 +3358,20 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Candidacy.status",
-          "meaning": "status — Inscription à un scrutin, voie et dossier"
+          "meaning": "status — Inscription à un scrutin, voie et dossier",
+          "domain": {
+            "values": [
+              "DRAFT",
+              "SUBMITTED",
+              "REGISTERED",
+              "REJECTED",
+              "WITHDRAWN",
+              "CLOSED"
+            ],
+            "source": "docs/domain/state-machines.md"
+          }
         },
         {
           "name": "registered_at",
@@ -3230,16 +3506,21 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Election.status",
-          "meaning": "status — Scrutin et calendrier, photographie figée"
-        },
-        {
-          "name": "rule_version_ref",
-          "type": "RULE_VERSION_KEY",
-          "presence": "TO_QUALIFY",
-          "source": "MC-Election.ruleVersionRef",
-          "meaning": "ruleVersionRef — Scrutin et calendrier, photographie figée"
+          "meaning": "status — Scrutin et calendrier, photographie figée",
+          "domain": {
+            "values": [
+              "SCHEDULED",
+              "OPEN",
+              "CLOSED",
+              "COUNTED",
+              "CERTIFIED",
+              "DISPUTED",
+              "CANCELLED"
+            ],
+            "source": "docs/domain/state-machines.md"
+          }
         },
         {
           "name": "office_definition_053_office_id",
@@ -3275,6 +3556,20 @@
           "presence": "REQUIRED",
           "source": "MA-054",
           "meaning": "délimite: Constituency.constituencyId"
+        },
+        {
+          "name": "rule_version_rule_id",
+          "type": "ID",
+          "presence": "REQUIRED",
+          "source": "MC-Election.ruleVersionRef",
+          "meaning": "rule_version.rule_id"
+        },
+        {
+          "name": "rule_version_version",
+          "type": "VERSION_TOKEN",
+          "presence": "REQUIRED",
+          "source": "MC-Election.ruleVersionRef",
+          "meaning": "rule_version.version"
         }
       ],
       "foreignKeys": [
@@ -3324,6 +3619,23 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Root membership; not an additional MCD association"
+        },
+        {
+          "association": "MC-Election.ruleVersionRef",
+          "columns": [
+            "world_id",
+            "rule_version_rule_id",
+            "rule_version_version"
+          ],
+          "target": "rule_version",
+          "targetColumns": [
+            "world_id",
+            "rule_id",
+            "version"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
         }
       ],
       "unique": [],
@@ -3356,9 +3668,13 @@
         {
           "name": "weight",
           "type": "EXACT_NUMBER",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Ballot.weight",
-          "meaning": "weight — Vote simulé ou lot anonyme; identité d'électeur secrète non nécessaire"
+          "meaning": "weight — Vote simulé ou lot anonyme; identité d'électeur secrète non nécessaire",
+          "domain": {
+            "rule": "nonnegative exact quantity; precision, units and strictly positive cases owner-qualified",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "validity",
@@ -3373,13 +3689,6 @@
           "presence": "REQUIRED",
           "source": "MA-055",
           "meaning": "reçoit: Election.electionId"
-        },
-        {
-          "name": "election_id",
-          "type": "ID",
-          "presence": "OPTIONAL_GROUP",
-          "source": "MA-160",
-          "meaning": "choix: ElectionOption.electionId"
         },
         {
           "name": "choice_option_option_id",
@@ -3409,7 +3718,7 @@
           "association": "MA-160",
           "columns": [
             "world_id",
-            "election_id",
+            "election_055_election_id",
             "choice_option_option_id"
           ],
           "target": "election_option",
@@ -3437,7 +3746,9 @@
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "Choice option same election; missing only for invalid ballot as defined by pack"
+      ]
     },
     {
       "name": "certified_result",
@@ -3486,18 +3797,25 @@
           "meaning": "status — Version de résultat certifié, non réécrite"
         },
         {
-          "name": "rule_version_ref",
-          "type": "RULE_VERSION_KEY",
-          "presence": "TO_QUALIFY",
-          "source": "MC-CertifiedResult.ruleVersionRef",
-          "meaning": "ruleVersionRef — Version de résultat certifié, non réécrite"
-        },
-        {
           "name": "electorate_snapshot_158_snapshot_version",
           "type": "VERSION_TOKEN",
           "presence": "REQUIRED",
           "source": "MA-158",
           "meaning": "fonde: ElectorateSnapshot.snapshotVersion"
+        },
+        {
+          "name": "rule_version_rule_id",
+          "type": "ID",
+          "presence": "REQUIRED",
+          "source": "MC-CertifiedResult.ruleVersionRef",
+          "meaning": "rule_version.rule_id"
+        },
+        {
+          "name": "rule_version_version",
+          "type": "VERSION_TOKEN",
+          "presence": "REQUIRED",
+          "source": "MC-CertifiedResult.ruleVersionRef",
+          "meaning": "rule_version.version"
         }
       ],
       "foreignKeys": [
@@ -3545,6 +3863,23 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Root membership; not an additional MCD association"
+        },
+        {
+          "association": "MC-CertifiedResult.ruleVersionRef",
+          "columns": [
+            "world_id",
+            "rule_version_rule_id",
+            "rule_version_version"
+          ],
+          "target": "rule_version",
+          "targetColumns": [
+            "world_id",
+            "rule_id",
+            "version"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
         }
       ],
       "unique": [],
@@ -3816,13 +4151,6 @@
           "meaning": "kind — Décision interne, congrès, alliance ou reconnaissance"
         },
         {
-          "name": "statute_version",
-          "type": "VERSION_TOKEN",
-          "presence": "TO_QUALIFY",
-          "source": "MC-PartyDecision.statuteVersion",
-          "meaning": "statuteVersion — Décision interne, congrès, alliance ou reconnaissance"
-        },
-        {
           "name": "status",
           "type": "DOMAIN_CODE",
           "presence": "TO_QUALIFY",
@@ -3835,13 +4163,6 @@
           "presence": "REQUIRED",
           "source": "MA-062",
           "meaning": "décide: Party.partyId"
-        },
-        {
-          "name": "party_statute_version_165_party_id",
-          "type": "ID",
-          "presence": "REQUIRED",
-          "source": "MA-165",
-          "meaning": "régit: PartyStatuteVersion.partyId"
         },
         {
           "name": "party_statute_version_165_version",
@@ -3871,7 +4192,7 @@
           "association": "MA-165",
           "columns": [
             "world_id",
-            "party_statute_version_165_party_id",
+            "party_062_party_id",
             "party_statute_version_165_version"
           ],
           "target": "party_statute_version",
@@ -4246,9 +4567,13 @@
         {
           "name": "cast_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Vote.castAt",
-          "meaning": "castAt — Expression d'un votant admissible sur objet versionné"
+          "meaning": "castAt — Expression d'un votant admissible sur objet versionné",
+          "domain": {
+            "rule": "nonnegative logical instant in same world; ordering check where applicable",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "session_068_session_id",
@@ -4277,6 +4602,13 @@
           "presence": "REQUIRED",
           "source": "MA-166",
           "meaning": "soumet: VoteSubject.version"
+        },
+        {
+          "name": "round_id",
+          "type": "ID",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "D03-AUDIT",
+          "meaning": "RG-18 round identity within vote subject and session; owner contract pending"
         }
       ],
       "foreignKeys": [
@@ -4342,7 +4674,9 @@
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "RG-18 unique voter character / subject version / round (derive from mandate, not mandate id alone); validate owner at cast_at"
+      ]
     },
     {
       "name": "enacted_act",
@@ -4553,9 +4887,13 @@
         {
           "name": "capacity",
           "type": "EXACT_NUMBER",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Agenda.capacity",
-          "meaning": "capacity — Agenda d'un acteur, capacité de planification"
+          "meaning": "capacity — Agenda d'un acteur, capacité de planification",
+          "domain": {
+            "rule": "nonnegative exact quantity; precision, units and strictly positive cases owner-qualified",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "character_073_character_id",
@@ -4627,9 +4965,22 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Task.status",
-          "meaning": "status — Mission ou dossier exécutable"
+          "meaning": "status — Mission ou dossier exécutable",
+          "domain": {
+            "values": [
+              "OPEN",
+              "OFFERED",
+              "ASSIGNED",
+              "RUNNING",
+              "BLOCKED",
+              "DONE",
+              "EXPIRED",
+              "CANCELLED"
+            ],
+            "source": "docs/domain/state-machines.md"
+          }
         },
         {
           "name": "due_at",
@@ -4907,9 +5258,13 @@
         {
           "name": "version",
           "type": "VERSION_TOKEN",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ExecutionPlan.version",
-          "meaning": "version — Plan d'exécution de décision"
+          "meaning": "version — Plan d'exécution de décision",
+          "domain": {
+            "rule": "nonempty immutable version token; owner resolution required",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "status",
@@ -5284,9 +5639,13 @@
         {
           "name": "recorded_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-AuditFinding.recordedAt",
-          "meaning": "recordedAt — Constat sourcé et contradictoire"
+          "meaning": "recordedAt — Constat sourcé et contradictoire",
+          "domain": {
+            "rule": "nonnegative logical instant in same world; ordering check where applicable",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "case_file_082_review_id",
@@ -5624,9 +5983,13 @@
         {
           "name": "currency",
           "type": "CURRENCY_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Account.currency",
-          "meaning": "currency — Compte monétaire unique, propriétaire et devise"
+          "meaning": "currency — Compte monétaire unique, propriétaire et devise",
+          "domain": {
+            "rule": "versioned currency identifier; same currency unless explicit FX contract",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "status",
@@ -5703,23 +6066,24 @@
         {
           "name": "currency",
           "type": "CURRENCY_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-JournalEntry.currency",
-          "meaning": "currency — Transaction comptable immuable et corrélée"
+          "meaning": "currency — Transaction comptable immuable et corrélée",
+          "domain": {
+            "rule": "versioned currency identifier; same currency unless explicit FX contract",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "posted_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-JournalEntry.postedAt",
-          "meaning": "postedAt — Transaction comptable immuable et corrélée"
-        },
-        {
-          "name": "obligation_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
-          "source": "MC-JournalEntry.obligationRef",
-          "meaning": "obligationRef — Transaction comptable immuable et corrélée"
+          "meaning": "postedAt — Transaction comptable immuable et corrélée",
+          "domain": {
+            "rule": "nonnegative logical instant in same world; ordering check where applicable",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         }
       ],
       "foreignKeys": [
@@ -5782,9 +6146,13 @@
         {
           "name": "amount",
           "type": "MONEY_EXACT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Posting.amount",
-          "meaning": "amount — Ligne débit ou crédit vers compte"
+          "meaning": "amount — Ligne débit ou crédit vers compte",
+          "domain": {
+            "rule": "nonnegative exact amount; currency scale/rounding and compensation rules pending",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "account_086_account_id",
@@ -5869,16 +6237,24 @@
         {
           "name": "limit",
           "type": "MONEY_EXACT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Appropriation.limit",
-          "meaning": "limit — Autorisation budgétaire versionnée"
+          "meaning": "limit — Autorisation budgétaire versionnée",
+          "domain": {
+            "rule": "nonnegative exact amount; currency scale/rounding and compensation rules pending",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "currency",
           "type": "CURRENCY_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Appropriation.currency",
-          "meaning": "currency — Autorisation budgétaire versionnée"
+          "meaning": "currency — Autorisation budgétaire versionnée",
+          "domain": {
+            "rule": "versioned currency identifier; same currency unless explicit FX contract",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "valid_interval_from",
@@ -5973,16 +6349,31 @@
         {
           "name": "amount",
           "type": "MONEY_EXACT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Commitment.amount",
-          "meaning": "amount — Réservation de crédit, non paiement"
+          "meaning": "amount — Réservation de crédit, non paiement",
+          "domain": {
+            "rule": "nonnegative exact amount; currency scale/rounding and compensation rules pending",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Commitment.status",
-          "meaning": "status — Réservation de crédit, non paiement"
+          "meaning": "status — Réservation de crédit, non paiement",
+          "domain": {
+            "values": [
+              "REQUESTED",
+              "RESERVED",
+              "REJECTED",
+              "PARTLY_PAID",
+              "SETTLED",
+              "CANCELLED"
+            ],
+            "source": "docs/domain/state-machines.md"
+          }
         },
         {
           "name": "appropriation_089_appropriation_id",
@@ -6074,16 +6465,24 @@
         {
           "name": "amount",
           "type": "MONEY_EXACT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-TaxAssessment.amount",
-          "meaning": "amount — Obligation fiscale et période"
+          "meaning": "amount — Obligation fiscale et période",
+          "domain": {
+            "rule": "nonnegative exact amount; currency scale/rounding and compensation rules pending",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "currency",
           "type": "CURRENCY_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-TaxAssessment.currency",
-          "meaning": "currency — Obligation fiscale et période"
+          "meaning": "currency — Obligation fiscale et période",
+          "domain": {
+            "rule": "versioned currency identifier; same currency unless explicit FX contract",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "due_at",
@@ -6145,16 +6544,24 @@
         {
           "name": "principal",
           "type": "MONEY_EXACT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-PublicDebt.principal",
-          "meaning": "principal — Contrat de dette et échéances"
+          "meaning": "principal — Contrat de dette et échéances",
+          "domain": {
+            "rule": "nonnegative exact amount; currency scale/rounding and compensation rules pending",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "currency",
           "type": "CURRENCY_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-PublicDebt.currency",
-          "meaning": "currency — Contrat de dette et échéances"
+          "meaning": "currency — Contrat de dette et échéances",
+          "domain": {
+            "rule": "versioned currency identifier; same currency unless explicit FX contract",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "terms_ref",
@@ -6209,16 +6616,24 @@
         {
           "name": "amount",
           "type": "MONEY_EXACT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-FinancialObligation.amount",
-          "meaning": "amount — Obligation contractuelle, fiscale ou salariale"
+          "meaning": "amount — Obligation contractuelle, fiscale ou salariale",
+          "domain": {
+            "rule": "nonnegative exact amount; currency scale/rounding and compensation rules pending",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "currency",
           "type": "CURRENCY_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-FinancialObligation.currency",
-          "meaning": "currency — Obligation contractuelle, fiscale ou salariale"
+          "meaning": "currency — Obligation contractuelle, fiscale ou salariale",
+          "domain": {
+            "rule": "versioned currency identifier; same currency unless explicit FX contract",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "due_at",
@@ -6240,55 +6655,6 @@
           "presence": "OPTIONAL_GROUP",
           "source": "MA-090",
           "meaning": "couvre: Commitment.commitmentId"
-        },
-        {
-          "name": "tax_assessment_093_assessment_id",
-          "type": "ID",
-          "presence": "OPTIONAL_GROUP",
-          "source": "MA-093",
-          "meaning": "génère: TaxAssessment.assessmentId"
-        },
-        {
-          "name": "public_debt_094_debt_id",
-          "type": "ID",
-          "presence": "OPTIONAL_GROUP",
-          "source": "MA-094",
-          "meaning": "échéance: PublicDebt.debtId"
-        },
-        {
-          "name": "procurement_contract_095_procurement_id",
-          "type": "ID",
-          "presence": "OPTIONAL_GROUP",
-          "source": "MA-095",
-          "meaning": "engendre: ProcurementContract.procurementId"
-        },
-        {
-          "name": "campaign_activity_097_activity_id",
-          "type": "ID",
-          "presence": "OPTIONAL_GROUP",
-          "source": "MA-097",
-          "meaning": "coût facultatif: CampaignActivity.activityId"
-        },
-        {
-          "name": "market_allocation_103_allocation_id",
-          "type": "ID",
-          "presence": "OPTIONAL_GROUP",
-          "source": "MA-103",
-          "meaning": "règlement: MarketAllocation.allocationId"
-        },
-        {
-          "name": "wage_obligation_113_wage_id",
-          "type": "ID",
-          "presence": "OPTIONAL_GROUP",
-          "source": "MA-113",
-          "meaning": "rapproche: WageObligation.wageId"
-        },
-        {
-          "name": "settlement_instruction_116_instruction_id",
-          "type": "ID",
-          "presence": "OPTIONAL_GROUP",
-          "source": "MA-116",
-          "meaning": "référence: SettlementInstruction.instructionId"
         }
       ],
       "foreignKeys": [
@@ -6308,111 +6674,6 @@
           "scopeRule": "Same world / exact referenced pack version; optional group excludes shared scope keys."
         },
         {
-          "association": "MA-093",
-          "columns": [
-            "world_id",
-            "tax_assessment_093_assessment_id"
-          ],
-          "target": "tax_assessment",
-          "targetColumns": [
-            "world_id",
-            "assessment_id"
-          ],
-          "optional": true,
-          "unique": true,
-          "scopeRule": "Same world / exact referenced pack version; optional group excludes shared scope keys."
-        },
-        {
-          "association": "MA-094",
-          "columns": [
-            "world_id",
-            "public_debt_094_debt_id"
-          ],
-          "target": "public_debt",
-          "targetColumns": [
-            "world_id",
-            "debt_id"
-          ],
-          "optional": true,
-          "unique": false,
-          "scopeRule": "Same world / exact referenced pack version; optional group excludes shared scope keys."
-        },
-        {
-          "association": "MA-095",
-          "columns": [
-            "world_id",
-            "procurement_contract_095_procurement_id"
-          ],
-          "target": "procurement_contract",
-          "targetColumns": [
-            "world_id",
-            "procurement_id"
-          ],
-          "optional": true,
-          "unique": false,
-          "scopeRule": "Same world / exact referenced pack version; optional group excludes shared scope keys."
-        },
-        {
-          "association": "MA-097",
-          "columns": [
-            "world_id",
-            "campaign_activity_097_activity_id"
-          ],
-          "target": "campaign_activity",
-          "targetColumns": [
-            "world_id",
-            "activity_id"
-          ],
-          "optional": true,
-          "unique": false,
-          "scopeRule": "Same world / exact referenced pack version; optional group excludes shared scope keys."
-        },
-        {
-          "association": "MA-103",
-          "columns": [
-            "world_id",
-            "market_allocation_103_allocation_id"
-          ],
-          "target": "market_allocation",
-          "targetColumns": [
-            "world_id",
-            "allocation_id"
-          ],
-          "optional": true,
-          "unique": false,
-          "scopeRule": "Same world / exact referenced pack version; optional group excludes shared scope keys."
-        },
-        {
-          "association": "MA-113",
-          "columns": [
-            "world_id",
-            "wage_obligation_113_wage_id"
-          ],
-          "target": "wage_obligation",
-          "targetColumns": [
-            "world_id",
-            "wage_id"
-          ],
-          "optional": true,
-          "unique": true,
-          "scopeRule": "Same world / exact referenced pack version; optional group excludes shared scope keys."
-        },
-        {
-          "association": "MA-116",
-          "columns": [
-            "world_id",
-            "settlement_instruction_116_instruction_id"
-          ],
-          "target": "settlement_instruction",
-          "targetColumns": [
-            "world_id",
-            "instruction_id"
-          ],
-          "optional": true,
-          "unique": false,
-          "scopeRule": "Same world / exact referenced pack version; optional group excludes shared scope keys."
-        },
-        {
           "association": "SCOPE-WORLD",
           "columns": [
             "world_id"
@@ -6426,25 +6687,10 @@
           "scopeRule": "Root membership; not an additional MCD association"
         }
       ],
-      "unique": [
-        {
-          "columns": [
-            "world_id",
-            "tax_assessment_093_assessment_id"
-          ],
-          "when": "reference present",
-          "source": "MA-093"
-        },
-        {
-          "columns": [
-            "world_id",
-            "wage_obligation_113_wage_id"
-          ],
-          "when": "reference present",
-          "source": "MA-113"
-        }
-      ],
-      "checks": []
+      "unique": [],
+      "checks": [
+        "RG-19 exactly one primary provenance; sum effective allocations <= due; no balance duplication"
+      ]
     },
     {
       "name": "payment_allocation",
@@ -6473,16 +6719,24 @@
         {
           "name": "amount",
           "type": "MONEY_EXACT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-PaymentAllocation.amount",
-          "meaning": "amount — Rapprochement paiement/obligation; partiels possibles"
+          "meaning": "amount — Rapprochement paiement/obligation; partiels possibles",
+          "domain": {
+            "rule": "nonnegative exact amount; currency scale/rounding and compensation rules pending",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "currency",
           "type": "CURRENCY_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-PaymentAllocation.currency",
-          "meaning": "currency — Rapprochement paiement/obligation; partiels possibles"
+          "meaning": "currency — Rapprochement paiement/obligation; partiels possibles",
+          "domain": {
+            "rule": "versioned currency identifier; same currency unless explicit FX contract",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "financial_obligation_091_obligation_id",
@@ -6579,18 +6833,25 @@
           "meaning": "status — Attribution et obligation contractuelle publique"
         },
         {
-          "name": "procedure_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
-          "source": "MC-ProcurementContract.procedureRef",
-          "meaning": "procedureRef — Attribution et obligation contractuelle publique"
-        },
-        {
           "name": "infrastructure_project_122_project_id",
           "type": "ID",
           "presence": "OPTIONAL_GROUP",
           "source": "MA-122",
           "meaning": "finance contrat: InfrastructureProject.projectId"
+        },
+        {
+          "name": "procedure_rule_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-ProcurementContract.procedureRef",
+          "meaning": "rule_version.rule_id"
+        },
+        {
+          "name": "procedure_version",
+          "type": "VERSION_TOKEN",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-ProcurementContract.procedureRef",
+          "meaning": "rule_version.version"
         }
       ],
       "foreignKeys": [
@@ -6621,6 +6882,23 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Root membership; not an additional MCD association"
+        },
+        {
+          "association": "MC-ProcurementContract.procedureRef",
+          "columns": [
+            "world_id",
+            "procedure_rule_id",
+            "procedure_version"
+          ],
+          "target": "rule_version",
+          "targetColumns": [
+            "world_id",
+            "rule_id",
+            "version"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
         }
       ],
       "unique": [],
@@ -6660,9 +6938,13 @@
         {
           "name": "unit",
           "type": "UNIT_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Market.unit",
-          "meaning": "unit — Marché par type, territoire et unité"
+          "meaning": "unit — Marché par type, territoire et unité",
+          "domain": {
+            "rule": "versioned unit code; no implicit conversion",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "status",
@@ -6762,23 +7044,35 @@
         {
           "name": "quantity",
           "type": "EXACT_NUMBER",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Order.quantity",
-          "meaning": "quantity — Offre ou demande admissible, référence acteur"
+          "meaning": "quantity — Offre ou demande admissible, référence acteur",
+          "domain": {
+            "rule": "nonnegative exact quantity; precision, units and strictly positive cases owner-qualified",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "unit",
           "type": "UNIT_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Order.unit",
-          "meaning": "unit — Offre ou demande admissible, référence acteur"
+          "meaning": "unit — Offre ou demande admissible, référence acteur",
+          "domain": {
+            "rule": "versioned unit code; no implicit conversion",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "period",
           "type": "PERIOD_KEY",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Order.period",
-          "meaning": "period — Offre ou demande admissible, référence acteur"
+          "meaning": "period — Offre ou demande admissible, référence acteur",
+          "domain": {
+            "rule": "explicit logical period key, start/end owner contract pending",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "market_098_market_id",
@@ -6848,16 +7142,24 @@
         {
           "name": "period",
           "type": "PERIOD_KEY",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ClearingResult.period",
-          "meaning": "period — Résolution versionnée d'une période"
+          "meaning": "period — Résolution versionnée d'une période",
+          "domain": {
+            "rule": "explicit logical period key, start/end owner contract pending",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "model_version",
           "type": "VERSION_TOKEN",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ClearingResult.modelVersion",
-          "meaning": "modelVersion — Résolution versionnée d'une période"
+          "meaning": "modelVersion — Résolution versionnée d'une période",
+          "domain": {
+            "rule": "nonempty immutable version token; owner resolution required",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "status",
@@ -6941,16 +7243,24 @@
         {
           "name": "unit",
           "type": "UNIT_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-PriceObservation.unit",
-          "meaning": "unit — Prix observé et période"
+          "meaning": "unit — Prix observé et période",
+          "domain": {
+            "rule": "versioned unit code; no implicit conversion",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "currency",
           "type": "CURRENCY_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-PriceObservation.currency",
-          "meaning": "currency — Prix observé et période"
+          "meaning": "currency — Prix observé et période",
+          "domain": {
+            "rule": "versioned currency identifier; same currency unless explicit FX contract",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "market_104_market_id",
@@ -7043,16 +7353,24 @@
         {
           "name": "unit",
           "type": "UNIT_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-EconomicIndicator.unit",
-          "meaning": "unit — Mesure publiée avec provenance, pas solde autoritatif"
+          "meaning": "unit — Mesure publiée avec provenance, pas solde autoritatif",
+          "domain": {
+            "rule": "versioned unit code; no implicit conversion",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "model_version",
           "type": "VERSION_TOKEN",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-EconomicIndicator.modelVersion",
-          "meaning": "modelVersion — Mesure publiée avec provenance, pas solde autoritatif"
+          "meaning": "modelVersion — Mesure publiée avec provenance, pas solde autoritatif",
+          "domain": {
+            "rule": "nonempty immutable version token; owner resolution required",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "quality",
@@ -7129,16 +7447,24 @@
         {
           "name": "unit",
           "type": "UNIT_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-PolicyImpact.unit",
-          "meaning": "unit — Effet local attribué et modélisé"
+          "meaning": "unit — Effet local attribué et modélisé",
+          "domain": {
+            "rule": "versioned unit code; no implicit conversion",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "period",
           "type": "PERIOD_KEY",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-PolicyImpact.period",
-          "meaning": "period — Effet local attribué et modélisé"
+          "meaning": "period — Effet local attribué et modélisé",
+          "domain": {
+            "rule": "explicit logical period key, start/end owner contract pending",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "value",
@@ -7150,9 +7476,13 @@
         {
           "name": "model_version",
           "type": "VERSION_TOKEN",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-PolicyImpact.modelVersion",
-          "meaning": "modelVersion — Effet local attribué et modélisé"
+          "meaning": "modelVersion — Effet local attribué et modélisé",
+          "domain": {
+            "rule": "nonempty immutable version token; owner resolution required",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         }
       ],
       "foreignKeys": [
@@ -7200,9 +7530,13 @@
         {
           "name": "quantity",
           "type": "EXACT_NUMBER",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-MarketAllocation.quantity",
-          "meaning": "quantity — Allocation réservée, règlement et livraison distincts"
+          "meaning": "quantity — Allocation réservée, règlement et livraison distincts",
+          "domain": {
+            "rule": "nonnegative exact quantity; precision, units and strictly positive cases owner-qualified",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "status",
@@ -7335,11 +7669,25 @@
           "meaning": "status — Unité productive autonome"
         },
         {
-          "name": "territory_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
+          "name": "territory_pack_id",
+          "type": "ID",
+          "presence": "REQUIRED",
           "source": "MC-Enterprise.territoryRef",
-          "meaning": "territoryRef — Unité productive autonome"
+          "meaning": "territory.pack_id"
+        },
+        {
+          "name": "territory_version",
+          "type": "VERSION_TOKEN",
+          "presence": "REQUIRED",
+          "source": "MC-Enterprise.territoryRef",
+          "meaning": "territory.version"
+        },
+        {
+          "name": "territory_territory_id",
+          "type": "ID",
+          "presence": "REQUIRED",
+          "source": "MC-Enterprise.territoryRef",
+          "meaning": "territory.territory_id"
         }
       ],
       "foreignKeys": [
@@ -7355,6 +7703,23 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Root membership; not an additional MCD association"
+        },
+        {
+          "association": "MC-Enterprise.territoryRef",
+          "columns": [
+            "territory_pack_id",
+            "territory_version",
+            "territory_territory_id"
+          ],
+          "target": "territory",
+          "targetColumns": [
+            "pack_id",
+            "version",
+            "territory_id"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
         }
       ],
       "unique": [],
@@ -7395,16 +7760,24 @@
         {
           "name": "quantity",
           "type": "EXACT_NUMBER",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Inventory.quantity",
-          "meaning": "quantity — Stock par produit/unité"
+          "meaning": "quantity — Stock par produit/unité",
+          "domain": {
+            "rule": "nonnegative exact quantity; precision, units and strictly positive cases owner-qualified",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "unit",
           "type": "UNIT_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Inventory.unit",
-          "meaning": "unit — Stock par produit/unité"
+          "meaning": "unit — Stock par produit/unité",
+          "domain": {
+            "rule": "versioned unit code; no implicit conversion",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "product_definition_176_pack_id",
@@ -7505,9 +7878,13 @@
         {
           "name": "period",
           "type": "PERIOD_KEY",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ProductionBatch.period",
-          "meaning": "period — Consommation d'intrants et production"
+          "meaning": "period — Consommation d'intrants et production",
+          "domain": {
+            "rule": "explicit logical period key, start/end owner contract pending",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "status",
@@ -7605,9 +7982,13 @@
         {
           "name": "weight",
           "type": "EXACT_NUMBER",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-EmploymentContract.weight",
-          "meaning": "weight — Contrat de travail et effectif représenté"
+          "meaning": "weight — Contrat de travail et effectif représenté",
+          "domain": {
+            "rule": "nonnegative exact quantity; precision, units and strictly positive cases owner-qualified",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "enterprise_109_enterprise_id",
@@ -7693,7 +8074,8 @@
       ],
       "unique": [],
       "checks": [
-        "valid_interval_to absent ou strictement supérieur à valid_interval_from"
+        "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+        "Exactly one named or represented worker; validate weight and cohort coverage"
       ]
     },
     {
@@ -7723,23 +8105,35 @@
         {
           "name": "period",
           "type": "PERIOD_KEY",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-WageObligation.period",
-          "meaning": "period — Obligation salariale source, référence obligation PF"
+          "meaning": "period — Obligation salariale source, référence obligation PF",
+          "domain": {
+            "rule": "explicit logical period key, start/end owner contract pending",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "amount",
           "type": "MONEY_EXACT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-WageObligation.amount",
-          "meaning": "amount — Obligation salariale source, référence obligation PF"
+          "meaning": "amount — Obligation salariale source, référence obligation PF",
+          "domain": {
+            "rule": "nonnegative exact amount; currency scale/rounding and compensation rules pending",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "currency",
           "type": "CURRENCY_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-WageObligation.currency",
-          "meaning": "currency — Obligation salariale source, référence obligation PF"
+          "meaning": "currency — Obligation salariale source, référence obligation PF",
+          "domain": {
+            "rule": "versioned currency identifier; same currency unless explicit FX contract",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "employment_contract_112_employment_id",
@@ -7814,11 +8208,18 @@
           "meaning": "status — Institution financière du régime simulé"
         },
         {
-          "name": "regime_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
+          "name": "regime_rule_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
           "source": "MC-Bank.regimeRef",
-          "meaning": "regimeRef — Institution financière du régime simulé"
+          "meaning": "rule_version.rule_id"
+        },
+        {
+          "name": "regime_version",
+          "type": "VERSION_TOKEN",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-Bank.regimeRef",
+          "meaning": "rule_version.version"
         }
       ],
       "foreignKeys": [
@@ -7834,6 +8235,23 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Root membership; not an additional MCD association"
+        },
+        {
+          "association": "MC-Bank.regimeRef",
+          "columns": [
+            "world_id",
+            "regime_rule_id",
+            "regime_version"
+          ],
+          "target": "rule_version",
+          "targetColumns": [
+            "world_id",
+            "rule_id",
+            "version"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
         }
       ],
       "unique": [],
@@ -7880,9 +8298,13 @@
         {
           "name": "currency",
           "type": "CURRENCY_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-CreditContract.currency",
-          "meaning": "currency — Contrat financier et passif/actif rapproché"
+          "meaning": "currency — Contrat financier et passif/actif rapproché",
+          "domain": {
+            "rule": "versioned currency identifier; same currency unless explicit FX contract",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "bank_114_bank_id",
@@ -7972,18 +8394,25 @@
           "meaning": "Borne to de validInterval; [from,to)"
         },
         {
-          "name": "rule_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
-          "source": "MC-MonetaryPolicy.ruleRef",
-          "meaning": "ruleRef — Paramètres monétaires applicables"
-        },
-        {
           "name": "world_country_117_country_instance_id",
           "type": "ID",
           "presence": "REQUIRED",
           "source": "MA-117",
           "meaning": "applique: WorldCountry.countryInstanceId"
+        },
+        {
+          "name": "rule_rule_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-MonetaryPolicy.ruleRef",
+          "meaning": "rule_version.rule_id"
+        },
+        {
+          "name": "rule_version",
+          "type": "VERSION_TOKEN",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-MonetaryPolicy.ruleRef",
+          "meaning": "rule_version.version"
         }
       ],
       "foreignKeys": [
@@ -8014,6 +8443,23 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Root membership; not an additional MCD association"
+        },
+        {
+          "association": "MC-MonetaryPolicy.ruleRef",
+          "columns": [
+            "world_id",
+            "rule_rule_id",
+            "rule_version"
+          ],
+          "target": "rule_version",
+          "targetColumns": [
+            "world_id",
+            "rule_id",
+            "version"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
         }
       ],
       "unique": [],
@@ -8051,13 +8497,6 @@
           "presence": "TO_QUALIFY",
           "source": "MC-SettlementInstruction.status",
           "meaning": "status — Instruction de règlement au ledger PF"
-        },
-        {
-          "name": "obligation_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
-          "source": "MC-SettlementInstruction.obligationRef",
-          "meaning": "obligationRef — Instruction de règlement au ledger PF"
         },
         {
           "name": "credit_contract_115_credit_id",
@@ -8139,11 +8578,25 @@
           "meaning": "condition — Équipement public physique"
         },
         {
-          "name": "territory_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
+          "name": "territory_pack_id",
+          "type": "ID",
+          "presence": "REQUIRED",
           "source": "MC-PublicAsset.territoryRef",
-          "meaning": "territoryRef — Équipement public physique"
+          "meaning": "territory.pack_id"
+        },
+        {
+          "name": "territory_version",
+          "type": "VERSION_TOKEN",
+          "presence": "REQUIRED",
+          "source": "MC-PublicAsset.territoryRef",
+          "meaning": "territory.version"
+        },
+        {
+          "name": "territory_territory_id",
+          "type": "ID",
+          "presence": "REQUIRED",
+          "source": "MC-PublicAsset.territoryRef",
+          "meaning": "territory.territory_id"
         }
       ],
       "foreignKeys": [
@@ -8159,6 +8612,23 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Root membership; not an additional MCD association"
+        },
+        {
+          "association": "MC-PublicAsset.territoryRef",
+          "columns": [
+            "territory_pack_id",
+            "territory_version",
+            "territory_territory_id"
+          ],
+          "target": "territory",
+          "targetColumns": [
+            "pack_id",
+            "version",
+            "territory_id"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
         }
       ],
       "unique": [],
@@ -8198,9 +8668,13 @@
         {
           "name": "capacity_unit",
           "type": "UNIT_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-PublicService.capacityUnit",
-          "meaning": "capacityUnit — Service et capacité issue des actifs"
+          "meaning": "capacityUnit — Service et capacité issue des actifs",
+          "domain": {
+            "rule": "versioned unit code; no implicit conversion",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         }
       ],
       "foreignKeys": [
@@ -8248,23 +8722,35 @@
         {
           "name": "quantity",
           "type": "EXACT_NUMBER",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-DemandEstimate.quantity",
-          "meaning": "quantity — Estimation datée du besoin"
+          "meaning": "quantity — Estimation datée du besoin",
+          "domain": {
+            "rule": "nonnegative exact quantity; precision, units and strictly positive cases owner-qualified",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "unit",
           "type": "UNIT_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-DemandEstimate.unit",
-          "meaning": "unit — Estimation datée du besoin"
+          "meaning": "unit — Estimation datée du besoin",
+          "domain": {
+            "rule": "versioned unit code; no implicit conversion",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "period",
           "type": "PERIOD_KEY",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-DemandEstimate.period",
-          "meaning": "period — Estimation datée du besoin"
+          "meaning": "period — Estimation datée du besoin",
+          "domain": {
+            "rule": "explicit logical period key, start/end owner contract pending",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "public_service_119_service_id",
@@ -8334,16 +8820,35 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-InfrastructureProject.status",
-          "meaning": "status — Projet physique, autorisation et état"
+          "meaning": "status — Projet physique, autorisation et état",
+          "domain": {
+            "values": [
+              "PROPOSED",
+              "AUTHORIZED",
+              "EXECUTING",
+              "DELAYED",
+              "RECEIVED",
+              "REJECTED",
+              "CANCELLED"
+            ],
+            "source": "docs/domain/state-machines.md"
+          }
         },
         {
-          "name": "act_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
+          "name": "act_act_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
           "source": "MC-InfrastructureProject.actRef",
-          "meaning": "actRef — Projet physique, autorisation et état"
+          "meaning": "enacted_act.act_id"
+        },
+        {
+          "name": "act_version",
+          "type": "VERSION_TOKEN",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-InfrastructureProject.actRef",
+          "meaning": "enacted_act.version"
         }
       ],
       "foreignKeys": [
@@ -8359,6 +8864,23 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Root membership; not an additional MCD association"
+        },
+        {
+          "association": "MC-InfrastructureProject.actRef",
+          "columns": [
+            "world_id",
+            "act_act_id",
+            "act_version"
+          ],
+          "target": "enacted_act",
+          "targetColumns": [
+            "world_id",
+            "act_id",
+            "version"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
         }
       ],
       "unique": [],
@@ -9430,9 +9952,13 @@
         {
           "name": "statute_version",
           "type": "VERSION_TOKEN",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-InternationalOrganization.statuteVersion",
-          "meaning": "statuteVersion — Organisation interétatique et statuts"
+          "meaning": "statuteVersion — Organisation interétatique et statuts",
+          "domain": {
+            "rule": "nonempty immutable version token; owner resolution required",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "status",
@@ -9501,9 +10027,13 @@
         {
           "name": "occurred_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Incident.occurredAt",
-          "meaning": "occurredAt — Occurrence exogène sourcée"
+          "meaning": "occurredAt — Occurrence exogène sourcée",
+          "domain": {
+            "rule": "nonnegative logical instant in same world; ordering check where applicable",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "hazard_137_hazard_id",
@@ -9590,9 +10120,13 @@
         {
           "name": "model_version",
           "type": "VERSION_TOKEN",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Hazard.modelVersion",
-          "meaning": "modelVersion — Danger et modèle de survenance"
+          "meaning": "modelVersion — Danger et modèle de survenance",
+          "domain": {
+            "rule": "nonempty immutable version token; owner resolution required",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "exposure_ref",
@@ -9654,9 +10188,13 @@
         {
           "name": "period",
           "type": "PERIOD_KEY",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-CrisisState.period",
-          "meaning": "period — Évolution d'une crise"
+          "meaning": "period — Évolution d'une crise",
+          "domain": {
+            "rule": "explicit logical period key, start/end owner contract pending",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         }
       ],
       "foreignKeys": [
@@ -9711,16 +10249,24 @@
         {
           "name": "quantity",
           "type": "EXACT_NUMBER",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ResponseNeed.quantity",
-          "meaning": "quantity — Besoin de réponse identifié"
+          "meaning": "quantity — Besoin de réponse identifié",
+          "domain": {
+            "rule": "nonnegative exact quantity; precision, units and strictly positive cases owner-qualified",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "unit",
           "type": "UNIT_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ResponseNeed.unit",
-          "meaning": "unit — Besoin de réponse identifié"
+          "meaning": "unit — Besoin de réponse identifié",
+          "domain": {
+            "rule": "versioned unit code; no implicit conversion",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "deadline",
@@ -9963,9 +10509,20 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-SceneInstance.status",
-          "meaning": "status — Occurrence de scène et statut"
+          "meaning": "status — Occurrence de scène et statut",
+          "domain": {
+            "values": [
+              "CANDIDATE",
+              "PRESENTED",
+              "CHOICE_PENDING",
+              "RESOLVED",
+              "EXPIRED",
+              "WITHDRAWN"
+            ],
+            "source": "docs/domain/state-machines.md"
+          }
         },
         {
           "name": "template_pack_id",
@@ -10154,9 +10711,13 @@
         {
           "name": "observed_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ChronicleEntry.observedAt",
-          "meaning": "observedAt — Entrée connue et significative, dérivée ou conservée selon politique"
+          "meaning": "observedAt — Entrée connue et significative, dérivée ou conservée selon politique",
+          "domain": {
+            "rule": "nonnegative logical instant in same world; ordering check where applicable",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "character_147_character_id",
@@ -10248,23 +10809,41 @@
         {
           "name": "integrity",
           "type": "DIGEST",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-SaveEnvelope.integrity",
-          "meaning": "integrity — Génération validée, versions et watermark"
+          "meaning": "integrity — Génération validée, versions et watermark",
+          "domain": {
+            "rule": "digest with explicit algorithm/version; format pending",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "watermark",
           "type": "COMMIT_WATERMARK",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-SaveEnvelope.watermark",
-          "meaning": "watermark — Génération validée, versions et watermark"
+          "meaning": "watermark — Génération validée, versions et watermark",
+          "domain": {
+            "rule": "committed phase boundary, no pending mutation",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-SaveEnvelope.status",
-          "meaning": "status — Génération validée, versions et watermark"
+          "meaning": "status — Génération validée, versions et watermark",
+          "domain": {
+            "values": [
+              "REQUESTED",
+              "CAPTURED",
+              "VALIDATED",
+              "PUBLISHED",
+              "REJECTED"
+            ],
+            "source": "docs/domain/state-machines.md"
+          }
         }
       ],
       "foreignKeys": [
@@ -10320,23 +10899,57 @@
         {
           "name": "realm",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-SnapshotComponent.realm",
-          "meaning": "realm — Composant de capture à point cohérent"
+          "meaning": "realm — Composant de capture à point cohérent",
+          "domain": {
+            "values": [
+              "WT",
+              "GT",
+              "PD",
+              "CA",
+              "CL",
+              "EP",
+              "LG",
+              "PA",
+              "JA",
+              "PF",
+              "MM",
+              "EE",
+              "BM",
+              "IP",
+              "MO",
+              "SO",
+              "DT",
+              "EC",
+              "CN",
+              "SP"
+            ],
+            "source": "MCD realm list",
+            "rule": "one of 20 realm codes"
+          }
         },
         {
           "name": "version",
           "type": "VERSION_TOKEN",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-SnapshotComponent.version",
-          "meaning": "version — Composant de capture à point cohérent"
+          "meaning": "version — Composant de capture à point cohérent",
+          "domain": {
+            "rule": "nonempty immutable version token; owner resolution required",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "integrity",
           "type": "DIGEST",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-SnapshotComponent.integrity",
-          "meaning": "integrity — Composant de capture à point cohérent"
+          "meaning": "integrity — Composant de capture à point cohérent",
+          "domain": {
+            "rule": "digest with explicit algorithm/version; format pending",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         }
       ],
       "foreignKeys": [
@@ -10399,16 +11012,24 @@
         {
           "name": "from_version",
           "type": "VERSION_TOKEN",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-MigrationRecord.fromVersion",
-          "meaning": "fromVersion — Migration validée et provenance"
+          "meaning": "fromVersion — Migration validée et provenance",
+          "domain": {
+            "rule": "nonempty immutable version token; owner resolution required",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "to_version",
           "type": "VERSION_TOKEN",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-MigrationRecord.toVersion",
-          "meaning": "toVersion — Migration validée et provenance"
+          "meaning": "toVersion — Migration validée et provenance",
+          "domain": {
+            "rule": "nonempty immutable version token; owner resolution required",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "status",
@@ -10542,23 +11163,35 @@
         {
           "name": "engine_version",
           "type": "VERSION_TOKEN",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ReplayManifest.engineVersion",
-          "meaning": "engineVersion — Versions, état initial et référence commandes pour rejeu"
+          "meaning": "engineVersion — Versions, état initial et référence commandes pour rejeu",
+          "domain": {
+            "rule": "nonempty immutable version token; owner resolution required",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "content_version",
           "type": "VERSION_TOKEN",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ReplayManifest.contentVersion",
-          "meaning": "contentVersion — Versions, état initial et référence commandes pour rejeu"
+          "meaning": "contentVersion — Versions, état initial et référence commandes pour rejeu",
+          "domain": {
+            "rule": "nonempty immutable version token; owner resolution required",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "seed",
           "type": "SEED",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ReplayManifest.seed",
-          "meaning": "seed — Versions, état initial et référence commandes pour rejeu"
+          "meaning": "seed — Versions, état initial et référence commandes pour rejeu",
+          "domain": {
+            "rule": "stable deterministic seed token; width not fixed",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         }
       ],
       "foreignKeys": [
@@ -10614,9 +11247,13 @@
         {
           "name": "represented_persons",
           "type": "EXACT_NUMBER",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-HouseholdCohortWeight.representedPersons",
-          "meaning": "representedPersons — Composante de population anonyme représentée par ménage, poids par cohorte"
+          "meaning": "representedPersons — Composante de population anonyme représentée par ménage, poids par cohorte",
+          "domain": {
+            "rule": "nonnegative exact quantity; precision, units and strictly positive cases owner-qualified",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "valid_interval_from",
@@ -10718,16 +11355,13 @@
         {
           "name": "as_of",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ElectorateSnapshot.asOf",
-          "meaning": "asOf — Photographie figée des effectifs admissibles et préférences au scrutin"
-        },
-        {
-          "name": "rule_version_ref",
-          "type": "RULE_VERSION_KEY",
-          "presence": "TO_QUALIFY",
-          "source": "MC-ElectorateSnapshot.ruleVersionRef",
-          "meaning": "ruleVersionRef — Photographie figée des effectifs admissibles et préférences au scrutin"
+          "meaning": "asOf — Photographie figée des effectifs admissibles et préférences au scrutin",
+          "domain": {
+            "rule": "nonnegative logical instant in same world; ordering check where applicable",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "status",
@@ -10735,6 +11369,20 @@
           "presence": "TO_QUALIFY",
           "source": "MC-ElectorateSnapshot.status",
           "meaning": "status — Photographie figée des effectifs admissibles et préférences au scrutin"
+        },
+        {
+          "name": "rule_version_rule_id",
+          "type": "ID",
+          "presence": "REQUIRED",
+          "source": "MC-ElectorateSnapshot.ruleVersionRef",
+          "meaning": "rule_version.rule_id"
+        },
+        {
+          "name": "rule_version_version",
+          "type": "VERSION_TOKEN",
+          "presence": "REQUIRED",
+          "source": "MC-ElectorateSnapshot.ruleVersionRef",
+          "meaning": "rule_version.version"
         }
       ],
       "foreignKeys": [
@@ -10765,6 +11413,23 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Root membership; not an additional MCD association"
+        },
+        {
+          "association": "MC-ElectorateSnapshot.ruleVersionRef",
+          "columns": [
+            "world_id",
+            "rule_version_rule_id",
+            "rule_version_version"
+          ],
+          "target": "rule_version",
+          "targetColumns": [
+            "world_id",
+            "rule_id",
+            "version"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
         }
       ],
       "unique": [],
@@ -10900,16 +11565,13 @@
         {
           "name": "seats",
           "type": "NONNEG_INTEGER",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ResultAllocation.seats",
-          "meaning": "seats — Décompte et attribution de sièges par option, reliés au résultat certifié"
-        },
-        {
-          "name": "allocation_rule_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
-          "source": "MC-ResultAllocation.allocationRuleRef",
-          "meaning": "allocationRuleRef — Décompte et attribution de sièges par option, reliés au résultat certifié"
+          "meaning": "seats — Décompte et attribution de sièges par option, reliés au résultat certifié",
+          "domain": {
+            "rule": "integer >= 0; owner-specific caps pending",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "election_option_162_option_id",
@@ -10917,6 +11579,20 @@
           "presence": "REQUIRED",
           "source": "MA-162",
           "meaning": "attribue: ElectionOption.optionId"
+        },
+        {
+          "name": "allocation_rule_rule_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-ResultAllocation.allocationRuleRef",
+          "meaning": "rule_version.rule_id"
+        },
+        {
+          "name": "allocation_rule_version",
+          "type": "VERSION_TOKEN",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-ResultAllocation.allocationRuleRef",
+          "meaning": "rule_version.version"
         }
       ],
       "foreignKeys": [
@@ -10966,6 +11642,23 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Root membership; not an additional MCD association"
+        },
+        {
+          "association": "MC-ResultAllocation.allocationRuleRef",
+          "columns": [
+            "world_id",
+            "allocation_rule_rule_id",
+            "allocation_rule_version"
+          ],
+          "target": "rule_version",
+          "targetColumns": [
+            "world_id",
+            "rule_id",
+            "version"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
         }
       ],
       "unique": [],
@@ -11018,11 +11711,18 @@
           "meaning": "Borne to de validInterval; [from,to)"
         },
         {
-          "name": "rule_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
+          "name": "rule_rule_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
           "source": "MC-PartyStatuteVersion.ruleRef",
-          "meaning": "ruleRef — Statuts applicables et règles internes historiques"
+          "meaning": "rule_version.rule_id"
+        },
+        {
+          "name": "rule_version",
+          "type": "VERSION_TOKEN",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-PartyStatuteVersion.ruleRef",
+          "meaning": "rule_version.version"
         }
       ],
       "foreignKeys": [
@@ -11053,6 +11753,23 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Root membership; not an additional MCD association"
+        },
+        {
+          "association": "MC-PartyStatuteVersion.ruleRef",
+          "columns": [
+            "world_id",
+            "rule_rule_id",
+            "rule_version"
+          ],
+          "target": "rule_version",
+          "targetColumns": [
+            "world_id",
+            "rule_id",
+            "version"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
         }
       ],
       "unique": [],
@@ -11107,13 +11824,6 @@
           "meaning": "status — Objet de vote versionné: texte, amendement, confiance, nomination ou autre procédure"
         },
         {
-          "name": "rule_version_ref",
-          "type": "RULE_VERSION_KEY",
-          "presence": "TO_QUALIFY",
-          "source": "MC-VoteSubject.ruleVersionRef",
-          "meaning": "ruleVersionRef — Objet de vote versionné: texte, amendement, confiance, nomination ou autre procédure"
-        },
-        {
           "name": "bill_167_bill_id",
           "type": "ID",
           "presence": "OPTIONAL_GROUP",
@@ -11147,6 +11857,20 @@
           "presence": "OPTIONAL_GROUP",
           "source": "MA-169",
           "meaning": "confiance ou nomination: GovernmentComposition.version"
+        },
+        {
+          "name": "rule_version_rule_id",
+          "type": "ID",
+          "presence": "REQUIRED",
+          "source": "MC-VoteSubject.ruleVersionRef",
+          "meaning": "rule_version.rule_id"
+        },
+        {
+          "name": "rule_version_version",
+          "type": "VERSION_TOKEN",
+          "presence": "REQUIRED",
+          "source": "MC-VoteSubject.ruleVersionRef",
+          "meaning": "rule_version.version"
         }
       ],
       "foreignKeys": [
@@ -11211,10 +11935,29 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Root membership; not an additional MCD association"
+        },
+        {
+          "association": "MC-VoteSubject.ruleVersionRef",
+          "columns": [
+            "world_id",
+            "rule_version_rule_id",
+            "rule_version_version"
+          ],
+          "target": "rule_version",
+          "targetColumns": [
+            "world_id",
+            "rule_id",
+            "version"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "Covered subject kinds require exactly one applicable source; unknown procedure remains qualification blocker"
+      ]
     },
     {
       "name": "task_assignment",
@@ -11389,11 +12132,46 @@
           "meaning": "ownerKind — Identité logique typée du titulaire de compte, référence à propriétaire métier unique"
         },
         {
-          "name": "source_ref",
-          "type": "DISCRIMINATED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
-          "source": "MC-AccountOwner.sourceRef",
-          "meaning": "exactly one declared alternative; exhaustive owner taxonomy pending"
+          "name": "alt_character_character_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-AccountOwner.sourceRef:character",
+          "meaning": "character.character_id"
+        },
+        {
+          "name": "alt_party_party_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-AccountOwner.sourceRef:party",
+          "meaning": "party.party_id"
+        },
+        {
+          "name": "alt_enterprise_enterprise_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-AccountOwner.sourceRef:enterprise",
+          "meaning": "enterprise.enterprise_id"
+        },
+        {
+          "name": "alt_bank_bank_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-AccountOwner.sourceRef:bank",
+          "meaning": "bank.bank_id"
+        },
+        {
+          "name": "alt_world_country_country_instance_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-AccountOwner.sourceRef:world_country",
+          "meaning": "world_country.country_instance_id"
+        },
+        {
+          "name": "alt_organization_organization_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-AccountOwner.sourceRef:organization",
+          "meaning": "organization.organization_id"
         }
       ],
       "foreignKeys": [
@@ -11409,10 +12187,157 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Root membership; not an additional MCD association"
+        },
+        {
+          "association": "MC-AccountOwner.sourceRef:character",
+          "columns": [
+            "world_id",
+            "alt_character_character_id"
+          ],
+          "target": "character",
+          "targetColumns": [
+            "world_id",
+            "character_id"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
+        },
+        {
+          "association": "MC-AccountOwner.sourceRef:party",
+          "columns": [
+            "world_id",
+            "alt_party_party_id"
+          ],
+          "target": "party",
+          "targetColumns": [
+            "world_id",
+            "party_id"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
+        },
+        {
+          "association": "MC-AccountOwner.sourceRef:enterprise",
+          "columns": [
+            "world_id",
+            "alt_enterprise_enterprise_id"
+          ],
+          "target": "enterprise",
+          "targetColumns": [
+            "world_id",
+            "enterprise_id"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
+        },
+        {
+          "association": "MC-AccountOwner.sourceRef:bank",
+          "columns": [
+            "world_id",
+            "alt_bank_bank_id"
+          ],
+          "target": "bank",
+          "targetColumns": [
+            "world_id",
+            "bank_id"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
+        },
+        {
+          "association": "MC-AccountOwner.sourceRef:world_country",
+          "columns": [
+            "world_id",
+            "alt_world_country_country_instance_id"
+          ],
+          "target": "world_country",
+          "targetColumns": [
+            "world_id",
+            "country_instance_id"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
+        },
+        {
+          "association": "MC-AccountOwner.sourceRef:organization",
+          "columns": [
+            "world_id",
+            "alt_organization_organization_id"
+          ],
+          "target": "organization",
+          "targetColumns": [
+            "world_id",
+            "organization_id"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [],
+      "unionGroups": [
+        {
+          "discriminator": "owner_kind",
+          "alternatives": [
+            {
+              "kind": "CHARACTER",
+              "target": "character",
+              "columns": [
+                "world_id",
+                "alt_character_character_id"
+              ]
+            },
+            {
+              "kind": "PARTY",
+              "target": "party",
+              "columns": [
+                "world_id",
+                "alt_party_party_id"
+              ]
+            },
+            {
+              "kind": "ENTERPRISE",
+              "target": "enterprise",
+              "columns": [
+                "world_id",
+                "alt_enterprise_enterprise_id"
+              ]
+            },
+            {
+              "kind": "BANK",
+              "target": "bank",
+              "columns": [
+                "world_id",
+                "alt_bank_bank_id"
+              ]
+            },
+            {
+              "kind": "WORLD_COUNTRY",
+              "target": "world_country",
+              "columns": [
+                "world_id",
+                "alt_world_country_country_instance_id"
+              ]
+            },
+            {
+              "kind": "ORGANIZATION",
+              "target": "organization",
+              "columns": [
+                "world_id",
+                "alt_organization_organization_id"
+              ]
+            }
+          ],
+          "exclusive": true,
+          "qualification": "Candidate taxonomy; unsupported owner kinds require explicit extension, no opaque fallback"
+        }
+      ]
     },
     {
       "name": "obligation_source",
@@ -11454,11 +12379,60 @@
           "meaning": "sourceKind — Provenance typée d'obligation, sans multiplier les soldes ou créer obligation fictive"
         },
         {
-          "name": "source_ref",
-          "type": "DISCRIMINATED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
-          "source": "MC-ObligationSource.sourceRef",
-          "meaning": "one primary source per obligation; roles and completeness pending; reconcile MA-093/094/095/097/103/113/116"
+          "name": "source_role",
+          "type": "DOMAIN_CODE",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "D03-AUDIT",
+          "meaning": "RG-19 primary vs supporting provenance"
+        },
+        {
+          "name": "alt_tax_assessment_assessment_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-ObligationSource.sourceRef:tax_assessment",
+          "meaning": "tax_assessment.assessment_id"
+        },
+        {
+          "name": "alt_public_debt_debt_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-ObligationSource.sourceRef:public_debt",
+          "meaning": "public_debt.debt_id"
+        },
+        {
+          "name": "alt_procurement_contract_procurement_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-ObligationSource.sourceRef:procurement_contract",
+          "meaning": "procurement_contract.procurement_id"
+        },
+        {
+          "name": "alt_wage_obligation_wage_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-ObligationSource.sourceRef:wage_obligation",
+          "meaning": "wage_obligation.wage_id"
+        },
+        {
+          "name": "alt_campaign_activity_activity_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-ObligationSource.sourceRef:campaign_activity",
+          "meaning": "campaign_activity.activity_id"
+        },
+        {
+          "name": "alt_market_allocation_allocation_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-ObligationSource.sourceRef:market_allocation",
+          "meaning": "market_allocation.allocation_id"
+        },
+        {
+          "name": "alt_settlement_instruction_instruction_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-ObligationSource.sourceRef:settlement_instruction",
+          "meaning": "settlement_instruction.instruction_id"
         }
       ],
       "foreignKeys": [
@@ -11489,10 +12463,180 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Root membership; not an additional MCD association"
+        },
+        {
+          "association": "MC-ObligationSource.sourceRef:tax_assessment",
+          "columns": [
+            "world_id",
+            "alt_tax_assessment_assessment_id"
+          ],
+          "target": "tax_assessment",
+          "targetColumns": [
+            "world_id",
+            "assessment_id"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
+        },
+        {
+          "association": "MC-ObligationSource.sourceRef:public_debt",
+          "columns": [
+            "world_id",
+            "alt_public_debt_debt_id"
+          ],
+          "target": "public_debt",
+          "targetColumns": [
+            "world_id",
+            "debt_id"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
+        },
+        {
+          "association": "MC-ObligationSource.sourceRef:procurement_contract",
+          "columns": [
+            "world_id",
+            "alt_procurement_contract_procurement_id"
+          ],
+          "target": "procurement_contract",
+          "targetColumns": [
+            "world_id",
+            "procurement_id"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
+        },
+        {
+          "association": "MC-ObligationSource.sourceRef:wage_obligation",
+          "columns": [
+            "world_id",
+            "alt_wage_obligation_wage_id"
+          ],
+          "target": "wage_obligation",
+          "targetColumns": [
+            "world_id",
+            "wage_id"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
+        },
+        {
+          "association": "MC-ObligationSource.sourceRef:campaign_activity",
+          "columns": [
+            "world_id",
+            "alt_campaign_activity_activity_id"
+          ],
+          "target": "campaign_activity",
+          "targetColumns": [
+            "world_id",
+            "activity_id"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
+        },
+        {
+          "association": "MC-ObligationSource.sourceRef:market_allocation",
+          "columns": [
+            "world_id",
+            "alt_market_allocation_allocation_id"
+          ],
+          "target": "market_allocation",
+          "targetColumns": [
+            "world_id",
+            "allocation_id"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
+        },
+        {
+          "association": "MC-ObligationSource.sourceRef:settlement_instruction",
+          "columns": [
+            "world_id",
+            "alt_settlement_instruction_instruction_id"
+          ],
+          "target": "settlement_instruction",
+          "targetColumns": [
+            "world_id",
+            "instruction_id"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [],
+      "unionGroups": [
+        {
+          "discriminator": "source_kind",
+          "alternatives": [
+            {
+              "kind": "TAX_ASSESSMENT",
+              "target": "tax_assessment",
+              "columns": [
+                "world_id",
+                "alt_tax_assessment_assessment_id"
+              ]
+            },
+            {
+              "kind": "PUBLIC_DEBT",
+              "target": "public_debt",
+              "columns": [
+                "world_id",
+                "alt_public_debt_debt_id"
+              ]
+            },
+            {
+              "kind": "PROCUREMENT_CONTRACT",
+              "target": "procurement_contract",
+              "columns": [
+                "world_id",
+                "alt_procurement_contract_procurement_id"
+              ]
+            },
+            {
+              "kind": "WAGE_OBLIGATION",
+              "target": "wage_obligation",
+              "columns": [
+                "world_id",
+                "alt_wage_obligation_wage_id"
+              ]
+            },
+            {
+              "kind": "CAMPAIGN_ACTIVITY",
+              "target": "campaign_activity",
+              "columns": [
+                "world_id",
+                "alt_campaign_activity_activity_id"
+              ]
+            },
+            {
+              "kind": "MARKET_ALLOCATION",
+              "target": "market_allocation",
+              "columns": [
+                "world_id",
+                "alt_market_allocation_allocation_id"
+              ]
+            },
+            {
+              "kind": "SETTLEMENT_INSTRUCTION",
+              "target": "settlement_instruction",
+              "columns": [
+                "world_id",
+                "alt_settlement_instruction_instruction_id"
+              ]
+            }
+          ],
+          "exclusive": true,
+          "qualification": "Candidate taxonomy; unsupported owner kinds require explicit extension, no opaque fallback"
+        }
+      ]
     },
     {
       "name": "product_definition",
@@ -11529,16 +12673,24 @@
         {
           "name": "name",
           "type": "TEXT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ProductDefinition.name",
-          "meaning": "name — Catalogue versionné des biens et services et unités compatibles"
+          "meaning": "name — Catalogue versionné des biens et services et unités compatibles",
+          "domain": {
+            "rule": "nonempty label; not identifier",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "unit",
           "type": "UNIT_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ProductDefinition.unit",
-          "meaning": "unit — Catalogue versionné des biens et services et unités compatibles"
+          "meaning": "unit — Catalogue versionné des biens et services et unités compatibles",
+          "domain": {
+            "rule": "versioned unit code; no implicit conversion",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "category",
@@ -11586,16 +12738,24 @@
         {
           "name": "quantity",
           "type": "EXACT_NUMBER",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ProductionMovement.quantity",
-          "meaning": "quantity — Quantité d'intrant consommé ou de produit généré, traçable par lot"
+          "meaning": "quantity — Quantité d'intrant consommé ou de produit généré, traçable par lot",
+          "domain": {
+            "rule": "nonnegative exact quantity; precision, units and strictly positive cases owner-qualified",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "unit",
           "type": "UNIT_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ProductionMovement.unit",
-          "meaning": "unit — Quantité d'intrant consommé ou de produit généré, traçable par lot"
+          "meaning": "unit — Quantité d'intrant consommé ou de produit généré, traçable par lot",
+          "domain": {
+            "rule": "versioned unit code; no implicit conversion",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "production_batch_177_batch_id",
@@ -11703,16 +12863,24 @@
         {
           "name": "quantity",
           "type": "EXACT_NUMBER",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-AllocationDelivery.quantity",
-          "meaning": "quantity — Preuve de livraison ou exécution d'une allocation, distincte du règlement PF"
+          "meaning": "quantity — Preuve de livraison ou exécution d'une allocation, distincte du règlement PF",
+          "domain": {
+            "rule": "nonnegative exact quantity; precision, units and strictly positive cases owner-qualified",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "unit",
           "type": "UNIT_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-AllocationDelivery.unit",
-          "meaning": "unit — Preuve de livraison ou exécution d'une allocation, distincte du règlement PF"
+          "meaning": "unit — Preuve de livraison ou exécution d'une allocation, distincte du règlement PF",
+          "domain": {
+            "rule": "versioned unit code; no implicit conversion",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "status",
@@ -11801,11 +12969,39 @@
           "meaning": "kind — Sujet d'accès typé acteur, rôle ou groupe; droits applicables à date"
         },
         {
-          "name": "subject_ref",
-          "type": "DISCRIMINATED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
-          "source": "MC-InformationRecipient.subjectRef",
-          "meaning": "one alternative; role/group authorization semantics pending"
+          "name": "alt_character_character_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-InformationRecipient.subjectRef:character",
+          "meaning": "character.character_id"
+        },
+        {
+          "name": "alt_organization_organization_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-InformationRecipient.subjectRef:organization",
+          "meaning": "organization.organization_id"
+        },
+        {
+          "name": "alt_cohort_cohort_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-InformationRecipient.subjectRef:cohort",
+          "meaning": "cohort.cohort_id"
+        },
+        {
+          "name": "alt_office_definition_office_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-InformationRecipient.subjectRef:office_definition",
+          "meaning": "office_definition.office_id"
+        },
+        {
+          "name": "alt_office_definition_version",
+          "type": "VERSION_TOKEN",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-InformationRecipient.subjectRef:office_definition",
+          "meaning": "office_definition.version"
         }
       ],
       "foreignKeys": [
@@ -11821,10 +13017,114 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Root membership; not an additional MCD association"
+        },
+        {
+          "association": "MC-InformationRecipient.subjectRef:character",
+          "columns": [
+            "world_id",
+            "alt_character_character_id"
+          ],
+          "target": "character",
+          "targetColumns": [
+            "world_id",
+            "character_id"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
+        },
+        {
+          "association": "MC-InformationRecipient.subjectRef:organization",
+          "columns": [
+            "world_id",
+            "alt_organization_organization_id"
+          ],
+          "target": "organization",
+          "targetColumns": [
+            "world_id",
+            "organization_id"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
+        },
+        {
+          "association": "MC-InformationRecipient.subjectRef:cohort",
+          "columns": [
+            "world_id",
+            "alt_cohort_cohort_id"
+          ],
+          "target": "cohort",
+          "targetColumns": [
+            "world_id",
+            "cohort_id"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
+        },
+        {
+          "association": "MC-InformationRecipient.subjectRef:office_definition",
+          "columns": [
+            "world_id",
+            "alt_office_definition_office_id",
+            "alt_office_definition_version"
+          ],
+          "target": "office_definition",
+          "targetColumns": [
+            "world_id",
+            "office_id",
+            "version"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [],
+      "unionGroups": [
+        {
+          "discriminator": "kind",
+          "alternatives": [
+            {
+              "kind": "CHARACTER",
+              "target": "character",
+              "columns": [
+                "world_id",
+                "alt_character_character_id"
+              ]
+            },
+            {
+              "kind": "ORGANIZATION",
+              "target": "organization",
+              "columns": [
+                "world_id",
+                "alt_organization_organization_id"
+              ]
+            },
+            {
+              "kind": "COHORT",
+              "target": "cohort",
+              "columns": [
+                "world_id",
+                "alt_cohort_cohort_id"
+              ]
+            },
+            {
+              "kind": "OFFICE_DEFINITION",
+              "target": "office_definition",
+              "columns": [
+                "world_id",
+                "alt_office_definition_office_id",
+                "alt_office_definition_version"
+              ]
+            }
+          ],
+          "exclusive": true,
+          "qualification": "Candidate taxonomy; unsupported owner kinds require explicit extension, no opaque fallback"
+        }
+      ]
     },
     {
       "name": "asset_capacity_contribution",
@@ -11853,16 +13153,24 @@
         {
           "name": "capacity",
           "type": "EXACT_NUMBER",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-AssetCapacityContribution.capacity",
-          "meaning": "capacity — Part de capacité d'un actif allouée à un service, datée et bornée"
+          "meaning": "capacity — Part de capacité d'un actif allouée à un service, datée et bornée",
+          "domain": {
+            "rule": "nonnegative exact quantity; precision, units and strictly positive cases owner-qualified",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "unit",
           "type": "UNIT_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-AssetCapacityContribution.unit",
-          "meaning": "unit — Part de capacité d'un actif allouée à un service, datée et bornée"
+          "meaning": "unit — Part de capacité d'un actif allouée à un service, datée et bornée",
+          "domain": {
+            "rule": "versioned unit code; no implicit conversion",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "valid_interval_from",
@@ -11977,9 +13285,13 @@
         {
           "name": "unit",
           "type": "UNIT_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-AssetIncidentImpact.unit",
-          "meaning": "unit — Impact physique décidé par IP sur actif, attribué à incident et modèle"
+          "meaning": "unit — Impact physique décidé par IP sur actif, attribué à incident et modèle",
+          "domain": {
+            "rule": "versioned unit code; no implicit conversion",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "effective_at",
@@ -11991,9 +13303,13 @@
         {
           "name": "model_version",
           "type": "VERSION_TOKEN",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-AssetIncidentImpact.modelVersion",
-          "meaning": "modelVersion — Impact physique décidé par IP sur actif, attribué à incident et modèle"
+          "meaning": "modelVersion — Impact physique décidé par IP sur actif, attribué à incident et modèle",
+          "domain": {
+            "rule": "nonempty immutable version token; owner resolution required",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "public_asset_184_asset_id",
@@ -12404,9 +13720,13 @@
         {
           "name": "as_of",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-RelationshipAssessment.asOf",
-          "meaning": "asOf — Évaluation décisionnelle significative d'une relation en contexte; non nécessaire pour chaque tick"
+          "meaning": "asOf — Évaluation décisionnelle significative d'une relation en contexte; non nécessaire pour chaque tick",
+          "domain": {
+            "rule": "nonnegative logical instant in same world; ordering check where applicable",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "context_ref",
@@ -12423,13 +13743,6 @@
           "meaning": "decisionRef — Évaluation décisionnelle significative d'une relation en contexte; non nécessaire pour chaque tick"
         },
         {
-          "name": "rule_version",
-          "type": "VERSION_TOKEN",
-          "presence": "TO_QUALIFY",
-          "source": "MC-RelationshipAssessment.ruleVersion",
-          "meaning": "ruleVersion — Évaluation décisionnelle significative d'une relation en contexte; non nécessaire pour chaque tick"
-        },
-        {
           "name": "relationship_observer_id",
           "type": "ID",
           "presence": "REQUIRED",
@@ -12442,6 +13755,27 @@
           "presence": "REQUIRED",
           "source": "MA-192",
           "meaning": "évalue: Relationship.subjectId"
+        },
+        {
+          "name": "rule_version_rule_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-RelationshipAssessment.ruleVersion",
+          "meaning": "rule_version.rule_id"
+        },
+        {
+          "name": "rule_version_version",
+          "type": "VERSION_TOKEN",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MC-RelationshipAssessment.ruleVersion",
+          "meaning": "rule_version.version"
+        },
+        {
+          "name": "assessment_kind",
+          "type": "DOMAIN_CODE",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "D03-AUDIT",
+          "meaning": "Significant contextual assessment, not current gauge"
         }
       ],
       "foreignKeys": [
@@ -12474,6 +13808,23 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Root membership; not an additional MCD association"
+        },
+        {
+          "association": "MC-RelationshipAssessment.ruleVersion",
+          "columns": [
+            "world_id",
+            "rule_version_rule_id",
+            "rule_version_version"
+          ],
+          "target": "rule_version",
+          "targetColumns": [
+            "world_id",
+            "rule_id",
+            "version"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
         }
       ],
       "unique": [],
@@ -12630,16 +13981,24 @@
         {
           "name": "version",
           "type": "VERSION_TOKEN",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-SaveVersionBinding.version",
-          "meaning": "version — Version exacte de moteur, pack, règle ou format référencée par génération"
+          "meaning": "version — Version exacte de moteur, pack, règle ou format référencée par génération",
+          "domain": {
+            "rule": "nonempty immutable version token; owner resolution required",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         },
         {
           "name": "content_hash",
           "type": "DIGEST",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-SaveVersionBinding.contentHash",
-          "meaning": "contentHash — Version exacte de moteur, pack, règle ou format référencée par génération"
+          "meaning": "contentHash — Version exacte de moteur, pack, règle ou format référencée par génération",
+          "domain": {
+            "rule": "digest with explicit algorithm/version; format pending",
+            "source": "D03 candidate intrinsic logical domain"
+          }
         }
       ],
       "foreignKeys": [
@@ -15109,12 +16468,10 @@
       "role": "génère",
       "rule": "Une obligation fiscale a une assiette source; les autres catégories d'obligations n'en ont pas.",
       "status": "CANDIDATE_CARDINALITY",
-      "representation": "FK",
-      "relation": "financial_obligation",
-      "columns": [
-        "world_id",
-        "tax_assessment_093_assessment_id"
-      ]
+      "representation": "DERIVED_CANDIDATE",
+      "relation": "financial_obligation → obligation_source → tax_assessment",
+      "columns": [],
+      "note": "Preserve original cardinality by lifecycle/group checks; validate source-kind and inverse max including 1:1 where specified; D02 ratification pending."
     },
     {
       "id": "MA-094",
@@ -15125,12 +16482,10 @@
       "role": "échéance",
       "rule": "Échéance de dette si applicable; autres obligations sans dette publique.",
       "status": "CANDIDATE_CARDINALITY",
-      "representation": "FK",
-      "relation": "financial_obligation",
-      "columns": [
-        "world_id",
-        "public_debt_094_debt_id"
-      ]
+      "representation": "DERIVED_CANDIDATE",
+      "relation": "financial_obligation → obligation_source → public_debt",
+      "columns": [],
+      "note": "Preserve original cardinality by lifecycle/group checks; validate source-kind and inverse max including 1:1 where specified; D02 ratification pending."
     },
     {
       "id": "MA-095",
@@ -15141,12 +16496,10 @@
       "role": "engendre",
       "rule": "Obligation contractuelle publique si applicable; autres obligations indépendantes.",
       "status": "CANDIDATE_CARDINALITY",
-      "representation": "FK",
-      "relation": "financial_obligation",
-      "columns": [
-        "world_id",
-        "procurement_contract_095_procurement_id"
-      ]
+      "representation": "DERIVED_CANDIDATE",
+      "relation": "financial_obligation → obligation_source → procurement_contract",
+      "columns": [],
+      "note": "Preserve original cardinality by lifecycle/group checks; validate source-kind and inverse max including 1:1 where specified; D02 ratification pending."
     },
     {
       "id": "MA-096",
@@ -15173,12 +16526,10 @@
       "role": "coût facultatif",
       "rule": "Pas d'argent obligatoire dans tranche; fonds séparés.",
       "status": "CANDIDATE_CARDINALITY",
-      "representation": "FK",
-      "relation": "financial_obligation",
-      "columns": [
-        "world_id",
-        "campaign_activity_097_activity_id"
-      ]
+      "representation": "DERIVED_CANDIDATE",
+      "relation": "financial_obligation → obligation_source → campaign_activity",
+      "columns": [],
+      "note": "Preserve original cardinality by lifecycle/group checks; validate source-kind and inverse max including 1:1 where specified; D02 ratification pending."
     },
     {
       "id": "MA-098",
@@ -15269,12 +16620,10 @@
       "role": "règlement",
       "rule": "Quantité et argent distincts.",
       "status": "CANDIDATE_CARDINALITY",
-      "representation": "FK",
-      "relation": "financial_obligation",
-      "columns": [
-        "world_id",
-        "market_allocation_103_allocation_id"
-      ]
+      "representation": "DERIVED_CANDIDATE",
+      "relation": "financial_obligation → obligation_source → market_allocation",
+      "columns": [],
+      "note": "Preserve original cardinality by lifecycle/group checks; validate source-kind and inverse max including 1:1 where specified; D02 ratification pending."
     },
     {
       "id": "MA-104",
@@ -15430,12 +16779,10 @@
       "role": "rapproche",
       "rule": "Une obligation salariale référence son obligation PF; autres obligations sans source salariale.",
       "status": "CANDIDATE_CARDINALITY",
-      "representation": "FK",
-      "relation": "financial_obligation",
-      "columns": [
-        "world_id",
-        "wage_obligation_113_wage_id"
-      ]
+      "representation": "DERIVED_CANDIDATE",
+      "relation": "financial_obligation → obligation_source → wage_obligation",
+      "columns": [],
+      "note": "Preserve original cardinality by lifecycle/group checks; validate source-kind and inverse max including 1:1 where specified; D02 ratification pending."
     },
     {
       "id": "MA-114",
@@ -15478,12 +16825,10 @@
       "role": "référence",
       "rule": "Ledger PF autoritatif.",
       "status": "CANDIDATE_CARDINALITY",
-      "representation": "FK",
-      "relation": "financial_obligation",
-      "columns": [
-        "world_id",
-        "settlement_instruction_116_instruction_id"
-      ]
+      "representation": "DERIVED_CANDIDATE",
+      "relation": "financial_obligation → obligation_source → settlement_instruction",
+      "columns": [],
+      "note": "Preserve original cardinality by lifecycle/group checks; validate source-kind and inverse max including 1:1 where specified; D02 ratification pending."
     },
     {
       "id": "MA-117",
@@ -16180,7 +17525,7 @@
       "relation": "ballot",
       "columns": [
         "world_id",
-        "election_id",
+        "election_055_election_id",
         "choice_option_option_id"
       ],
       "replaces": "MC-Ballot.choiceRef"
@@ -16266,7 +17611,7 @@
       "relation": "party_decision",
       "columns": [
         "world_id",
-        "party_statute_version_165_party_id",
+        "party_062_party_id",
         "party_statute_version_165_version"
       ]
     },
@@ -17821,33 +19166,9 @@
   "openItems": [
     {
       "relation": "world_session",
-      "field": "logical_time",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-WorldSession.logicalTime"
-    },
-    {
-      "relation": "world_session",
       "field": "phase",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-WorldSession.phase"
-    },
-    {
-      "relation": "world_session",
-      "field": "seed",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-WorldSession.seed"
-    },
-    {
-      "relation": "world_session",
-      "field": "engine_version",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-WorldSession.engineVersion"
-    },
-    {
-      "relation": "world_country",
-      "field": "scenario_date",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-WorldCountry.scenarioDate"
     },
     {
       "relation": "world_country",
@@ -17857,39 +19178,15 @@
     },
     {
       "relation": "scheduled_event",
-      "field": "due_time",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ScheduledEvent.dueTime"
-    },
-    {
-      "relation": "scheduled_event",
       "field": "phase",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-ScheduledEvent.phase"
     },
     {
       "relation": "scheduled_event",
-      "field": "priority",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ScheduledEvent.priority"
-    },
-    {
-      "relation": "scheduled_event",
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-ScheduledEvent.status"
-    },
-    {
-      "relation": "scheduled_event",
-      "field": "causation_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-ScheduledEvent.causationRef"
-    },
-    {
-      "relation": "command_receipt",
-      "field": "payload_fingerprint",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-CommandReceipt.payloadFingerprint"
     },
     {
       "relation": "command_receipt",
@@ -17899,21 +19196,9 @@
     },
     {
       "relation": "command_receipt",
-      "field": "reason",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-CommandReceipt.reason"
-    },
-    {
-      "relation": "command_receipt",
       "field": "committed_at",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-CommandReceipt.committedAt"
-    },
-    {
-      "relation": "domain_fact",
-      "field": "source_realm",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-DomainFact.sourceRealm"
     },
     {
       "relation": "domain_fact",
@@ -17922,58 +19207,16 @@
       "source": "MC-DomainFact.sourceRef"
     },
     {
-      "relation": "domain_fact",
-      "field": "occurred_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-DomainFact.occurredAt"
-    },
-    {
-      "relation": "domain_fact",
-      "field": "recorded_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-DomainFact.recordedAt"
-    },
-    {
-      "relation": "domain_fact",
-      "field": "rule_version",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-DomainFact.ruleVersion"
-    },
-    {
       "relation": "causal_link",
       "field": "evidence_ref",
       "kind": "REFERENCE_TARGET",
       "source": "MC-CausalLink.evidenceRef"
     },
     {
-      "relation": "causal_link",
-      "field": "rule_version",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-CausalLink.ruleVersion"
-    },
-    {
-      "relation": "country_pack_manifest",
-      "field": "scenario_date",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-CountryPackManifest.scenarioDate"
-    },
-    {
       "relation": "country_pack_manifest",
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-CountryPackManifest.status"
-    },
-    {
-      "relation": "country_pack_manifest",
-      "field": "manifest_hash",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-CountryPackManifest.manifestHash"
-    },
-    {
-      "relation": "territory",
-      "field": "name",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Territory.name"
     },
     {
       "relation": "territory",
@@ -18019,27 +19262,9 @@
     },
     {
       "relation": "cohort",
-      "field": "total",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Cohort.total"
-    },
-    {
-      "relation": "cohort",
       "field": "category",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Cohort.category"
-    },
-    {
-      "relation": "household",
-      "field": "weight",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Household.weight"
-    },
-    {
-      "relation": "household",
-      "field": "composition_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-Household.compositionRef"
     },
     {
       "relation": "demographic_flow",
@@ -18049,21 +19274,9 @@
     },
     {
       "relation": "demographic_flow",
-      "field": "count",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-DemographicFlow.count"
-    },
-    {
-      "relation": "demographic_flow",
       "field": "effective_at",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-DemographicFlow.effectiveAt"
-    },
-    {
-      "relation": "opinion_observation",
-      "field": "observed_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-OpinionObservation.observedAt"
     },
     {
       "relation": "opinion_observation",
@@ -18100,36 +19313,6 @@
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Goal.status"
-    },
-    {
-      "relation": "goal",
-      "field": "priority",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Goal.priority"
-    },
-    {
-      "relation": "relationship",
-      "field": "base_profile",
-      "kind": "VALUE_CONTRACT",
-      "source": "MC-Relationship.baseProfile"
-    },
-    {
-      "relation": "relationship",
-      "field": "created_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Relationship.createdAt"
-    },
-    {
-      "relation": "memory",
-      "field": "observed_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Memory.observedAt"
-    },
-    {
-      "relation": "memory",
-      "field": "source_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-Memory.sourceRef"
     },
     {
       "relation": "memory",
@@ -18169,39 +19352,15 @@
     },
     {
       "relation": "relationship_modifier",
-      "field": "created_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-RelationshipModifier.createdAt"
-    },
-    {
-      "relation": "relationship_modifier",
       "field": "persistence_policy",
       "kind": "VALUE_CONTRACT",
       "source": "MC-RelationshipModifier.persistencePolicy"
     },
     {
       "relation": "actor_observation",
-      "field": "observed_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ActorObservation.observedAt"
-    },
-    {
-      "relation": "actor_observation",
-      "field": "source_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-ActorObservation.sourceRef"
-    },
-    {
-      "relation": "actor_observation",
       "field": "visibility",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-ActorObservation.visibility"
-    },
-    {
-      "relation": "rule_version",
-      "field": "recorded_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-RuleVersion.recordedAt"
     },
     {
       "relation": "rule_version",
@@ -18216,18 +19375,6 @@
       "source": "MC-OfficeDefinition.kind"
     },
     {
-      "relation": "office_definition",
-      "field": "term_rule_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-OfficeDefinition.termRuleRef"
-    },
-    {
-      "relation": "mandate",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Mandate.status"
-    },
-    {
       "relation": "mandate_status_history",
       "field": "effective_at",
       "kind": "PRESENCE_OR_DOMAIN",
@@ -18235,21 +19382,9 @@
     },
     {
       "relation": "mandate_status_history",
-      "field": "recorded_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-MandateStatusHistory.recordedAt"
-    },
-    {
-      "relation": "mandate_status_history",
       "field": "reason_ref",
       "kind": "REFERENCE_TARGET",
       "source": "MC-MandateStatusHistory.reasonRef"
-    },
-    {
-      "relation": "jurisdiction",
-      "field": "territory_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-Jurisdiction.territoryRef"
     },
     {
       "relation": "office_incompatibility",
@@ -18262,12 +19397,6 @@
       "field": "recognition_status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Party.recognitionStatus"
-    },
-    {
-      "relation": "party",
-      "field": "statute_version",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Party.statuteVersion"
     },
     {
       "relation": "membership",
@@ -18295,12 +19424,6 @@
     },
     {
       "relation": "candidacy",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Candidacy.status"
-    },
-    {
-      "relation": "candidacy",
       "field": "registered_at",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Candidacy.registeredAt"
@@ -18316,24 +19439,6 @@
       "field": "close_at",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Election.closeAt"
-    },
-    {
-      "relation": "election",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Election.status"
-    },
-    {
-      "relation": "election",
-      "field": "rule_version_ref",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Election.ruleVersionRef"
-    },
-    {
-      "relation": "ballot",
-      "field": "weight",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Ballot.weight"
     },
     {
       "relation": "ballot",
@@ -18352,12 +19457,6 @@
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-CertifiedResult.status"
-    },
-    {
-      "relation": "certified_result",
-      "field": "rule_version_ref",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-CertifiedResult.ruleVersionRef"
     },
     {
       "relation": "campaign_activity",
@@ -18394,12 +19493,6 @@
       "field": "kind",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-PartyDecision.kind"
-    },
-    {
-      "relation": "party_decision",
-      "field": "statute_version",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-PartyDecision.statuteVersion"
     },
     {
       "relation": "party_decision",
@@ -18462,12 +19555,6 @@
       "source": "MC-Vote.choice"
     },
     {
-      "relation": "vote",
-      "field": "cast_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Vote.castAt"
-    },
-    {
       "relation": "enacted_act",
       "field": "adopted_at",
       "kind": "PRESENCE_OR_DOMAIN",
@@ -18496,18 +19583,6 @@
       "field": "effective_at",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-GovernmentComposition.effectiveAt"
-    },
-    {
-      "relation": "agenda",
-      "field": "capacity",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Agenda.capacity"
-    },
-    {
-      "relation": "task",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Task.status"
     },
     {
       "relation": "task",
@@ -18556,12 +19631,6 @@
       "field": "opened_at",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Case.openedAt"
-    },
-    {
-      "relation": "execution_plan",
-      "field": "version",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ExecutionPlan.version"
     },
     {
       "relation": "execution_plan",
@@ -18618,12 +19687,6 @@
       "source": "MC-AuditFinding.status"
     },
     {
-      "relation": "audit_finding",
-      "field": "recorded_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-AuditFinding.recordedAt"
-    },
-    {
       "relation": "judgment",
       "field": "effective_at",
       "kind": "PRESENCE_OR_DOMAIN",
@@ -18673,81 +19736,15 @@
     },
     {
       "relation": "account",
-      "field": "currency",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Account.currency"
-    },
-    {
-      "relation": "account",
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Account.status"
-    },
-    {
-      "relation": "journal_entry",
-      "field": "currency",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-JournalEntry.currency"
-    },
-    {
-      "relation": "journal_entry",
-      "field": "posted_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-JournalEntry.postedAt"
-    },
-    {
-      "relation": "journal_entry",
-      "field": "obligation_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-JournalEntry.obligationRef"
     },
     {
       "relation": "posting",
       "field": "side",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Posting.side"
-    },
-    {
-      "relation": "posting",
-      "field": "amount",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Posting.amount"
-    },
-    {
-      "relation": "appropriation",
-      "field": "limit",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Appropriation.limit"
-    },
-    {
-      "relation": "appropriation",
-      "field": "currency",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Appropriation.currency"
-    },
-    {
-      "relation": "commitment",
-      "field": "amount",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Commitment.amount"
-    },
-    {
-      "relation": "commitment",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Commitment.status"
-    },
-    {
-      "relation": "tax_assessment",
-      "field": "amount",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-TaxAssessment.amount"
-    },
-    {
-      "relation": "tax_assessment",
-      "field": "currency",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-TaxAssessment.currency"
     },
     {
       "relation": "tax_assessment",
@@ -18763,33 +19760,9 @@
     },
     {
       "relation": "public_debt",
-      "field": "principal",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-PublicDebt.principal"
-    },
-    {
-      "relation": "public_debt",
-      "field": "currency",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-PublicDebt.currency"
-    },
-    {
-      "relation": "public_debt",
       "field": "terms_ref",
       "kind": "REFERENCE_TARGET",
       "source": "MC-PublicDebt.termsRef"
-    },
-    {
-      "relation": "financial_obligation",
-      "field": "amount",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-FinancialObligation.amount"
-    },
-    {
-      "relation": "financial_obligation",
-      "field": "currency",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-FinancialObligation.currency"
     },
     {
       "relation": "financial_obligation",
@@ -18804,40 +19777,16 @@
       "source": "MC-FinancialObligation.status"
     },
     {
-      "relation": "payment_allocation",
-      "field": "amount",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-PaymentAllocation.amount"
-    },
-    {
-      "relation": "payment_allocation",
-      "field": "currency",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-PaymentAllocation.currency"
-    },
-    {
       "relation": "procurement_contract",
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-ProcurementContract.status"
     },
     {
-      "relation": "procurement_contract",
-      "field": "procedure_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-ProcurementContract.procedureRef"
-    },
-    {
       "relation": "market",
       "field": "kind",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Market.kind"
-    },
-    {
-      "relation": "market",
-      "field": "unit",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Market.unit"
     },
     {
       "relation": "market",
@@ -18852,36 +19801,6 @@
       "source": "MC-Order.side"
     },
     {
-      "relation": "order",
-      "field": "quantity",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Order.quantity"
-    },
-    {
-      "relation": "order",
-      "field": "unit",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Order.unit"
-    },
-    {
-      "relation": "order",
-      "field": "period",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Order.period"
-    },
-    {
-      "relation": "clearing_result",
-      "field": "period",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ClearingResult.period"
-    },
-    {
-      "relation": "clearing_result",
-      "field": "model_version",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ClearingResult.modelVersion"
-    },
-    {
       "relation": "clearing_result",
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
@@ -18894,34 +19813,10 @@
       "source": "MC-PriceObservation.value"
     },
     {
-      "relation": "price_observation",
-      "field": "unit",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-PriceObservation.unit"
-    },
-    {
-      "relation": "price_observation",
-      "field": "currency",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-PriceObservation.currency"
-    },
-    {
       "relation": "economic_indicator",
       "field": "value",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-EconomicIndicator.value"
-    },
-    {
-      "relation": "economic_indicator",
-      "field": "unit",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-EconomicIndicator.unit"
-    },
-    {
-      "relation": "economic_indicator",
-      "field": "model_version",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-EconomicIndicator.modelVersion"
     },
     {
       "relation": "economic_indicator",
@@ -18931,33 +19826,9 @@
     },
     {
       "relation": "policy_impact",
-      "field": "unit",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-PolicyImpact.unit"
-    },
-    {
-      "relation": "policy_impact",
-      "field": "period",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-PolicyImpact.period"
-    },
-    {
-      "relation": "policy_impact",
       "field": "value",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-PolicyImpact.value"
-    },
-    {
-      "relation": "policy_impact",
-      "field": "model_version",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-PolicyImpact.modelVersion"
-    },
-    {
-      "relation": "market_allocation",
-      "field": "quantity",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-MarketAllocation.quantity"
     },
     {
       "relation": "market_allocation",
@@ -18978,30 +19849,6 @@
       "source": "MC-Enterprise.status"
     },
     {
-      "relation": "enterprise",
-      "field": "territory_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-Enterprise.territoryRef"
-    },
-    {
-      "relation": "inventory",
-      "field": "quantity",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Inventory.quantity"
-    },
-    {
-      "relation": "inventory",
-      "field": "unit",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Inventory.unit"
-    },
-    {
-      "relation": "production_batch",
-      "field": "period",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ProductionBatch.period"
-    },
-    {
       "relation": "production_batch",
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
@@ -19014,40 +19861,10 @@
       "source": "MC-EmploymentContract.status"
     },
     {
-      "relation": "employment_contract",
-      "field": "weight",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-EmploymentContract.weight"
-    },
-    {
-      "relation": "wage_obligation",
-      "field": "period",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-WageObligation.period"
-    },
-    {
-      "relation": "wage_obligation",
-      "field": "amount",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-WageObligation.amount"
-    },
-    {
-      "relation": "wage_obligation",
-      "field": "currency",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-WageObligation.currency"
-    },
-    {
       "relation": "bank",
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Bank.status"
-    },
-    {
-      "relation": "bank",
-      "field": "regime_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-Bank.regimeRef"
     },
     {
       "relation": "credit_contract",
@@ -19062,28 +19879,10 @@
       "source": "MC-CreditContract.status"
     },
     {
-      "relation": "credit_contract",
-      "field": "currency",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-CreditContract.currency"
-    },
-    {
-      "relation": "monetary_policy",
-      "field": "rule_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-MonetaryPolicy.ruleRef"
-    },
-    {
       "relation": "settlement_instruction",
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-SettlementInstruction.status"
-    },
-    {
-      "relation": "settlement_instruction",
-      "field": "obligation_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-SettlementInstruction.obligationRef"
     },
     {
       "relation": "public_asset",
@@ -19098,52 +19897,10 @@
       "source": "MC-PublicAsset.condition"
     },
     {
-      "relation": "public_asset",
-      "field": "territory_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-PublicAsset.territoryRef"
-    },
-    {
       "relation": "public_service",
       "field": "kind",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-PublicService.kind"
-    },
-    {
-      "relation": "public_service",
-      "field": "capacity_unit",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-PublicService.capacityUnit"
-    },
-    {
-      "relation": "demand_estimate",
-      "field": "quantity",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-DemandEstimate.quantity"
-    },
-    {
-      "relation": "demand_estimate",
-      "field": "unit",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-DemandEstimate.unit"
-    },
-    {
-      "relation": "demand_estimate",
-      "field": "period",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-DemandEstimate.period"
-    },
-    {
-      "relation": "infrastructure_project",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-InfrastructureProject.status"
-    },
-    {
-      "relation": "infrastructure_project",
-      "field": "act_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-InfrastructureProject.actRef"
     },
     {
       "relation": "delivery_milestone",
@@ -19285,12 +20042,6 @@
     },
     {
       "relation": "international_organization",
-      "field": "statute_version",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-InternationalOrganization.statuteVersion"
-    },
-    {
-      "relation": "international_organization",
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-InternationalOrganization.status"
@@ -19308,18 +20059,6 @@
       "source": "MC-Incident.severity"
     },
     {
-      "relation": "incident",
-      "field": "occurred_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Incident.occurredAt"
-    },
-    {
-      "relation": "hazard",
-      "field": "model_version",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Hazard.modelVersion"
-    },
-    {
       "relation": "hazard",
       "field": "exposure_ref",
       "kind": "REFERENCE_TARGET",
@@ -19332,28 +20071,10 @@
       "source": "MC-CrisisState.status"
     },
     {
-      "relation": "crisis_state",
-      "field": "period",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-CrisisState.period"
-    },
-    {
       "relation": "response_need",
       "field": "kind",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-ResponseNeed.kind"
-    },
-    {
-      "relation": "response_need",
-      "field": "quantity",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ResponseNeed.quantity"
-    },
-    {
-      "relation": "response_need",
-      "field": "unit",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ResponseNeed.unit"
     },
     {
       "relation": "response_need",
@@ -19398,70 +20119,10 @@
       "source": "MC-SceneInstance.expiresAt"
     },
     {
-      "relation": "scene_instance",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-SceneInstance.status"
-    },
-    {
       "relation": "choice_proposal",
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-ChoiceProposal.status"
-    },
-    {
-      "relation": "chronicle_entry",
-      "field": "observed_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ChronicleEntry.observedAt"
-    },
-    {
-      "relation": "save_envelope",
-      "field": "integrity",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-SaveEnvelope.integrity"
-    },
-    {
-      "relation": "save_envelope",
-      "field": "watermark",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-SaveEnvelope.watermark"
-    },
-    {
-      "relation": "save_envelope",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-SaveEnvelope.status"
-    },
-    {
-      "relation": "snapshot_component",
-      "field": "realm",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-SnapshotComponent.realm"
-    },
-    {
-      "relation": "snapshot_component",
-      "field": "version",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-SnapshotComponent.version"
-    },
-    {
-      "relation": "snapshot_component",
-      "field": "integrity",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-SnapshotComponent.integrity"
-    },
-    {
-      "relation": "migration_record",
-      "field": "from_version",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-MigrationRecord.fromVersion"
-    },
-    {
-      "relation": "migration_record",
-      "field": "to_version",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-MigrationRecord.toVersion"
     },
     {
       "relation": "migration_record",
@@ -19480,42 +20141,6 @@
       "field": "mode",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-SessionRef.mode"
-    },
-    {
-      "relation": "replay_manifest",
-      "field": "engine_version",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ReplayManifest.engineVersion"
-    },
-    {
-      "relation": "replay_manifest",
-      "field": "content_version",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ReplayManifest.contentVersion"
-    },
-    {
-      "relation": "replay_manifest",
-      "field": "seed",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ReplayManifest.seed"
-    },
-    {
-      "relation": "household_cohort_weight",
-      "field": "represented_persons",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-HouseholdCohortWeight.representedPersons"
-    },
-    {
-      "relation": "electorate_snapshot",
-      "field": "as_of",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ElectorateSnapshot.asOf"
-    },
-    {
-      "relation": "electorate_snapshot",
-      "field": "rule_version_ref",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ElectorateSnapshot.ruleVersionRef"
     },
     {
       "relation": "electorate_snapshot",
@@ -19542,24 +20167,6 @@
       "source": "MC-ResultAllocation.votes"
     },
     {
-      "relation": "result_allocation",
-      "field": "seats",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ResultAllocation.seats"
-    },
-    {
-      "relation": "result_allocation",
-      "field": "allocation_rule_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-ResultAllocation.allocationRuleRef"
-    },
-    {
-      "relation": "party_statute_version",
-      "field": "rule_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-PartyStatuteVersion.ruleRef"
-    },
-    {
       "relation": "vote_subject",
       "field": "kind",
       "kind": "PRESENCE_OR_DOMAIN",
@@ -19570,12 +20177,6 @@
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-VoteSubject.status"
-    },
-    {
-      "relation": "vote_subject",
-      "field": "rule_version_ref",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-VoteSubject.ruleVersionRef"
     },
     {
       "relation": "task_assignment",
@@ -19590,34 +20191,10 @@
       "source": "MC-AccountOwner.ownerKind"
     },
     {
-      "relation": "account_owner",
-      "field": "source_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-AccountOwner.sourceRef"
-    },
-    {
       "relation": "obligation_source",
       "field": "source_kind",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-ObligationSource.sourceKind"
-    },
-    {
-      "relation": "obligation_source",
-      "field": "source_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-ObligationSource.sourceRef"
-    },
-    {
-      "relation": "product_definition",
-      "field": "name",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ProductDefinition.name"
-    },
-    {
-      "relation": "product_definition",
-      "field": "unit",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ProductDefinition.unit"
     },
     {
       "relation": "product_definition",
@@ -19630,30 +20207,6 @@
       "field": "direction",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-ProductionMovement.direction"
-    },
-    {
-      "relation": "production_movement",
-      "field": "quantity",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ProductionMovement.quantity"
-    },
-    {
-      "relation": "production_movement",
-      "field": "unit",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ProductionMovement.unit"
-    },
-    {
-      "relation": "allocation_delivery",
-      "field": "quantity",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-AllocationDelivery.quantity"
-    },
-    {
-      "relation": "allocation_delivery",
-      "field": "unit",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-AllocationDelivery.unit"
     },
     {
       "relation": "allocation_delivery",
@@ -19674,24 +20227,6 @@
       "source": "MC-InformationRecipient.kind"
     },
     {
-      "relation": "information_recipient",
-      "field": "subject_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-InformationRecipient.subjectRef"
-    },
-    {
-      "relation": "asset_capacity_contribution",
-      "field": "capacity",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-AssetCapacityContribution.capacity"
-    },
-    {
-      "relation": "asset_capacity_contribution",
-      "field": "unit",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-AssetCapacityContribution.unit"
-    },
-    {
       "relation": "asset_incident_impact",
       "field": "delta",
       "kind": "PRESENCE_OR_DOMAIN",
@@ -19699,21 +20234,9 @@
     },
     {
       "relation": "asset_incident_impact",
-      "field": "unit",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-AssetIncidentImpact.unit"
-    },
-    {
-      "relation": "asset_incident_impact",
       "field": "effective_at",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-AssetIncidentImpact.effectiveAt"
-    },
-    {
-      "relation": "asset_incident_impact",
-      "field": "model_version",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-AssetIncidentImpact.modelVersion"
     },
     {
       "relation": "treaty_party",
@@ -19741,12 +20264,6 @@
     },
     {
       "relation": "relationship_assessment",
-      "field": "as_of",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-RelationshipAssessment.asOf"
-    },
-    {
-      "relation": "relationship_assessment",
       "field": "context_ref",
       "kind": "REFERENCE_TARGET",
       "source": "MC-RelationshipAssessment.contextRef"
@@ -19756,12 +20273,6 @@
       "field": "decision_ref",
       "kind": "REFERENCE_TARGET",
       "source": "MC-RelationshipAssessment.decisionRef"
-    },
-    {
-      "relation": "relationship_assessment",
-      "field": "rule_version",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-RelationshipAssessment.ruleVersion"
     },
     {
       "relation": "territorial_coverage",
@@ -19774,18 +20285,261 @@
       "field": "kind",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-SaveVersionBinding.kind"
-    },
-    {
-      "relation": "save_version_binding",
-      "field": "version",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-SaveVersionBinding.version"
-    },
-    {
-      "relation": "save_version_binding",
-      "field": "content_hash",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-SaveVersionBinding.contentHash"
     }
-  ]
+  ],
+  "audit": {
+    "sourceCommit": "e9a0664ca4ba744bba513acfb246124e877b07b1",
+    "changes": [
+      {
+        "relation": "ballot",
+        "change": "remove election_id",
+        "reason": "Share scope key election_055_election_id; cannot reference distinct parent"
+      },
+      {
+        "relation": "party_decision",
+        "change": "remove party_statute_version_165_party_id",
+        "reason": "Share scope key party_062_party_id; cannot reference distinct parent"
+      },
+      {
+        "relation": "party_decision",
+        "change": "remove statute_version",
+        "reason": "Version already included in MA-165"
+      },
+      {
+        "relation": "household",
+        "change": "remove composition_ref",
+        "reason": "Composition derives from HouseholdCohortWeight MA-155/156"
+      },
+      {
+        "relation": "jurisdiction",
+        "change": "remove territory_ref",
+        "reason": "Territorial perimeter derives from MA-037"
+      },
+      {
+        "relation": "journal_entry",
+        "change": "remove obligation_ref",
+        "reason": "Obligations derive from PaymentAllocation MA-091/092; journal may have no allocation"
+      },
+      {
+        "relation": "memory",
+        "change": "remove source_ref",
+        "reason": "Source observation already MA-029; provenance through observation"
+      },
+      {
+        "relation": "actor_observation",
+        "change": "remove source_ref",
+        "reason": "Primary observed fact or claim via MA-032/033; secondary provenance remains in authoritative object"
+      },
+      {
+        "relation": "election",
+        "change": "remove rule_version_ref",
+        "reason": "Replace scalar by complete typed key to rule_version"
+      },
+      {
+        "relation": "certified_result",
+        "change": "remove rule_version_ref",
+        "reason": "Replace scalar by complete typed key to rule_version"
+      },
+      {
+        "relation": "electorate_snapshot",
+        "change": "remove rule_version_ref",
+        "reason": "Replace scalar by complete typed key to rule_version"
+      },
+      {
+        "relation": "vote_subject",
+        "change": "remove rule_version_ref",
+        "reason": "Replace scalar by complete typed key to rule_version"
+      },
+      {
+        "relation": "office_definition",
+        "change": "remove term_rule_ref",
+        "reason": "Replace scalar by complete typed key to rule_version"
+      },
+      {
+        "relation": "monetary_policy",
+        "change": "remove rule_ref",
+        "reason": "Replace scalar by complete typed key to rule_version"
+      },
+      {
+        "relation": "party_statute_version",
+        "change": "remove rule_ref",
+        "reason": "Replace scalar by complete typed key to rule_version"
+      },
+      {
+        "relation": "result_allocation",
+        "change": "remove allocation_rule_ref",
+        "reason": "Replace scalar by complete typed key to rule_version"
+      },
+      {
+        "relation": "bank",
+        "change": "remove regime_ref",
+        "reason": "Replace scalar by complete typed key to rule_version"
+      },
+      {
+        "relation": "procurement_contract",
+        "change": "remove procedure_ref",
+        "reason": "Replace scalar by complete typed key to rule_version"
+      },
+      {
+        "relation": "enterprise",
+        "change": "remove territory_ref",
+        "reason": "Replace scalar by complete typed key to territory"
+      },
+      {
+        "relation": "public_asset",
+        "change": "remove territory_ref",
+        "reason": "Replace scalar by complete typed key to territory"
+      },
+      {
+        "relation": "domain_fact",
+        "change": "remove rule_version",
+        "reason": "Replace scalar by complete typed key to rule_version"
+      },
+      {
+        "relation": "causal_link",
+        "change": "remove rule_version",
+        "reason": "Replace scalar by complete typed key to rule_version"
+      },
+      {
+        "relation": "relationship_assessment",
+        "change": "remove rule_version",
+        "reason": "Replace scalar by complete typed key to rule_version"
+      },
+      {
+        "relation": "settlement_instruction",
+        "change": "remove obligation_ref",
+        "reason": "Replace scalar by complete typed key to financial_obligation"
+      },
+      {
+        "relation": "settlement_instruction",
+        "change": "remove obligation_obligation_id",
+        "reason": "Canonical inverse MA-116 on obligation; not a second FK"
+      },
+      {
+        "relation": "scheduled_event",
+        "change": "remove causation_ref",
+        "reason": "Replace scalar by complete typed key to domain_fact"
+      },
+      {
+        "relation": "infrastructure_project",
+        "change": "remove act_ref",
+        "reason": "Replace scalar by complete typed key to enacted_act"
+      },
+      {
+        "relation": "mandate_status_history",
+        "change": "add resulting_status",
+        "reason": "SM-04 resulting status of history transition"
+      },
+      {
+        "relation": "vote",
+        "change": "add round_id",
+        "reason": "RG-18 round identity within vote subject and session; owner contract pending"
+      },
+      {
+        "relation": "scheduled_event",
+        "change": "add sequence",
+        "reason": "DC-09 stable order tie-breaker within world"
+      },
+      {
+        "relation": "relationship_modifier",
+        "change": "add category",
+        "reason": "REL-04 category for duplicate/cumulative contribution limits"
+      },
+      {
+        "relation": "obligation_source",
+        "change": "add source_role",
+        "reason": "RG-19 primary vs supporting provenance"
+      },
+      {
+        "relation": "relationship_assessment",
+        "change": "add assessment_kind",
+        "reason": "Significant contextual assessment, not current gauge"
+      },
+      {
+        "relation": "relationship",
+        "change": "remove base_profile",
+        "reason": "REL-01..08 candidate four-axis profile; no fifth stored opinion score"
+      },
+      {
+        "relation": "relationship",
+        "change": "four baseline axes",
+        "reason": "Candidate D01 relationship dimensions; no aggregate gauge"
+      },
+      {
+        "relation": "account_owner",
+        "change": "remove source_ref",
+        "reason": "Replace generic reference with typed exclusive candidate alternatives"
+      },
+      {
+        "relation": "account_owner",
+        "change": "typed alternatives 6",
+        "reason": "Exclusive alternatives with full keys; taxonomy not ratified"
+      },
+      {
+        "relation": "obligation_source",
+        "change": "remove source_ref",
+        "reason": "Replace generic reference with typed exclusive candidate alternatives"
+      },
+      {
+        "relation": "obligation_source",
+        "change": "typed alternatives 7",
+        "reason": "Exclusive alternatives with full keys; taxonomy not ratified"
+      },
+      {
+        "relation": "information_recipient",
+        "change": "remove subject_ref",
+        "reason": "Replace generic reference with typed exclusive candidate alternatives"
+      },
+      {
+        "relation": "information_recipient",
+        "change": "typed alternatives 4",
+        "reason": "Exclusive alternatives with full keys; taxonomy not ratified"
+      },
+      {
+        "relation": "financial_obligation",
+        "change": "remove tax_assessment_093_assessment_id",
+        "reason": "Provenance canonical through obligation_source typed union"
+      },
+      {
+        "relation": "financial_obligation",
+        "change": "remove public_debt_094_debt_id",
+        "reason": "Provenance canonical through obligation_source typed union"
+      },
+      {
+        "relation": "financial_obligation",
+        "change": "remove procurement_contract_095_procurement_id",
+        "reason": "Provenance canonical through obligation_source typed union"
+      },
+      {
+        "relation": "financial_obligation",
+        "change": "remove campaign_activity_097_activity_id",
+        "reason": "Provenance canonical through obligation_source typed union"
+      },
+      {
+        "relation": "financial_obligation",
+        "change": "remove market_allocation_103_allocation_id",
+        "reason": "Provenance canonical through obligation_source typed union"
+      },
+      {
+        "relation": "financial_obligation",
+        "change": "remove wage_obligation_113_wage_id",
+        "reason": "Provenance canonical through obligation_source typed union"
+      },
+      {
+        "relation": "financial_obligation",
+        "change": "remove settlement_instruction_116_instruction_id",
+        "reason": "Provenance canonical through obligation_source typed union"
+      }
+    ],
+    "scope": "Candidate normalization; no assertion of business acceptance or full 3NF",
+    "openCrossDomain": [
+      "country/pack ownership for all world-to-reference links",
+      "temporal keys and historical revision identity for repeated household/cohort membership, rule validity and coverage",
+      "rule/terms contracts and exact value representations",
+      "provenance union taxonomy and conditional cardinalities",
+      "vote round and voter identity contract; electoral snapshot content",
+      "domain fact owner reference and command envelope contracts",
+      "D01/D02 ratification and independent review"
+    ]
+  }
 }

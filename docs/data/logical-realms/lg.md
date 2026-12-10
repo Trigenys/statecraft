@@ -1,6 +1,4 @@
-# LG — modèle logique candidat
-
-Source MCD v0.2 ; D03 non accepté.
+# LG — modèle logique candidat v0.2
 
 ## assembly
 PK: world_id, assembly_id
@@ -12,6 +10,7 @@ PK: world_id, assembly_id
 
 - FK MA-064: (world_id, jurisdiction_064_jurisdiction_id) → jurisdiction(world_id, jurisdiction_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 
 
 ## session
@@ -28,6 +27,7 @@ PK: world_id, session_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 
+
 ## bill
 PK: world_id, bill_id, version
 
@@ -38,6 +38,7 @@ PK: world_id, bill_id, version
 - `submitted_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Bill.submittedAt
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 
 
 ## amendment
@@ -54,23 +55,26 @@ PK: world_id, amendment_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 
+
 ## vote
 PK: world_id, vote_id
 
 - `world_id` : ID / REQUIRED — MC-Vote.worldId
 - `vote_id` : ID / REQUIRED — MC-Vote.voteId
 - `choice` : DOMAIN_CODE / TO_QUALIFY — MC-Vote.choice
-- `cast_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Vote.castAt
+- `cast_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-Vote.castAt ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
 - `session_068_session_id` : ID / REQUIRED — MA-068
 - `mandate_mandate_id` : ID / REQUIRED — MA-069
 - `vote_subject_166_subject_id` : ID / REQUIRED — MA-166
 - `vote_subject_166_version` : VERSION_TOKEN / REQUIRED — MA-166
+- `round_id` : ID / REQUIRED_CANDIDATE — D03-AUDIT
 
 - FK MA-068: (world_id, session_068_session_id) → session(world_id, session_id) requise
 - FK MA-069: (world_id, mandate_mandate_id) → mandate(world_id, mandate_id) requise
 - FK MA-166: (world_id, vote_subject_166_subject_id, vote_subject_166_version) → vote_subject(world_id, subject_id, version) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
+- Contrainte candidate : RG-18 unique voter character / subject version / round (derive from mandate, not mandate id alone); validate owner at cast_at
 
 ## enacted_act
 PK: world_id, act_id, version
@@ -88,6 +92,7 @@ PK: world_id, act_id, version
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 
+
 ## government_composition
 PK: world_id, formation_id, version
 
@@ -100,6 +105,7 @@ PK: world_id, formation_id, version
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 
+
 ## vote_subject
 PK: world_id, subject_id, version
 
@@ -108,18 +114,21 @@ PK: world_id, subject_id, version
 - `version` : VERSION_TOKEN / REQUIRED — MC-VoteSubject.version
 - `kind` : DOMAIN_CODE / TO_QUALIFY — MC-VoteSubject.kind
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-VoteSubject.status
-- `rule_version_ref` : RULE_VERSION_KEY / TO_QUALIFY — MC-VoteSubject.ruleVersionRef
 - `bill_167_bill_id` : ID / OPTIONAL_GROUP — MA-167
 - `bill_167_version` : VERSION_TOKEN / OPTIONAL_GROUP — MA-167
 - `amendment_168_amendment_id` : ID / OPTIONAL_GROUP — MA-168
 - `government_composition_169_formation_id` : ID / OPTIONAL_GROUP — MA-169
 - `government_composition_169_version` : VERSION_TOKEN / OPTIONAL_GROUP — MA-169
+- `rule_version_rule_id` : ID / REQUIRED — MC-VoteSubject.ruleVersionRef
+- `rule_version_version` : VERSION_TOKEN / REQUIRED — MC-VoteSubject.ruleVersionRef
 
 - FK MA-167: (world_id, bill_167_bill_id, bill_167_version) → bill(world_id, bill_id, version) optionnelle
 - FK MA-168: (world_id, amendment_168_amendment_id) → amendment(world_id, amendment_id) optionnelle
 - FK MA-169: (world_id, government_composition_169_formation_id, government_composition_169_version) → government_composition(world_id, formation_id, version) optionnelle
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- FK MC-VoteSubject.ruleVersionRef: (world_id, rule_version_rule_id, rule_version_version) → rule_version(world_id, rule_id, version) requise
 
+- Contrainte candidate : Covered subject kinds require exactly one applicable source; unknown procedure remains qualification blocker
 
 ## link_ma_066_session_bill
 PK: world_id, left_session_id, right_bill_id, right_version
@@ -132,4 +141,5 @@ PK: world_id, left_session_id, right_bill_id, right_version
 - FK MA-066: (world_id, left_session_id) → session(world_id, session_id) requise
 - FK MA-066: (world_id, right_bill_id, right_version) → bill(world_id, bill_id, version) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 

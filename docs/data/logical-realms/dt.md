@@ -1,6 +1,4 @@
-# DT — modèle logique candidat
-
-Source MCD v0.2 ; D03 non accepté.
+# DT — modèle logique candidat v0.2
 
 ## state_relation
 PK: world_id, relation_id
@@ -16,6 +14,7 @@ PK: world_id, relation_id
 - FK MA-130: (world_id, source_country_country_instance_id) → world_country(world_id, country_instance_id) requise
 - FK MA-131: (world_id, target_country_country_instance_id) → world_country(world_id, country_instance_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 - Contrainte candidate : valid_interval_to absent ou strictement supérieur à valid_interval_from
 
 ## treaty
@@ -28,6 +27,7 @@ PK: world_id, treaty_id, version
 - `effective_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Treaty.effectiveAt
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 
 
 ## ratification
@@ -46,6 +46,7 @@ PK: world_id, ratification_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 
+
 ## cross_border_contract
 PK: world_id, contract_id
 
@@ -60,15 +61,17 @@ PK: world_id, contract_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 
+
 ## international_organization
 PK: world_id, organization_id
 
 - `world_id` : ID / REQUIRED — MC-InternationalOrganization.worldId
 - `organization_id` : ID / REQUIRED — MC-InternationalOrganization.organizationId
-- `statute_version` : VERSION_TOKEN / TO_QUALIFY — MC-InternationalOrganization.statuteVersion
+- `statute_version` : VERSION_TOKEN / REQUIRED_CANDIDATE — MC-InternationalOrganization.statuteVersion ; {"rule":"nonempty immutable version token; owner resolution required","source":"D03 candidate intrinsic logical domain"}
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-InternationalOrganization.status
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 
 
 ## treaty_party
@@ -85,6 +88,7 @@ PK: world_id, treaty_id, version, country_instance_id
 - FK MA-186: (world_id, treaty_id, version) → treaty(world_id, treaty_id, version) requise
 - FK MA-187: (world_id, country_instance_id) → world_country(world_id, country_instance_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 - Contrainte candidate : valid_interval_to absent ou strictement supérieur à valid_interval_from
 
 ## international_membership
@@ -101,4 +105,5 @@ PK: world_id, membership_id
 - FK MA-188: (world_id, international_organization_188_organization_id) → international_organization(world_id, organization_id) requise
 - FK MA-189: (world_id, world_country_189_country_instance_id) → world_country(world_id, country_instance_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 - Contrainte candidate : valid_interval_to absent ou strictement supérieur à valid_interval_from

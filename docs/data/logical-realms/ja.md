@@ -1,6 +1,4 @@
-# JA — modèle logique candidat
-
-Source MCD v0.2 ; D03 non accepté.
+# JA — modèle logique candidat v0.2
 
 ## case_file
 PK: world_id, review_id
@@ -14,17 +12,19 @@ PK: world_id, review_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 
+
 ## audit_finding
 PK: world_id, finding_id
 
 - `world_id` : ID / REQUIRED — MC-AuditFinding.worldId
 - `finding_id` : ID / REQUIRED — MC-AuditFinding.findingId
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-AuditFinding.status
-- `recorded_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-AuditFinding.recordedAt
+- `recorded_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-AuditFinding.recordedAt ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
 - `case_file_082_review_id` : ID / REQUIRED — MA-082
 
 - FK MA-082: (world_id, case_file_082_review_id) → case_file(world_id, review_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 
 
 ## judgment
@@ -39,6 +39,7 @@ PK: world_id, judgment_id, version
 
 - FK MA-083: (world_id, case_file_083_review_id) → case_file(world_id, review_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 
 
 ## remedy
@@ -56,6 +57,7 @@ PK: world_id, remedy_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 
+
 ## interest_disclosure
 PK: world_id, disclosure_id
 
@@ -68,4 +70,5 @@ PK: world_id, disclosure_id
 
 - FK MA-085: (world_id, character_085_character_id) → character(world_id, character_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 

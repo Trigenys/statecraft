@@ -1,6 +1,4 @@
-# EP — modèle logique candidat
-
-Source MCD v0.2 ; D03 non accepté.
+# EP — modèle logique candidat v0.2
 
 ## party
 PK: world_id, party_id
@@ -8,11 +6,12 @@ PK: world_id, party_id
 - `world_id` : ID / REQUIRED — MC-Party.worldId
 - `party_id` : ID / REQUIRED — MC-Party.partyId
 - `recognition_status` : DOMAIN_CODE / TO_QUALIFY — MC-Party.recognitionStatus
-- `statute_version` : VERSION_TOKEN / TO_QUALIFY — MC-Party.statuteVersion
+- `statute_version` : VERSION_TOKEN / REQUIRED_CANDIDATE — MC-Party.statuteVersion ; {"rule":"nonempty immutable version token; owner resolution required","source":"D03 candidate intrinsic logical domain"}
 - `world_country_045_country_instance_id` : ID / REQUIRED — MA-045
 
 - FK MA-045: (world_id, world_country_045_country_instance_id) → world_country(world_id, country_instance_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 
 
 ## membership
@@ -29,6 +28,7 @@ PK: world_id, membership_id
 - FK MA-046: (world_id, party_046_party_id) → party(world_id, party_id) requise
 - FK MA-047: (world_id, character_047_character_id) → character(world_id, character_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 - Contrainte candidate : valid_interval_to absent ou strictement supérieur à valid_interval_from
 
 ## nomination
@@ -46,13 +46,14 @@ PK: world_id, nomination_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 
+
 ## candidacy
 PK: world_id, candidacy_id
 
 - `world_id` : ID / REQUIRED — MC-Candidacy.worldId
 - `candidacy_id` : ID / REQUIRED — MC-Candidacy.candidacyId
 - `route` : DOMAIN_CODE / TO_QUALIFY — MC-Candidacy.route
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-Candidacy.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Candidacy.status ; {"values":["DRAFT","SUBMITTED","REGISTERED","REJECTED","WITHDRAWN","CLOSED"],"source":"docs/domain/state-machines.md"}
 - `registered_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Candidacy.registeredAt
 - `character_050_character_id` : ID / REQUIRED — MA-050
 - `nomination_051_nomination_id` : ID / OPTIONAL_GROUP — MA-051
@@ -64,6 +65,7 @@ PK: world_id, candidacy_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 
+
 ## election
 PK: world_id, election_id
 
@@ -71,17 +73,20 @@ PK: world_id, election_id
 - `election_id` : ID / REQUIRED — MC-Election.electionId
 - `open_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Election.openAt
 - `close_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Election.closeAt
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-Election.status
-- `rule_version_ref` : RULE_VERSION_KEY / TO_QUALIFY — MC-Election.ruleVersionRef
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Election.status ; {"values":["SCHEDULED","OPEN","CLOSED","COUNTED","CERTIFIED","DISPUTED","CANCELLED"],"source":"docs/domain/state-machines.md"}
 - `office_definition_053_office_id` : ID / REQUIRED — MA-053
 - `office_definition_053_version` : VERSION_TOKEN / REQUIRED — MA-053
 - `constituency_054_pack_id` : ID / REQUIRED — MA-054
 - `constituency_054_version` : VERSION_TOKEN / REQUIRED — MA-054
 - `constituency_054_constituency_id` : ID / REQUIRED — MA-054
+- `rule_version_rule_id` : ID / REQUIRED — MC-Election.ruleVersionRef
+- `rule_version_version` : VERSION_TOKEN / REQUIRED — MC-Election.ruleVersionRef
 
 - FK MA-053: (world_id, office_definition_053_office_id, office_definition_053_version) → office_definition(world_id, office_id, version) requise
 - FK MA-054: (constituency_054_pack_id, constituency_054_version, constituency_054_constituency_id) → constituency(pack_id, version, constituency_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- FK MC-Election.ruleVersionRef: (world_id, rule_version_rule_id, rule_version_version) → rule_version(world_id, rule_id, version) requise
+
 
 
 ## ballot
@@ -89,16 +94,16 @@ PK: world_id, ballot_id
 
 - `world_id` : ID / REQUIRED — MC-Ballot.worldId
 - `ballot_id` : ID / REQUIRED — MC-Ballot.ballotId
-- `weight` : EXACT_NUMBER / TO_QUALIFY — MC-Ballot.weight
+- `weight` : EXACT_NUMBER / REQUIRED_CANDIDATE — MC-Ballot.weight ; {"rule":"nonnegative exact quantity; precision, units and strictly positive cases owner-qualified","source":"D03 candidate intrinsic logical domain"}
 - `validity` : STRUCTURED_VALUE_PENDING / TO_QUALIFY — MC-Ballot.validity
 - `election_055_election_id` : ID / REQUIRED — MA-055
-- `election_id` : ID / OPTIONAL_GROUP — MA-160
 - `choice_option_option_id` : ID / OPTIONAL_GROUP — MA-160
 
 - FK MA-055: (world_id, election_055_election_id) → election(world_id, election_id) requise
-- FK MA-160: (world_id, election_id, choice_option_option_id) → election_option(world_id, election_id, option_id) optionnelle
+- FK MA-160: (world_id, election_055_election_id, choice_option_option_id) → election_option(world_id, election_id, option_id) optionnelle
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
+- Contrainte candidate : Choice option same election; missing only for invalid ballot as defined by pack
 
 ## certified_result
 PK: world_id, election_id, result_version
@@ -108,12 +113,15 @@ PK: world_id, election_id, result_version
 - `result_version` : VERSION_TOKEN / REQUIRED — MC-CertifiedResult.resultVersion
 - `certified_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-CertifiedResult.certifiedAt
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-CertifiedResult.status
-- `rule_version_ref` : RULE_VERSION_KEY / TO_QUALIFY — MC-CertifiedResult.ruleVersionRef
 - `electorate_snapshot_158_snapshot_version` : VERSION_TOKEN / REQUIRED — MA-158
+- `rule_version_rule_id` : ID / REQUIRED — MC-CertifiedResult.ruleVersionRef
+- `rule_version_version` : VERSION_TOKEN / REQUIRED — MC-CertifiedResult.ruleVersionRef
 
 - FK MA-056: (world_id, election_id) → election(world_id, election_id) requise
 - FK MA-158: (world_id, election_id, electorate_snapshot_158_snapshot_version) → electorate_snapshot(world_id, election_id, snapshot_version) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- FK MC-CertifiedResult.ruleVersionRef: (world_id, rule_version_rule_id, rule_version_version) → rule_version(world_id, rule_id, version) requise
+
 
 
 ## campaign_activity
@@ -131,6 +139,7 @@ PK: world_id, activity_id
 - FK MA-058: (world_id, candidacy_058_candidacy_id) → candidacy(world_id, candidacy_id) requise
 - FK MA-061: (world_id, agenda_reservation_061_reservation_id) → agenda_reservation(world_id, reservation_id) optionnelle
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- UNIQUE candidate: (world_id, agenda_reservation_061_reservation_id) — MA-061
 - Contrainte candidate : window_to absent ou strictement supérieur à window_from
 
 ## campaign_commitment
@@ -149,21 +158,21 @@ PK: world_id, pledge_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 
+
 ## party_decision
 PK: world_id, decision_id
 
 - `world_id` : ID / REQUIRED — MC-PartyDecision.worldId
 - `decision_id` : ID / REQUIRED — MC-PartyDecision.decisionId
 - `kind` : DOMAIN_CODE / TO_QUALIFY — MC-PartyDecision.kind
-- `statute_version` : VERSION_TOKEN / TO_QUALIFY — MC-PartyDecision.statuteVersion
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-PartyDecision.status
 - `party_062_party_id` : ID / REQUIRED — MA-062
-- `party_statute_version_165_party_id` : ID / REQUIRED — MA-165
 - `party_statute_version_165_version` : VERSION_TOKEN / REQUIRED — MA-165
 
 - FK MA-062: (world_id, party_062_party_id) → party(world_id, party_id) requise
-- FK MA-165: (world_id, party_statute_version_165_party_id, party_statute_version_165_version) → party_statute_version(world_id, party_id, version) requise
+- FK MA-165: (world_id, party_062_party_id, party_statute_version_165_version) → party_statute_version(world_id, party_id, version) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 
 
 ## electorate_snapshot
@@ -172,12 +181,15 @@ PK: world_id, election_id, snapshot_version
 - `world_id` : ID / REQUIRED — MC-ElectorateSnapshot.worldId
 - `election_id` : ID / REQUIRED — MC-ElectorateSnapshot.electionId
 - `snapshot_version` : VERSION_TOKEN / REQUIRED — MC-ElectorateSnapshot.snapshotVersion
-- `as_of` : LOGICAL_INSTANT / TO_QUALIFY — MC-ElectorateSnapshot.asOf
-- `rule_version_ref` : RULE_VERSION_KEY / TO_QUALIFY — MC-ElectorateSnapshot.ruleVersionRef
+- `as_of` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-ElectorateSnapshot.asOf ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-ElectorateSnapshot.status
+- `rule_version_rule_id` : ID / REQUIRED — MC-ElectorateSnapshot.ruleVersionRef
+- `rule_version_version` : VERSION_TOKEN / REQUIRED — MC-ElectorateSnapshot.ruleVersionRef
 
 - FK MA-157: (world_id, election_id) → election(world_id, election_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- FK MC-ElectorateSnapshot.ruleVersionRef: (world_id, rule_version_rule_id, rule_version_version) → rule_version(world_id, rule_id, version) requise
+
 
 
 ## election_option
@@ -193,6 +205,7 @@ PK: world_id, election_id, option_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 
+
 ## result_allocation
 PK: world_id, election_id, result_version, allocation_id
 
@@ -201,13 +214,16 @@ PK: world_id, election_id, result_version, allocation_id
 - `result_version` : VERSION_TOKEN / REQUIRED — MC-ResultAllocation.resultVersion
 - `allocation_id` : ID / REQUIRED — MC-ResultAllocation.allocationId
 - `votes` : VOTE_WEIGHT_EXACT / TO_QUALIFY — MC-ResultAllocation.votes
-- `seats` : NONNEG_INTEGER / TO_QUALIFY — MC-ResultAllocation.seats
-- `allocation_rule_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-ResultAllocation.allocationRuleRef
+- `seats` : NONNEG_INTEGER / REQUIRED_CANDIDATE — MC-ResultAllocation.seats ; {"rule":"integer >= 0; owner-specific caps pending","source":"D03 candidate intrinsic logical domain"}
 - `election_option_162_option_id` : ID / REQUIRED — MA-162
+- `allocation_rule_rule_id` : ID / OPTIONAL_GROUP — MC-ResultAllocation.allocationRuleRef
+- `allocation_rule_version` : VERSION_TOKEN / OPTIONAL_GROUP — MC-ResultAllocation.allocationRuleRef
 
 - FK MA-161: (world_id, election_id, result_version) → certified_result(world_id, election_id, result_version) requise
 - FK MA-162: (world_id, election_id, election_option_162_option_id) → election_option(world_id, election_id, option_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- FK MC-ResultAllocation.allocationRuleRef: (world_id, allocation_rule_rule_id, allocation_rule_version) → rule_version(world_id, rule_id, version) optionnelle
+
 
 
 ## party_statute_version
@@ -218,10 +234,13 @@ PK: world_id, party_id, version
 - `version` : VERSION_TOKEN / REQUIRED — MC-PartyStatuteVersion.version
 - `valid_interval_from` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-PartyStatuteVersion.validInterval
 - `valid_interval_to` : LOGICAL_INSTANT / OPTIONAL — MC-PartyStatuteVersion.validInterval
-- `rule_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-PartyStatuteVersion.ruleRef
+- `rule_rule_id` : ID / OPTIONAL_GROUP — MC-PartyStatuteVersion.ruleRef
+- `rule_version` : VERSION_TOKEN / OPTIONAL_GROUP — MC-PartyStatuteVersion.ruleRef
 
 - FK MA-164: (world_id, party_id) → party(world_id, party_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- FK MC-PartyStatuteVersion.ruleRef: (world_id, rule_rule_id, rule_version) → rule_version(world_id, rule_id, version) optionnelle
+
 - Contrainte candidate : valid_interval_to absent ou strictement supérieur à valid_interval_from
 
 ## link_ma_063_party_decision_party
@@ -236,6 +255,7 @@ PK: world_id, left_decision_id, right_party_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 
+
 ## link_ma_163_candidacy_election_option
 PK: world_id, left_candidacy_id, right_election_id, right_option_id
 
@@ -247,4 +267,5 @@ PK: world_id, left_candidacy_id, right_election_id, right_option_id
 - FK MA-163: (world_id, left_candidacy_id) → candidacy(world_id, candidacy_id) requise
 - FK MA-163: (world_id, right_election_id, right_option_id) → election_option(world_id, election_id, option_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 

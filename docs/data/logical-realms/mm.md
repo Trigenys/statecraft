@@ -1,6 +1,4 @@
-# MM — modèle logique candidat
-
-Source MCD v0.2 ; D03 non accepté.
+# MM — modèle logique candidat v0.2
 
 ## market
 PK: world_id, market_id
@@ -8,7 +6,7 @@ PK: world_id, market_id
 - `world_id` : ID / REQUIRED — MC-Market.worldId
 - `market_id` : ID / REQUIRED — MC-Market.marketId
 - `kind` : DOMAIN_CODE / TO_QUALIFY — MC-Market.kind
-- `unit` : UNIT_CODE / TO_QUALIFY — MC-Market.unit
+- `unit` : UNIT_CODE / REQUIRED_CANDIDATE — MC-Market.unit ; {"rule":"versioned unit code; no implicit conversion","source":"D03 candidate intrinsic logical domain"}
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-Market.status
 - `product_definition_179_pack_id` : ID / OPTIONAL_GROUP — MA-179
 - `product_definition_179_version` : VERSION_TOKEN / OPTIONAL_GROUP — MA-179
@@ -18,19 +16,21 @@ PK: world_id, market_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 
+
 ## order
 PK: world_id, order_id
 
 - `world_id` : ID / REQUIRED — MC-Order.worldId
 - `order_id` : ID / REQUIRED — MC-Order.orderId
 - `side` : DOMAIN_CODE / TO_QUALIFY — MC-Order.side
-- `quantity` : EXACT_NUMBER / TO_QUALIFY — MC-Order.quantity
-- `unit` : UNIT_CODE / TO_QUALIFY — MC-Order.unit
-- `period` : PERIOD_KEY / TO_QUALIFY — MC-Order.period
+- `quantity` : EXACT_NUMBER / REQUIRED_CANDIDATE — MC-Order.quantity ; {"rule":"nonnegative exact quantity; precision, units and strictly positive cases owner-qualified","source":"D03 candidate intrinsic logical domain"}
+- `unit` : UNIT_CODE / REQUIRED_CANDIDATE — MC-Order.unit ; {"rule":"versioned unit code; no implicit conversion","source":"D03 candidate intrinsic logical domain"}
+- `period` : PERIOD_KEY / REQUIRED_CANDIDATE — MC-Order.period ; {"rule":"explicit logical period key, start/end owner contract pending","source":"D03 candidate intrinsic logical domain"}
 - `market_098_market_id` : ID / REQUIRED — MA-098
 
 - FK MA-098: (world_id, market_098_market_id) → market(world_id, market_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 
 
 ## clearing_result
@@ -38,13 +38,14 @@ PK: world_id, clearing_id
 
 - `world_id` : ID / REQUIRED — MC-ClearingResult.worldId
 - `clearing_id` : ID / REQUIRED — MC-ClearingResult.clearingId
-- `period` : PERIOD_KEY / TO_QUALIFY — MC-ClearingResult.period
-- `model_version` : VERSION_TOKEN / TO_QUALIFY — MC-ClearingResult.modelVersion
+- `period` : PERIOD_KEY / REQUIRED_CANDIDATE — MC-ClearingResult.period ; {"rule":"explicit logical period key, start/end owner contract pending","source":"D03 candidate intrinsic logical domain"}
+- `model_version` : VERSION_TOKEN / REQUIRED_CANDIDATE — MC-ClearingResult.modelVersion ; {"rule":"nonempty immutable version token; owner resolution required","source":"D03 candidate intrinsic logical domain"}
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-ClearingResult.status
 - `market_099_market_id` : ID / REQUIRED — MA-099
 
 - FK MA-099: (world_id, market_099_market_id) → market(world_id, market_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 
 
 ## price_observation
@@ -53,12 +54,13 @@ PK: world_id, price_observation_id
 - `world_id` : ID / REQUIRED — MC-PriceObservation.worldId
 - `price_observation_id` : ID / REQUIRED — MC-PriceObservation.priceObservationId
 - `value` : EXACT_NUMBER / TO_QUALIFY — MC-PriceObservation.value
-- `unit` : UNIT_CODE / TO_QUALIFY — MC-PriceObservation.unit
-- `currency` : CURRENCY_CODE / TO_QUALIFY — MC-PriceObservation.currency
+- `unit` : UNIT_CODE / REQUIRED_CANDIDATE — MC-PriceObservation.unit ; {"rule":"versioned unit code; no implicit conversion","source":"D03 candidate intrinsic logical domain"}
+- `currency` : CURRENCY_CODE / REQUIRED_CANDIDATE — MC-PriceObservation.currency ; {"rule":"versioned currency identifier; same currency unless explicit FX contract","source":"D03 candidate intrinsic logical domain"}
 - `market_104_market_id` : ID / REQUIRED — MA-104
 
 - FK MA-104: (world_id, market_104_market_id) → market(world_id, market_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 
 
 ## economic_indicator
@@ -69,8 +71,8 @@ PK: world_id, indicator_id, period, version
 - `period` : PERIOD_KEY / REQUIRED — MC-EconomicIndicator.period
 - `version` : VERSION_TOKEN / REQUIRED — MC-EconomicIndicator.version
 - `value` : EXACT_NUMBER / TO_QUALIFY — MC-EconomicIndicator.value
-- `unit` : UNIT_CODE / TO_QUALIFY — MC-EconomicIndicator.unit
-- `model_version` : VERSION_TOKEN / TO_QUALIFY — MC-EconomicIndicator.modelVersion
+- `unit` : UNIT_CODE / REQUIRED_CANDIDATE — MC-EconomicIndicator.unit ; {"rule":"versioned unit code; no implicit conversion","source":"D03 candidate intrinsic logical domain"}
+- `model_version` : VERSION_TOKEN / REQUIRED_CANDIDATE — MC-EconomicIndicator.modelVersion ; {"rule":"nonempty immutable version token; owner resolution required","source":"D03 candidate intrinsic logical domain"}
 - `quality` : EXACT_NUMBER / TO_QUALIFY — MC-EconomicIndicator.quality
 - `world_country_105_country_instance_id` : ID / REQUIRED — MA-105
 
@@ -78,17 +80,19 @@ PK: world_id, indicator_id, period, version
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 
+
 ## policy_impact
 PK: world_id, impact_id
 
 - `world_id` : ID / REQUIRED — MC-PolicyImpact.worldId
 - `impact_id` : ID / REQUIRED — MC-PolicyImpact.impactId
-- `unit` : UNIT_CODE / TO_QUALIFY — MC-PolicyImpact.unit
-- `period` : PERIOD_KEY / TO_QUALIFY — MC-PolicyImpact.period
+- `unit` : UNIT_CODE / REQUIRED_CANDIDATE — MC-PolicyImpact.unit ; {"rule":"versioned unit code; no implicit conversion","source":"D03 candidate intrinsic logical domain"}
+- `period` : PERIOD_KEY / REQUIRED_CANDIDATE — MC-PolicyImpact.period ; {"rule":"explicit logical period key, start/end owner contract pending","source":"D03 candidate intrinsic logical domain"}
 - `value` : EXACT_NUMBER / TO_QUALIFY — MC-PolicyImpact.value
-- `model_version` : VERSION_TOKEN / TO_QUALIFY — MC-PolicyImpact.modelVersion
+- `model_version` : VERSION_TOKEN / REQUIRED_CANDIDATE — MC-PolicyImpact.modelVersion ; {"rule":"nonempty immutable version token; owner resolution required","source":"D03 candidate intrinsic logical domain"}
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 
 
 ## market_allocation
@@ -96,7 +100,7 @@ PK: world_id, allocation_id
 
 - `world_id` : ID / REQUIRED — MC-MarketAllocation.worldId
 - `allocation_id` : ID / REQUIRED — MC-MarketAllocation.allocationId
-- `quantity` : EXACT_NUMBER / TO_QUALIFY — MC-MarketAllocation.quantity
+- `quantity` : EXACT_NUMBER / REQUIRED_CANDIDATE — MC-MarketAllocation.quantity ; {"rule":"nonnegative exact quantity; precision, units and strictly positive cases owner-qualified","source":"D03 candidate intrinsic logical domain"}
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-MarketAllocation.status
 - `clearing_result_100_clearing_id` : ID / REQUIRED — MA-100
 - `supply_order_order_id` : ID / REQUIRED — MA-101
@@ -108,19 +112,21 @@ PK: world_id, allocation_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 
+
 ## allocation_delivery
 PK: world_id, delivery_id
 
 - `world_id` : ID / REQUIRED — MC-AllocationDelivery.worldId
 - `delivery_id` : ID / REQUIRED — MC-AllocationDelivery.deliveryId
-- `quantity` : EXACT_NUMBER / TO_QUALIFY — MC-AllocationDelivery.quantity
-- `unit` : UNIT_CODE / TO_QUALIFY — MC-AllocationDelivery.unit
+- `quantity` : EXACT_NUMBER / REQUIRED_CANDIDATE — MC-AllocationDelivery.quantity ; {"rule":"nonnegative exact quantity; precision, units and strictly positive cases owner-qualified","source":"D03 candidate intrinsic logical domain"}
+- `unit` : UNIT_CODE / REQUIRED_CANDIDATE — MC-AllocationDelivery.unit ; {"rule":"versioned unit code; no implicit conversion","source":"D03 candidate intrinsic logical domain"}
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-AllocationDelivery.status
 - `effective_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-AllocationDelivery.effectiveAt
 - `market_allocation_180_allocation_id` : ID / REQUIRED — MA-180
 
 - FK MA-180: (world_id, market_allocation_180_allocation_id) → market_allocation(world_id, allocation_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 
 
 ## link_ma_106_domain_fact_policy_impact
@@ -133,4 +139,5 @@ PK: world_id, left_fact_id, right_impact_id
 - FK MA-106: (world_id, left_fact_id) → domain_fact(world_id, fact_id) requise
 - FK MA-106: (world_id, right_impact_id) → policy_impact(world_id, impact_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 

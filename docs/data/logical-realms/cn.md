@@ -1,6 +1,4 @@
-# CN — modèle logique candidat
-
-Source MCD v0.2 ; D03 non accepté.
+# CN — modèle logique candidat v0.2
 
 ## career_goal
 PK: world_id, goal_id
@@ -13,6 +11,7 @@ PK: world_id, goal_id
 
 - FK MA-142: (world_id, character_142_character_id) → character(world_id, character_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 
 
 ## storylet_template
@@ -28,19 +27,21 @@ PK: pack_id, version, storylet_id
 
 
 
+
 ## scene_instance
 PK: world_id, scene_id
 
 - `world_id` : ID / REQUIRED — MC-SceneInstance.worldId
 - `scene_id` : ID / REQUIRED — MC-SceneInstance.sceneId
 - `expires_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-SceneInstance.expiresAt
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-SceneInstance.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-SceneInstance.status ; {"values":["CANDIDATE","PRESENTED","CHOICE_PENDING","RESOLVED","EXPIRED","WITHDRAWN"],"source":"docs/domain/state-machines.md"}
 - `template_pack_id` : ID / REQUIRED — MA-143
 - `template_version` : VERSION_TOKEN / REQUIRED — MA-143
 - `template_storylet_id` : ID / REQUIRED — MA-143
 
 - FK MA-143: (template_pack_id, template_version, template_storylet_id) → storylet_template(pack_id, version, storylet_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 
 
 ## choice_proposal
@@ -55,6 +56,7 @@ PK: world_id, choice_id
 - FK MA-145: (world_id, scene_instance_145_scene_id) → scene_instance(world_id, scene_id) requise
 - FK MA-146: (world_id, command_receipt_146_command_id) → command_receipt(world_id, command_id) optionnelle
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- UNIQUE candidate: (world_id, command_receipt_146_command_id) — MA-146
 
 
 ## chronicle_entry
@@ -62,13 +64,14 @@ PK: world_id, entry_id
 
 - `world_id` : ID / REQUIRED — MC-ChronicleEntry.worldId
 - `entry_id` : ID / REQUIRED — MC-ChronicleEntry.entryId
-- `observed_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-ChronicleEntry.observedAt
+- `observed_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-ChronicleEntry.observedAt ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
 - `character_147_character_id` : ID / REQUIRED — MA-147
 - `fact_fact_id` : ID / REQUIRED — MA-148
 
 - FK MA-147: (world_id, character_147_character_id) → character(world_id, character_id) requise
 - FK MA-148: (world_id, fact_fact_id) → domain_fact(world_id, fact_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 
 
 ## scene_participant
@@ -83,4 +86,5 @@ PK: world_id, scene_id, character_id
 - FK MA-190: (world_id, scene_id) → scene_instance(world_id, scene_id) requise
 - FK MA-191: (world_id, character_id) → character(world_id, character_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
 
