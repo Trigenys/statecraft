@@ -1,0 +1,17 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+function verify(z,features,domain,realms,requirements,rel,causal){
+const all=[...domain.cases,...z.additionalCases],fm=new Map(features.features.map(x=>[x.id,x])),am=new Map(domain.aggregates.map(x=>[x.id,x])),tm=new Map(requirements.requirements.map(x=>[x.feature,x.test])),rm=new Set(realms.realms.map(x=>x.id)),ids=new Set(all.map(x=>x.id)),fids=new Set(all.map(x=>x.feature)),refs=new Set([...ids,...domain.lifecycles.map(x=>x.id)]);
+if(all.length!==89||ids.size!==89||fids.size!==fm.size)throw Error("coverage");
+for(const x of all)if(!fm.has(x.feature)||am.get(x.aggregate)?.realm!==x.realm||!am.get(x.aggregate)?.features.includes(x.feature)||tm.get(x.feature)!==x.test||!x.guard||!x.effect||!x.failure)throw Error("case "+x.id);
+const actions=[...all.map(x=>x.action),...domain.lifecycles.map(x=>x.command)],events=[...all.map(x=>x.event).filter(Boolean),...domain.lifecycles.map(x=>x.event)];
+if(new Set(actions).size!==actions.length||new Set(events).size!==events.length)throw Error("duplicates");
+const orig=new Map(realms.contracts.map(x=>[x.id,x])),cs=[...z.contractReview,...z.proposedContractAdditions];if(z.contractReview.length!==orig.size||new Set(cs.map(x=>x.id)).size!==cs.length)throw Error("contracts");
+for(const c of cs){if(!rm.has(c.source)||!rm.has(c.target)||!c.payload.length||!c.consumerGuard||!c.rejection||!c.refs.length||c.refs.some(x=>!refs.has(x)))throw Error("contract "+c.id);if(orig.has(c.id)){const o=orig.get(c.id);if(c.name!==o.name||c.source!==o.source||c.target!==o.target||c.kind!==o.kind)throw Error("identity changed");}}
+for(const flow of z.additionalFlows)if(flow.refs.some(x=>!ids.has(x))||!flow.failure)throw Error("flow");
+const realmsCovered=z.handoff.flatMap(x=>x.realms);if(realmsCovered.length!==20||new Set(realmsCovered).size!==20||realmsCovered.some(x=>!rm.has(x)||x==="UX"))throw Error("handoff");
+if(z.relation.tests.join()!==rel.cases.map(x=>x.id).join()||z.causalRules.tests.join()!==causal.cases.map(x=>x.id).join())throw Error("test references");
+return{status:"PASS",features:all.length,stageCounts:Object.fromEntries(["SLICE","MVP","EXTENSION"].map(k=>[k,features.features.filter(x=>x.stage===k).length])),commands:all.filter(x=>x.kind==="COMMAND").length+domain.lifecycles.length,nonCommandCases:all.filter(x=>x.kind!=="COMMAND").length,events:events.length,originalContracts:z.contractReview.length,proposedAdditions:z.proposedContractAdditions.length,flows:domain.flows.length+z.additionalFlows.length,relationshipTestDesigns:z.relation.tests.length,causalityTestDesigns:z.causalRules.tests.length,mcdBlocks:z.handoff.length,checks:["unique feature case per catalogue item","owner and test reference","unique action and event labels","preserved P05 contract identity","all reviewed contracts have references, guards and refusal disposition","all 20 realms assigned once to MCD blocks"],limits:"Structural verification only; exact schemas, semantic/legal guards, runtime behavior and gate approval not proven. Proposed additions not ratified."};
+}
+const load=p=>JSON.parse(fs.readFileSync(new URL(p,import.meta.url),"utf8"));
+const report=verify(load("./domain-consolidation.json"),load("../../features.json"),load("./domain-model.json"),load("./realms.json"),load("../product/requirements.json"),load("./relationship-dynamics-cases.json"),load("./causal-dynamics-cases.json"));assert.deepEqual(report,load("./domain-consolidation-checks.json"));console.log(JSON.stringify(report,null,2));
