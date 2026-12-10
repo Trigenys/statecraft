@@ -1,0 +1,33 @@
+# D01 — Opinion cumulative et relations des personnages
+2026-12-10 · complément à SC-GR-12/14/15, DC-03 et CAUSAL-DYNAMICS.md. L'utilisateur demande une jauge et une accumulation d'expériences plutôt qu'un départ provoqué mécaniquement par un refus unique. Principe cumulatif demandé; dimensions, paramètres et seuils ci-dessous proposés, non calibrés. Aucun nouveau realm, aucune nouvelle feature, aucun code moteur.
+
+## Références de conception
+- Crusader Kings III : opinion composée de modificateurs, dont traits, actes et événements. Analyse : https://acoup.blog/2022/10/07/collections-teaching-paradox-crusader-kings-iii-part-iii-constructivisting-a-kingdom/
+- RimWorld : interactions, modificateurs sociaux cumulables et temporaires. https://rimworldwiki.com/wiki/Social
+- Baldur's Gate 3 : approbation cumulative et seuils de réaction. https://bg3.wiki/wiki/Approval
+Inspiration de mécanismes, pas de copie d'équilibrage ni prétention de reproduire leurs moteurs.
+
+## Modèle minimal proposé
+Une relation orientée (observateur, sujet), non symétrique, entre personnages fictifs du même monde. Même modèle pour les relations NPC–NPC et NPC–joueur. Quatre dimensions bornées 0–100 : affinité personnelle, confiance dans la parole et les engagements, respect de la compétence, compatibilité idéologique (cette dernière principalement dérivée des positions et valeurs connues). Loyauté institutionnelle et ambition sont des états de l'acteur, non des points de relation. Une jauge synthétique d'opinion peut être dérivée pour lecture rapide; ne pas en faire une cinquième variable persistée qui diverge de ses composantes.
+
+Chaque expérience observée produit zéro ou plusieurs modificateurs dimensionnels selon une règle versionnée, la personnalité, le contexte et la gravité. Calcul conceptuel : clamp(base + somme des contributions actives, 0, 100). Contribution temporaire = amplitude initiale × coefficient de persistance dépendant du temps logique; contribution durable = mémoire/engagement selon son propre cycle. Les souvenirs ne sont pas supprimés au seul motif qu'un modificateur expire. Pas de décroissance universelle des valeurs idéologiques. Limiter cumul répétitif d'une même catégorie et empêcher farming; ne pas compter deux fois une expérience lors de la consommation d'événement ou du rejeu. D03/R03 préciser représentation entière, arrondi, fenêtres, limites et agrégation. Conserver explication des principales contributions, sans divulguer information privée.
+
+## De l'opinion à une décision
+Le personnage évalue ses actions admissibles selon ses objectifs propres, engagements, relations, connaissance, disponibilité, options réelles et règles applicables. Un seuil d'insatisfaction peut rendre une réflexion ou une initiative éligible, jamais imposer une démission. Le personnage peut rester, dialoguer, négocier, s'éloigner ou quitter si ces options sont accessibles. Hystérésis/cooldown candidats pour éviter oscillations. Événement grave exceptionnel peut légitimement bouleverser une relation, mais pas de chaîne de départ automatique pour un refus ordinaire. Le directeur narratif ne fait que présenter des situations éligibles; il ne décide pas du choix autonome du NPC. Aucune mécanique de ciblage politique réel.
+
+## Exemple fictif (confiance uniquement, valeurs illustratives)
+Départ 50; refus ordinaire −4 → 46; promesse tenue +12 → 58; engagement oublié −10 → 48; attribution injuste −14 → 34; autre engagement non tenu −9 → 25; réparation crédible +15 → 40. Une période de faible confiance peut déclencher une délibération si d'autres conditions sont réunies, non un départ programmé. La personnalité, la compatibilité idéologique et les alternatives peuvent modifier la décision. Les chiffres ne sont pas calibrés; exemple sans expiration pour rendre l'accumulation lisible.
+
+## D02/D03 : conséquences conceptuelles
+CA owns Relationship (worldId, observerId, subjectId), RelationshipModifier (sourceObservationRef, dimension, ruleVersion, amplitude, createdAt, duration/persistencePolicy, category), Memory et références Observation. Les évaluations de compatibilité dérivent des préférences connues et non d'une vérité cachée. Une opinion agrégée, les raisons visibles et l'estimation du joueur sont des projections. Stocker les relations significatives seulement, initialisation à la demande; pas de matrice complète N², ni de suppression qui casserait l'histoire. Dédupliquer les contributions avec identité stable. D02 décide cardinalités et exclusion des projections reconstructibles; D03/D05 qualifient stockage, atomicité, reprise et coût. F01 teste lisibilité des jauges (valeurs illustratives en diagnostic; visibilité ordinaire selon connaissance). R03 teste accumulation, sensibilité, seuils et stabilité.
+
+## Cas de qualification candidats
+- **REL-01 — Accumulation** : One ordinary refusal updates a relation modestly; it does not schedule departure. Several distinct disappointments can accumulate; subsequent cooperation can offset them.
+- **REL-02 — Subjectivité** : Same observed event, two different fictional personalities, different dimension modifiers and interpretations; unknown event produces no direct opinion modifier.
+- **REL-03 — Asymétrie** : A→B and B→A are independent; NPC→NPC uses the same rules as NPC→player.
+- **REL-04 — Mémoire et durée** : Temporary modifiers expire or decay; enduring commitments and significant memories follow their own lifecycle. Recompute from retained components; no duplicate application on replay.
+- **REL-05 — Décision autonome** : At equal relationship values, different goals, party commitments, available roles or personal constraints may yield different admissible actions. Low trust alone does not force departure; legal and statutory rules still apply.
+- **REL-06 — Seuil et stabilité** : Test both sides of candidate thresholds, including recovery, cooldown and a no-op case. Crossing a threshold may enable deliberation, not guarantee action; avoid repeated departures/rejoins due to oscillation.
+- **REL-07 — Information imparfaite** : Visible relationship estimate and reasons derive from available observations, not private internal scores; debug mode separate. No hidden cause disclosure.
+- **REL-08 — Persistance** : Same observation IDs, rules and logical time reproduce modifiers and scores across save/load. Unique source+observer+subject+rule+dimension key; bounded sparse relationships; no all-pairs materialization.
+Les huit cas sont des conceptions de tests, non des tests exécutés. Le modèle à quatre axes reste une proposition de design à revoir, sans changer la baseline ratifiée.

@@ -42,3 +42,6 @@ Statut : TEST_DESIGN_ONLY.
 
 ## Intégration
 Référencer ce complément dans D02 (temporalité, relations et provenance), D03/D05 (historique, file, transactions, reprise), R03 (sensibilité et stabilité), A02 (ordre et contrats), P06/Q01 (lisibilité et expérience). Les 6 cas sont des conceptions de tests, non des résultats. Les 59 contrôles de conventions déjà réalisés ne démontrent pas ces propriétés émergentes.
+
+## Précision du 10/12/2026
+L'effet papillon relationnel repose sur une accumulation de perceptions et de souvenirs, non une chaîne de départ fixée à partir d'un seul refus. Voir [RELATIONSHIP-DYNAMICS.md](RELATIONSHIP-DYNAMICS.md), huit cas candidats REL-01–08. Les relations orientées et les états de l'acteur sont des entrées de décisions autonomes; les seuils ne suffisent pas à imposer une action.
