@@ -1,0 +1,935 @@
+{
+  "sourceCommit": "a75b6021311a28c3d7440f1b6e8362123f971371",
+  "records": [
+    {
+      "contract": "SC-X-001",
+      "name": "QualifiedPack",
+      "source": "GT",
+      "target": "WT",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-02",
+        "ES-05"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-002",
+      "name": "LegalReferenceBundle",
+      "source": "GT",
+      "target": "CL",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-02",
+        "ES-14"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-003",
+      "name": "PopulationReference",
+      "source": "GT",
+      "target": "PD",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-02",
+        "ES-35"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-004",
+      "name": "ElectoralGeography",
+      "source": "GT",
+      "target": "EP",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-04",
+        "ES-22"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-005",
+      "name": "AssetReferenceData",
+      "source": "GT",
+      "target": "IP",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-02",
+        "ES-39"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-006",
+      "name": "AdvanceAgentPhase",
+      "source": "WT",
+      "target": "CA",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-12"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-007",
+      "name": "AdvancePopulationPhase",
+      "source": "WT",
+      "target": "PD",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-35",
+        "ES-36"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-008",
+      "name": "ProcessElectionDeadline",
+      "source": "WT",
+      "target": "EP",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-22",
+        "ES-23",
+        "LC-04",
+        "LC-05",
+        "LC-06"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-009",
+      "name": "ProcessFiscalDeadline",
+      "source": "WT",
+      "target": "PF",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-33"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-010",
+      "name": "AdvanceMarketPhase",
+      "source": "WT",
+      "target": "MM",
+      "status": "DEFERRED_DETAIL",
+      "refs": [],
+      "remaining": "MVP or extension contract; detailed Event Storming deferred, owner retained. No slice qualification claimed."
+    },
+    {
+      "contract": "SC-X-011",
+      "name": "EvaluateIncident",
+      "source": "WT",
+      "target": "EC",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-47"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-012",
+      "name": "ProcessTaskDeadline",
+      "source": "WT",
+      "target": "PA",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-30",
+        "LC-15"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-013",
+      "name": "SelectEligibleScene",
+      "source": "WT",
+      "target": "CN",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-44"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-014",
+      "name": "EligibilityDecision",
+      "source": "CL",
+      "target": "EP",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-15",
+        "ES-21"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-015",
+      "name": "AuthorityDecision",
+      "source": "CL",
+      "target": "LG",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-15",
+        "ES-26"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-016",
+      "name": "DelegationAuthority",
+      "source": "CL",
+      "target": "PA",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-15",
+        "ES-29"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-017",
+      "name": "SpendingAuthority",
+      "source": "CL",
+      "target": "PF",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-15",
+        "ES-32",
+        "LC-11"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-018",
+      "name": "ApplicableLaw",
+      "source": "CL",
+      "target": "JA",
+      "status": "DEFERRED_DETAIL",
+      "refs": [],
+      "remaining": "MVP or extension contract; detailed Event Storming deferred, owner retained. No slice qualification claimed."
+    },
+    {
+      "contract": "SC-X-019",
+      "name": "CandidateIdentity",
+      "source": "CA",
+      "target": "EP",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-09",
+        "ES-21"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-020",
+      "name": "MemberIdentity",
+      "source": "CA",
+      "target": "LG",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-09",
+        "ES-25"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-021",
+      "name": "ActorAvailability",
+      "source": "CA",
+      "target": "PA",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-12",
+        "ES-28",
+        "ES-29"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-022",
+      "name": "ElectorateSnapshot",
+      "source": "PD",
+      "target": "EP",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-35",
+        "ES-36",
+        "ES-23"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-023",
+      "name": "ElectionResultCertified",
+      "source": "EP",
+      "target": "CL",
+      "status": "EVENT_NAME_OWNER_MATCH",
+      "refs": [
+        "ES-23"
+      ],
+      "remaining": "Payload, consumer guard, ordering, delivery and negative test still require detailed contract."
+    },
+    {
+      "contract": "SC-X-024",
+      "name": "MandateActivated",
+      "source": "CL",
+      "target": "LG",
+      "status": "EVENT_NAME_OWNER_MATCH",
+      "refs": [
+        "ES-16"
+      ],
+      "remaining": "Payload, consumer guard, ordering, delivery and negative test still require detailed contract."
+    },
+    {
+      "contract": "SC-X-025",
+      "name": "MandateEnded",
+      "source": "CL",
+      "target": "CA",
+      "status": "EVENT_NAME_OWNER_MATCH",
+      "refs": [
+        "LC-07"
+      ],
+      "remaining": "Payload, consumer guard, ordering, delivery and negative test still require detailed contract."
+    },
+    {
+      "contract": "SC-X-026",
+      "name": "MandateChanged",
+      "source": "CL",
+      "target": "CN",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-16",
+        "LC-07",
+        "ES-42"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-027",
+      "name": "CandidacyDecided",
+      "source": "EP",
+      "target": "CN",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-21",
+        "ES-45"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-028",
+      "name": "ElectionResultPublished",
+      "source": "EP",
+      "target": "CN",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-23",
+        "ES-42"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-029",
+      "name": "BudgetActEnacted",
+      "source": "LG",
+      "target": "PF",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "LC-10",
+        "ES-32"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-030",
+      "name": "ExecutableActEnacted",
+      "source": "LG",
+      "target": "PA",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "LC-10",
+        "ES-30"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-031",
+      "name": "OfficeAppointmentDecided",
+      "source": "LG",
+      "target": "CL",
+      "status": "EVENT_NAME_OWNER_MATCH",
+      "refs": [
+        "ES-27"
+      ],
+      "remaining": "Payload, consumer guard, ordering, delivery and negative test still require detailed contract."
+    },
+    {
+      "contract": "SC-X-032",
+      "name": "ConstitutionalRevisionEnacted",
+      "source": "LG",
+      "target": "CL",
+      "status": "DEFERRED_DETAIL",
+      "refs": [],
+      "remaining": "MVP or extension contract; detailed Event Storming deferred, owner retained. No slice qualification claimed."
+    },
+    {
+      "contract": "SC-X-033",
+      "name": "CommitmentRecorded",
+      "source": "PF",
+      "target": "PA",
+      "status": "EVENT_NAME_OWNER_MATCH",
+      "refs": [
+        "ES-32"
+      ],
+      "remaining": "Payload, consumer guard, ordering, delivery and negative test still require detailed contract."
+    },
+    {
+      "contract": "SC-X-034",
+      "name": "RequestAuthorizedPayment",
+      "source": "PA",
+      "target": "PF",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "LC-11"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-035",
+      "name": "FiscalFlowPosted",
+      "source": "PF",
+      "target": "MM",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-31",
+        "ES-33",
+        "ES-34"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-036",
+      "name": "DeliveryVerified",
+      "source": "PA",
+      "target": "IP",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-30",
+        "ES-40"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-037",
+      "name": "ServiceNeedIdentified",
+      "source": "IP",
+      "target": "PA",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-39",
+        "ES-30"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-038",
+      "name": "ServiceCapacityChanged",
+      "source": "IP",
+      "target": "MM",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-40",
+        "ES-34"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-039",
+      "name": "LocalEconomicImpactPublished",
+      "source": "MM",
+      "target": "PD",
+      "status": "EVENT_NAME_OWNER_MATCH",
+      "refs": [
+        "ES-34"
+      ],
+      "remaining": "Payload, consumer guard, ordering, delivery and negative test still require detailed contract."
+    },
+    {
+      "contract": "SC-X-040",
+      "name": "InformationExposedToCohort",
+      "source": "MO",
+      "target": "PD",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-38",
+        "ES-36"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-041",
+      "name": "InformationExposedToActor",
+      "source": "MO",
+      "target": "CA",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-38",
+        "ES-13"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-042",
+      "name": "AgentInitiativeProposed",
+      "source": "CA",
+      "target": "PA",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-12"
+      ],
+      "remaining": "P05 AgentInitiativeProposed vs D01 AgentIntentProposed: candidate alias, preserve contract ID; choose canonical name and verify same payload, visibility and consumer guard before acceptance."
+    },
+    {
+      "contract": "SC-X-043",
+      "name": "ActorInteractionAvailable",
+      "source": "CA",
+      "target": "CN",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-12",
+        "ES-44"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-044",
+      "name": "CollectiveDemandSubmitted",
+      "source": "SO",
+      "target": "PA",
+      "status": "EVENT_NAME_OWNER_MATCH",
+      "refs": [
+        "ES-37"
+      ],
+      "remaining": "Payload, consumer guard, ordering, delivery and negative test still require detailed contract."
+    },
+    {
+      "contract": "SC-X-045",
+      "name": "CollectiveDemandVisible",
+      "source": "SO",
+      "target": "CN",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-37",
+        "ES-44"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-046",
+      "name": "TaskOutcomeRecorded",
+      "source": "PA",
+      "target": "CA",
+      "status": "EVENT_NAME_OWNER_MATCH",
+      "refs": [
+        "ES-30"
+      ],
+      "remaining": "Payload, consumer guard, ordering, delivery and negative test still require detailed contract."
+    },
+    {
+      "contract": "SC-X-047",
+      "name": "IncidentOccurred",
+      "source": "EC",
+      "target": "IP",
+      "status": "EVENT_NAME_OWNER_MATCH",
+      "refs": [
+        "ES-47"
+      ],
+      "remaining": "Payload, consumer guard, ordering, delivery and negative test still require detailed contract."
+    },
+    {
+      "contract": "SC-X-048",
+      "name": "ResponseNeedPublished",
+      "source": "EC",
+      "target": "PA",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-47",
+        "ES-30"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-049",
+      "name": "PublicIncidentVisible",
+      "source": "EC",
+      "target": "CN",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-47",
+        "ES-44"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-050",
+      "name": "LedgerEvidence",
+      "source": "PF",
+      "target": "JA",
+      "status": "DEFERRED_DETAIL",
+      "refs": [],
+      "remaining": "MVP or extension contract; detailed Event Storming deferred, owner retained. No slice qualification claimed."
+    },
+    {
+      "contract": "SC-X-051",
+      "name": "LegislativeEvidence",
+      "source": "LG",
+      "target": "JA",
+      "status": "DEFERRED_DETAIL",
+      "refs": [],
+      "remaining": "MVP or extension contract; detailed Event Storming deferred, owner retained. No slice qualification claimed."
+    },
+    {
+      "contract": "SC-X-052",
+      "name": "JudgmentRemedyOrdered",
+      "source": "JA",
+      "target": "CL",
+      "status": "DEFERRED_DETAIL",
+      "refs": [],
+      "remaining": "MVP or extension contract; detailed Event Storming deferred, owner retained. No slice qualification claimed."
+    },
+    {
+      "contract": "SC-X-053",
+      "name": "FinancialRemedyOrdered",
+      "source": "JA",
+      "target": "PF",
+      "status": "DEFERRED_DETAIL",
+      "refs": [],
+      "remaining": "MVP or extension contract; detailed Event Storming deferred, owner retained. No slice qualification claimed."
+    },
+    {
+      "contract": "SC-X-054",
+      "name": "ActReviewDecided",
+      "source": "JA",
+      "target": "LG",
+      "status": "DEFERRED_DETAIL",
+      "refs": [],
+      "remaining": "MVP or extension contract; detailed Event Storming deferred, owner retained. No slice qualification claimed."
+    },
+    {
+      "contract": "SC-X-055",
+      "name": "SupplyOfferPublished",
+      "source": "EE",
+      "target": "MM",
+      "status": "DEFERRED_DETAIL",
+      "refs": [],
+      "remaining": "MVP or extension contract; detailed Event Storming deferred, owner retained. No slice qualification claimed."
+    },
+    {
+      "contract": "SC-X-056",
+      "name": "HouseholdDemandPublished",
+      "source": "PD",
+      "target": "MM",
+      "status": "DEFERRED_DETAIL",
+      "refs": [],
+      "remaining": "MVP or extension contract; detailed Event Storming deferred, owner retained. No slice qualification claimed."
+    },
+    {
+      "contract": "SC-X-057",
+      "name": "MarketAllocationResolved",
+      "source": "MM",
+      "target": "EE",
+      "status": "DEFERRED_DETAIL",
+      "refs": [],
+      "remaining": "MVP or extension contract; detailed Event Storming deferred, owner retained. No slice qualification claimed."
+    },
+    {
+      "contract": "SC-X-058",
+      "name": "HouseholdAllocationResolved",
+      "source": "MM",
+      "target": "PD",
+      "status": "DEFERRED_DETAIL",
+      "refs": [],
+      "remaining": "MVP or extension contract; detailed Event Storming deferred, owner retained. No slice qualification claimed."
+    },
+    {
+      "contract": "SC-X-059",
+      "name": "SettleEnterpriseObligation",
+      "source": "EE",
+      "target": "PF",
+      "status": "DEFERRED_DETAIL",
+      "refs": [],
+      "remaining": "MVP or extension contract; detailed Event Storming deferred, owner retained. No slice qualification claimed."
+    },
+    {
+      "contract": "SC-X-060",
+      "name": "SettleHouseholdObligation",
+      "source": "PD",
+      "target": "PF",
+      "status": "DEFERRED_DETAIL",
+      "refs": [],
+      "remaining": "MVP or extension contract; detailed Event Storming deferred, owner retained. No slice qualification claimed."
+    },
+    {
+      "contract": "SC-X-061",
+      "name": "EnterpriseSettlementPosted",
+      "source": "PF",
+      "target": "EE",
+      "status": "DEFERRED_DETAIL",
+      "refs": [],
+      "remaining": "MVP or extension contract; detailed Event Storming deferred, owner retained. No slice qualification claimed."
+    },
+    {
+      "contract": "SC-X-062",
+      "name": "HouseholdSettlementPosted",
+      "source": "PF",
+      "target": "PD",
+      "status": "DEFERRED_DETAIL",
+      "refs": [],
+      "remaining": "MVP or extension contract; detailed Event Storming deferred, owner retained. No slice qualification claimed."
+    },
+    {
+      "contract": "SC-X-063",
+      "name": "EmploymentChanged",
+      "source": "EE",
+      "target": "PD",
+      "status": "DEFERRED_DETAIL",
+      "refs": [],
+      "remaining": "MVP or extension contract; detailed Event Storming deferred, owner retained. No slice qualification claimed."
+    },
+    {
+      "contract": "SC-X-064",
+      "name": "SettleCreditContract",
+      "source": "BM",
+      "target": "PF",
+      "status": "DEFERRED_DETAIL",
+      "refs": [],
+      "remaining": "MVP or extension contract; detailed Event Storming deferred, owner retained. No slice qualification claimed."
+    },
+    {
+      "contract": "SC-X-065",
+      "name": "CreditSettlementPosted",
+      "source": "PF",
+      "target": "BM",
+      "status": "DEFERRED_DETAIL",
+      "refs": [],
+      "remaining": "MVP or extension contract; detailed Event Storming deferred, owner retained. No slice qualification claimed."
+    },
+    {
+      "contract": "SC-X-066",
+      "name": "RatificationAuthority",
+      "source": "CL",
+      "target": "DT",
+      "status": "DEFERRED_DETAIL",
+      "refs": [],
+      "remaining": "MVP or extension contract; detailed Event Storming deferred, owner retained. No slice qualification claimed."
+    },
+    {
+      "contract": "SC-X-067",
+      "name": "CrossBorderContractEffective",
+      "source": "DT",
+      "target": "EE",
+      "status": "DEFERRED_DETAIL",
+      "refs": [],
+      "remaining": "MVP or extension contract; detailed Event Storming deferred, owner retained. No slice qualification claimed."
+    },
+    {
+      "contract": "SC-X-068",
+      "name": "SettleCrossBorderObligation",
+      "source": "DT",
+      "target": "PF",
+      "status": "DEFERRED_DETAIL",
+      "refs": [],
+      "remaining": "MVP or extension contract; detailed Event Storming deferred, owner retained. No slice qualification claimed."
+    },
+    {
+      "contract": "SC-X-069",
+      "name": "RequestSceneTask",
+      "source": "CN",
+      "target": "PA",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-43",
+        "ES-29"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-070",
+      "name": "RequestCareerAction",
+      "source": "CN",
+      "target": "EP",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-43",
+        "ES-21"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-071",
+      "name": "RequestInstitutionalAction",
+      "source": "CN",
+      "target": "LG",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-43",
+        "ES-26"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-072",
+      "name": "TaskOutcomeVisible",
+      "source": "PA",
+      "target": "CN",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-30",
+        "LC-19"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-073",
+      "name": "PlayerKnowledgeView",
+      "source": "MO",
+      "target": "CN",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-38",
+        "ES-44"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-074",
+      "name": "SnapshotCut",
+      "source": "WT",
+      "target": "SP",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "LC-21",
+        "ES-48"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-075",
+      "name": "RestoreValidatedWorld",
+      "source": "SP",
+      "target": "WT",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-49",
+        "ES-05"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-076",
+      "name": "CareerAndSceneView",
+      "source": "CN",
+      "target": "UX",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-41",
+        "ES-44",
+        "ES-46"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-077",
+      "name": "CountrySelectionView",
+      "source": "GT",
+      "target": "UX",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-01",
+        "ES-03"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-078",
+      "name": "AuthorizedBudgetView",
+      "source": "PF",
+      "target": "UX",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-31",
+        "ES-32"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-079",
+      "name": "PublicElectionView",
+      "source": "EP",
+      "target": "UX",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-23"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-080",
+      "name": "SubmitPlayerChoice",
+      "source": "UX",
+      "target": "CN",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-43"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-081",
+      "name": "RequestBudgetCommitment",
+      "source": "PA",
+      "target": "PF",
+      "status": "RELATED_DOMAIN_CASE",
+      "refs": [
+        "ES-32"
+      ],
+      "remaining": "Related case is not an implemented interface; specify exact producer/consumer payload and acceptance/refusal semantics."
+    },
+    {
+      "contract": "SC-X-082",
+      "name": "AuthorizedPaymentPosted",
+      "source": "PF",
+      "target": "PA",
+      "status": "EVENT_NAME_OWNER_MATCH",
+      "refs": [
+        "LC-11"
+      ],
+      "remaining": "Payload, consumer guard, ordering, delivery and negative test still require detailed contract."
+    },
+    {
+      "contract": "SC-X-083",
+      "name": "FinancialRequestRejected",
+      "source": "PF",
+      "target": "PA",
+      "status": "EVENT_NAME_OWNER_MATCH",
+      "refs": [
+        "LC-12"
+      ],
+      "remaining": "Payload, consumer guard, ordering, delivery and negative test still require detailed contract."
+    }
+  ],
+  "report": {
+    "contracts": 83,
+    "counts": {
+      "EVENT_NAME_OWNER_MATCH": 11,
+      "RELATED_DOMAIN_CASE": 50,
+      "DEFERRED_DETAIL": 22,
+      "UNRESOLVED_MAPPING": 0
+    },
+    "qualification": "TRACE_REVIEW_ONLY",
+    "limits": "Related cases and exact event names do not prove contract compatibility, payload or complete consumer behavior. Deferred classifications provisional."
+  }
+}

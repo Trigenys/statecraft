@@ -1,0 +1,65 @@
+{
+  "version": "0.1",
+  "sourceCommit": "84ca6e289c8e5041f750d2801f4d2af37d3fd9b2",
+  "status": "PROPOSED_DESIGN_REFINEMENT",
+  "features": [
+    "SC-F-C04",
+    "SC-F-C05",
+    "SC-F-C06",
+    "SC-F-K03",
+    "SC-F-K04",
+    "SC-F-K06",
+    "SC-F-P06",
+    "SC-F-P07"
+  ],
+  "cases": [
+    {
+      "id": "REL-01",
+      "title": "Accumulation",
+      "criterion": "One ordinary refusal updates a relation modestly; it does not schedule departure. Several distinct disappointments can accumulate; subsequent cooperation can offset them.",
+      "status": "TEST_DESIGN_ONLY"
+    },
+    {
+      "id": "REL-02",
+      "title": "Subjectivité",
+      "criterion": "Same observed event, two different fictional personalities, different dimension modifiers and interpretations; unknown event produces no direct opinion modifier.",
+      "status": "TEST_DESIGN_ONLY"
+    },
+    {
+      "id": "REL-03",
+      "title": "Asymétrie",
+      "criterion": "A→B and B→A are independent; NPC→NPC uses the same rules as NPC→player.",
+      "status": "TEST_DESIGN_ONLY"
+    },
+    {
+      "id": "REL-04",
+      "title": "Mémoire et durée",
+      "criterion": "Temporary modifiers expire or decay; enduring commitments and significant memories follow their own lifecycle. Recompute from retained components; no duplicate application on replay.",
+      "status": "TEST_DESIGN_ONLY"
+    },
+    {
+      "id": "REL-05",
+      "title": "Décision autonome",
+      "criterion": "At equal relationship values, different goals, party commitments, available roles or personal constraints may yield different admissible actions. Low trust alone does not force departure; legal and statutory rules still apply.",
+      "status": "TEST_DESIGN_ONLY"
+    },
+    {
+      "id": "REL-06",
+      "title": "Seuil et stabilité",
+      "criterion": "Test both sides of candidate thresholds, including recovery, cooldown and a no-op case. Crossing a threshold may enable deliberation, not guarantee action; avoid repeated departures/rejoins due to oscillation.",
+      "status": "TEST_DESIGN_ONLY"
+    },
+    {
+      "id": "REL-07",
+      "title": "Information imparfaite",
+      "criterion": "Visible relationship estimate and reasons derive from available observations, not private internal scores; debug mode separate. No hidden cause disclosure.",
+      "status": "TEST_DESIGN_ONLY"
+    },
+    {
+      "id": "REL-08",
+      "title": "Persistance",
+      "criterion": "Same observation IDs, rules and logical time reproduce modifiers and scores across save/load. Unique source+observer+subject+rule+dimension key; bounded sparse relationships; no all-pairs materialization.",
+      "status": "TEST_DESIGN_ONLY"
+    }
+  ]
+}

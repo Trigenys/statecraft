@@ -1,0 +1,111 @@
+{
+  "status": "PASS",
+  "fixtureAssertions": 26,
+  "results": [
+    {
+      "id": "POP-01",
+      "status": "PASS"
+    },
+    {
+      "id": "POP-02",
+      "status": "PASS"
+    },
+    {
+      "id": "POP-03",
+      "status": "PASS"
+    },
+    {
+      "id": "POP-04",
+      "status": "PASS"
+    },
+    {
+      "id": "POP-05",
+      "status": "PASS"
+    },
+    {
+      "id": "POP-06",
+      "status": "PASS"
+    },
+    {
+      "id": "TIME-01",
+      "status": "PASS"
+    },
+    {
+      "id": "TIME-02",
+      "status": "PASS"
+    },
+    {
+      "id": "TIME-03",
+      "status": "PASS"
+    },
+    {
+      "id": "TIME-04",
+      "status": "PASS"
+    },
+    {
+      "id": "TIME-05",
+      "status": "PASS"
+    },
+    {
+      "id": "TIME-06",
+      "status": "PASS"
+    },
+    {
+      "id": "TIME-07",
+      "status": "PASS"
+    },
+    {
+      "id": "TIME-08",
+      "status": "PASS"
+    },
+    {
+      "id": "KNOW-01",
+      "status": "PASS"
+    },
+    {
+      "id": "KNOW-02",
+      "status": "PASS"
+    },
+    {
+      "id": "KNOW-03",
+      "status": "PASS"
+    },
+    {
+      "id": "KNOW-04",
+      "status": "PASS"
+    },
+    {
+      "id": "KNOW-05",
+      "status": "PASS"
+    },
+    {
+      "id": "KNOW-06",
+      "status": "PASS"
+    },
+    {
+      "id": "CAMP-01",
+      "status": "PASS"
+    },
+    {
+      "id": "CAMP-02",
+      "status": "PASS"
+    },
+    {
+      "id": "CAMP-03",
+      "status": "PASS"
+    },
+    {
+      "id": "CAMP-04",
+      "status": "PASS"
+    },
+    {
+      "id": "CAMP-05",
+      "status": "PASS"
+    },
+    {
+      "id": "CAMP-06",
+      "status": "PASS"
+    }
+  ],
+  "scope": "Illustrative pure-function tests of proposed invariants, not country law, production, full lifecycle, security or model qualification."
+}

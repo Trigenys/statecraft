@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "aggregateCandidates": 38,
+  "featuresMapped": 89,
+  "sliceCases": 52,
+  "sliceTotal": 52,
+  "deferredBoundaries": 37,
+  "primaryCommands": 40,
+  "nonMutatingOrPresentationCases": 12,
+  "lifecycleDetails": 22,
+  "eventNames": 62,
+  "flows": 12,
+  "sourceMachines": 10,
+  "hotspots": 10,
+  "glossary": 20,
+  "checks": [
+    "feature-owner-aggregate mapping",
+    "slice case coverage",
+    "test references",
+    "unique action/event names",
+    "flow references",
+    "deferred boundary mapping"
+  ],
+  "limits": "Reference and structure checks only. Candidate boundaries not accepted, guards not executable, cross-aggregate consistency and country rules unqualified."
+}

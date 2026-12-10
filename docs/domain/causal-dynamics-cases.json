@@ -1,0 +1,83 @@
+{
+  "version": "0.1",
+  "status": "PROPOSED_CROSS_CUTTING_CONSTRAINT",
+  "sourceCommit": "b4a6d15e0f4bcb6fadcb791c8e4d86272bce1990",
+  "cases": [
+    {
+      "id": "CD-01",
+      "title": "Effet papillon",
+      "oracle": "Même monde initial, mêmes événements exogènes et décisions ultérieures comparables; une petite décision initiale diffère. Des conséquences peuvent diverger via mémoire, disponibilité, intentions et événements futurs, mais une divergence spectaculaire n'est pas obligatoire.",
+      "features": [
+        "SC-F-C05",
+        "SC-F-W03",
+        "SC-F-C04",
+        "SC-F-K04",
+        "SC-F-K06"
+      ],
+      "status": "TEST_DESIGN_ONLY"
+    },
+    {
+      "id": "CD-02",
+      "title": "Effet domino",
+      "oracle": "Une défaillance fictive de service produit un impact propriétaire, une demande administrative, un rapport accessible et éventuellement une évolution d'opinion. Chaque maillon vérifie sa garde; un maillon refusé ne produit pas son effet supposé.",
+      "features": [
+        "SC-F-X01",
+        "SC-F-T01",
+        "SC-F-E02",
+        "SC-F-O01",
+        "SC-F-M01",
+        "SC-F-A02"
+      ],
+      "status": "TEST_DESIGN_ONLY"
+    },
+    {
+      "id": "CD-03",
+      "title": "Rétroaction amplifiante ou régulatrice",
+      "oracle": "Comparer une série de chocs avec et sans capacité de réparation. Les effets peuvent amplifier, amortir ou disparaître selon ressources et état. Aucun signe causal universel, ni croissance illimitée introduite par erreur.",
+      "features": [
+        "SC-F-E02",
+        "SC-F-A02",
+        "SC-F-T02",
+        "SC-F-F02"
+      ],
+      "status": "TEST_DESIGN_ONLY"
+    },
+    {
+      "id": "CD-04",
+      "title": "Seuil, inertie et hystérésis",
+      "oracle": "Tester valeurs de part et d'autre d'un seuil de règle fictive, accumulation et retour. Si une règle prévoit un seuil différent de rétablissement, ne pas effacer l'histoire par simple retour de l'indicateur.",
+      "features": [
+        "SC-F-C05",
+        "SC-F-A02",
+        "SC-F-T01",
+        "SC-F-W03"
+      ],
+      "status": "TEST_DESIGN_ONLY"
+    },
+    {
+      "id": "CD-05",
+      "title": "Dépendance au sentier et causalité multiple",
+      "oracle": "Deux historiques distincts avec indicateurs agrégés identiques peuvent présenter des possibilités différentes selon engagements, relations, versions et échéances. Un effet peut avoir plusieurs causes; aucune chaîne causale unique imposée.",
+      "features": [
+        "SC-F-C05",
+        "SC-F-K03",
+        "SC-F-K04",
+        "SC-F-K06",
+        "SC-F-W03"
+      ],
+      "status": "TEST_DESIGN_ONLY"
+    },
+    {
+      "id": "CD-06",
+      "title": "Ordre, budget de traitement et rejeu",
+      "oracle": "Injecter une cascade finie dépassant le budget d'une phase; travail restant conservé et échéances prioritaires protégées. Rejeu à version et commandes identiques; vérifier absence de double application, de perte silencieuse et de récursion dans le même commit.",
+      "features": [
+        "SC-F-W02",
+        "SC-F-W03",
+        "SC-F-W04",
+        "SC-F-S01"
+      ],
+      "status": "TEST_DESIGN_ONLY"
+    }
+  ]
+}
