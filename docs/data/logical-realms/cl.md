@@ -1,0 +1,133 @@
+# CL — modèle logique candidat
+
+Source MCD v0.2 ; D03 non accepté.
+
+## rule_version
+PK: world_id, rule_id, version
+
+- `world_id` : ID / REQUIRED — MC-RuleVersion.worldId
+- `rule_id` : ID / REQUIRED — MC-RuleVersion.ruleId
+- `version` : VERSION_TOKEN / REQUIRED — MC-RuleVersion.version
+- `valid_interval_from` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-RuleVersion.validInterval
+- `valid_interval_to` : LOGICAL_INSTANT / OPTIONAL — MC-RuleVersion.validInterval
+- `recorded_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-RuleVersion.recordedAt
+- `source_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-RuleVersion.sourceRef
+- `world_country_034_country_instance_id` : ID / REQUIRED — MA-034
+
+- FK MA-034: (world_id, world_country_034_country_instance_id) → world_country(world_id, country_instance_id) requise
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- Contrainte candidate : valid_interval_to absent ou strictement supérieur à valid_interval_from
+
+## office_definition
+PK: world_id, office_id, version
+
+- `world_id` : ID / REQUIRED — MC-OfficeDefinition.worldId
+- `office_id` : ID / REQUIRED — MC-OfficeDefinition.officeId
+- `version` : VERSION_TOKEN / REQUIRED — MC-OfficeDefinition.version
+- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-OfficeDefinition.kind
+- `term_rule_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-OfficeDefinition.termRuleRef
+- `valid_interval_from` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-OfficeDefinition.validInterval
+- `valid_interval_to` : LOGICAL_INSTANT / OPTIONAL — MC-OfficeDefinition.validInterval
+- `world_country_035_country_instance_id` : ID / REQUIRED — MA-035
+
+- FK MA-035: (world_id, world_country_035_country_instance_id) → world_country(world_id, country_instance_id) requise
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- Contrainte candidate : valid_interval_to absent ou strictement supérieur à valid_interval_from
+
+## mandate
+PK: world_id, mandate_id
+
+- `world_id` : ID / REQUIRED — MC-Mandate.worldId
+- `mandate_id` : ID / REQUIRED — MC-Mandate.mandateId
+- `valid_interval_from` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-Mandate.validInterval
+- `valid_interval_to` : LOGICAL_INSTANT / OPTIONAL — MC-Mandate.validInterval
+- `status` : DOMAIN_CODE / TO_QUALIFY — MC-Mandate.status
+- `character_038_character_id` : ID / REQUIRED — MA-038
+- `office_definition_039_office_id` : ID / REQUIRED — MA-039
+- `office_definition_039_version` : VERSION_TOKEN / REQUIRED — MA-039
+- `jurisdiction_040_jurisdiction_id` : ID / REQUIRED — MA-040
+- `certified_result_057_election_id` : ID / OPTIONAL_GROUP — MA-057
+- `certified_result_057_result_version` : VERSION_TOKEN / OPTIONAL_GROUP — MA-057
+
+- FK MA-038: (world_id, character_038_character_id) → character(world_id, character_id) requise
+- FK MA-039: (world_id, office_definition_039_office_id, office_definition_039_version) → office_definition(world_id, office_id, version) requise
+- FK MA-040: (world_id, jurisdiction_040_jurisdiction_id) → jurisdiction(world_id, jurisdiction_id) requise
+- FK MA-057: (world_id, certified_result_057_election_id, certified_result_057_result_version) → certified_result(world_id, election_id, result_version) optionnelle
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- Contrainte candidate : valid_interval_to absent ou strictement supérieur à valid_interval_from
+
+## mandate_status_history
+PK: world_id, mandate_id, change_id
+
+- `world_id` : ID / REQUIRED — MC-MandateStatusHistory.worldId
+- `mandate_id` : ID / REQUIRED — MC-MandateStatusHistory.mandateId
+- `change_id` : ID / REQUIRED — MC-MandateStatusHistory.changeId
+- `effective_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-MandateStatusHistory.effectiveAt
+- `recorded_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-MandateStatusHistory.recordedAt
+- `reason_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-MandateStatusHistory.reasonRef
+
+- FK MA-041: (world_id, mandate_id) → mandate(world_id, mandate_id) requise
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
+
+## jurisdiction
+PK: world_id, jurisdiction_id
+
+- `world_id` : ID / REQUIRED — MC-Jurisdiction.worldId
+- `jurisdiction_id` : ID / REQUIRED — MC-Jurisdiction.jurisdictionId
+- `territory_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-Jurisdiction.territoryRef
+- `valid_interval_from` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-Jurisdiction.validInterval
+- `valid_interval_to` : LOGICAL_INSTANT / OPTIONAL — MC-Jurisdiction.validInterval
+- `world_country_036_country_instance_id` : ID / REQUIRED — MA-036
+
+- FK MA-036: (world_id, world_country_036_country_instance_id) → world_country(world_id, country_instance_id) requise
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- Contrainte candidate : valid_interval_to absent ou strictement supérieur à valid_interval_from
+
+## office_incompatibility
+PK: world_id, rule_version_ref_rule_id, rule_version_ref_version, office_pair_id
+
+- `world_id` : ID / REQUIRED — MC-OfficeIncompatibility.worldId
+- `office_pair_id` : ID / REQUIRED — MC-OfficeIncompatibility.officePairId
+- `valid_interval_from` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-OfficeIncompatibility.validInterval
+- `valid_interval_to` : LOGICAL_INSTANT / OPTIONAL — MC-OfficeIncompatibility.validInterval
+- `condition_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-OfficeIncompatibility.conditionRef
+- `rule_version_ref_rule_id` : ID / REQUIRED — MC-OfficeIncompatibility.ruleVersionRef
+- `rule_version_ref_version` : VERSION_TOKEN / REQUIRED — MC-OfficeIncompatibility.ruleVersionRef
+- `office_a_office_id` : ID / REQUIRED — MA-042
+- `office_a_version` : VERSION_TOKEN / REQUIRED — MA-042
+- `office_b_office_id` : ID / REQUIRED — MA-043
+- `office_b_version` : VERSION_TOKEN / REQUIRED — MA-043
+
+- FK MA-042: (world_id, office_a_office_id, office_a_version) → office_definition(world_id, office_id, version) requise
+- FK MA-043: (world_id, office_b_office_id, office_b_version) → office_definition(world_id, office_id, version) requise
+- FK MA-044: (world_id, rule_version_ref_rule_id, rule_version_ref_version) → rule_version(world_id, rule_id, version) requise
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- Contrainte candidate : valid_interval_to absent ou strictement supérieur à valid_interval_from
+
+## link_ma_037_territory_jurisdiction
+PK: left_pack_id, left_version, left_territory_id, world_id, right_jurisdiction_id
+
+- `left_pack_id` : ID / REQUIRED — MA-037
+- `left_version` : VERSION_TOKEN / REQUIRED — MA-037
+- `left_territory_id` : ID / REQUIRED — MA-037
+- `world_id` : ID / REQUIRED — MA-037
+- `right_jurisdiction_id` : ID / REQUIRED — MA-037
+
+- FK MA-037: (left_pack_id, left_version, left_territory_id) → territory(pack_id, version, territory_id) requise
+- FK MA-037: (world_id, right_jurisdiction_id) → jurisdiction(world_id, jurisdiction_id) requise
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
+
+## link_ma_072_government_composition_mandate
+PK: world_id, left_formation_id, left_version, right_mandate_id
+
+- `world_id` : ID / REQUIRED — MA-072
+- `left_formation_id` : ID / REQUIRED — MA-072
+- `left_version` : VERSION_TOKEN / REQUIRED — MA-072
+- `right_mandate_id` : ID / REQUIRED — MA-072
+
+- FK MA-072: (world_id, left_formation_id, left_version) → government_composition(world_id, formation_id, version) requise
+- FK MA-072: (world_id, right_mandate_id) → mandate(world_id, mandate_id) requise
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+

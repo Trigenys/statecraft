@@ -1,0 +1,136 @@
+# MM — modèle logique candidat
+
+Source MCD v0.2 ; D03 non accepté.
+
+## market
+PK: world_id, market_id
+
+- `world_id` : ID / REQUIRED — MC-Market.worldId
+- `market_id` : ID / REQUIRED — MC-Market.marketId
+- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-Market.kind
+- `unit` : UNIT_CODE / TO_QUALIFY — MC-Market.unit
+- `status` : DOMAIN_CODE / TO_QUALIFY — MC-Market.status
+- `product_definition_179_pack_id` : ID / OPTIONAL_GROUP — MA-179
+- `product_definition_179_version` : VERSION_TOKEN / OPTIONAL_GROUP — MA-179
+- `product_definition_179_product_id` : ID / OPTIONAL_GROUP — MA-179
+
+- FK MA-179: (product_definition_179_pack_id, product_definition_179_version, product_definition_179_product_id) → product_definition(pack_id, version, product_id) optionnelle
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
+
+## order
+PK: world_id, order_id
+
+- `world_id` : ID / REQUIRED — MC-Order.worldId
+- `order_id` : ID / REQUIRED — MC-Order.orderId
+- `side` : DOMAIN_CODE / TO_QUALIFY — MC-Order.side
+- `quantity` : EXACT_NUMBER / TO_QUALIFY — MC-Order.quantity
+- `unit` : UNIT_CODE / TO_QUALIFY — MC-Order.unit
+- `period` : PERIOD_KEY / TO_QUALIFY — MC-Order.period
+- `market_098_market_id` : ID / REQUIRED — MA-098
+
+- FK MA-098: (world_id, market_098_market_id) → market(world_id, market_id) requise
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
+
+## clearing_result
+PK: world_id, clearing_id
+
+- `world_id` : ID / REQUIRED — MC-ClearingResult.worldId
+- `clearing_id` : ID / REQUIRED — MC-ClearingResult.clearingId
+- `period` : PERIOD_KEY / TO_QUALIFY — MC-ClearingResult.period
+- `model_version` : VERSION_TOKEN / TO_QUALIFY — MC-ClearingResult.modelVersion
+- `status` : DOMAIN_CODE / TO_QUALIFY — MC-ClearingResult.status
+- `market_099_market_id` : ID / REQUIRED — MA-099
+
+- FK MA-099: (world_id, market_099_market_id) → market(world_id, market_id) requise
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
+
+## price_observation
+PK: world_id, price_observation_id
+
+- `world_id` : ID / REQUIRED — MC-PriceObservation.worldId
+- `price_observation_id` : ID / REQUIRED — MC-PriceObservation.priceObservationId
+- `value` : EXACT_NUMBER / TO_QUALIFY — MC-PriceObservation.value
+- `unit` : UNIT_CODE / TO_QUALIFY — MC-PriceObservation.unit
+- `currency` : CURRENCY_CODE / TO_QUALIFY — MC-PriceObservation.currency
+- `market_104_market_id` : ID / REQUIRED — MA-104
+
+- FK MA-104: (world_id, market_104_market_id) → market(world_id, market_id) requise
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
+
+## economic_indicator
+PK: world_id, indicator_id, period, version
+
+- `world_id` : ID / REQUIRED — MC-EconomicIndicator.worldId
+- `indicator_id` : ID / REQUIRED — MC-EconomicIndicator.indicatorId
+- `period` : PERIOD_KEY / REQUIRED — MC-EconomicIndicator.period
+- `version` : VERSION_TOKEN / REQUIRED — MC-EconomicIndicator.version
+- `value` : EXACT_NUMBER / TO_QUALIFY — MC-EconomicIndicator.value
+- `unit` : UNIT_CODE / TO_QUALIFY — MC-EconomicIndicator.unit
+- `model_version` : VERSION_TOKEN / TO_QUALIFY — MC-EconomicIndicator.modelVersion
+- `quality` : EXACT_NUMBER / TO_QUALIFY — MC-EconomicIndicator.quality
+- `world_country_105_country_instance_id` : ID / REQUIRED — MA-105
+
+- FK MA-105: (world_id, world_country_105_country_instance_id) → world_country(world_id, country_instance_id) requise
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
+
+## policy_impact
+PK: world_id, impact_id
+
+- `world_id` : ID / REQUIRED — MC-PolicyImpact.worldId
+- `impact_id` : ID / REQUIRED — MC-PolicyImpact.impactId
+- `unit` : UNIT_CODE / TO_QUALIFY — MC-PolicyImpact.unit
+- `period` : PERIOD_KEY / TO_QUALIFY — MC-PolicyImpact.period
+- `value` : EXACT_NUMBER / TO_QUALIFY — MC-PolicyImpact.value
+- `model_version` : VERSION_TOKEN / TO_QUALIFY — MC-PolicyImpact.modelVersion
+
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
+
+## market_allocation
+PK: world_id, allocation_id
+
+- `world_id` : ID / REQUIRED — MC-MarketAllocation.worldId
+- `allocation_id` : ID / REQUIRED — MC-MarketAllocation.allocationId
+- `quantity` : EXACT_NUMBER / TO_QUALIFY — MC-MarketAllocation.quantity
+- `status` : DOMAIN_CODE / TO_QUALIFY — MC-MarketAllocation.status
+- `clearing_result_100_clearing_id` : ID / REQUIRED — MA-100
+- `supply_order_order_id` : ID / REQUIRED — MA-101
+- `demand_order_order_id` : ID / REQUIRED — MA-102
+
+- FK MA-100: (world_id, clearing_result_100_clearing_id) → clearing_result(world_id, clearing_id) requise
+- FK MA-101: (world_id, supply_order_order_id) → order(world_id, order_id) requise
+- FK MA-102: (world_id, demand_order_order_id) → order(world_id, order_id) requise
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
+
+## allocation_delivery
+PK: world_id, delivery_id
+
+- `world_id` : ID / REQUIRED — MC-AllocationDelivery.worldId
+- `delivery_id` : ID / REQUIRED — MC-AllocationDelivery.deliveryId
+- `quantity` : EXACT_NUMBER / TO_QUALIFY — MC-AllocationDelivery.quantity
+- `unit` : UNIT_CODE / TO_QUALIFY — MC-AllocationDelivery.unit
+- `status` : DOMAIN_CODE / TO_QUALIFY — MC-AllocationDelivery.status
+- `effective_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-AllocationDelivery.effectiveAt
+- `market_allocation_180_allocation_id` : ID / REQUIRED — MA-180
+
+- FK MA-180: (world_id, market_allocation_180_allocation_id) → market_allocation(world_id, allocation_id) requise
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
+
+## link_ma_106_domain_fact_policy_impact
+PK: world_id, left_fact_id, right_impact_id
+
+- `world_id` : ID / REQUIRED — MA-106
+- `left_fact_id` : ID / REQUIRED — MA-106
+- `right_impact_id` : ID / REQUIRED — MA-106
+
+- FK MA-106: (world_id, left_fact_id) → domain_fact(world_id, fact_id) requise
+- FK MA-106: (world_id, right_impact_id) → policy_impact(world_id, impact_id) requise
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+

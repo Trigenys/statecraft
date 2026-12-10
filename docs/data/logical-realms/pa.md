@@ -1,0 +1,125 @@
+# PA — modèle logique candidat
+
+Source MCD v0.2 ; D03 non accepté.
+
+## agenda
+PK: world_id, agenda_id
+
+- `world_id` : ID / REQUIRED — MC-Agenda.worldId
+- `agenda_id` : ID / REQUIRED — MC-Agenda.agendaId
+- `window_from` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-Agenda.window
+- `window_to` : LOGICAL_INSTANT / OPTIONAL — MC-Agenda.window
+- `capacity` : EXACT_NUMBER / TO_QUALIFY — MC-Agenda.capacity
+- `character_073_character_id` : ID / REQUIRED — MA-073
+
+- FK MA-073: (world_id, character_073_character_id) → character(world_id, character_id) requise
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- Contrainte candidate : window_to absent ou strictement supérieur à window_from
+
+## task
+PK: world_id, task_id
+
+- `world_id` : ID / REQUIRED — MC-Task.worldId
+- `task_id` : ID / REQUIRED — MC-Task.taskId
+- `status` : DOMAIN_CODE / TO_QUALIFY — MC-Task.status
+- `due_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Task.dueAt
+- `authority_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-Task.authorityRef
+- `case_078_case_id` : ID / OPTIONAL_GROUP — MA-078
+- `execution_plan_080_plan_id` : ID / OPTIONAL_GROUP — MA-080
+
+- FK MA-078: (world_id, case_078_case_id) → case(world_id, case_id) optionnelle
+- FK MA-080: (world_id, execution_plan_080_plan_id) → execution_plan(world_id, plan_id) optionnelle
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
+
+## delegation
+PK: world_id, offer_id
+
+- `world_id` : ID / REQUIRED — MC-Delegation.worldId
+- `offer_id` : ID / REQUIRED — MC-Delegation.offerId
+- `offered_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Delegation.offeredAt
+- `expires_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Delegation.expiresAt
+- `status` : DOMAIN_CODE / TO_QUALIFY — MC-Delegation.status
+- `task_076_task_id` : ID / REQUIRED — MA-076
+- `character_077_character_id` : ID / REQUIRED — MA-077
+
+- FK MA-076: (world_id, task_076_task_id) → task(world_id, task_id) requise
+- FK MA-077: (world_id, character_077_character_id) → character(world_id, character_id) requise
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
+
+## case
+PK: world_id, case_id
+
+- `world_id` : ID / REQUIRED — MC-Case.worldId
+- `case_id` : ID / REQUIRED — MC-Case.caseId
+- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-Case.kind
+- `status` : DOMAIN_CODE / TO_QUALIFY — MC-Case.status
+- `opened_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Case.openedAt
+
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
+
+## execution_plan
+PK: world_id, plan_id
+
+- `world_id` : ID / REQUIRED — MC-ExecutionPlan.worldId
+- `plan_id` : ID / REQUIRED — MC-ExecutionPlan.planId
+- `version` : VERSION_TOKEN / TO_QUALIFY — MC-ExecutionPlan.version
+- `status` : DOMAIN_CODE / TO_QUALIFY — MC-ExecutionPlan.status
+- `enacted_act_079_act_id` : ID / REQUIRED — MA-079
+- `enacted_act_079_version` : VERSION_TOKEN / REQUIRED — MA-079
+
+- FK MA-079: (world_id, enacted_act_079_act_id, enacted_act_079_version) → enacted_act(world_id, act_id, version) requise
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
+
+## task_outcome
+PK: world_id, outcome_id
+
+- `world_id` : ID / REQUIRED — MC-TaskOutcome.worldId
+- `outcome_id` : ID / REQUIRED — MC-TaskOutcome.outcomeId
+- `status` : DOMAIN_CODE / TO_QUALIFY — MC-TaskOutcome.status
+- `completed_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-TaskOutcome.completedAt
+- `proof_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-TaskOutcome.proofRef
+- `task_081_task_id` : ID / REQUIRED — MA-081
+
+- FK MA-081: (world_id, task_081_task_id) → task(world_id, task_id) requise
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
+
+## agenda_reservation
+PK: world_id, reservation_id
+
+- `world_id` : ID / REQUIRED — MC-AgendaReservation.worldId
+- `reservation_id` : ID / REQUIRED — MC-AgendaReservation.reservationId
+- `interval_from` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-AgendaReservation.interval
+- `interval_to` : LOGICAL_INSTANT / OPTIONAL — MC-AgendaReservation.interval
+- `status` : DOMAIN_CODE / TO_QUALIFY — MC-AgendaReservation.status
+- `agenda_074_agenda_id` : ID / REQUIRED — MA-074
+- `task_075_task_id` : ID / OPTIONAL_GROUP — MA-075
+- `task_assignment_173_assignment_id` : ID / OPTIONAL_GROUP — MA-173
+
+- FK MA-074: (world_id, agenda_074_agenda_id) → agenda(world_id, agenda_id) requise
+- FK MA-075: (world_id, task_075_task_id) → task(world_id, task_id) optionnelle
+- FK MA-173: (world_id, task_assignment_173_assignment_id) → task_assignment(world_id, assignment_id) optionnelle
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- Contrainte candidate : interval_to absent ou strictement supérieur à interval_from
+
+## task_assignment
+PK: world_id, assignment_id
+
+- `world_id` : ID / REQUIRED — MC-TaskAssignment.worldId
+- `assignment_id` : ID / REQUIRED — MC-TaskAssignment.assignmentId
+- `valid_interval_from` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-TaskAssignment.validInterval
+- `valid_interval_to` : LOGICAL_INSTANT / OPTIONAL — MC-TaskAssignment.validInterval
+- `status` : DOMAIN_CODE / TO_QUALIFY — MC-TaskAssignment.status
+- `task_170_task_id` : ID / REQUIRED — MA-170
+- `character_171_character_id` : ID / REQUIRED — MA-171
+- `delegation_172_offer_id` : ID / OPTIONAL_GROUP — MA-172
+
+- FK MA-170: (world_id, task_170_task_id) → task(world_id, task_id) requise
+- FK MA-171: (world_id, character_171_character_id) → character(world_id, character_id) requise
+- FK MA-172: (world_id, delegation_172_offer_id) → delegation(world_id, offer_id) optionnelle
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- Contrainte candidate : valid_interval_to absent ou strictement supérieur à valid_interval_from

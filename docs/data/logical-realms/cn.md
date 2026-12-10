@@ -1,0 +1,86 @@
+# CN — modèle logique candidat
+
+Source MCD v0.2 ; D03 non accepté.
+
+## career_goal
+PK: world_id, goal_id
+
+- `world_id` : ID / REQUIRED — MC-CareerGoal.worldId
+- `goal_id` : ID / REQUIRED — MC-CareerGoal.goalId
+- `status` : DOMAIN_CODE / TO_QUALIFY — MC-CareerGoal.status
+- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-CareerGoal.kind
+- `character_142_character_id` : ID / REQUIRED — MA-142
+
+- FK MA-142: (world_id, character_142_character_id) → character(world_id, character_id) requise
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
+
+## storylet_template
+PK: pack_id, version, storylet_id
+
+- `pack_id` : ID / REQUIRED — MC-StoryletTemplate.packId
+- `version` : VERSION_TOKEN / REQUIRED — MC-StoryletTemplate.version
+- `storylet_id` : ID / REQUIRED — MC-StoryletTemplate.storyletId
+- `preconditions` : STRUCTURED_VALUE_PENDING / TO_QUALIFY — MC-StoryletTemplate.preconditions
+- `visibility` : DOMAIN_CODE / TO_QUALIFY — MC-StoryletTemplate.visibility
+- `options` : STRUCTURED_VALUE_PENDING / TO_QUALIFY — MC-StoryletTemplate.options
+
+
+
+
+## scene_instance
+PK: world_id, scene_id
+
+- `world_id` : ID / REQUIRED — MC-SceneInstance.worldId
+- `scene_id` : ID / REQUIRED — MC-SceneInstance.sceneId
+- `expires_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-SceneInstance.expiresAt
+- `status` : DOMAIN_CODE / TO_QUALIFY — MC-SceneInstance.status
+- `template_pack_id` : ID / REQUIRED — MA-143
+- `template_version` : VERSION_TOKEN / REQUIRED — MA-143
+- `template_storylet_id` : ID / REQUIRED — MA-143
+
+- FK MA-143: (template_pack_id, template_version, template_storylet_id) → storylet_template(pack_id, version, storylet_id) requise
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
+
+## choice_proposal
+PK: world_id, choice_id
+
+- `world_id` : ID / REQUIRED — MC-ChoiceProposal.worldId
+- `choice_id` : ID / REQUIRED — MC-ChoiceProposal.choiceId
+- `status` : DOMAIN_CODE / TO_QUALIFY — MC-ChoiceProposal.status
+- `scene_instance_145_scene_id` : ID / REQUIRED — MA-145
+- `command_receipt_146_command_id` : ID / OPTIONAL_GROUP — MA-146
+
+- FK MA-145: (world_id, scene_instance_145_scene_id) → scene_instance(world_id, scene_id) requise
+- FK MA-146: (world_id, command_receipt_146_command_id) → command_receipt(world_id, command_id) optionnelle
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
+
+## chronicle_entry
+PK: world_id, entry_id
+
+- `world_id` : ID / REQUIRED — MC-ChronicleEntry.worldId
+- `entry_id` : ID / REQUIRED — MC-ChronicleEntry.entryId
+- `observed_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-ChronicleEntry.observedAt
+- `character_147_character_id` : ID / REQUIRED — MA-147
+- `fact_fact_id` : ID / REQUIRED — MA-148
+
+- FK MA-147: (world_id, character_147_character_id) → character(world_id, character_id) requise
+- FK MA-148: (world_id, fact_fact_id) → domain_fact(world_id, fact_id) requise
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
+
+## scene_participant
+PK: world_id, scene_id, character_id
+
+- `world_id` : ID / REQUIRED — MC-SceneParticipant.worldId
+- `scene_id` : ID / REQUIRED — MC-SceneParticipant.sceneId
+- `character_id` : ID / REQUIRED — MC-SceneParticipant.characterId
+- `role` : DOMAIN_CODE / TO_QUALIFY — MC-SceneParticipant.role
+- `status` : DOMAIN_CODE / TO_QUALIFY — MC-SceneParticipant.status
+
+- FK MA-190: (world_id, scene_id) → scene_instance(world_id, scene_id) requise
+- FK MA-191: (world_id, character_id) → character(world_id, character_id) requise
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+

@@ -1,0 +1,55 @@
+# MO — modèle logique candidat
+
+Source MCD v0.2 ; D03 non accepté.
+
+## publication
+PK: world_id, publication_id
+
+- `world_id` : ID / REQUIRED — MC-Publication.worldId
+- `publication_id` : ID / REQUIRED — MC-Publication.publicationId
+- `published_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Publication.publishedAt
+- `visibility` : DOMAIN_CODE / TO_QUALIFY — MC-Publication.visibility
+
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
+
+## information_claim
+PK: world_id, claim_id
+
+- `world_id` : ID / REQUIRED — MC-InformationClaim.worldId
+- `claim_id` : ID / REQUIRED — MC-InformationClaim.claimId
+- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-InformationClaim.kind
+- `confidence` : EXACT_NUMBER / TO_QUALIFY — MC-InformationClaim.confidence
+- `source_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-InformationClaim.sourceRef
+- `publication_123_publication_id` : ID / OPTIONAL_GROUP — MA-123
+
+- FK MA-123: (world_id, publication_123_publication_id) → publication(world_id, publication_id) optionnelle
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
+
+## access_grant
+PK: world_id, grant_id
+
+- `world_id` : ID / REQUIRED — MC-AccessGrant.worldId
+- `grant_id` : ID / REQUIRED — MC-AccessGrant.grantId
+- `valid_interval_from` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-AccessGrant.validInterval
+- `valid_interval_to` : LOGICAL_INSTANT / OPTIONAL — MC-AccessGrant.validInterval
+- `scope` : STRUCTURED_VALUE_PENDING / TO_QUALIFY — MC-AccessGrant.scope
+- `information_claim_124_claim_id` : ID / REQUIRED — MA-124
+- `information_recipient_181_recipient_id` : ID / REQUIRED — MA-181
+
+- FK MA-124: (world_id, information_claim_124_claim_id) → information_claim(world_id, claim_id) requise
+- FK MA-181: (world_id, information_recipient_181_recipient_id) → information_recipient(world_id, recipient_id) requise
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- Contrainte candidate : valid_interval_to absent ou strictement supérieur à valid_interval_from
+
+## information_recipient
+PK: world_id, recipient_id
+
+- `world_id` : ID / REQUIRED — MC-InformationRecipient.worldId
+- `recipient_id` : ID / REQUIRED — MC-InformationRecipient.recipientId
+- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-InformationRecipient.kind
+- `subject_ref` : DISCRIMINATED_REFERENCE_PENDING / TO_QUALIFY — MC-InformationRecipient.subjectRef
+
+- FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+
