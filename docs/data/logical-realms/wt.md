@@ -1,4 +1,4 @@
-# WT — modèle logique candidat v0.3
+# WT — modèle logique candidat v0.4
 
 ## world_session
 PK: world_id
@@ -25,7 +25,7 @@ PK: world_id, country_instance_id
 
 - FK MA-001: (world_id) → world_session(world_id) requise
 - FK MA-002: (country_pack_manifest_002_pack_id, country_pack_manifest_002_version) → country_pack_manifest(pack_id, version) requise
-
+- Unique (world_id, country_instance_id, country_pack_manifest_002_pack_id, country_pack_manifest_002_version) — always ; RG-01 exact owner + pinned version
 
 
 ## scheduled_event

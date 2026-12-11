@@ -1,7 +1,7 @@
 {
-  "sourceCommit": "0925afe4c7cf18be2ea95d0df8e11a47268688e5",
-  "checks": 542,
-  "passed": 542,
+  "sourceCommit": "1d76f04e546cd8fbf9df4f51378bfc0bf969034d",
+  "checks": 547,
+  "passed": 547,
   "results": [
     {
       "name": "unique relations",
@@ -41,6 +41,10 @@
     },
     {
       "name": "world_country PK",
+      "pass": true
+    },
+    {
+      "name": "world_country unique world_id,country_instance_id,country_pack_manifest_002_pack_id,country_pack_manifest_002_version",
       "pass": true
     },
     {
@@ -984,6 +988,10 @@
       "pass": true
     },
     {
+      "name": "market FK PACK-PIN-market",
+      "pass": true
+    },
+    {
       "name": "order PK",
       "pass": true
     },
@@ -1069,6 +1077,10 @@
     },
     {
       "name": "enterprise FK MC-Enterprise.territoryRef",
+      "pass": true
+    },
+    {
+      "name": "enterprise FK PACK-PIN-enterprise",
       "pass": true
     },
     {
@@ -1193,6 +1205,10 @@
     },
     {
       "name": "public_asset FK MC-PublicAsset.territoryRef",
+      "pass": true
+    },
+    {
+      "name": "public_asset FK PACK-PIN-public_asset",
       "pass": true
     },
     {
@@ -1453,6 +1469,10 @@
     },
     {
       "name": "scene_instance FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "scene_instance FK PACK-PIN-scene_instance",
       "pass": true
     },
     {

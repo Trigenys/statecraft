@@ -1,4 +1,4 @@
-# SP — modèle logique candidat v0.3
+# SP — modèle logique candidat v0.4
 
 ## save_envelope
 PK: world_id, save_id

@@ -1,4 +1,4 @@
-# EC — modèle logique candidat v0.3
+# EC — modèle logique candidat v0.4
 
 ## incident
 PK: world_id, incident_id

@@ -1,4 +1,4 @@
-# PD — modèle logique candidat v0.3
+# PD — modèle logique candidat v0.4
 
 ## cohort
 PK: world_id, cohort_id
@@ -16,7 +16,7 @@ PK: world_id, cohort_id
 - FK MA-015: (territory_pack_id, territory_version, territory_territory_id) → territory(pack_id, version, territory_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
-
+- Contrainte candidate : RG-01: catalogue territory_pack_id/territory_version must equal pin of owner resolved through MA-014; no inference by matching pack alone
 
 ## household
 PK: world_id, household_id
@@ -36,7 +36,7 @@ PK: world_id, flow_id
 - `flow_id` : ID / REQUIRED — MC-DemographicFlow.flowId
 - `kind` : DOMAIN_CODE / TO_QUALIFY — MC-DemographicFlow.kind
 - `count` : NONNEG_INTEGER / REQUIRED_CANDIDATE — MC-DemographicFlow.count ; {"rule":"integer >= 0; owner-specific caps pending","source":"D03 candidate intrinsic logical domain"}
-- `effective_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-DemographicFlow.effectiveAt
+- `effective_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-DemographicFlow.effectiveAt ; {"rule":"Nonnegative logical instant; owner records occurrence, not wall-clock","source":"DC-01/RG-03"}
 - `origin_cohort_cohort_id` : ID / OPTIONAL_GROUP — MA-019
 - `destination_cohort_cohort_id` : ID / OPTIONAL_GROUP — MA-020
 

@@ -1,5 +1,5 @@
 {
-  "version": "0.3",
+  "version": "0.4",
   "status": "CANDIDATE_CONSOLIDATION_NOT_ACCEPTED",
   "sourceCommit": "279fc47740af72015465f9c006320df319c281ab",
   "scope": "Logical candidate only; no physical schema; D01/D02 and country rules pending.",
@@ -152,7 +152,18 @@
           "scopeRule": "Same world / exact referenced pack version; optional group excludes shared scope keys."
         }
       ],
-      "unique": [],
+      "unique": [
+        {
+          "columns": [
+            "world_id",
+            "country_instance_id",
+            "country_pack_manifest_002_pack_id",
+            "country_pack_manifest_002_version"
+          ],
+          "when": "always",
+          "source": "RG-01 exact owner + pinned version"
+        }
+      ],
       "checks": []
     },
     {
@@ -1067,9 +1078,13 @@
         {
           "name": "as_of",
           "type": "REFERENCE_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ReferenceDataset.asOf",
-          "meaning": "asOf — Jeu de données de référence, provenance et licence"
+          "meaning": "asOf — Jeu de données de référence, provenance et licence",
+          "domain": {
+            "rule": "Reference instant, distinct from simulated tick; dataset-specific precision/unknown date policy pending",
+            "source": "MC-ReferenceDataset"
+          }
         },
         {
           "name": "source_ref",
@@ -1216,7 +1231,9 @@
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "RG-01: catalogue territory_pack_id/territory_version must equal pin of owner resolved through MA-014; no inference by matching pack alone"
+      ]
     },
     {
       "name": "household",
@@ -1317,9 +1334,13 @@
         {
           "name": "effective_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-DemographicFlow.effectiveAt",
-          "meaning": "effectiveAt — Naissance, décès ou mobilité; rapprochement des cohortes"
+          "meaning": "effectiveAt — Naissance, décès ou mobilité; rapprochement des cohortes",
+          "domain": {
+            "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+            "source": "DC-01/RG-03"
+          }
         },
         {
           "name": "origin_cohort_cohort_id",
@@ -1948,12 +1969,14 @@
           "association": "MA-029",
           "columns": [
             "world_id",
-            "actor_observation_029_observation_id"
+            "actor_observation_029_observation_id",
+            "character_028_character_id"
           ],
           "target": "actor_observation",
           "targetColumns": [
             "world_id",
-            "observation_id"
+            "observation_id",
+            "character_030_character_id"
           ],
           "optional": false,
           "unique": false,
@@ -1974,7 +1997,9 @@
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "Memory character matches observation actor; observed_at derives from exposure if same occurrence"
+      ]
     },
     {
       "name": "agent_intent",
@@ -2089,9 +2114,18 @@
         {
           "name": "dimension",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-RelationshipModifier.dimension",
-          "meaning": "dimension — Contribution dimensionnelle issue d'une observation et règle"
+          "meaning": "dimension — Contribution dimensionnelle issue d'une observation et règle",
+          "domain": {
+            "values": [
+              "AFFINITY",
+              "TRUST",
+              "COMPETENCE_RESPECT",
+              "IDEOLOGICAL_COMPATIBILITY"
+            ],
+            "source": "REL-01..08"
+          }
         },
         {
           "name": "amplitude",
@@ -2183,12 +2217,14 @@
           "association": "MA-026",
           "columns": [
             "world_id",
-            "actor_observation_026_observation_id"
+            "actor_observation_026_observation_id",
+            "relationship_025_observer_id"
           ],
           "target": "actor_observation",
           "targetColumns": [
             "world_id",
-            "observation_id"
+            "observation_id",
+            "character_030_character_id"
           ],
           "optional": false,
           "unique": false,
@@ -2240,7 +2276,9 @@
           "source": "RG-04/REL-08"
         }
       ],
-      "checks": []
+      "checks": [
+        "Observer must match exposure actor; private knowledge not transferred by modifier"
+      ]
     },
     {
       "name": "actor_observation",
@@ -2841,9 +2879,13 @@
         {
           "name": "effective_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-MandateStatusHistory.effectiveAt",
-          "meaning": "effectiveAt — Évolution de statut, suspension, cessation"
+          "meaning": "effectiveAt — Évolution de statut, suspension, cessation",
+          "domain": {
+            "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+            "source": "DC-02/RG-07"
+          }
         },
         {
           "name": "recorded_at",
@@ -3279,9 +3321,19 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Membership.status",
-          "meaning": "status — Affiliation et historique d'admission"
+          "meaning": "status — Affiliation et historique d'admission",
+          "domain": {
+            "values": [
+              "NONE",
+              "REQUESTED",
+              "MEMBER",
+              "REFUSED",
+              "EXITED"
+            ],
+            "source": "SM-01; membership record lifecycle applicability pending"
+          }
         },
         {
           "name": "party_046_party_id",
@@ -3764,7 +3816,10 @@
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "open_at < close_at when schedule exists; no casting outside authorized window",
+        "RG-01: catalogue constituency_054_pack_id/constituency_054_version must equal pin of owner resolved through MA-053 → MA-035; no inference by matching pack alone"
+      ]
     },
     {
       "name": "ballot",
@@ -3910,9 +3965,13 @@
         {
           "name": "certified_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-CertifiedResult.certifiedAt",
-          "meaning": "certifiedAt — Version de résultat certifié, non réécrite"
+          "meaning": "certifiedAt — Version de résultat certifié, non réécrite",
+          "domain": {
+            "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+            "source": "RG-06/RG-17"
+          }
         },
         {
           "name": "status",
@@ -4163,9 +4222,13 @@
         {
           "name": "promised_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-CampaignCommitment.promisedAt",
-          "meaning": "promisedAt — Engagement narratif, non dette ou loi"
+          "meaning": "promisedAt — Engagement narratif, non dette ou loi",
+          "domain": {
+            "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+            "source": "DC-04"
+          }
         },
         {
           "name": "status",
@@ -4861,9 +4924,13 @@
         {
           "name": "adopted_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-EnactedAct.adoptedAt",
-          "meaning": "adoptedAt — Acte adopté et applicable, distinct du projet"
+          "meaning": "adoptedAt — Acte adopté et applicable, distinct du projet",
+          "domain": {
+            "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+            "source": "SM-05/RG-07"
+          }
         },
         {
           "name": "effective_at",
@@ -5246,16 +5313,24 @@
         {
           "name": "offered_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Delegation.offeredAt",
-          "meaning": "offeredAt — Offre de mission et décision du destinataire"
+          "meaning": "offeredAt — Offre de mission et décision du destinataire",
+          "domain": {
+            "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+            "source": "DC-07"
+          }
         },
         {
           "name": "expires_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Delegation.expiresAt",
-          "meaning": "expiresAt — Offre de mission et décision du destinataire"
+          "meaning": "expiresAt — Offre de mission et décision du destinataire",
+          "domain": {
+            "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+            "source": "DC-07"
+          }
         },
         {
           "name": "status",
@@ -5325,7 +5400,9 @@
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "offered_at < expires_at; no acceptance at/after expiry"
+      ]
     },
     {
       "name": "case",
@@ -5368,9 +5445,13 @@
         {
           "name": "opened_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Case.openedAt",
-          "meaning": "openedAt — Dossier administratif et suivi"
+          "meaning": "openedAt — Dossier administratif et suivi",
+          "domain": {
+            "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+            "source": "MC-Case"
+          }
         }
       ],
       "foreignKeys": [
@@ -5743,9 +5824,13 @@
         {
           "name": "filed_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-CaseFile.filedAt",
-          "meaning": "filedAt — Dossier de recours ou contrôle"
+          "meaning": "filedAt — Dossier de recours ou contrôle",
+          "domain": {
+            "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+            "source": "MC-CaseFile"
+          }
         }
       ],
       "foreignKeys": [
@@ -6300,9 +6385,16 @@
         {
           "name": "side",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Posting.side",
-          "meaning": "side — Ligne débit ou crédit vers compte"
+          "meaning": "side — Ligne débit ou crédit vers compte",
+          "domain": {
+            "values": [
+              "DEBIT",
+              "CREDIT"
+            ],
+            "source": "RG-08; MC-Posting"
+          }
         },
         {
           "name": "amount",
@@ -7134,6 +7226,13 @@
           "presence": "OPTIONAL_GROUP",
           "source": "MA-179",
           "meaning": "objet: ProductDefinition.productId"
+        },
+        {
+          "name": "country_instance_id",
+          "type": "ID",
+          "presence": "REQUIRED",
+          "source": "RG-01/D03-X06",
+          "meaning": "Explicit owner country for local fixture; D02 ratification pending"
         }
       ],
       "foreignKeys": [
@@ -7166,10 +7265,31 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Root membership; not an additional MCD association"
+        },
+        {
+          "association": "PACK-PIN-market",
+          "columns": [
+            "world_id",
+            "country_instance_id",
+            "product_definition_179_pack_id",
+            "product_definition_179_version"
+          ],
+          "target": "world_country",
+          "targetColumns": [
+            "world_id",
+            "country_instance_id",
+            "country_pack_manifest_002_pack_id",
+            "country_pack_manifest_002_version"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Same world and exact pinned catalogue version; candidate D02 extension"
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "RG-01: catalogue product_definition_179_pack_id/product_definition_179_version must equal pin of owner resolved through PACK-PIN-market; no inference by matching pack alone"
+      ]
     },
     {
       "name": "order",
@@ -7198,9 +7318,16 @@
         {
           "name": "side",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Order.side",
-          "meaning": "side — Offre ou demande admissible, référence acteur"
+          "meaning": "side — Offre ou demande admissible, référence acteur",
+          "domain": {
+            "values": [
+              "SUPPLY",
+              "DEMAND"
+            ],
+            "source": "MC-Order; RG-11"
+          }
         },
         {
           "name": "quantity",
@@ -7850,6 +7977,13 @@
           "presence": "REQUIRED",
           "source": "MC-Enterprise.territoryRef",
           "meaning": "territory.territory_id"
+        },
+        {
+          "name": "country_instance_id",
+          "type": "ID",
+          "presence": "REQUIRED",
+          "source": "RG-01/D03-X06",
+          "meaning": "Explicit owner country for local fixture; D02 ratification pending"
         }
       ],
       "foreignKeys": [
@@ -7882,10 +8016,31 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
+        },
+        {
+          "association": "PACK-PIN-enterprise",
+          "columns": [
+            "world_id",
+            "country_instance_id",
+            "territory_pack_id",
+            "territory_version"
+          ],
+          "target": "world_country",
+          "targetColumns": [
+            "world_id",
+            "country_instance_id",
+            "country_pack_manifest_002_pack_id",
+            "country_pack_manifest_002_version"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Same world and exact pinned catalogue version; candidate D02 extension"
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "RG-01: catalogue territory_pack_id/territory_version must equal pin of owner resolved through PACK-PIN-enterprise; no inference by matching pack alone"
+      ]
     },
     {
       "name": "inventory",
@@ -8011,7 +8166,9 @@
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "RG-01: catalogue product_definition_176_pack_id/product_definition_176_version must equal pin of owner resolved through MA-107 → PACK-PIN-enterprise; no inference by matching pack alone"
+      ]
     },
     {
       "name": "production_batch",
@@ -8759,6 +8916,13 @@
           "presence": "REQUIRED",
           "source": "MC-PublicAsset.territoryRef",
           "meaning": "territory.territory_id"
+        },
+        {
+          "name": "country_instance_id",
+          "type": "ID",
+          "presence": "REQUIRED",
+          "source": "RG-01/D03-X06",
+          "meaning": "Explicit owner country for local fixture; D02 ratification pending"
         }
       ],
       "foreignKeys": [
@@ -8791,10 +8955,31 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
+        },
+        {
+          "association": "PACK-PIN-public_asset",
+          "columns": [
+            "world_id",
+            "country_instance_id",
+            "territory_pack_id",
+            "territory_version"
+          ],
+          "target": "world_country",
+          "targetColumns": [
+            "world_id",
+            "country_instance_id",
+            "country_pack_manifest_002_pack_id",
+            "country_pack_manifest_002_version"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Same world and exact pinned catalogue version; candidate D02 extension"
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "RG-01: catalogue territory_pack_id/territory_version must equal pin of owner resolved through PACK-PIN-public_asset; no inference by matching pack alone"
+      ]
     },
     {
       "name": "public_service",
@@ -9154,9 +9339,13 @@
         {
           "name": "published_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Publication.publishedAt",
-          "meaning": "publishedAt — Publication datée et attribuée"
+          "meaning": "publishedAt — Publication datée et attribuée",
+          "domain": {
+            "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+            "source": "DC-03/RG-05"
+          }
         },
         {
           "name": "visibility",
@@ -10706,6 +10895,13 @@
           "presence": "REQUIRED",
           "source": "MA-143",
           "meaning": "instancie: StoryletTemplate.storyletId"
+        },
+        {
+          "name": "country_instance_id",
+          "type": "ID",
+          "presence": "REQUIRED",
+          "source": "RG-01/D03-X06",
+          "meaning": "Explicit owner country for local fixture; D02 ratification pending"
         }
       ],
       "foreignKeys": [
@@ -10738,10 +10934,31 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Root membership; not an additional MCD association"
+        },
+        {
+          "association": "PACK-PIN-scene_instance",
+          "columns": [
+            "world_id",
+            "country_instance_id",
+            "template_pack_id",
+            "template_version"
+          ],
+          "target": "world_country",
+          "targetColumns": [
+            "world_id",
+            "country_instance_id",
+            "country_pack_manifest_002_pack_id",
+            "country_pack_manifest_002_version"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Same world and exact pinned catalogue version; candidate D02 extension"
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "RG-01: catalogue template_pack_id/template_version must equal pin of owner resolved through PACK-PIN-scene_instance; no inference by matching pack alone"
+      ]
     },
     {
       "name": "choice_proposal",
@@ -11722,9 +11939,13 @@
         {
           "name": "votes",
           "type": "VOTE_WEIGHT_EXACT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ResultAllocation.votes",
-          "meaning": "votes — Décompte et attribution de sièges par option, reliés au résultat certifié"
+          "meaning": "votes — Décompte et attribution de sièges par option, reliés au résultat certifié",
+          "domain": {
+            "rule": "Exact nonnegative vote weight; same representation as certified tally, scale and reconciliation per pack",
+            "source": "RG-17"
+          }
         },
         {
           "name": "seats",
@@ -12293,7 +12514,19 @@
           "type": "DOMAIN_CODE",
           "presence": "TO_QUALIFY",
           "source": "MC-AccountOwner.ownerKind",
-          "meaning": "ownerKind — Identité logique typée du titulaire de compte, référence à propriétaire métier unique"
+          "meaning": "ownerKind — Identité logique typée du titulaire de compte, référence à propriétaire métier unique",
+          "domain": {
+            "values": [
+              "CHARACTER",
+              "PARTY",
+              "ENTERPRISE",
+              "BANK",
+              "WORLD_COUNTRY",
+              "ORGANIZATION"
+            ],
+            "rule": "Current candidate vocabulary only; exhaustiveness/authorization open",
+            "source": "RG-19/23"
+          }
         },
         {
           "name": "alt_character_character_id",
@@ -12551,7 +12784,8 @@
               "MARKET_ALLOCATION",
               "SETTLEMENT_INSTRUCTION"
             ],
-            "rule": "candidate taxonomy, not exhaustive"
+            "rule": "Current candidate vocabulary only; exhaustiveness/authorization open",
+            "source": "RG-19/23"
           }
         },
         {
@@ -12950,9 +13184,16 @@
         {
           "name": "direction",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ProductionMovement.direction",
-          "meaning": "direction — Quantité d'intrant consommé ou de produit généré, traçable par lot"
+          "meaning": "direction — Quantité d'intrant consommé ou de produit généré, traçable par lot",
+          "domain": {
+            "values": [
+              "INPUT_CONSUMED",
+              "OUTPUT_PRODUCED"
+            ],
+            "source": "MC-ProductionMovement; RG-22"
+          }
         },
         {
           "name": "quantity",
@@ -13053,7 +13294,9 @@
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "RG-01: catalogue product_definition_178_pack_id/product_definition_178_version must equal pin of owner resolved through MA-177 → MA-108 → PACK-PIN-enterprise; no inference by matching pack alone"
+      ]
     },
     {
       "name": "allocation_delivery",
@@ -13111,9 +13354,13 @@
         {
           "name": "effective_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-AllocationDelivery.effectiveAt",
-          "meaning": "effectiveAt — Preuve de livraison ou exécution d'une allocation, distincte du règlement PF"
+          "meaning": "effectiveAt — Preuve de livraison ou exécution d'une allocation, distincte du règlement PF",
+          "domain": {
+            "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+            "source": "RG-22"
+          }
         },
         {
           "name": "market_allocation_180_allocation_id",
@@ -13185,7 +13432,17 @@
           "type": "DOMAIN_CODE",
           "presence": "TO_QUALIFY",
           "source": "MC-InformationRecipient.kind",
-          "meaning": "kind — Sujet d'accès typé acteur, rôle ou groupe; droits applicables à date"
+          "meaning": "kind — Sujet d'accès typé acteur, rôle ou groupe; droits applicables à date",
+          "domain": {
+            "values": [
+              "CHARACTER",
+              "ORGANIZATION",
+              "COHORT",
+              "OFFICE_DEFINITION"
+            ],
+            "rule": "Current candidate vocabulary only; exhaustiveness/authorization open",
+            "source": "RG-19/23"
+          }
         },
         {
           "name": "alt_character_character_id",
@@ -13515,9 +13772,13 @@
         {
           "name": "effective_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-AssetIncidentImpact.effectiveAt",
-          "meaning": "effectiveAt — Impact physique décidé par IP sur actif, attribué à incident et modèle"
+          "meaning": "effectiveAt — Impact physique décidé par IP sur actif, attribué à incident et modèle",
+          "domain": {
+            "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+            "source": "RG-24"
+          }
         },
         {
           "name": "model_version",
@@ -14445,7 +14706,9 @@
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "RG-01: catalogue left_pack_id/left_version must equal pin of owner resolved through MA-037:jurisdiction → MA-036; no inference by matching pack alone"
+      ]
     },
     {
       "name": "link_ma_063_party_decision_party",
@@ -16134,7 +16397,8 @@
       "relation": "relationship_modifier",
       "columns": [
         "world_id",
-        "actor_observation_026_observation_id"
+        "actor_observation_026_observation_id",
+        "relationship_025_observer_id"
       ]
     },
     {
@@ -16184,7 +16448,8 @@
       "relation": "memory",
       "columns": [
         "world_id",
-        "actor_observation_029_observation_id"
+        "actor_observation_029_observation_id",
+        "character_028_character_id"
       ]
     },
     {
@@ -19997,12 +20262,6 @@
     },
     {
       "relation": "reference_dataset",
-      "field": "as_of",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ReferenceDataset.asOf"
-    },
-    {
-      "relation": "reference_dataset",
       "field": "source_ref",
       "kind": "REFERENCE_TARGET",
       "source": "MC-ReferenceDataset.sourceRef"
@@ -20030,12 +20289,6 @@
       "field": "kind",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-DemographicFlow.kind"
-    },
-    {
-      "relation": "demographic_flow",
-      "field": "effective_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-DemographicFlow.effectiveAt"
     },
     {
       "relation": "opinion_observation",
@@ -20093,12 +20346,6 @@
     },
     {
       "relation": "relationship_modifier",
-      "field": "dimension",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-RelationshipModifier.dimension"
-    },
-    {
-      "relation": "relationship_modifier",
       "field": "amplitude",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-RelationshipModifier.amplitude"
@@ -20129,12 +20376,6 @@
     },
     {
       "relation": "mandate_status_history",
-      "field": "effective_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-MandateStatusHistory.effectiveAt"
-    },
-    {
-      "relation": "mandate_status_history",
       "field": "reason_ref",
       "kind": "REFERENCE_TARGET",
       "source": "MC-MandateStatusHistory.reasonRef"
@@ -20150,12 +20391,6 @@
       "field": "recognition_status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Party.recognitionStatus"
-    },
-    {
-      "relation": "membership",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Membership.status"
     },
     {
       "relation": "nomination",
@@ -20201,12 +20436,6 @@
     },
     {
       "relation": "certified_result",
-      "field": "certified_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-CertifiedResult.certifiedAt"
-    },
-    {
-      "relation": "certified_result",
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-CertifiedResult.status"
@@ -20222,12 +20451,6 @@
       "field": "resource_ref",
       "kind": "REFERENCE_TARGET",
       "source": "MC-CampaignActivity.resourceRef"
-    },
-    {
-      "relation": "campaign_commitment",
-      "field": "promised_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-CampaignCommitment.promisedAt"
     },
     {
       "relation": "campaign_commitment",
@@ -20309,12 +20532,6 @@
     },
     {
       "relation": "enacted_act",
-      "field": "adopted_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-EnactedAct.adoptedAt"
-    },
-    {
-      "relation": "enacted_act",
       "field": "effective_at",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-EnactedAct.effectiveAt"
@@ -20351,18 +20568,6 @@
     },
     {
       "relation": "delegation",
-      "field": "offered_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Delegation.offeredAt"
-    },
-    {
-      "relation": "delegation",
-      "field": "expires_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Delegation.expiresAt"
-    },
-    {
-      "relation": "delegation",
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Delegation.status"
@@ -20378,12 +20583,6 @@
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Case.status"
-    },
-    {
-      "relation": "case",
-      "field": "opened_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Case.openedAt"
     },
     {
       "relation": "execution_plan",
@@ -20426,12 +20625,6 @@
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-CaseFile.status"
-    },
-    {
-      "relation": "case_file",
-      "field": "filed_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-CaseFile.filedAt"
     },
     {
       "relation": "audit_finding",
@@ -20494,12 +20687,6 @@
       "source": "MC-Account.status"
     },
     {
-      "relation": "posting",
-      "field": "side",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Posting.side"
-    },
-    {
       "relation": "tax_assessment",
       "field": "due_at",
       "kind": "PRESENCE_OR_DOMAIN",
@@ -20546,12 +20733,6 @@
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Market.status"
-    },
-    {
-      "relation": "order",
-      "field": "side",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Order.side"
     },
     {
       "relation": "clearing_result",
@@ -20666,12 +20847,6 @@
       "field": "verified_at",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-DeliveryMilestone.verifiedAt"
-    },
-    {
-      "relation": "publication",
-      "field": "published_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Publication.publishedAt"
     },
     {
       "relation": "publication",
@@ -20914,12 +21089,6 @@
       "source": "MC-ElectionOption.status"
     },
     {
-      "relation": "result_allocation",
-      "field": "votes",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ResultAllocation.votes"
-    },
-    {
       "relation": "vote_subject",
       "field": "kind",
       "kind": "PRESENCE_OR_DOMAIN",
@@ -20956,22 +21125,10 @@
       "source": "MC-ProductDefinition.category"
     },
     {
-      "relation": "production_movement",
-      "field": "direction",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ProductionMovement.direction"
-    },
-    {
       "relation": "allocation_delivery",
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-AllocationDelivery.status"
-    },
-    {
-      "relation": "allocation_delivery",
-      "field": "effective_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-AllocationDelivery.effectiveAt"
     },
     {
       "relation": "information_recipient",
@@ -20984,12 +21141,6 @@
       "field": "delta",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-AssetIncidentImpact.delta"
-    },
-    {
-      "relation": "asset_incident_impact",
-      "field": "effective_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-AssetIncidentImpact.effectiveAt"
     },
     {
       "relation": "treaty_party",
@@ -21338,6 +21489,243 @@
         "D03-X10"
       ],
       "note": "Candidate; D02 identity and CA extension ratification required"
+    },
+    "ownerContracts": {
+      "sourceCommit": "1d76f04e546cd8fbf9df4f51378bfc0bf969034d",
+      "resolved": [
+        {
+          "relation": "demographic_flow",
+          "field": "effective_at",
+          "source": "DC-01/RG-03",
+          "disposition": "CANDIDATE_CONTRACT",
+          "domain": {
+            "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+            "source": "DC-01/RG-03"
+          },
+          "presence": "REQUIRED_CANDIDATE"
+        },
+        {
+          "relation": "mandate_status_history",
+          "field": "effective_at",
+          "source": "DC-02/RG-07",
+          "disposition": "CANDIDATE_CONTRACT",
+          "domain": {
+            "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+            "source": "DC-02/RG-07"
+          },
+          "presence": "REQUIRED_CANDIDATE"
+        },
+        {
+          "relation": "certified_result",
+          "field": "certified_at",
+          "source": "RG-06/RG-17",
+          "disposition": "CANDIDATE_CONTRACT",
+          "domain": {
+            "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+            "source": "RG-06/RG-17"
+          },
+          "presence": "REQUIRED_CANDIDATE"
+        },
+        {
+          "relation": "campaign_commitment",
+          "field": "promised_at",
+          "source": "DC-04",
+          "disposition": "CANDIDATE_CONTRACT",
+          "domain": {
+            "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+            "source": "DC-04"
+          },
+          "presence": "REQUIRED_CANDIDATE"
+        },
+        {
+          "relation": "enacted_act",
+          "field": "adopted_at",
+          "source": "SM-05/RG-07",
+          "disposition": "CANDIDATE_CONTRACT",
+          "domain": {
+            "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+            "source": "SM-05/RG-07"
+          },
+          "presence": "REQUIRED_CANDIDATE"
+        },
+        {
+          "relation": "case",
+          "field": "opened_at",
+          "source": "MC-Case",
+          "disposition": "CANDIDATE_CONTRACT",
+          "domain": {
+            "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+            "source": "MC-Case"
+          },
+          "presence": "REQUIRED_CANDIDATE"
+        },
+        {
+          "relation": "case_file",
+          "field": "filed_at",
+          "source": "MC-CaseFile",
+          "disposition": "CANDIDATE_CONTRACT",
+          "domain": {
+            "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+            "source": "MC-CaseFile"
+          },
+          "presence": "REQUIRED_CANDIDATE"
+        },
+        {
+          "relation": "publication",
+          "field": "published_at",
+          "source": "DC-03/RG-05",
+          "disposition": "CANDIDATE_CONTRACT",
+          "domain": {
+            "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+            "source": "DC-03/RG-05"
+          },
+          "presence": "REQUIRED_CANDIDATE"
+        },
+        {
+          "relation": "allocation_delivery",
+          "field": "effective_at",
+          "source": "RG-22",
+          "disposition": "CANDIDATE_CONTRACT",
+          "domain": {
+            "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+            "source": "RG-22"
+          },
+          "presence": "REQUIRED_CANDIDATE"
+        },
+        {
+          "relation": "asset_incident_impact",
+          "field": "effective_at",
+          "source": "RG-24",
+          "disposition": "CANDIDATE_CONTRACT",
+          "domain": {
+            "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+            "source": "RG-24"
+          },
+          "presence": "REQUIRED_CANDIDATE"
+        },
+        {
+          "relation": "delegation",
+          "field": "offered_at",
+          "source": "DC-07",
+          "disposition": "CANDIDATE_CONTRACT",
+          "domain": {
+            "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+            "source": "DC-07"
+          },
+          "presence": "REQUIRED_CANDIDATE"
+        },
+        {
+          "relation": "delegation",
+          "field": "expires_at",
+          "source": "DC-07",
+          "disposition": "CANDIDATE_CONTRACT",
+          "domain": {
+            "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+            "source": "DC-07"
+          },
+          "presence": "REQUIRED_CANDIDATE"
+        },
+        {
+          "relation": "membership",
+          "field": "status",
+          "source": "SM-01; membership record lifecycle applicability pending",
+          "disposition": "CANDIDATE_CONTRACT",
+          "domain": {
+            "values": [
+              "NONE",
+              "REQUESTED",
+              "MEMBER",
+              "REFUSED",
+              "EXITED"
+            ],
+            "source": "SM-01; membership record lifecycle applicability pending"
+          },
+          "presence": "REQUIRED_CANDIDATE"
+        },
+        {
+          "relation": "relationship_modifier",
+          "field": "dimension",
+          "source": "REL-01..08",
+          "disposition": "CANDIDATE_CONTRACT",
+          "domain": {
+            "values": [
+              "AFFINITY",
+              "TRUST",
+              "COMPETENCE_RESPECT",
+              "IDEOLOGICAL_COMPATIBILITY"
+            ],
+            "source": "REL-01..08"
+          },
+          "presence": "REQUIRED_CANDIDATE"
+        },
+        {
+          "relation": "posting",
+          "field": "side",
+          "source": "RG-08; MC-Posting",
+          "disposition": "CANDIDATE_CONTRACT",
+          "domain": {
+            "values": [
+              "DEBIT",
+              "CREDIT"
+            ],
+            "source": "RG-08; MC-Posting"
+          },
+          "presence": "REQUIRED_CANDIDATE"
+        },
+        {
+          "relation": "order",
+          "field": "side",
+          "source": "MC-Order; RG-11",
+          "disposition": "CANDIDATE_CONTRACT",
+          "domain": {
+            "values": [
+              "SUPPLY",
+              "DEMAND"
+            ],
+            "source": "MC-Order; RG-11"
+          },
+          "presence": "REQUIRED_CANDIDATE"
+        },
+        {
+          "relation": "production_movement",
+          "field": "direction",
+          "source": "MC-ProductionMovement; RG-22",
+          "disposition": "CANDIDATE_CONTRACT",
+          "domain": {
+            "values": [
+              "INPUT_CONSUMED",
+              "OUTPUT_PRODUCED"
+            ],
+            "source": "MC-ProductionMovement; RG-22"
+          },
+          "presence": "REQUIRED_CANDIDATE"
+        },
+        {
+          "relation": "result_allocation",
+          "field": "votes",
+          "source": "RG-17",
+          "disposition": "CANDIDATE_CONTRACT",
+          "domain": {
+            "rule": "Exact nonnegative vote weight; same representation as certified tally, scale and reconciliation per pack",
+            "source": "RG-17"
+          },
+          "presence": "REQUIRED_CANDIDATE"
+        },
+        {
+          "relation": "reference_dataset",
+          "field": "as_of",
+          "source": "MC-ReferenceDataset",
+          "disposition": "CANDIDATE_CONTRACT",
+          "domain": {
+            "rule": "Reference instant, distinct from simulated tick; dataset-specific precision/unknown date policy pending",
+            "source": "MC-ReferenceDataset"
+          },
+          "presence": "REQUIRED_CANDIDATE"
+        }
+      ],
+      "packGuards": 9,
+      "delta": "mcd-d03-proposed-delta.json",
+      "scope": "candidate qualification only; no business acceptance"
     }
   },
   "crossContracts": [
@@ -21379,9 +21767,9 @@
     {
       "id": "D03-X06",
       "rule": "RG-01",
-      "status": "OPEN",
+      "status": "CANDIDATE_GUARD",
       "owner": "GT/WT",
-      "contract": "Owning country path for pack references",
+      "contract": "Nine owner paths specified; 4 explicit root pin references; owner transaction and cross-border qualification outstanding",
       "links": [
         {
           "relation": "world_country",
@@ -21402,7 +21790,10 @@
             "territory_version",
             "territory_territory_id"
           ],
-          "guard": "OWNER_PATH_REQUIRED"
+          "guard": "CANDIDATE_GUARD",
+          "ownerPath": [
+            "MA-014"
+          ]
         },
         {
           "relation": "election",
@@ -21413,7 +21804,11 @@
             "constituency_054_version",
             "constituency_054_constituency_id"
           ],
-          "guard": "OWNER_PATH_REQUIRED"
+          "guard": "CANDIDATE_GUARD",
+          "ownerPath": [
+            "MA-053",
+            "MA-035"
+          ]
         },
         {
           "relation": "market",
@@ -21424,7 +21819,10 @@
             "product_definition_179_version",
             "product_definition_179_product_id"
           ],
-          "guard": "OWNER_PATH_REQUIRED"
+          "guard": "CANDIDATE_GUARD",
+          "ownerPath": [
+            "PACK-PIN-market"
+          ]
         },
         {
           "relation": "enterprise",
@@ -21435,7 +21833,10 @@
             "territory_version",
             "territory_territory_id"
           ],
-          "guard": "OWNER_PATH_REQUIRED"
+          "guard": "CANDIDATE_GUARD",
+          "ownerPath": [
+            "PACK-PIN-enterprise"
+          ]
         },
         {
           "relation": "inventory",
@@ -21446,7 +21847,11 @@
             "product_definition_176_version",
             "product_definition_176_product_id"
           ],
-          "guard": "OWNER_PATH_REQUIRED"
+          "guard": "CANDIDATE_GUARD",
+          "ownerPath": [
+            "MA-107",
+            "PACK-PIN-enterprise"
+          ]
         },
         {
           "relation": "public_asset",
@@ -21457,7 +21862,10 @@
             "territory_version",
             "territory_territory_id"
           ],
-          "guard": "OWNER_PATH_REQUIRED"
+          "guard": "CANDIDATE_GUARD",
+          "ownerPath": [
+            "PACK-PIN-public_asset"
+          ]
         },
         {
           "relation": "scene_instance",
@@ -21468,7 +21876,10 @@
             "template_version",
             "template_storylet_id"
           ],
-          "guard": "OWNER_PATH_REQUIRED"
+          "guard": "CANDIDATE_GUARD",
+          "ownerPath": [
+            "PACK-PIN-scene_instance"
+          ]
         },
         {
           "relation": "production_movement",
@@ -21479,7 +21890,12 @@
             "product_definition_178_version",
             "product_definition_178_product_id"
           ],
-          "guard": "OWNER_PATH_REQUIRED"
+          "guard": "CANDIDATE_GUARD",
+          "ownerPath": [
+            "MA-177",
+            "MA-108",
+            "PACK-PIN-enterprise"
+          ]
         },
         {
           "relation": "link_ma_037_territory_jurisdiction",
@@ -21490,7 +21906,11 @@
             "left_version",
             "left_territory_id"
           ],
-          "guard": "OWNER_PATH_REQUIRED"
+          "guard": "CANDIDATE_GUARD",
+          "ownerPath": [
+            "MA-037:jurisdiction",
+            "MA-036"
+          ]
         }
       ]
     },

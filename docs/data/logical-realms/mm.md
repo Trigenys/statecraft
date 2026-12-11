@@ -1,4 +1,4 @@
-# MM — modèle logique candidat v0.3
+# MM — modèle logique candidat v0.4
 
 ## market
 PK: world_id, market_id
@@ -11,18 +11,20 @@ PK: world_id, market_id
 - `product_definition_179_pack_id` : ID / OPTIONAL_GROUP — MA-179
 - `product_definition_179_version` : VERSION_TOKEN / OPTIONAL_GROUP — MA-179
 - `product_definition_179_product_id` : ID / OPTIONAL_GROUP — MA-179
+- `country_instance_id` : ID / REQUIRED — RG-01/D03-X06
 
 - FK MA-179: (product_definition_179_pack_id, product_definition_179_version, product_definition_179_product_id) → product_definition(pack_id, version, product_id) optionnelle
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- FK PACK-PIN-market: (world_id, country_instance_id, product_definition_179_pack_id, product_definition_179_version) → world_country(world_id, country_instance_id, country_pack_manifest_002_pack_id, country_pack_manifest_002_version) requise
 
-
+- Contrainte candidate : RG-01: catalogue product_definition_179_pack_id/product_definition_179_version must equal pin of owner resolved through PACK-PIN-market; no inference by matching pack alone
 
 ## order
 PK: world_id, order_id
 
 - `world_id` : ID / REQUIRED — MC-Order.worldId
 - `order_id` : ID / REQUIRED — MC-Order.orderId
-- `side` : DOMAIN_CODE / TO_QUALIFY — MC-Order.side
+- `side` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Order.side ; {"values":["SUPPLY","DEMAND"],"source":"MC-Order; RG-11"}
 - `quantity` : EXACT_NUMBER / REQUIRED_CANDIDATE — MC-Order.quantity ; {"rule":"nonnegative exact quantity; precision, units and strictly positive cases owner-qualified","source":"D03 candidate intrinsic logical domain"}
 - `unit` : UNIT_CODE / REQUIRED_CANDIDATE — MC-Order.unit ; {"rule":"versioned unit code; no implicit conversion","source":"D03 candidate intrinsic logical domain"}
 - `period` : PERIOD_KEY / REQUIRED_CANDIDATE — MC-Order.period ; {"rule":"explicit logical period key, start/end owner contract pending","source":"D03 candidate intrinsic logical domain"}
@@ -121,7 +123,7 @@ PK: world_id, delivery_id
 - `quantity` : EXACT_NUMBER / REQUIRED_CANDIDATE — MC-AllocationDelivery.quantity ; {"rule":"nonnegative exact quantity; precision, units and strictly positive cases owner-qualified","source":"D03 candidate intrinsic logical domain"}
 - `unit` : UNIT_CODE / REQUIRED_CANDIDATE — MC-AllocationDelivery.unit ; {"rule":"versioned unit code; no implicit conversion","source":"D03 candidate intrinsic logical domain"}
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-AllocationDelivery.status
-- `effective_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-AllocationDelivery.effectiveAt
+- `effective_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-AllocationDelivery.effectiveAt ; {"rule":"Nonnegative logical instant; owner records occurrence, not wall-clock","source":"RG-22"}
 - `market_allocation_180_allocation_id` : ID / REQUIRED — MA-180
 
 - FK MA-180: (world_id, market_allocation_180_allocation_id) → market_allocation(world_id, allocation_id) requise

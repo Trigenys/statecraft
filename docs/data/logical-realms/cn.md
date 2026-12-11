@@ -1,4 +1,4 @@
-# CN — modèle logique candidat v0.3
+# CN — modèle logique candidat v0.4
 
 ## career_goal
 PK: world_id, goal_id
@@ -38,11 +38,13 @@ PK: world_id, scene_id
 - `template_pack_id` : ID / REQUIRED — MA-143
 - `template_version` : VERSION_TOKEN / REQUIRED — MA-143
 - `template_storylet_id` : ID / REQUIRED — MA-143
+- `country_instance_id` : ID / REQUIRED — RG-01/D03-X06
 
 - FK MA-143: (template_pack_id, template_version, template_storylet_id) → storylet_template(pack_id, version, storylet_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- FK PACK-PIN-scene_instance: (world_id, country_instance_id, template_pack_id, template_version) → world_country(world_id, country_instance_id, country_pack_manifest_002_pack_id, country_pack_manifest_002_version) requise
 
-
+- Contrainte candidate : RG-01: catalogue template_pack_id/template_version must equal pin of owner resolved through PACK-PIN-scene_instance; no inference by matching pack alone
 
 ## choice_proposal
 PK: world_id, choice_id

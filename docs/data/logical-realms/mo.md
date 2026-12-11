@@ -1,11 +1,11 @@
-# MO — modèle logique candidat v0.3
+# MO — modèle logique candidat v0.4
 
 ## publication
 PK: world_id, publication_id
 
 - `world_id` : ID / REQUIRED — MC-Publication.worldId
 - `publication_id` : ID / REQUIRED — MC-Publication.publicationId
-- `published_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Publication.publishedAt
+- `published_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-Publication.publishedAt ; {"rule":"Nonnegative logical instant; owner records occurrence, not wall-clock","source":"DC-03/RG-05"}
 - `visibility` : DOMAIN_CODE / TO_QUALIFY — MC-Publication.visibility
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
@@ -49,7 +49,7 @@ PK: world_id, recipient_id
 
 - `world_id` : ID / REQUIRED — MC-InformationRecipient.worldId
 - `recipient_id` : ID / REQUIRED — MC-InformationRecipient.recipientId
-- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-InformationRecipient.kind
+- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-InformationRecipient.kind ; {"values":["CHARACTER","ORGANIZATION","COHORT","OFFICE_DEFINITION"],"rule":"Current candidate vocabulary only; exhaustiveness/authorization open","source":"RG-19/23"}
 - `alt_character_character_id` : ID / OPTIONAL_GROUP — MC-InformationRecipient.subjectRef:character
 - `alt_organization_organization_id` : ID / OPTIONAL_GROUP — MC-InformationRecipient.subjectRef:organization
 - `alt_cohort_cohort_id` : ID / OPTIONAL_GROUP — MC-InformationRecipient.subjectRef:cohort

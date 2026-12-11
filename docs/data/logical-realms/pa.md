@@ -1,4 +1,4 @@
-# PA — modèle logique candidat v0.3
+# PA — modèle logique candidat v0.4
 
 ## agenda
 PK: world_id, agenda_id
@@ -38,8 +38,8 @@ PK: world_id, offer_id
 
 - `world_id` : ID / REQUIRED — MC-Delegation.worldId
 - `offer_id` : ID / REQUIRED — MC-Delegation.offerId
-- `offered_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Delegation.offeredAt
-- `expires_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Delegation.expiresAt
+- `offered_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-Delegation.offeredAt ; {"rule":"Nonnegative logical instant; owner records occurrence, not wall-clock","source":"DC-07"}
+- `expires_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-Delegation.expiresAt ; {"rule":"Nonnegative logical instant; owner records occurrence, not wall-clock","source":"DC-07"}
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-Delegation.status
 - `task_076_task_id` : ID / REQUIRED — MA-076
 - `character_077_character_id` : ID / REQUIRED — MA-077
@@ -48,7 +48,7 @@ PK: world_id, offer_id
 - FK MA-077: (world_id, character_077_character_id) → character(world_id, character_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
-
+- Contrainte candidate : offered_at < expires_at; no acceptance at/after expiry
 
 ## case
 PK: world_id, case_id
@@ -57,7 +57,7 @@ PK: world_id, case_id
 - `case_id` : ID / REQUIRED — MC-Case.caseId
 - `kind` : DOMAIN_CODE / TO_QUALIFY — MC-Case.kind
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-Case.status
-- `opened_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Case.openedAt
+- `opened_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-Case.openedAt ; {"rule":"Nonnegative logical instant; owner records occurrence, not wall-clock","source":"MC-Case"}
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 

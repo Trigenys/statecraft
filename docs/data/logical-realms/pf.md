@@ -1,4 +1,4 @@
-# PF — modèle logique candidat v0.3
+# PF — modèle logique candidat v0.4
 
 ## account
 PK: world_id, account_id
@@ -32,7 +32,7 @@ PK: world_id, journal_entry_id, line_id
 - `world_id` : ID / REQUIRED — MC-Posting.worldId
 - `journal_entry_id` : ID / REQUIRED — MC-Posting.journalEntryId
 - `line_id` : ID / REQUIRED — MC-Posting.lineId
-- `side` : DOMAIN_CODE / TO_QUALIFY — MC-Posting.side
+- `side` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Posting.side ; {"values":["DEBIT","CREDIT"],"source":"RG-08; MC-Posting"}
 - `amount` : MONEY_EXACT / REQUIRED_CANDIDATE — MC-Posting.amount ; {"rule":"nonnegative exact amount; currency scale/rounding and compensation rules pending","source":"D03 candidate intrinsic logical domain"}
 - `account_086_account_id` : ID / REQUIRED — MA-086
 
@@ -155,7 +155,7 @@ PK: world_id, owner_id
 
 - `world_id` : ID / REQUIRED — MC-AccountOwner.worldId
 - `owner_id` : ID / REQUIRED — MC-AccountOwner.ownerId
-- `owner_kind` : DOMAIN_CODE / TO_QUALIFY — MC-AccountOwner.ownerKind
+- `owner_kind` : DOMAIN_CODE / TO_QUALIFY — MC-AccountOwner.ownerKind ; {"values":["CHARACTER","PARTY","ENTERPRISE","BANK","WORLD_COUNTRY","ORGANIZATION"],"rule":"Current candidate vocabulary only; exhaustiveness/authorization open","source":"RG-19/23"}
 - `alt_character_character_id` : ID / OPTIONAL_GROUP — MC-AccountOwner.sourceRef:character
 - `alt_party_party_id` : ID / OPTIONAL_GROUP — MC-AccountOwner.sourceRef:party
 - `alt_enterprise_enterprise_id` : ID / OPTIONAL_GROUP — MC-AccountOwner.sourceRef:enterprise
@@ -179,7 +179,7 @@ PK: world_id, obligation_id, source_id
 - `world_id` : ID / REQUIRED — MC-ObligationSource.worldId
 - `obligation_id` : ID / REQUIRED — MC-ObligationSource.obligationId
 - `source_id` : ID / REQUIRED — MC-ObligationSource.sourceId
-- `source_kind` : DOMAIN_CODE / TO_QUALIFY — MC-ObligationSource.sourceKind ; {"values":["TAX_ASSESSMENT","PUBLIC_DEBT","PROCUREMENT_CONTRACT","WAGE_OBLIGATION","CAMPAIGN_ACTIVITY","MARKET_ALLOCATION","SETTLEMENT_INSTRUCTION"],"rule":"candidate taxonomy, not exhaustive"}
+- `source_kind` : DOMAIN_CODE / TO_QUALIFY — MC-ObligationSource.sourceKind ; {"values":["TAX_ASSESSMENT","PUBLIC_DEBT","PROCUREMENT_CONTRACT","WAGE_OBLIGATION","CAMPAIGN_ACTIVITY","MARKET_ALLOCATION","SETTLEMENT_INSTRUCTION"],"rule":"Current candidate vocabulary only; exhaustiveness/authorization open","source":"RG-19/23"}
 - `source_role` : DOMAIN_CODE / REQUIRED_CANDIDATE — D03-AUDIT ; {"values":["PRIMARY","SUPPORTING"],"rule":"candidate roles"}
 - `alt_tax_assessment_assessment_id` : ID / OPTIONAL_GROUP — MC-ObligationSource.sourceRef:tax_assessment
 - `alt_public_debt_debt_id` : ID / OPTIONAL_GROUP — MC-ObligationSource.sourceRef:public_debt

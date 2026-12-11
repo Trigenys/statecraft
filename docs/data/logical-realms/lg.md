@@ -1,4 +1,4 @@
-# LG — modèle logique candidat v0.3
+# LG — modèle logique candidat v0.4
 
 ## assembly
 PK: world_id, assembly_id
@@ -84,7 +84,7 @@ PK: world_id, act_id, version
 - `world_id` : ID / REQUIRED — MC-EnactedAct.worldId
 - `act_id` : ID / REQUIRED — MC-EnactedAct.actId
 - `version` : VERSION_TOKEN / REQUIRED — MC-EnactedAct.version
-- `adopted_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-EnactedAct.adoptedAt
+- `adopted_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-EnactedAct.adoptedAt ; {"rule":"Nonnegative logical instant; owner records occurrence, not wall-clock","source":"SM-05/RG-07"}
 - `effective_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-EnactedAct.effectiveAt
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-EnactedAct.status
 - `bill_071_bill_id` : ID / REQUIRED — MA-071

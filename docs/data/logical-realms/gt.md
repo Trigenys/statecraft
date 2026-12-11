@@ -1,4 +1,4 @@
-# GT — modèle logique candidat v0.3
+# GT — modèle logique candidat v0.4
 
 ## country_pack_manifest
 PK: pack_id, version
@@ -64,7 +64,7 @@ PK: dataset_id, version
 
 - `dataset_id` : ID / REQUIRED — MC-ReferenceDataset.datasetId
 - `version` : VERSION_TOKEN / REQUIRED — MC-ReferenceDataset.version
-- `as_of` : REFERENCE_INSTANT / TO_QUALIFY — MC-ReferenceDataset.asOf
+- `as_of` : REFERENCE_INSTANT / REQUIRED_CANDIDATE — MC-ReferenceDataset.asOf ; {"rule":"Reference instant, distinct from simulated tick; dataset-specific precision/unknown date policy pending","source":"MC-ReferenceDataset"}
 - `source_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-ReferenceDataset.sourceRef
 - `license` : TEXT / TO_QUALIFY — MC-ReferenceDataset.license
 - `quality` : EXACT_NUMBER / TO_QUALIFY — MC-ReferenceDataset.quality

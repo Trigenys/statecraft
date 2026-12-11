@@ -37,9 +37,9 @@
   {
     "id": "D03-X06",
     "rule": "RG-01",
-    "status": "OPEN",
+    "status": "CANDIDATE_GUARD",
     "owner": "GT/WT",
-    "contract": "Owning country path for pack references",
+    "contract": "Nine owner paths specified; 4 explicit root pin references; owner transaction and cross-border qualification outstanding",
     "links": [
       {
         "relation": "world_country",
@@ -60,7 +60,10 @@
           "territory_version",
           "territory_territory_id"
         ],
-        "guard": "OWNER_PATH_REQUIRED"
+        "guard": "CANDIDATE_GUARD",
+        "ownerPath": [
+          "MA-014"
+        ]
       },
       {
         "relation": "election",
@@ -71,7 +74,11 @@
           "constituency_054_version",
           "constituency_054_constituency_id"
         ],
-        "guard": "OWNER_PATH_REQUIRED"
+        "guard": "CANDIDATE_GUARD",
+        "ownerPath": [
+          "MA-053",
+          "MA-035"
+        ]
       },
       {
         "relation": "market",
@@ -82,7 +89,10 @@
           "product_definition_179_version",
           "product_definition_179_product_id"
         ],
-        "guard": "OWNER_PATH_REQUIRED"
+        "guard": "CANDIDATE_GUARD",
+        "ownerPath": [
+          "PACK-PIN-market"
+        ]
       },
       {
         "relation": "enterprise",
@@ -93,7 +103,10 @@
           "territory_version",
           "territory_territory_id"
         ],
-        "guard": "OWNER_PATH_REQUIRED"
+        "guard": "CANDIDATE_GUARD",
+        "ownerPath": [
+          "PACK-PIN-enterprise"
+        ]
       },
       {
         "relation": "inventory",
@@ -104,7 +117,11 @@
           "product_definition_176_version",
           "product_definition_176_product_id"
         ],
-        "guard": "OWNER_PATH_REQUIRED"
+        "guard": "CANDIDATE_GUARD",
+        "ownerPath": [
+          "MA-107",
+          "PACK-PIN-enterprise"
+        ]
       },
       {
         "relation": "public_asset",
@@ -115,7 +132,10 @@
           "territory_version",
           "territory_territory_id"
         ],
-        "guard": "OWNER_PATH_REQUIRED"
+        "guard": "CANDIDATE_GUARD",
+        "ownerPath": [
+          "PACK-PIN-public_asset"
+        ]
       },
       {
         "relation": "scene_instance",
@@ -126,7 +146,10 @@
           "template_version",
           "template_storylet_id"
         ],
-        "guard": "OWNER_PATH_REQUIRED"
+        "guard": "CANDIDATE_GUARD",
+        "ownerPath": [
+          "PACK-PIN-scene_instance"
+        ]
       },
       {
         "relation": "production_movement",
@@ -137,7 +160,12 @@
           "product_definition_178_version",
           "product_definition_178_product_id"
         ],
-        "guard": "OWNER_PATH_REQUIRED"
+        "guard": "CANDIDATE_GUARD",
+        "ownerPath": [
+          "MA-177",
+          "MA-108",
+          "PACK-PIN-enterprise"
+        ]
       },
       {
         "relation": "link_ma_037_territory_jurisdiction",
@@ -148,7 +176,11 @@
           "left_version",
           "left_territory_id"
         ],
-        "guard": "OWNER_PATH_REQUIRED"
+        "guard": "CANDIDATE_GUARD",
+        "ownerPath": [
+          "MA-037:jurisdiction",
+          "MA-036"
+        ]
       }
     ]
   },

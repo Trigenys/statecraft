@@ -1,4 +1,4 @@
-# EE — modèle logique candidat v0.3
+# EE — modèle logique candidat v0.4
 
 ## enterprise
 PK: world_id, enterprise_id
@@ -10,11 +10,13 @@ PK: world_id, enterprise_id
 - `territory_pack_id` : ID / REQUIRED — MC-Enterprise.territoryRef
 - `territory_version` : VERSION_TOKEN / REQUIRED — MC-Enterprise.territoryRef
 - `territory_territory_id` : ID / REQUIRED — MC-Enterprise.territoryRef
+- `country_instance_id` : ID / REQUIRED — RG-01/D03-X06
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 - FK MC-Enterprise.territoryRef: (territory_pack_id, territory_version, territory_territory_id) → territory(pack_id, version, territory_id) requise
+- FK PACK-PIN-enterprise: (world_id, country_instance_id, territory_pack_id, territory_version) → world_country(world_id, country_instance_id, country_pack_manifest_002_pack_id, country_pack_manifest_002_version) requise
 
-
+- Contrainte candidate : RG-01: catalogue territory_pack_id/territory_version must equal pin of owner resolved through PACK-PIN-enterprise; no inference by matching pack alone
 
 ## inventory
 PK: world_id, enterprise_id, item_id
@@ -32,7 +34,7 @@ PK: world_id, enterprise_id, item_id
 - FK MA-176: (product_definition_176_pack_id, product_definition_176_version, product_definition_176_product_id) → product_definition(pack_id, version, product_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
-
+- Contrainte candidate : RG-01: catalogue product_definition_176_pack_id/product_definition_176_version must equal pin of owner resolved through MA-107 → PACK-PIN-enterprise; no inference by matching pack alone
 
 ## production_batch
 PK: world_id, batch_id
@@ -103,7 +105,7 @@ PK: world_id, movement_id
 
 - `world_id` : ID / REQUIRED — MC-ProductionMovement.worldId
 - `movement_id` : ID / REQUIRED — MC-ProductionMovement.movementId
-- `direction` : DOMAIN_CODE / TO_QUALIFY — MC-ProductionMovement.direction
+- `direction` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-ProductionMovement.direction ; {"values":["INPUT_CONSUMED","OUTPUT_PRODUCED"],"source":"MC-ProductionMovement; RG-22"}
 - `quantity` : EXACT_NUMBER / REQUIRED_CANDIDATE — MC-ProductionMovement.quantity ; {"rule":"nonnegative exact quantity; precision, units and strictly positive cases owner-qualified","source":"D03 candidate intrinsic logical domain"}
 - `unit` : UNIT_CODE / REQUIRED_CANDIDATE — MC-ProductionMovement.unit ; {"rule":"versioned unit code; no implicit conversion","source":"D03 candidate intrinsic logical domain"}
 - `production_batch_177_batch_id` : ID / REQUIRED — MA-177
@@ -115,4 +117,4 @@ PK: world_id, movement_id
 - FK MA-178: (product_definition_178_pack_id, product_definition_178_version, product_definition_178_product_id) → product_definition(pack_id, version, product_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
-
+- Contrainte candidate : RG-01: catalogue product_definition_178_pack_id/product_definition_178_version must equal pin of owner resolved through MA-177 → MA-108 → PACK-PIN-enterprise; no inference by matching pack alone

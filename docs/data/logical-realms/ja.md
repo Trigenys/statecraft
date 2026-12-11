@@ -1,4 +1,4 @@
-# JA — modèle logique candidat v0.3
+# JA — modèle logique candidat v0.4
 
 ## case_file
 PK: world_id, review_id
@@ -7,7 +7,7 @@ PK: world_id, review_id
 - `review_id` : ID / REQUIRED — MC-CaseFile.reviewId
 - `kind` : DOMAIN_CODE / TO_QUALIFY — MC-CaseFile.kind
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-CaseFile.status
-- `filed_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-CaseFile.filedAt
+- `filed_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-CaseFile.filedAt ; {"rule":"Nonnegative logical instant; owner records occurrence, not wall-clock","source":"MC-CaseFile"}
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 

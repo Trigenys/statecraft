@@ -1,4 +1,4 @@
-# CL — modèle logique candidat v0.3
+# CL — modèle logique candidat v0.4
 
 ## rule_version
 PK: world_id, rule_id, version
@@ -65,7 +65,7 @@ PK: world_id, mandate_id, change_id
 - `world_id` : ID / REQUIRED — MC-MandateStatusHistory.worldId
 - `mandate_id` : ID / REQUIRED — MC-MandateStatusHistory.mandateId
 - `change_id` : ID / REQUIRED — MC-MandateStatusHistory.changeId
-- `effective_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-MandateStatusHistory.effectiveAt
+- `effective_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-MandateStatusHistory.effectiveAt ; {"rule":"Nonnegative logical instant; owner records occurrence, not wall-clock","source":"DC-02/RG-07"}
 - `recorded_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-MandateStatusHistory.recordedAt ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
 - `reason_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-MandateStatusHistory.reasonRef
 - `resulting_status` : DOMAIN_CODE / REQUIRED_CANDIDATE — D03-AUDIT ; {"values":["PENDING","ACTIVE","SUSPENDED","ENDED"],"source":"SM-04"}
@@ -124,7 +124,7 @@ PK: left_pack_id, left_version, left_territory_id, world_id, right_jurisdiction_
 - FK MA-037: (world_id, right_jurisdiction_id) → jurisdiction(world_id, jurisdiction_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
-
+- Contrainte candidate : RG-01: catalogue left_pack_id/left_version must equal pin of owner resolved through MA-037:jurisdiction → MA-036; no inference by matching pack alone
 
 ## link_ma_072_government_composition_mandate
 PK: world_id, left_formation_id, left_version, right_mandate_id

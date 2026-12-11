@@ -1,4 +1,4 @@
-# IP — modèle logique candidat v0.3
+# IP — modèle logique candidat v0.4
 
 ## public_asset
 PK: world_id, asset_id
@@ -10,11 +10,13 @@ PK: world_id, asset_id
 - `territory_pack_id` : ID / REQUIRED — MC-PublicAsset.territoryRef
 - `territory_version` : VERSION_TOKEN / REQUIRED — MC-PublicAsset.territoryRef
 - `territory_territory_id` : ID / REQUIRED — MC-PublicAsset.territoryRef
+- `country_instance_id` : ID / REQUIRED — RG-01/D03-X06
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 - FK MC-PublicAsset.territoryRef: (territory_pack_id, territory_version, territory_territory_id) → territory(pack_id, version, territory_id) requise
+- FK PACK-PIN-public_asset: (world_id, country_instance_id, territory_pack_id, territory_version) → world_country(world_id, country_instance_id, country_pack_manifest_002_pack_id, country_pack_manifest_002_version) requise
 
-
+- Contrainte candidate : RG-01: catalogue territory_pack_id/territory_version must equal pin of owner resolved through PACK-PIN-public_asset; no inference by matching pack alone
 
 ## public_service
 PK: world_id, service_id
@@ -96,7 +98,7 @@ PK: world_id, impact_id
 - `impact_id` : ID / REQUIRED — MC-AssetIncidentImpact.impactId
 - `delta` : EXACT_NUMBER / TO_QUALIFY — MC-AssetIncidentImpact.delta
 - `unit` : UNIT_CODE / REQUIRED_CANDIDATE — MC-AssetIncidentImpact.unit ; {"rule":"versioned unit code; no implicit conversion","source":"D03 candidate intrinsic logical domain"}
-- `effective_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-AssetIncidentImpact.effectiveAt
+- `effective_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-AssetIncidentImpact.effectiveAt ; {"rule":"Nonnegative logical instant; owner records occurrence, not wall-clock","source":"RG-24"}
 - `model_version` : VERSION_TOKEN / REQUIRED_CANDIDATE — MC-AssetIncidentImpact.modelVersion ; {"rule":"nonempty immutable version token; owner resolution required","source":"D03 candidate intrinsic logical domain"}
 - `public_asset_184_asset_id` : ID / REQUIRED — MA-184
 - `incident_185_incident_id` : ID / REQUIRED — MA-185

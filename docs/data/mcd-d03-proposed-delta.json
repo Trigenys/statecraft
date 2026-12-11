@@ -1,0 +1,253 @@
+{
+  "status": "PROPOSED_D02_RECONCILIATION_NOT_RATIFIED",
+  "base": "279fc47740af72015465f9c006320df319c281ab",
+  "identities": [
+    {
+      "entity": "MC-HouseholdCohortWeight",
+      "previous": "worldId + householdId + cohortId",
+      "proposed": "worldId + householdId + cohortId + validFrom",
+      "rule": "RG-02/20"
+    },
+    {
+      "entity": "MC-EconomicIndicator",
+      "previous": "worldId + indicatorId + period + version",
+      "proposed": "worldId + countryInstanceId + indicatorId + period + version",
+      "rule": "RG-16"
+    },
+    {
+      "entity": "MC-ExecutionPlan",
+      "previous": "worldId + planId",
+      "proposed": "worldId + planId + version",
+      "rule": "DC-08"
+    }
+  ],
+  "extensions": [
+    {
+      "name": "character_psychology",
+      "realm": "CA",
+      "pk": [
+        "world_id",
+        "character_id"
+      ],
+      "fields": [
+        "world_id",
+        "character_id",
+        "model_version",
+        "initial_archetype",
+        "plasticity",
+        "sensitivity",
+        "resilience",
+        "persistence",
+        "inertia",
+        "adaptability",
+        "stress",
+        "cooperation",
+        "public_service_priority",
+        "procedural_integrity_priority",
+        "plastic_evidence",
+        "last_revision_at",
+        "last_fact_id",
+        "public_service_evidence",
+        "public_service_carry",
+        "procedural_integrity_evidence",
+        "procedural_integrity_carry"
+      ],
+      "foreignKeys": [
+        {
+          "association": "CA-PROFILE",
+          "columns": [
+            "world_id",
+            "character_id"
+          ],
+          "target": "character",
+          "targetColumns": [
+            "world_id",
+            "character_id"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Same world; exact candidate key"
+        },
+        {
+          "association": "CA-LAST-FACT",
+          "columns": [
+            "world_id",
+            "last_fact_id"
+          ],
+          "target": "domain_fact",
+          "targetColumns": [
+            "world_id",
+            "fact_id"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world; exact candidate key"
+        }
+      ],
+      "checks": [
+        "Named activated characters only; archetype provenance; player priorities explicit command; NPC changes observed evidence; atomic with traits and receipts"
+      ]
+    },
+    {
+      "name": "character_trait_state",
+      "realm": "CA",
+      "pk": [
+        "world_id",
+        "character_id",
+        "dimension"
+      ],
+      "fields": [
+        "world_id",
+        "character_id",
+        "dimension",
+        "value",
+        "evidence",
+        "residual"
+      ],
+      "foreignKeys": [
+        {
+          "association": "CA-TRAIT-PROFILE",
+          "columns": [
+            "world_id",
+            "character_id"
+          ],
+          "target": "character_psychology",
+          "targetColumns": [
+            "world_id",
+            "character_id"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Same world; exact candidate key"
+        }
+      ],
+      "checks": [
+        "Exactly one row per five dimensions at activation; no redundant four-trait or current MBTI type"
+      ]
+    },
+    {
+      "name": "character_appraisal_receipt",
+      "realm": "CA",
+      "pk": [
+        "world_id",
+        "observation_id",
+        "rule_id",
+        "rule_version"
+      ],
+      "fields": [
+        "world_id",
+        "character_id",
+        "observation_id",
+        "rule_id",
+        "rule_version",
+        "applied_fact_id"
+      ],
+      "foreignKeys": [
+        {
+          "association": "CA-APPRAISAL-OBS",
+          "columns": [
+            "world_id",
+            "observation_id",
+            "character_id"
+          ],
+          "target": "actor_observation",
+          "targetColumns": [
+            "world_id",
+            "observation_id",
+            "character_030_character_id"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Same world; exact candidate key"
+        },
+        {
+          "association": "CA-APPRAISAL-PROFILE",
+          "columns": [
+            "world_id",
+            "character_id"
+          ],
+          "target": "character_psychology",
+          "targetColumns": [
+            "world_id",
+            "character_id"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Same world; exact candidate key"
+        },
+        {
+          "association": "CA-APPRAISAL-RULE",
+          "columns": [
+            "world_id",
+            "rule_id",
+            "rule_version"
+          ],
+          "target": "rule_version",
+          "targetColumns": [
+            "world_id",
+            "rule_id",
+            "version"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Same world; exact candidate key"
+        },
+        {
+          "association": "CA-APPRAISAL-FACT",
+          "columns": [
+            "world_id",
+            "applied_fact_id"
+          ],
+          "target": "domain_fact",
+          "targetColumns": [
+            "world_id",
+            "fact_id"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Same world; exact candidate key"
+        }
+      ],
+      "checks": [
+        "Idempotent by observation/rule version; owner commits profile revision and receipt atomically; accessible observation only; event-level dedup across exposures remains open"
+      ]
+    }
+  ],
+  "ownerCountryAssociations": [
+    {
+      "relation": "market",
+      "target": "world_country",
+      "cardinality": "exactly one owner in local slice; extension pending",
+      "source": "RG-01"
+    },
+    {
+      "relation": "enterprise",
+      "target": "world_country",
+      "cardinality": "exactly one owner in local slice; extension pending",
+      "source": "RG-01"
+    },
+    {
+      "relation": "public_asset",
+      "target": "world_country",
+      "cardinality": "exactly one owner in local slice; extension pending",
+      "source": "RG-01"
+    },
+    {
+      "relation": "scene_instance",
+      "target": "world_country",
+      "cardinality": "exactly one owner in local slice; extension pending",
+      "source": "RG-01"
+    }
+  ],
+  "derivedCandidates": [
+    "MA-070",
+    "MA-093",
+    "MA-094",
+    "MA-095",
+    "MA-097",
+    "MA-103",
+    "MA-113",
+    "MA-116"
+  ],
+  "ratification": "D02 source remains unchanged; amendments must be accepted before final D03 or D04."
+}

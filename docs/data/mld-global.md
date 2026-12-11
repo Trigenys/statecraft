@@ -1,6 +1,6 @@
-# D03 — MLD global v0.3
+# D03 — MLD global v0.4
 
-Statut candidat non accepté. D02 source 279fc47740af72015465f9c006320df319c281ab. 150 relations : 136 entités D02, 11 relations d'association et trois extensions CA candidates. 977 champs logiques, 196 associations, 25 règles, 20 realms, 188 champs ouverts. Aucun SQL ni choix moteur.
+Statut candidat non accepté. D02 source 279fc47740af72015465f9c006320df319c281ab. 150 relations : 136 entités D02, 11 relations d'association et trois extensions CA candidates. 981 champs logiques, 196 associations, 25 règles, 20 realms, 169 champs ouverts. Aucun SQL ni choix moteur.
 
 ## Conventions
 Clés de monde et références typées à version exacte. Minima et exclusion temporelle contrôlés à la frontière propriétaire. Les valeurs exactes nécessitent précision et unités explicites. Projection traits reconstruite, pas de duplication du score ou registre financier. Les extensions CA et changements d'identité requièrent ratification D02. Les fiches de realms, registre et modèle JSON sont synchronisés.
@@ -196,3 +196,6 @@ Clés de monde et références typées à version exacte. Minima et exclusion te
 - `link_ma_154_replay_manifest_save_envelope` (world_id, left_replay_id, right_save_id)
 
 Voir mld-cross-contracts.json et mld-consolidation.md pour les blocages non levés.
+
+## Contrats v0.4
+19 champs reclassés candidats, 9 chemins propriétaire de pack définis, 76 tests de fixture, 547 contrôles structurels. Voir mld-owner-contracts.json et mcd-d03-proposed-delta.json. Les contrats légaux, précision numérique et taxonomies restants ne sont pas clos. D02 non modifié.

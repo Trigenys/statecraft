@@ -1,4 +1,4 @@
-# EP — modèle logique candidat v0.3
+# EP — modèle logique candidat v0.4
 
 ## party
 PK: world_id, party_id
@@ -21,7 +21,7 @@ PK: world_id, membership_id
 - `membership_id` : ID / REQUIRED — MC-Membership.membershipId
 - `valid_interval_from` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-Membership.validInterval
 - `valid_interval_to` : LOGICAL_INSTANT / OPTIONAL — MC-Membership.validInterval
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-Membership.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Membership.status ; {"values":["NONE","REQUESTED","MEMBER","REFUSED","EXITED"],"source":"SM-01; membership record lifecycle applicability pending"}
 - `party_046_party_id` : ID / REQUIRED — MA-046
 - `character_047_character_id` : ID / REQUIRED — MA-047
 
@@ -87,7 +87,8 @@ PK: world_id, election_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 - FK MC-Election.ruleVersionRef: (world_id, rule_version_rule_id, rule_version_version) → rule_version(world_id, rule_id, version) requise
 
-
+- Contrainte candidate : open_at < close_at when schedule exists; no casting outside authorized window
+- Contrainte candidate : RG-01: catalogue constituency_054_pack_id/constituency_054_version must equal pin of owner resolved through MA-053 → MA-035; no inference by matching pack alone
 
 ## ballot
 PK: world_id, ballot_id
@@ -111,7 +112,7 @@ PK: world_id, election_id, result_version
 - `world_id` : ID / REQUIRED — MC-CertifiedResult.worldId
 - `election_id` : ID / REQUIRED — MC-CertifiedResult.electionId
 - `result_version` : VERSION_TOKEN / REQUIRED — MC-CertifiedResult.resultVersion
-- `certified_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-CertifiedResult.certifiedAt
+- `certified_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-CertifiedResult.certifiedAt ; {"rule":"Nonnegative logical instant; owner records occurrence, not wall-clock","source":"RG-06/RG-17"}
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-CertifiedResult.status
 - `electorate_snapshot_158_snapshot_version` : VERSION_TOKEN / REQUIRED — MA-158
 - `rule_version_rule_id` : ID / REQUIRED — MC-CertifiedResult.ruleVersionRef
@@ -147,7 +148,7 @@ PK: world_id, pledge_id
 
 - `world_id` : ID / REQUIRED — MC-CampaignCommitment.worldId
 - `pledge_id` : ID / REQUIRED — MC-CampaignCommitment.pledgeId
-- `promised_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-CampaignCommitment.promisedAt
+- `promised_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-CampaignCommitment.promisedAt ; {"rule":"Nonnegative logical instant; owner records occurrence, not wall-clock","source":"DC-04"}
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-CampaignCommitment.status
 - `due_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-CampaignCommitment.dueAt
 - `candidacy_059_candidacy_id` : ID / REQUIRED — MA-059
@@ -213,7 +214,7 @@ PK: world_id, election_id, result_version, allocation_id
 - `election_id` : ID / REQUIRED — MC-ResultAllocation.electionId
 - `result_version` : VERSION_TOKEN / REQUIRED — MC-ResultAllocation.resultVersion
 - `allocation_id` : ID / REQUIRED — MC-ResultAllocation.allocationId
-- `votes` : VOTE_WEIGHT_EXACT / TO_QUALIFY — MC-ResultAllocation.votes
+- `votes` : VOTE_WEIGHT_EXACT / REQUIRED_CANDIDATE — MC-ResultAllocation.votes ; {"rule":"Exact nonnegative vote weight; same representation as certified tally, scale and reconciliation per pack","source":"RG-17"}
 - `seats` : NONNEG_INTEGER / REQUIRED_CANDIDATE — MC-ResultAllocation.seats ; {"rule":"integer >= 0; owner-specific caps pending","source":"D03 candidate intrinsic logical domain"}
 - `election_option_162_option_id` : ID / REQUIRED — MA-162
 - `allocation_rule_rule_id` : ID / OPTIONAL_GROUP — MC-ResultAllocation.allocationRuleRef

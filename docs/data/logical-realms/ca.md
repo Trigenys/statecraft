@@ -1,4 +1,4 @@
-# CA — modèle logique candidat v0.3
+# CA — modèle logique candidat v0.4
 
 ## character
 PK: world_id, character_id
@@ -57,10 +57,10 @@ PK: world_id, memory_id
 - `actor_observation_029_observation_id` : ID / REQUIRED — MA-029
 
 - FK MA-028: (world_id, character_028_character_id) → character(world_id, character_id) requise
-- FK MA-029: (world_id, actor_observation_029_observation_id) → actor_observation(world_id, observation_id) requise
+- FK MA-029: (world_id, actor_observation_029_observation_id, character_028_character_id) → actor_observation(world_id, observation_id, character_030_character_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
-
+- Contrainte candidate : Memory character matches observation actor; observed_at derives from exposure if same occurrence
 
 ## agent_intent
 PK: world_id, intent_id
@@ -82,7 +82,7 @@ PK: world_id, modifier_id
 
 - `world_id` : ID / REQUIRED — MC-RelationshipModifier.worldId
 - `modifier_id` : ID / REQUIRED — MC-RelationshipModifier.modifierId
-- `dimension` : DOMAIN_CODE / TO_QUALIFY — MC-RelationshipModifier.dimension
+- `dimension` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-RelationshipModifier.dimension ; {"values":["AFFINITY","TRUST","COMPETENCE_RESPECT","IDEOLOGICAL_COMPATIBILITY"],"source":"REL-01..08"}
 - `amplitude` : EXACT_NUMBER / TO_QUALIFY — MC-RelationshipModifier.amplitude
 - `created_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-RelationshipModifier.createdAt ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
 - `persistence_policy` : STRUCTURED_VALUE_PENDING / TO_QUALIFY — MC-RelationshipModifier.persistencePolicy
@@ -94,11 +94,11 @@ PK: world_id, modifier_id
 - `category` : DOMAIN_CODE / REQUIRED_CANDIDATE — D03-AUDIT
 
 - FK MA-025: (world_id, relationship_025_observer_id, relationship_025_subject_id) → relationship(world_id, observer_id, subject_id) requise
-- FK MA-026: (world_id, actor_observation_026_observation_id) → actor_observation(world_id, observation_id) requise
+- FK MA-026: (world_id, actor_observation_026_observation_id, relationship_025_observer_id) → actor_observation(world_id, observation_id, character_030_character_id) requise
 - FK MA-027: (world_id, rule_version_027_rule_id, rule_version_027_version) → rule_version(world_id, rule_id, version) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 - Unique (world_id, relationship_025_observer_id, relationship_025_subject_id, actor_observation_026_observation_id, rule_version_027_rule_id, rule_version_027_version, dimension) — always ; RG-04/REL-08
-
+- Contrainte candidate : Observer must match exposure actor; private knowledge not transferred by modifier
 
 ## actor_observation
 PK: world_id, observation_id
