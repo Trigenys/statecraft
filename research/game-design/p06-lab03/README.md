@@ -12,3 +12,6 @@ Le cycle READY → AWAIT_ACTION → READY/ENDED exige exactement un reçu par mo
 
 ## Feedback mode
 Optional checkbox now selects feedback, while API true still selects previous maintenance-only experiment. Monthly service-derived activity proxy, bounded pressure with hysteresis, eligible actor initiatives from public observations and budget. Fictional coefficients, no tax/cash generation. Existing algorithms report unchanged. Run ../qualification/feedback.mjs with Node.
+
+## Personality mode
+Optional checkbox selects personality; prior API modes unchanged. Four illustrative slow traits, stress, cooperation expectation, explicit public/private observations, deduplication by actor/source/rule, one monthly trait revision cap per axis. NPC initiative utility with no-op; player options unchanged by personality. Player values remain fixed in fixture; no political ideology inference. Private NPC diagnostics only in export. Node qualification: ../qualification/personality.mjs.

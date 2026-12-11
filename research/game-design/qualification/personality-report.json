@@ -1,0 +1,358 @@
+{
+  "runs": 512,
+  "replays": 512,
+  "actorTrajectories": 2560,
+  "changedActors": 2284,
+  "playerChanged": 512,
+  "traitRevisions": 11095,
+  "observations": 28040,
+  "appraisals": 28040,
+  "pairedPlayer": 128,
+  "pairedNoor": 111,
+  "pairedScenes": 100,
+  "pairedCases": 128,
+  "legalChecks": 1536,
+  "negative": 2,
+  "personChoices": 1303,
+  "distributions": {
+    "repair": {
+      "runs": 128,
+      "playerCaution": 6386,
+      "playerEmpathy": 6625,
+      "noorCaution": 5725,
+      "noorOpenness": 7808,
+      "noorCooperation": 7138,
+      "playerStress": 0,
+      "mutualAid": 44,
+      "tradePressure": 38
+    },
+    "respond": {
+      "runs": 128,
+      "playerCaution": 6400,
+      "playerEmpathy": 6716,
+      "noorCaution": 5760,
+      "noorOpenness": 7840,
+      "noorCooperation": 6036,
+      "playerStress": 2,
+      "mutualAid": 207,
+      "tradePressure": 280
+    },
+    "defer": {
+      "runs": 128,
+      "playerCaution": 7100,
+      "playerEmpathy": 6400,
+      "noorCaution": 5940,
+      "noorOpenness": 7500,
+      "noorCooperation": 3526,
+      "playerStress": 7504,
+      "mutualAid": 64,
+      "tradePressure": 249
+    },
+    "decline": {
+      "runs": 128,
+      "playerCaution": 7079,
+      "playerEmpathy": 6400,
+      "noorCaution": 5938,
+      "noorOpenness": 7502,
+      "noorCooperation": 3486,
+      "playerStress": 11001,
+      "mutualAid": 49,
+      "tradePressure": 372
+    }
+  },
+  "sample": {
+    "repair": {
+      "player": {
+        "traits": {
+          "caution": 50,
+          "empathy": 51,
+          "assertiveness": 50,
+          "openness": 53
+        },
+        "stress": 0,
+        "cooperation": 74
+      },
+      "noor": {
+        "traits": {
+          "caution": 45,
+          "empathy": 75,
+          "assertiveness": 72,
+          "openness": 60
+        },
+        "stress": 0,
+        "cooperation": 51
+      },
+      "estelle": {
+        "traits": {
+          "caution": 85,
+          "empathy": 42,
+          "assertiveness": 55,
+          "openness": 36
+        },
+        "stress": 0,
+        "cooperation": 57
+      }
+    },
+    "respond": {
+      "player": {
+        "traits": {
+          "caution": 50,
+          "empathy": 52,
+          "assertiveness": 50,
+          "openness": 54
+        },
+        "stress": 0,
+        "cooperation": 66
+      },
+      "noor": {
+        "traits": {
+          "caution": 45,
+          "empathy": 79,
+          "assertiveness": 75,
+          "openness": 61
+        },
+        "stress": 0,
+        "cooperation": 45
+      },
+      "estelle": {
+        "traits": {
+          "caution": 88,
+          "empathy": 42,
+          "assertiveness": 55,
+          "openness": 35
+        },
+        "stress": 35,
+        "cooperation": 42
+      }
+    },
+    "defer": {
+      "player": {
+        "traits": {
+          "caution": 54,
+          "empathy": 50,
+          "assertiveness": 48,
+          "openness": 46
+        },
+        "stress": 52,
+        "cooperation": 16
+      },
+      "noor": {
+        "traits": {
+          "caution": 46,
+          "empathy": 78,
+          "assertiveness": 77,
+          "openness": 59
+        },
+        "stress": 24,
+        "cooperation": 30
+      },
+      "estelle": {
+        "traits": {
+          "caution": 88,
+          "empathy": 42,
+          "assertiveness": 55,
+          "openness": 35
+        },
+        "stress": 44,
+        "cooperation": 34
+      }
+    },
+    "decline": {
+      "player": {
+        "traits": {
+          "caution": 54,
+          "empathy": 50,
+          "assertiveness": 48,
+          "openness": 46
+        },
+        "stress": 82,
+        "cooperation": 16
+      },
+      "noor": {
+        "traits": {
+          "caution": 46,
+          "empathy": 78,
+          "assertiveness": 77,
+          "openness": 59
+        },
+        "stress": 33,
+        "cooperation": 30
+      },
+      "estelle": {
+        "traits": {
+          "caution": 89,
+          "empathy": 42,
+          "assertiveness": 55,
+          "openness": 35
+        },
+        "stress": 54,
+        "cooperation": 32
+      }
+    }
+  },
+  "appraisalExample": {
+    "amina": {
+      "stress": 24,
+      "cooperation": 51
+    },
+    "estelle": {
+      "stress": 28,
+      "cooperation": 48
+    }
+  },
+  "longHorizon": {
+    "strain": [
+      {
+        "year": 1,
+        "caution": 45,
+        "empathy": 81,
+        "assertiveness": 78,
+        "openness": 60,
+        "stress": 32,
+        "cooperation": 26
+      },
+      {
+        "year": 2,
+        "caution": 45,
+        "empathy": 87,
+        "assertiveness": 84,
+        "openness": 60,
+        "stress": 44,
+        "cooperation": 2
+      },
+      {
+        "year": 3,
+        "caution": 45,
+        "empathy": 93,
+        "assertiveness": 90,
+        "openness": 60,
+        "stress": 56,
+        "cooperation": 0
+      },
+      {
+        "year": 4,
+        "caution": 45,
+        "empathy": 99,
+        "assertiveness": 96,
+        "openness": 60,
+        "stress": 68,
+        "cooperation": 0
+      },
+      {
+        "year": 5,
+        "caution": 45,
+        "empathy": 100,
+        "assertiveness": 100,
+        "openness": 60,
+        "stress": 80,
+        "cooperation": 0
+      }
+    ],
+    "recovery": [
+      {
+        "year": 1,
+        "caution": 45,
+        "empathy": 81,
+        "assertiveness": 78,
+        "openness": 60,
+        "stress": 32,
+        "cooperation": 26
+      },
+      {
+        "year": 2,
+        "caution": 45,
+        "empathy": 87,
+        "assertiveness": 84,
+        "openness": 60,
+        "stress": 44,
+        "cooperation": 2
+      },
+      {
+        "year": 3,
+        "caution": 39,
+        "empathy": 87,
+        "assertiveness": 84,
+        "openness": 66,
+        "stress": 0,
+        "cooperation": 38
+      },
+      {
+        "year": 4,
+        "caution": 33,
+        "empathy": 87,
+        "assertiveness": 84,
+        "openness": 72,
+        "stress": 0,
+        "cooperation": 74
+      },
+      {
+        "year": 5,
+        "caution": 27,
+        "empathy": 87,
+        "assertiveness": 84,
+        "openness": 78,
+        "stress": 0,
+        "cooperation": 100
+      }
+    ],
+    "quiet": [
+      {
+        "year": 1,
+        "caution": 45,
+        "empathy": 75,
+        "assertiveness": 72,
+        "openness": 60,
+        "stress": 0,
+        "cooperation": 50
+      },
+      {
+        "year": 2,
+        "caution": 45,
+        "empathy": 75,
+        "assertiveness": 72,
+        "openness": 60,
+        "stress": 0,
+        "cooperation": 50
+      },
+      {
+        "year": 3,
+        "caution": 45,
+        "empathy": 75,
+        "assertiveness": 72,
+        "openness": 60,
+        "stress": 0,
+        "cooperation": 50
+      },
+      {
+        "year": 4,
+        "caution": 45,
+        "empathy": 75,
+        "assertiveness": 72,
+        "openness": 60,
+        "stress": 0,
+        "cooperation": 50
+      },
+      {
+        "year": 5,
+        "caution": 45,
+        "empathy": 75,
+        "assertiveness": 72,
+        "openness": 60,
+        "stress": 0,
+        "cooperation": 50
+      }
+    ]
+  },
+  "selections": {
+    "cooperative": {
+      "mutual-aid": 64
+    },
+    "strained": {
+      "trade-pressure": 64
+    },
+    "neutral": {
+      "trade-pressure": 64
+    }
+  },
+  "limits": "Fictional 4-trait model, not clinical or validated Big Five. Values are preserved; cooperation expectation is mutable, not political ideology. Five-year tests are isolated appraisal sequences, not full game years. Player state never limits options. NPC selector covers Noor under pressure only. No human/browser/native CI."
+}
