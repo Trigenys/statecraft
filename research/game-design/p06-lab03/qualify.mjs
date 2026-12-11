@@ -4,7 +4,7 @@ import fs from "node:fs";
 import {initial,advance} from "../p06-lab02/rules.mjs";
 const old=["defer","delegate","review"].reduce((s,a)=>advance(s,a),initial(["marc","phased","listen"],42));
 assert.equal(old.budget,start().budget);assert.equal(old.service,start().service);assert.ok(old.memories.some(m=>m.actor==="noor"&&m.kind==="unanswered"));assert.ok(old.memories.some(m=>m.actor==="marc"&&m.kind==="followup-delegated"));
-const source=fs.readFileSync(new URL("./rules.mjs",import.meta.url),"utf8").replace(/\nexport \{rnd,start,options,check,tick,act\};\n$/,"");assert.ok(fs.readFileSync(new URL("./index.html",import.meta.url),"utf8").includes(source));
+const source=fs.readFileSync(new URL("./rules.mjs",import.meta.url),"utf8").replace(/\nexport \{[^}]+\};\n?$/,"");assert.ok(fs.readFileSync(new URL("./index.html",import.meta.url),"utf8").includes(source));
 function qualify(){
  const seeds=[0,1,2,3,4,42,99,2026,9999,4294967295], policies=["respond","delegate","defer","decline"], pasts=["reference","dialogue"];
  let runs=0,steps=0,replays=0,scenes=0,quiet=0,initiatives=0,expires=0,rejections=0,causal=0,cooldownChecks=0,orders=new Set(),worldTraces=new Set(),seedOrder=new Set();
