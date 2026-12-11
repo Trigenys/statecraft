@@ -1,4 +1,4 @@
-# CN — modèle logique candidat v0.4
+# CN — modèle logique candidat v0.5
 
 ## career_goal
 PK: world_id, goal_id
@@ -21,7 +21,7 @@ PK: pack_id, version, storylet_id
 - `version` : VERSION_TOKEN / REQUIRED — MC-StoryletTemplate.version
 - `storylet_id` : ID / REQUIRED — MC-StoryletTemplate.storyletId
 - `preconditions` : STRUCTURED_VALUE_PENDING / TO_QUALIFY — MC-StoryletTemplate.preconditions
-- `visibility` : DOMAIN_CODE / TO_QUALIFY — MC-StoryletTemplate.visibility
+- `visibility` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-StoryletTemplate.visibility ; {"values":["PUBLIC","RESTRICTED"],"source":"DC-03/RG-05; template classification does not grant access","qualification":"logical candidate vocabulary; owner ratification pending"}
 - `options` : STRUCTURED_VALUE_PENDING / TO_QUALIFY — MC-StoryletTemplate.options
 
 
@@ -33,7 +33,7 @@ PK: world_id, scene_id
 
 - `world_id` : ID / REQUIRED — MC-SceneInstance.worldId
 - `scene_id` : ID / REQUIRED — MC-SceneInstance.sceneId
-- `expires_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-SceneInstance.expiresAt
+- `expires_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-SceneInstance.expiresAt ; {"rule":"Required expiry for candidate/presented scene; retained for historical scene","source":"SM-09/LC-20","representation":"nonnegative exact logical instant"}
 - `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-SceneInstance.status ; {"values":["CANDIDATE","PRESENTED","CHOICE_PENDING","RESOLVED","EXPIRED","WITHDRAWN"],"source":"docs/domain/state-machines.md"}
 - `template_pack_id` : ID / REQUIRED — MA-143
 - `template_version` : VERSION_TOKEN / REQUIRED — MA-143
@@ -51,7 +51,7 @@ PK: world_id, choice_id
 
 - `world_id` : ID / REQUIRED — MC-ChoiceProposal.worldId
 - `choice_id` : ID / REQUIRED — MC-ChoiceProposal.choiceId
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-ChoiceProposal.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-ChoiceProposal.status ; {"values":["SUBMITTED","RESOLVED"],"source":"SM-09/LC-19; receipt records success/refusal","transitions":[["SUBMITTED","RESOLVED"]],"qualification":"logical candidate vocabulary; owner ratification pending"}
 - `scene_instance_145_scene_id` : ID / REQUIRED — MA-145
 - `command_receipt_146_command_id` : ID / OPTIONAL_GROUP — MA-146
 
@@ -59,7 +59,7 @@ PK: world_id, choice_id
 - FK MA-146: (world_id, command_receipt_146_command_id) → command_receipt(world_id, command_id) optionnelle
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 - Unique (world_id, command_receipt_146_command_id) — reference present ; MA-146
-
+- Contrainte candidate : RESOLVED requires matching committed receipt; receipt rejection resolves choice but creates no success fact
 
 ## chronicle_entry
 PK: world_id, entry_id

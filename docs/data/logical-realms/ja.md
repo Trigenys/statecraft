@@ -1,4 +1,4 @@
-# JA — modèle logique candidat v0.4
+# JA — modèle logique candidat v0.5
 
 ## case_file
 PK: world_id, review_id
@@ -33,7 +33,7 @@ PK: world_id, judgment_id, version
 - `world_id` : ID / REQUIRED — MC-Judgment.worldId
 - `judgment_id` : ID / REQUIRED — MC-Judgment.judgmentId
 - `version` : VERSION_TOKEN / REQUIRED — MC-Judgment.version
-- `effective_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Judgment.effectiveAt
+- `effective_at` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-Judgment.effectiveAt ; {"rule":"Present when judgment has legally defined enforceability; remedy cannot precede enforceability","source":"RG-14","representation":"nonnegative exact logical instant"}
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-Judgment.status
 - `case_file_083_review_id` : ID / REQUIRED — MA-083
 
@@ -49,7 +49,7 @@ PK: world_id, remedy_id
 - `remedy_id` : ID / REQUIRED — MC-Remedy.remedyId
 - `kind` : DOMAIN_CODE / TO_QUALIFY — MC-Remedy.kind
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-Remedy.status
-- `effective_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Remedy.effectiveAt
+- `effective_at` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-Remedy.effectiveAt ; {"rule":"Present when ordered remedy becomes effective; owner application remains distinct","source":"RG-14","representation":"nonnegative exact logical instant"}
 - `judgment_084_judgment_id` : ID / REQUIRED — MA-084
 - `judgment_084_version` : VERSION_TOKEN / REQUIRED — MA-084
 
@@ -63,7 +63,7 @@ PK: world_id, disclosure_id
 
 - `world_id` : ID / REQUIRED — MC-InterestDisclosure.worldId
 - `disclosure_id` : ID / REQUIRED — MC-InterestDisclosure.disclosureId
-- `submitted_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-InterestDisclosure.submittedAt
+- `submitted_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-InterestDisclosure.submittedAt ; {"rule":"Required for persisted disclosure submission; draft separate","source":"MC-InterestDisclosure","representation":"nonnegative exact logical instant"}
 - `visibility` : DOMAIN_CODE / TO_QUALIFY — MC-InterestDisclosure.visibility
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-InterestDisclosure.status
 - `character_085_character_id` : ID / REQUIRED — MA-085

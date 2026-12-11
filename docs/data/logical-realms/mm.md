@@ -1,4 +1,4 @@
-# MM — modèle logique candidat v0.4
+# MM — modèle logique candidat v0.5
 
 ## market
 PK: world_id, market_id
@@ -55,7 +55,7 @@ PK: world_id, price_observation_id
 
 - `world_id` : ID / REQUIRED — MC-PriceObservation.worldId
 - `price_observation_id` : ID / REQUIRED — MC-PriceObservation.priceObservationId
-- `value` : EXACT_NUMBER / TO_QUALIFY — MC-PriceObservation.value
+- `value` : EXACT_NUMBER / REQUIRED_CANDIDATE — MC-PriceObservation.value ; {"rule":"Exact nonnegative price per declared currency/unit pair; zero valid only when market rule permits; unit and currency provenance required","source":"RG-11; candidate price contract"}
 - `unit` : UNIT_CODE / REQUIRED_CANDIDATE — MC-PriceObservation.unit ; {"rule":"versioned unit code; no implicit conversion","source":"D03 candidate intrinsic logical domain"}
 - `currency` : CURRENCY_CODE / REQUIRED_CANDIDATE — MC-PriceObservation.currency ; {"rule":"versioned currency identifier; same currency unless explicit FX contract","source":"D03 candidate intrinsic logical domain"}
 - `market_104_market_id` : ID / REQUIRED — MA-104
@@ -72,7 +72,7 @@ PK: world_id, world_country_105_country_instance_id, indicator_id, period, versi
 - `indicator_id` : ID / REQUIRED — MC-EconomicIndicator.indicatorId
 - `period` : PERIOD_KEY / REQUIRED — MC-EconomicIndicator.period
 - `version` : VERSION_TOKEN / REQUIRED — MC-EconomicIndicator.version
-- `value` : EXACT_NUMBER / TO_QUALIFY — MC-EconomicIndicator.value
+- `value` : EXACT_NUMBER / REQUIRED_CANDIDATE — MC-EconomicIndicator.value ; {"rule":"Exact value in declared unit; signedness per indicator definition; no authority over ledger","source":"MA-105/RG-16"}
 - `unit` : UNIT_CODE / REQUIRED_CANDIDATE — MC-EconomicIndicator.unit ; {"rule":"versioned unit code; no implicit conversion","source":"D03 candidate intrinsic logical domain"}
 - `model_version` : VERSION_TOKEN / REQUIRED_CANDIDATE — MC-EconomicIndicator.modelVersion ; {"rule":"nonempty immutable version token; owner resolution required","source":"D03 candidate intrinsic logical domain"}
 - `quality` : EXACT_NUMBER / TO_QUALIFY — MC-EconomicIndicator.quality
@@ -90,7 +90,7 @@ PK: world_id, impact_id
 - `impact_id` : ID / REQUIRED — MC-PolicyImpact.impactId
 - `unit` : UNIT_CODE / REQUIRED_CANDIDATE — MC-PolicyImpact.unit ; {"rule":"versioned unit code; no implicit conversion","source":"D03 candidate intrinsic logical domain"}
 - `period` : PERIOD_KEY / REQUIRED_CANDIDATE — MC-PolicyImpact.period ; {"rule":"explicit logical period key, start/end owner contract pending","source":"D03 candidate intrinsic logical domain"}
-- `value` : EXACT_NUMBER / TO_QUALIFY — MC-PolicyImpact.value
+- `value` : EXACT_NUMBER / REQUIRED_CANDIDATE — MC-PolicyImpact.value ; {"rule":"Signed exact local modeled impact with unit, model and provenance; no direct balance mutation","source":"AG-MM01"}
 - `model_version` : VERSION_TOKEN / REQUIRED_CANDIDATE — MC-PolicyImpact.modelVersion ; {"rule":"nonempty immutable version token; owner resolution required","source":"D03 candidate intrinsic logical domain"}
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
@@ -103,7 +103,7 @@ PK: world_id, allocation_id
 - `world_id` : ID / REQUIRED — MC-MarketAllocation.worldId
 - `allocation_id` : ID / REQUIRED — MC-MarketAllocation.allocationId
 - `quantity` : EXACT_NUMBER / REQUIRED_CANDIDATE — MC-MarketAllocation.quantity ; {"rule":"nonnegative exact quantity; precision, units and strictly positive cases owner-qualified","source":"D03 candidate intrinsic logical domain"}
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-MarketAllocation.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-MarketAllocation.status ; {"values":["RESERVED","FULFILLED","CANCELLED"],"source":"RG-11/RG-22; fulfillment requires verified physical delivery, not payment","transitions":[["RESERVED","FULFILLED"],["RESERVED","CANCELLED"]],"qualification":"logical candidate vocabulary; owner ratification pending"}
 - `clearing_result_100_clearing_id` : ID / REQUIRED — MA-100
 - `supply_order_order_id` : ID / REQUIRED — MA-101
 - `demand_order_order_id` : ID / REQUIRED — MA-102
@@ -122,7 +122,7 @@ PK: world_id, delivery_id
 - `delivery_id` : ID / REQUIRED — MC-AllocationDelivery.deliveryId
 - `quantity` : EXACT_NUMBER / REQUIRED_CANDIDATE — MC-AllocationDelivery.quantity ; {"rule":"nonnegative exact quantity; precision, units and strictly positive cases owner-qualified","source":"D03 candidate intrinsic logical domain"}
 - `unit` : UNIT_CODE / REQUIRED_CANDIDATE — MC-AllocationDelivery.unit ; {"rule":"versioned unit code; no implicit conversion","source":"D03 candidate intrinsic logical domain"}
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-AllocationDelivery.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-AllocationDelivery.status ; {"values":["VERIFIED","REVERSED"],"source":"RG-22; candidate proof lifecycle; reversal requires compensating fact, not quantity mutation","transitions":[["VERIFIED","REVERSED"]],"qualification":"logical candidate vocabulary; owner ratification pending"}
 - `effective_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-AllocationDelivery.effectiveAt ; {"rule":"Nonnegative logical instant; owner records occurrence, not wall-clock","source":"RG-22"}
 - `market_allocation_180_allocation_id` : ID / REQUIRED — MA-180
 

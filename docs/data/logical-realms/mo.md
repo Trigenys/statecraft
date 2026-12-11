@@ -1,4 +1,4 @@
-# MO — modèle logique candidat v0.4
+# MO — modèle logique candidat v0.5
 
 ## publication
 PK: world_id, publication_id
@@ -6,7 +6,7 @@ PK: world_id, publication_id
 - `world_id` : ID / REQUIRED — MC-Publication.worldId
 - `publication_id` : ID / REQUIRED — MC-Publication.publicationId
 - `published_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-Publication.publishedAt ; {"rule":"Nonnegative logical instant; owner records occurrence, not wall-clock","source":"DC-03/RG-05"}
-- `visibility` : DOMAIN_CODE / TO_QUALIFY — MC-Publication.visibility
+- `visibility` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Publication.visibility ; {"values":["PUBLIC","RESTRICTED"],"source":"DC-03/RG-05; classification only","qualification":"logical candidate vocabulary; owner ratification pending"}
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
@@ -18,7 +18,7 @@ PK: world_id, claim_id
 - `world_id` : ID / REQUIRED — MC-InformationClaim.worldId
 - `claim_id` : ID / REQUIRED — MC-InformationClaim.claimId
 - `kind` : DOMAIN_CODE / TO_QUALIFY — MC-InformationClaim.kind
-- `confidence` : EXACT_NUMBER / TO_QUALIFY — MC-InformationClaim.confidence
+- `confidence` : EXACT_NUMBER / CONDITIONAL_CANDIDATE — MC-InformationClaim.confidence ; {"rule":"Exact normalized confidence [0,1] if assessed; absent means unknown, not zero or truth","source":"DC-03/RG-05; candidate representation"}
 - `source_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-InformationClaim.sourceRef
 - `publication_123_publication_id` : ID / OPTIONAL_GROUP — MA-123
 
@@ -34,7 +34,7 @@ PK: world_id, grant_id
 - `grant_id` : ID / REQUIRED — MC-AccessGrant.grantId
 - `valid_interval_from` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-AccessGrant.validInterval
 - `valid_interval_to` : LOGICAL_INSTANT / OPTIONAL — MC-AccessGrant.validInterval
-- `scope` : STRUCTURED_VALUE_PENDING / TO_QUALIFY — MC-AccessGrant.scope
+- `scope` : TAGGED_VALUE_CONTRACT / REQUIRED_CANDIDATE — MC-AccessGrant.scope ; {"schema":"CLAIM_ACCESS_V1","variants":[{"kind":"READ_CLAIM","required":[]}],"rule":"Access only to linked claim and named recipient during applicable interval; no transitive grant, deny by default; additional scope extension requires owner review","source":"DC-03/RG-05/23"}
 - `information_claim_124_claim_id` : ID / REQUIRED — MA-124
 - `information_recipient_181_recipient_id` : ID / REQUIRED — MA-181
 

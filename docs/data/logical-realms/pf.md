@@ -1,4 +1,4 @@
-# PF — modèle logique candidat v0.4
+# PF — modèle logique candidat v0.5
 
 ## account
 PK: world_id, account_id

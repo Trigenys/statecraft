@@ -1,4 +1,4 @@
-# IP — modèle logique candidat v0.4
+# IP — modèle logique candidat v0.5
 
 ## public_asset
 PK: world_id, asset_id
@@ -64,14 +64,14 @@ PK: world_id, milestone_id
 
 - `world_id` : ID / REQUIRED — MC-DeliveryMilestone.worldId
 - `milestone_id` : ID / REQUIRED — MC-DeliveryMilestone.milestoneId
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-DeliveryMilestone.status
-- `verified_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-DeliveryMilestone.verifiedAt
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-DeliveryMilestone.status ; {"values":["PENDING","VERIFIED","REJECTED"],"source":"RG-09/RG-24; candidate reception, not payment","transitions":[["PENDING","VERIFIED"],["PENDING","REJECTED"],["REJECTED","PENDING"]],"qualification":"logical candidate vocabulary; owner ratification pending"}
+- `verified_at` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-DeliveryMilestone.verifiedAt ; {"rule":"Present iff current verified receipt; rejected attempt recorded separately","source":"RG-09/RG-24","representation":"nonnegative exact logical instant"}
 - `infrastructure_project_120_project_id` : ID / REQUIRED — MA-120
 
 - FK MA-120: (world_id, infrastructure_project_120_project_id) → infrastructure_project(world_id, project_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
-
+- Contrainte candidate : verified_at iff VERIFIED
 
 ## asset_capacity_contribution
 PK: world_id, contribution_id
@@ -96,7 +96,7 @@ PK: world_id, impact_id
 
 - `world_id` : ID / REQUIRED — MC-AssetIncidentImpact.worldId
 - `impact_id` : ID / REQUIRED — MC-AssetIncidentImpact.impactId
-- `delta` : EXACT_NUMBER / TO_QUALIFY — MC-AssetIncidentImpact.delta
+- `delta` : EXACT_NUMBER / REQUIRED_CANDIDATE — MC-AssetIncidentImpact.delta ; {"rule":"Signed exact change in owner-defined asset condition unit; bounded by owner condition policy","source":"RG-24"}
 - `unit` : UNIT_CODE / REQUIRED_CANDIDATE — MC-AssetIncidentImpact.unit ; {"rule":"versioned unit code; no implicit conversion","source":"D03 candidate intrinsic logical domain"}
 - `effective_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-AssetIncidentImpact.effectiveAt ; {"rule":"Nonnegative logical instant; owner records occurrence, not wall-clock","source":"RG-24"}
 - `model_version` : VERSION_TOKEN / REQUIRED_CANDIDATE — MC-AssetIncidentImpact.modelVersion ; {"rule":"nonempty immutable version token; owner resolution required","source":"D03 candidate intrinsic logical domain"}

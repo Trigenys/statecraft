@@ -1,11 +1,11 @@
-# WT — modèle logique candidat v0.4
+# WT — modèle logique candidat v0.5
 
 ## world_session
 PK: world_id
 
 - `world_id` : ID / REQUIRED — MC-WorldSession.worldId
 - `logical_time` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-WorldSession.logicalTime ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
-- `phase` : DOMAIN_CODE / TO_QUALIFY — MC-WorldSession.phase
+- `phase` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-WorldSession.phase ; {"values":["DUE_AUTHORITY","AUTONOMOUS_INTENT","OWNER_EXECUTION","PUBLICATION_OBSERVATION","NARRATIVE_SELECTION"],"source":"DC-09 ordered five phases; names are candidate stable codes","qualification":"logical candidate vocabulary; owner ratification pending"}
 - `seed` : SEED / REQUIRED_CANDIDATE — MC-WorldSession.seed ; {"rule":"stable deterministic seed token; width not fixed","source":"D03 candidate intrinsic logical domain"}
 - `engine_version` : VERSION_TOKEN / REQUIRED_CANDIDATE — MC-WorldSession.engineVersion ; {"rule":"nonempty immutable version token; owner resolution required","source":"D03 candidate intrinsic logical domain"}
 
@@ -34,9 +34,9 @@ PK: world_id, schedule_id
 - `world_id` : ID / REQUIRED — MC-ScheduledEvent.worldId
 - `schedule_id` : ID / REQUIRED — MC-ScheduledEvent.scheduleId
 - `due_time` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-ScheduledEvent.dueTime ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
-- `phase` : DOMAIN_CODE / TO_QUALIFY — MC-ScheduledEvent.phase
+- `phase` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-ScheduledEvent.phase ; {"values":["DUE_AUTHORITY","AUTONOMOUS_INTENT","OWNER_EXECUTION","PUBLICATION_OBSERVATION","NARRATIVE_SELECTION"],"source":"DC-09 ordered five phases; names are candidate stable codes","qualification":"logical candidate vocabulary; owner ratification pending"}
 - `priority` : SIGNED_INTEGER / REQUIRED_CANDIDATE — MC-ScheduledEvent.priority ; {"rule":"integer; owner bounds pending","source":"D03 candidate intrinsic logical domain"}
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-ScheduledEvent.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-ScheduledEvent.status ; {"values":["PENDING","DISPATCHED","COMPLETED","CANCELLED","REJECTED"],"source":"DC-09/AG-WT02; retry retains command identity; candidate states","transitions":[["PENDING","DISPATCHED"],["PENDING","CANCELLED"],["DISPATCHED","COMPLETED"],["DISPATCHED","REJECTED"],["DISPATCHED","PENDING"]],"qualification":"logical candidate vocabulary; owner ratification pending"}
 - `causation_fact_id` : ID / OPTIONAL_GROUP — MC-ScheduledEvent.causationRef
 - `sequence` : NONNEG_INTEGER / REQUIRED_CANDIDATE — D03-AUDIT
 - `command_id` : ID / REQUIRED_CANDIDATE — DC-09 ; {}
@@ -50,6 +50,7 @@ PK: world_id, schedule_id
 - Unique (world_id, sequence) — always ; DC-09
 - Unique (world_id, command_id) — always ; DC-09 retry retains id
 - Contrainte candidate : Strict future (tick,phase) relative to trigger; stable (due_time,phase,priority,sequence,schedule_id); committed receipt lookup by command_id; payload fingerprint match
+- Contrainte candidate : Phase codes ordered by DC-09 list, not alphabetical; retry preserves command identity and cannot repeat successful receipt
 
 ## command_receipt
 PK: world_id, command_id
@@ -57,13 +58,13 @@ PK: world_id, command_id
 - `world_id` : ID / REQUIRED — MC-CommandReceipt.worldId
 - `command_id` : ID / REQUIRED — MC-CommandReceipt.commandId
 - `payload_fingerprint` : DIGEST / REQUIRED_CANDIDATE — MC-CommandReceipt.payloadFingerprint ; {"rule":"digest with explicit algorithm/version; format pending","source":"D03 candidate intrinsic logical domain"}
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-CommandReceipt.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-CommandReceipt.status ; {"values":["APPLIED","REJECTED"],"source":"DC-05/DC-09 terminal receipt only; no mutable pending receipt","transitions":[],"qualification":"logical candidate vocabulary; owner ratification pending"}
 - `reason` : TEXT / OPTIONAL — MC-CommandReceipt.reason ; {"rule":"diagnostic reason conditional on outcome","source":"D03 candidate intrinsic logical domain"}
-- `committed_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-CommandReceipt.committedAt
+- `committed_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-CommandReceipt.committedAt ; {"rule":"Required at durable terminal receipt; rejected receipt is not a successful domain fact","source":"DC-05/DC-09","representation":"nonnegative exact logical instant"}
 
 - FK MA-010: (world_id) → world_session(world_id) requise
 
-
+- Contrainte candidate : Terminal receipt immutable; replay with same fingerprint returns receipt; conflicting fingerprint rejected
 
 ## domain_fact
 PK: world_id, fact_id

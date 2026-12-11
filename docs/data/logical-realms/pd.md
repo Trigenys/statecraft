@@ -1,4 +1,4 @@
-# PD — modèle logique candidat v0.4
+# PD — modèle logique candidat v0.5
 
 ## cohort
 PK: world_id, cohort_id
@@ -34,7 +34,7 @@ PK: world_id, flow_id
 
 - `world_id` : ID / REQUIRED — MC-DemographicFlow.worldId
 - `flow_id` : ID / REQUIRED — MC-DemographicFlow.flowId
-- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-DemographicFlow.kind
+- `kind` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-DemographicFlow.kind ; {"values":["BIRTH","DEATH","INTERNAL_MOVE","IMMIGRATION","EMIGRATION"],"source":"DC-01/RG-03; external moves candidate, separate conservation","qualification":"logical candidate vocabulary; owner ratification pending"}
 - `count` : NONNEG_INTEGER / REQUIRED_CANDIDATE — MC-DemographicFlow.count ; {"rule":"integer >= 0; owner-specific caps pending","source":"D03 candidate intrinsic logical domain"}
 - `effective_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-DemographicFlow.effectiveAt ; {"rule":"Nonnegative logical instant; owner records occurrence, not wall-clock","source":"DC-01/RG-03"}
 - `origin_cohort_cohort_id` : ID / OPTIONAL_GROUP — MA-019
@@ -44,7 +44,7 @@ PK: world_id, flow_id
 - FK MA-020: (world_id, destination_cohort_cohort_id) → cohort(world_id, cohort_id) optionnelle
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
-
+- Contrainte candidate : BIRTH destination only; DEATH origin only; INTERNAL_MOVE both distinct in same world; IMMIGRATION destination only; EMIGRATION origin only; count >0; external vs internal conservation explicit
 
 ## cohort_membership
 PK: world_id, character_id, membership_period_id

@@ -1,4 +1,4 @@
-# BM — modèle logique candidat v0.4
+# BM — modèle logique candidat v0.5
 
 ## bank
 PK: world_id, bank_id
@@ -52,7 +52,7 @@ PK: world_id, instruction_id
 
 - `world_id` : ID / REQUIRED — MC-SettlementInstruction.worldId
 - `instruction_id` : ID / REQUIRED — MC-SettlementInstruction.instructionId
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-SettlementInstruction.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-SettlementInstruction.status ; {"values":["REQUESTED","APPLIED","REJECTED"],"source":"DC-06/RG-08; no payment success without PF receipt","transitions":[["REQUESTED","APPLIED"],["REQUESTED","REJECTED"]],"qualification":"logical candidate vocabulary; owner ratification pending"}
 - `credit_contract_115_credit_id` : ID / REQUIRED — MA-115
 
 - FK MA-115: (world_id, credit_contract_115_credit_id) → credit_contract(world_id, credit_id) requise

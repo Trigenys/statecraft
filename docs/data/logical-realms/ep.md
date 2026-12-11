@@ -1,4 +1,4 @@
-# EP — modèle logique candidat v0.4
+# EP — modèle logique candidat v0.5
 
 ## party
 PK: world_id, party_id
@@ -36,8 +36,8 @@ PK: world_id, nomination_id
 
 - `world_id` : ID / REQUIRED — MC-Nomination.worldId
 - `nomination_id` : ID / REQUIRED — MC-Nomination.nominationId
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-Nomination.status
-- `decided_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Nomination.decidedAt
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Nomination.status ; {"values":["SUBMITTED","ACCEPTED","REFUSED"],"source":"LC-02/ES-20; new attempt new identity","transitions":[["SUBMITTED","ACCEPTED"],["SUBMITTED","REFUSED"]],"qualification":"logical candidate vocabulary; owner ratification pending"}
+- `decided_at` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-Nomination.decidedAt ; {"rule":"Present iff ACCEPTED or REFUSED","source":"LC-02","representation":"nonnegative exact logical instant"}
 - `party_048_party_id` : ID / REQUIRED — MA-048
 - `character_049_character_id` : ID / REQUIRED — MA-049
 
@@ -45,7 +45,7 @@ PK: world_id, nomination_id
 - FK MA-049: (world_id, character_049_character_id) → character(world_id, character_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
-
+- Contrainte candidate : decided_at present iff ACCEPTED/REFUSED
 
 ## candidacy
 PK: world_id, candidacy_id
@@ -54,7 +54,7 @@ PK: world_id, candidacy_id
 - `candidacy_id` : ID / REQUIRED — MC-Candidacy.candidacyId
 - `route` : DOMAIN_CODE / TO_QUALIFY — MC-Candidacy.route
 - `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Candidacy.status ; {"values":["DRAFT","SUBMITTED","REGISTERED","REJECTED","WITHDRAWN","CLOSED"],"source":"docs/domain/state-machines.md"}
-- `registered_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Candidacy.registeredAt
+- `registered_at` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-Candidacy.registeredAt ; {"rule":"Absent before successful registration; retained after WITHDRAWN or CLOSED; rejected/draft attempts do not register","source":"SM-02","representation":"nonnegative exact logical instant"}
 - `character_050_character_id` : ID / REQUIRED — MA-050
 - `nomination_051_nomination_id` : ID / OPTIONAL_GROUP — MA-051
 - `election_052_election_id` : ID / REQUIRED — MA-052
@@ -64,15 +64,15 @@ PK: world_id, candidacy_id
 - FK MA-052: (world_id, election_052_election_id) → election(world_id, election_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
-
+- Contrainte candidate : registered_at required for REGISTERED/WITHDRAWN/CLOSED
 
 ## election
 PK: world_id, election_id
 
 - `world_id` : ID / REQUIRED — MC-Election.worldId
 - `election_id` : ID / REQUIRED — MC-Election.electionId
-- `open_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Election.openAt
-- `close_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Election.closeAt
+- `open_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-Election.openAt ; {"rule":"Scheduled opening bound, required for scheduled election; not actual event time","source":"SM-03/LC-04","representation":"nonnegative exact logical instant"}
+- `close_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-Election.closeAt ; {"rule":"Scheduled closing bound strictly after open_at; actual closure recorded as fact","source":"SM-03/LC-05","representation":"nonnegative exact logical instant"}
 - `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Election.status ; {"values":["SCHEDULED","OPEN","CLOSED","COUNTED","CERTIFIED","DISPUTED","CANCELLED"],"source":"docs/domain/state-machines.md"}
 - `office_definition_053_office_id` : ID / REQUIRED — MA-053
 - `office_definition_053_version` : VERSION_TOKEN / REQUIRED — MA-053
@@ -96,7 +96,7 @@ PK: world_id, ballot_id
 - `world_id` : ID / REQUIRED — MC-Ballot.worldId
 - `ballot_id` : ID / REQUIRED — MC-Ballot.ballotId
 - `weight` : EXACT_NUMBER / REQUIRED_CANDIDATE — MC-Ballot.weight ; {"rule":"nonnegative exact quantity; precision, units and strictly positive cases owner-qualified","source":"D03 candidate intrinsic logical domain"}
-- `validity` : STRUCTURED_VALUE_PENDING / TO_QUALIFY — MC-Ballot.validity
+- `validity` : TAGGED_VALUE_CONTRACT / REQUIRED_CANDIDATE — MC-Ballot.validity ; {"schema":"BALLOT_VALIDITY_V1","variants":[{"kind":"VALID","required":[]},{"kind":"INVALID","required":["reason_code"]}],"rule":"Reason codes and blank/null vote handling from pinned electoral rule; no secret voter identity","source":"RG-17/LC-06"}
 - `election_055_election_id` : ID / REQUIRED — MA-055
 - `choice_option_option_id` : ID / OPTIONAL_GROUP — MA-160
 
@@ -113,7 +113,7 @@ PK: world_id, election_id, result_version
 - `election_id` : ID / REQUIRED — MC-CertifiedResult.electionId
 - `result_version` : VERSION_TOKEN / REQUIRED — MC-CertifiedResult.resultVersion
 - `certified_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-CertifiedResult.certifiedAt ; {"rule":"Nonnegative logical instant; owner records occurrence, not wall-clock","source":"RG-06/RG-17"}
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-CertifiedResult.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-CertifiedResult.status ; {"values":["CERTIFIED","SUPERSEDED"],"source":"RG-06/RG-17/DC-02; payload immutable; supersession recorded separately in owner history","transitions":[["CERTIFIED","SUPERSEDED"]],"qualification":"logical candidate vocabulary; owner ratification pending"}
 - `electorate_snapshot_158_snapshot_version` : VERSION_TOKEN / REQUIRED — MA-158
 - `rule_version_rule_id` : ID / REQUIRED — MC-CertifiedResult.ruleVersionRef
 - `rule_version_version` : VERSION_TOKEN / REQUIRED — MC-CertifiedResult.ruleVersionRef
@@ -132,7 +132,7 @@ PK: world_id, activity_id
 - `activity_id` : ID / REQUIRED — MC-CampaignActivity.activityId
 - `window_from` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-CampaignActivity.window
 - `window_to` : LOGICAL_INSTANT / OPTIONAL — MC-CampaignActivity.window
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-CampaignActivity.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-CampaignActivity.status ; {"values":["PLANNED","COMPLETED","CANCELLED"],"source":"DC-04/LC-03; candidate activity within authorized time","transitions":[["PLANNED","COMPLETED"],["PLANNED","CANCELLED"]],"qualification":"logical candidate vocabulary; owner ratification pending"}
 - `resource_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-CampaignActivity.resourceRef
 - `candidacy_058_candidacy_id` : ID / REQUIRED — MA-058
 - `agenda_reservation_061_reservation_id` : ID / OPTIONAL_GROUP — MA-061
@@ -150,7 +150,7 @@ PK: world_id, pledge_id
 - `pledge_id` : ID / REQUIRED — MC-CampaignCommitment.pledgeId
 - `promised_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-CampaignCommitment.promisedAt ; {"rule":"Nonnegative logical instant; owner records occurrence, not wall-clock","source":"DC-04"}
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-CampaignCommitment.status
-- `due_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-CampaignCommitment.dueAt
+- `due_at` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-CampaignCommitment.dueAt ; {"rule":"Optional explicit promise deadline, not a financial due date","source":"DC-04","representation":"nonnegative exact logical instant"}
 - `candidacy_059_candidacy_id` : ID / REQUIRED — MA-059
 - `campaign_activity_060_activity_id` : ID / OPTIONAL_GROUP — MA-060
 
@@ -183,7 +183,7 @@ PK: world_id, election_id, snapshot_version
 - `election_id` : ID / REQUIRED — MC-ElectorateSnapshot.electionId
 - `snapshot_version` : VERSION_TOKEN / REQUIRED — MC-ElectorateSnapshot.snapshotVersion
 - `as_of` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-ElectorateSnapshot.asOf ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-ElectorateSnapshot.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-ElectorateSnapshot.status ; {"values":["DRAFT","FROZEN"],"source":"RG-17/LC-05; frozen version immutable","transitions":[["DRAFT","FROZEN"]],"qualification":"logical candidate vocabulary; owner ratification pending"}
 - `rule_version_rule_id` : ID / REQUIRED — MC-ElectorateSnapshot.ruleVersionRef
 - `rule_version_version` : VERSION_TOKEN / REQUIRED — MC-ElectorateSnapshot.ruleVersionRef
 
@@ -191,7 +191,7 @@ PK: world_id, election_id, snapshot_version
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 - FK MC-ElectorateSnapshot.ruleVersionRef: (world_id, rule_version_rule_id, rule_version_version) → rule_version(world_id, rule_id, version) requise
 
-
+- Contrainte candidate : Frozen snapshot cannot mutate; new version required
 
 ## election_option
 PK: world_id, election_id, option_id

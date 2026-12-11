@@ -1,4 +1,4 @@
-# SP — modèle logique candidat v0.4
+# SP — modèle logique candidat v0.5
 
 ## save_envelope
 PK: world_id, save_id
@@ -35,7 +35,7 @@ PK: world_id, migration_id
 - `migration_id` : ID / REQUIRED — MC-MigrationRecord.migrationId
 - `from_version` : VERSION_TOKEN / REQUIRED_CANDIDATE — MC-MigrationRecord.fromVersion ; {"rule":"nonempty immutable version token; owner resolution required","source":"D03 candidate intrinsic logical domain"}
 - `to_version` : VERSION_TOKEN / REQUIRED_CANDIDATE — MC-MigrationRecord.toVersion ; {"rule":"nonempty immutable version token; owner resolution required","source":"D03 candidate intrinsic logical domain"}
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-MigrationRecord.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-MigrationRecord.status ; {"values":["REQUESTED","VALIDATED","REJECTED","APPLIED"],"source":"DC-08/RG-13; candidate migration attempt, not save status","transitions":[["REQUESTED","VALIDATED"],["REQUESTED","REJECTED"],["VALIDATED","APPLIED"],["VALIDATED","REJECTED"]],"qualification":"logical candidate vocabulary; owner ratification pending"}
 - `save_envelope_151_save_id` : ID / REQUIRED — MA-151
 
 - FK MA-151: (world_id, save_envelope_151_save_id) → save_envelope(world_id, save_id) requise
@@ -74,7 +74,7 @@ PK: world_id, save_id, binding_id
 - `world_id` : ID / REQUIRED — MC-SaveVersionBinding.worldId
 - `save_id` : ID / REQUIRED — MC-SaveVersionBinding.saveId
 - `binding_id` : ID / REQUIRED — MC-SaveVersionBinding.bindingId
-- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-SaveVersionBinding.kind
+- `kind` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-SaveVersionBinding.kind ; {"values":["ENGINE","PACK","RULE","FORMAT"],"source":"MC-SaveVersionBinding/DC-08","qualification":"logical candidate vocabulary; owner ratification pending"}
 - `version` : VERSION_TOKEN / REQUIRED_CANDIDATE — MC-SaveVersionBinding.version ; {"rule":"nonempty immutable version token; owner resolution required","source":"D03 candidate intrinsic logical domain"}
 - `content_hash` : DIGEST / REQUIRED_CANDIDATE — MC-SaveVersionBinding.contentHash ; {"rule":"digest with explicit algorithm/version; format pending","source":"D03 candidate intrinsic logical domain"}
 - `dependency_id` : ID / REQUIRED_CANDIDATE — RG-25 ; {}

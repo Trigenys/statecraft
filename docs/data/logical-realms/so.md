@@ -1,4 +1,4 @@
-# SO — modèle logique candidat v0.4
+# SO — modèle logique candidat v0.5
 
 ## organization
 PK: world_id, organization_id
@@ -18,7 +18,7 @@ PK: world_id, demand_id
 - `world_id` : ID / REQUIRED — MC-CollectiveDemand.worldId
 - `demand_id` : ID / REQUIRED — MC-CollectiveDemand.demandId
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-CollectiveDemand.status
-- `expires_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-CollectiveDemand.expiresAt
+- `expires_at` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-CollectiveDemand.expiresAt ; {"rule":"Optional deadline; null means no declared deadline, not immediately expired","source":"MC-CollectiveDemand","representation":"nonnegative exact logical instant"}
 - `organization_129_organization_id` : ID / REQUIRED — MA-129
 
 - FK MA-129: (world_id, organization_129_organization_id) → organization(world_id, organization_id) requise
@@ -33,7 +33,7 @@ PK: world_id, decision_id
 - `decision_id` : ID / REQUIRED — MC-OrganizationDecision.decisionId
 - `kind` : DOMAIN_CODE / TO_QUALIFY — MC-OrganizationDecision.kind
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-OrganizationDecision.status
-- `decided_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-OrganizationDecision.decidedAt
+- `decided_at` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-OrganizationDecision.decidedAt ; {"rule":"Present after decision; draft/undecided absent","source":"MC-OrganizationDecision","representation":"nonnegative exact logical instant"}
 - `organization_128_organization_id` : ID / REQUIRED — MA-128
 
 - FK MA-128: (world_id, organization_128_organization_id) → organization(world_id, organization_id) requise

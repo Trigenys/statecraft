@@ -1,5 +1,5 @@
 {
-  "version": "0.4",
+  "version": "0.5",
   "status": "CANDIDATE_CONSOLIDATION_NOT_ACCEPTED",
   "sourceCommit": "279fc47740af72015465f9c006320df319c281ab",
   "scope": "Logical candidate only; no physical schema; D01/D02 and country rules pending.",
@@ -34,9 +34,20 @@
         {
           "name": "phase",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-WorldSession.phase",
-          "meaning": "phase — Partie persistante et frontière temporelle"
+          "meaning": "phase — Partie persistante et frontière temporelle",
+          "domain": {
+            "values": [
+              "DUE_AUTHORITY",
+              "AUTONOMOUS_INTENT",
+              "OWNER_EXECUTION",
+              "PUBLICATION_OBSERVATION",
+              "NARRATIVE_SELECTION"
+            ],
+            "source": "DC-09 ordered five phases; names are candidate stable codes",
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "seed",
@@ -204,9 +215,20 @@
         {
           "name": "phase",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ScheduledEvent.phase",
-          "meaning": "phase — Échéance durable vers commande propriétaire"
+          "meaning": "phase — Échéance durable vers commande propriétaire",
+          "domain": {
+            "values": [
+              "DUE_AUTHORITY",
+              "AUTONOMOUS_INTENT",
+              "OWNER_EXECUTION",
+              "PUBLICATION_OBSERVATION",
+              "NARRATIVE_SELECTION"
+            ],
+            "source": "DC-09 ordered five phases; names are candidate stable codes",
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "priority",
@@ -222,9 +244,42 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ScheduledEvent.status",
-          "meaning": "status — Échéance durable vers commande propriétaire"
+          "meaning": "status — Échéance durable vers commande propriétaire",
+          "domain": {
+            "values": [
+              "PENDING",
+              "DISPATCHED",
+              "COMPLETED",
+              "CANCELLED",
+              "REJECTED"
+            ],
+            "source": "DC-09/AG-WT02; retry retains command identity; candidate states",
+            "transitions": [
+              [
+                "PENDING",
+                "DISPATCHED"
+              ],
+              [
+                "PENDING",
+                "CANCELLED"
+              ],
+              [
+                "DISPATCHED",
+                "COMPLETED"
+              ],
+              [
+                "DISPATCHED",
+                "REJECTED"
+              ],
+              [
+                "DISPATCHED",
+                "PENDING"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "causation_fact_id",
@@ -353,7 +408,8 @@
         }
       ],
       "checks": [
-        "Strict future (tick,phase) relative to trigger; stable (due_time,phase,priority,sequence,schedule_id); committed receipt lookup by command_id; payload fingerprint match"
+        "Strict future (tick,phase) relative to trigger; stable (due_time,phase,priority,sequence,schedule_id); committed receipt lookup by command_id; payload fingerprint match",
+        "Phase codes ordered by DC-09 list, not alphabetical; retry preserves command identity and cannot repeat successful receipt"
       ]
     },
     {
@@ -394,9 +450,18 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-CommandReceipt.status",
-          "meaning": "status — Résultat idempotent et corrélé d'une commande"
+          "meaning": "status — Résultat idempotent et corrélé d'une commande",
+          "domain": {
+            "values": [
+              "APPLIED",
+              "REJECTED"
+            ],
+            "source": "DC-05/DC-09 terminal receipt only; no mutable pending receipt",
+            "transitions": [],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "reason",
@@ -412,9 +477,14 @@
         {
           "name": "committed_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-CommandReceipt.committedAt",
-          "meaning": "committedAt — Résultat idempotent et corrélé d'une commande"
+          "meaning": "committedAt — Résultat idempotent et corrélé d'une commande",
+          "domain": {
+            "rule": "Required at durable terminal receipt; rejected receipt is not a successful domain fact",
+            "source": "DC-05/DC-09",
+            "representation": "nonnegative exact logical instant"
+          }
         }
       ],
       "foreignKeys": [
@@ -433,7 +503,9 @@
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "Terminal receipt immutable; replay with same fingerprint returns receipt; conflicting fingerprint rejected"
+      ]
     },
     {
       "name": "domain_fact",
@@ -1316,9 +1388,20 @@
         {
           "name": "kind",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-DemographicFlow.kind",
-          "meaning": "kind — Naissance, décès ou mobilité; rapprochement des cohortes"
+          "meaning": "kind — Naissance, décès ou mobilité; rapprochement des cohortes",
+          "domain": {
+            "values": [
+              "BIRTH",
+              "DEATH",
+              "INTERNAL_MOVE",
+              "IMMIGRATION",
+              "EMIGRATION"
+            ],
+            "source": "DC-01/RG-03; external moves candidate, separate conservation",
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "count",
@@ -1403,7 +1486,9 @@
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "BIRTH destination only; DEATH origin only; INTERNAL_MOVE both distinct in same world; IMMIGRATION destination only; EMIGRATION origin only; count >0; external vs internal conservation explicit"
+      ]
     },
     {
       "name": "cohort_membership",
@@ -1655,9 +1740,17 @@
         {
           "name": "life_status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Character.lifeStatus",
-          "meaning": "lifeStatus — Personnage fictif stable, indépendamment des rôles"
+          "meaning": "lifeStatus — Personnage fictif stable, indépendamment des rôles",
+          "domain": {
+            "values": [
+              "ALIVE",
+              "DEAD"
+            ],
+            "source": "DC-01 living named count; candidate no resurrection",
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         }
       ],
       "foreignKeys": [
@@ -2028,16 +2121,50 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-AgentIntent.status",
-          "meaning": "status — Intention autonome non équivalente à une action réussie"
+          "meaning": "status — Intention autonome non équivalente à une action réussie",
+          "domain": {
+            "values": [
+              "PROPOSED",
+              "DISPATCHED",
+              "EXPIRED",
+              "WITHDRAWN",
+              "RESOLVED"
+            ],
+            "source": "ES-12/DC-09; candidate intent lifecycle, not action result",
+            "transitions": [
+              [
+                "PROPOSED",
+                "DISPATCHED"
+              ],
+              [
+                "PROPOSED",
+                "EXPIRED"
+              ],
+              [
+                "PROPOSED",
+                "WITHDRAWN"
+              ],
+              [
+                "DISPATCHED",
+                "RESOLVED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "expires_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "CONDITIONAL_CANDIDATE",
           "source": "MC-AgentIntent.expiresAt",
-          "meaning": "expiresAt — Intention autonome non équivalente à une action réussie"
+          "meaning": "expiresAt — Intention autonome non équivalente à une action réussie",
+          "domain": {
+            "rule": "Explicit expiry when time-bounded; absent only if rule permits open-ended intent",
+            "source": "DC-09",
+            "representation": "nonnegative exact logical instant"
+          }
         },
         {
           "name": "action_ref",
@@ -2130,9 +2257,13 @@
         {
           "name": "amplitude",
           "type": "EXACT_NUMBER",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-RelationshipModifier.amplitude",
-          "meaning": "amplitude — Contribution dimensionnelle issue d'une observation et règle"
+          "meaning": "amplitude — Contribution dimensionnelle issue d'une observation et règle",
+          "domain": {
+            "rule": "Signed exact contribution in relationship score points; no direct automatic action; final projection clamped 0..100; calibration per rule",
+            "source": "REL-01..08"
+          }
         },
         {
           "name": "created_at",
@@ -2147,10 +2278,35 @@
         },
         {
           "name": "persistence_policy",
-          "type": "STRUCTURED_VALUE_PENDING",
-          "presence": "TO_QUALIFY",
+          "type": "TAGGED_VALUE_CONTRACT",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-RelationshipModifier.persistencePolicy",
-          "meaning": "persistencePolicy — Contribution dimensionnelle issue d'une observation et règle"
+          "meaning": "persistencePolicy — Contribution dimensionnelle issue d'une observation et règle",
+          "domain": {
+            "schema": "REL_PERSISTENCE_V1",
+            "variants": [
+              {
+                "kind": "UNTIL",
+                "required": [
+                  "end_at"
+                ]
+              },
+              {
+                "kind": "DECAY",
+                "required": [
+                  "curve_id",
+                  "curve_version",
+                  "end_at"
+                ]
+              },
+              {
+                "kind": "DURABLE",
+                "required": []
+              }
+            ],
+            "rule": "end_at > created_at; versioned curve; durable does not mean permanent memory; no global decay",
+            "source": "REL-04/08"
+          }
         },
         {
           "name": "relationship_025_observer_id",
@@ -2318,9 +2474,17 @@
         {
           "name": "visibility",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ActorObservation.visibility",
-          "meaning": "visibility — Exposition datée d'un acteur à une assertion ou fait accessible"
+          "meaning": "visibility — Exposition datée d'un acteur à une assertion ou fait accessible",
+          "domain": {
+            "values": [
+              "PUBLIC",
+              "RESTRICTED"
+            ],
+            "source": "DC-03/RG-05; classification only, permission separate",
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "character_030_character_id",
@@ -3427,16 +3591,40 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Nomination.status",
-          "meaning": "status — Investiture interne distincte de candidature"
+          "meaning": "status — Investiture interne distincte de candidature",
+          "domain": {
+            "values": [
+              "SUBMITTED",
+              "ACCEPTED",
+              "REFUSED"
+            ],
+            "source": "LC-02/ES-20; new attempt new identity",
+            "transitions": [
+              [
+                "SUBMITTED",
+                "ACCEPTED"
+              ],
+              [
+                "SUBMITTED",
+                "REFUSED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "decided_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "CONDITIONAL_CANDIDATE",
           "source": "MC-Nomination.decidedAt",
-          "meaning": "decidedAt — Investiture interne distincte de candidature"
+          "meaning": "decidedAt — Investiture interne distincte de candidature",
+          "domain": {
+            "rule": "Present iff ACCEPTED or REFUSED",
+            "source": "LC-02",
+            "representation": "nonnegative exact logical instant"
+          }
         },
         {
           "name": "party_048_party_id",
@@ -3499,7 +3687,9 @@
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "decided_at present iff ACCEPTED/REFUSED"
+      ]
     },
     {
       "name": "candidacy",
@@ -3553,9 +3743,14 @@
         {
           "name": "registered_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "CONDITIONAL_CANDIDATE",
           "source": "MC-Candidacy.registeredAt",
-          "meaning": "registeredAt — Inscription à un scrutin, voie et dossier"
+          "meaning": "registeredAt — Inscription à un scrutin, voie et dossier",
+          "domain": {
+            "rule": "Absent before successful registration; retained after WITHDRAWN or CLOSED; rejected/draft attempts do not register",
+            "source": "SM-02",
+            "representation": "nonnegative exact logical instant"
+          }
         },
         {
           "name": "character_050_character_id",
@@ -3640,7 +3835,9 @@
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "registered_at required for REGISTERED/WITHDRAWN/CLOSED"
+      ]
     },
     {
       "name": "election",
@@ -3669,16 +3866,26 @@
         {
           "name": "open_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Election.openAt",
-          "meaning": "openAt — Scrutin et calendrier, photographie figée"
+          "meaning": "openAt — Scrutin et calendrier, photographie figée",
+          "domain": {
+            "rule": "Scheduled opening bound, required for scheduled election; not actual event time",
+            "source": "SM-03/LC-04",
+            "representation": "nonnegative exact logical instant"
+          }
         },
         {
           "name": "close_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Election.closeAt",
-          "meaning": "closeAt — Scrutin et calendrier, photographie figée"
+          "meaning": "closeAt — Scrutin et calendrier, photographie figée",
+          "domain": {
+            "rule": "Scheduled closing bound strictly after open_at; actual closure recorded as fact",
+            "source": "SM-03/LC-05",
+            "representation": "nonnegative exact logical instant"
+          }
         },
         {
           "name": "status",
@@ -3858,10 +4065,27 @@
         },
         {
           "name": "validity",
-          "type": "STRUCTURED_VALUE_PENDING",
-          "presence": "TO_QUALIFY",
+          "type": "TAGGED_VALUE_CONTRACT",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Ballot.validity",
-          "meaning": "validity — Vote simulé ou lot anonyme; identité d'électeur secrète non nécessaire"
+          "meaning": "validity — Vote simulé ou lot anonyme; identité d'électeur secrète non nécessaire",
+          "domain": {
+            "schema": "BALLOT_VALIDITY_V1",
+            "variants": [
+              {
+                "kind": "VALID",
+                "required": []
+              },
+              {
+                "kind": "INVALID",
+                "required": [
+                  "reason_code"
+                ]
+              }
+            ],
+            "rule": "Reason codes and blank/null vote handling from pinned electoral rule; no secret voter identity",
+            "source": "RG-17/LC-06"
+          }
         },
         {
           "name": "election_055_election_id",
@@ -3976,9 +4200,23 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-CertifiedResult.status",
-          "meaning": "status — Version de résultat certifié, non réécrite"
+          "meaning": "status — Version de résultat certifié, non réécrite",
+          "domain": {
+            "values": [
+              "CERTIFIED",
+              "SUPERSEDED"
+            ],
+            "source": "RG-06/RG-17/DC-02; payload immutable; supersession recorded separately in owner history",
+            "transitions": [
+              [
+                "CERTIFIED",
+                "SUPERSEDED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "electorate_snapshot_158_snapshot_version",
@@ -4110,9 +4348,28 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-CampaignActivity.status",
-          "meaning": "status — Activité fictive bornée par candidature et agenda"
+          "meaning": "status — Activité fictive bornée par candidature et agenda",
+          "domain": {
+            "values": [
+              "PLANNED",
+              "COMPLETED",
+              "CANCELLED"
+            ],
+            "source": "DC-04/LC-03; candidate activity within authorized time",
+            "transitions": [
+              [
+                "PLANNED",
+                "COMPLETED"
+              ],
+              [
+                "PLANNED",
+                "CANCELLED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "resource_ref",
@@ -4240,9 +4497,14 @@
         {
           "name": "due_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "CONDITIONAL_CANDIDATE",
           "source": "MC-CampaignCommitment.dueAt",
-          "meaning": "dueAt — Engagement narratif, non dette ou loi"
+          "meaning": "dueAt — Engagement narratif, non dette ou loi",
+          "domain": {
+            "rule": "Optional explicit promise deadline, not a financial due date",
+            "source": "DC-04",
+            "representation": "nonnegative exact logical instant"
+          }
         },
         {
           "name": "candidacy_059_candidacy_id",
@@ -4509,9 +4771,14 @@
         {
           "name": "opens_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Session.opensAt",
-          "meaning": "opensAt — Séance, ordre du jour et procédure"
+          "meaning": "opensAt — Séance, ordre du jour et procédure",
+          "domain": {
+            "rule": "Scheduled opening instant; actual opening separate committed fact",
+            "source": "ES-25",
+            "representation": "nonnegative exact logical instant"
+          }
         },
         {
           "name": "status",
@@ -4603,16 +4870,59 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Bill.status",
-          "meaning": "status — Texte et versions délibératives"
+          "meaning": "status — Texte et versions délibératives",
+          "domain": {
+            "values": [
+              "DRAFT",
+              "SUBMITTED",
+              "DELIBERATION",
+              "ADOPTED",
+              "REJECTED",
+              "WITHDRAWN"
+            ],
+            "source": "SM-05/LC-08/09; effect owned by enacted_act",
+            "transitions": [
+              [
+                "DRAFT",
+                "SUBMITTED"
+              ],
+              [
+                "SUBMITTED",
+                "DELIBERATION"
+              ],
+              [
+                "DELIBERATION",
+                "DELIBERATION"
+              ],
+              [
+                "DELIBERATION",
+                "ADOPTED"
+              ],
+              [
+                "DELIBERATION",
+                "REJECTED"
+              ],
+              [
+                "DELIBERATION",
+                "WITHDRAWN"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "submitted_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "CONDITIONAL_CANDIDATE",
           "source": "MC-Bill.submittedAt",
-          "meaning": "submittedAt — Texte et versions délibératives"
+          "meaning": "submittedAt — Texte et versions délibératives",
+          "domain": {
+            "rule": "Absent in DRAFT; required after SUBMITTED and retained in subsequent revisions; actual submission occurrence",
+            "source": "SM-05",
+            "representation": "nonnegative exact logical instant"
+          }
         }
       ],
       "foreignKeys": [
@@ -4631,7 +4941,9 @@
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "submitted_at required after DRAFT"
+      ]
     },
     {
       "name": "amendment",
@@ -4667,9 +4979,14 @@
         {
           "name": "proposed_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Amendment.proposedAt",
-          "meaning": "proposedAt — Proposition de modification traçable"
+          "meaning": "proposedAt — Proposition de modification traçable",
+          "domain": {
+            "rule": "Required for persisted proposed amendment occurrence",
+            "source": "LC-08",
+            "representation": "nonnegative exact logical instant"
+          }
         },
         {
           "name": "bill_067_bill_id",
@@ -4935,16 +5252,35 @@
         {
           "name": "effective_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "CONDITIONAL_CANDIDATE",
           "source": "MC-EnactedAct.effectiveAt",
-          "meaning": "effectiveAt — Acte adopté et applicable, distinct du projet"
+          "meaning": "effectiveAt — Acte adopté et applicable, distinct du projet",
+          "domain": {
+            "rule": "Present once legally scheduled/effective; may differ from adoption; pack legal retroactivity remains owner rule",
+            "source": "SM-05/LC-10",
+            "representation": "nonnegative exact logical instant"
+          }
         },
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-EnactedAct.status",
-          "meaning": "status — Acte adopté et applicable, distinct du projet"
+          "meaning": "status — Acte adopté et applicable, distinct du projet",
+          "domain": {
+            "values": [
+              "ADOPTED",
+              "EFFECTIVE"
+            ],
+            "source": "SM-05/LC-10; repeal/suspension extension remains pack-owned",
+            "transitions": [
+              [
+                "ADOPTED",
+                "EFFECTIVE"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "bill_071_bill_id",
@@ -5038,9 +5374,14 @@
         {
           "name": "effective_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "CONDITIONAL_CANDIDATE",
           "source": "MC-GovernmentComposition.effectiveAt",
-          "meaning": "effectiveAt — Décision de formation et composition versionnée"
+          "meaning": "effectiveAt — Décision de formation et composition versionnée",
+          "domain": {
+            "rule": "Present once composition legally takes effect; no intrinsic mandate",
+            "source": "AG-LG03/RG-07",
+            "representation": "nonnegative exact logical instant"
+          }
         }
       ],
       "foreignKeys": [
@@ -5200,9 +5541,14 @@
         {
           "name": "due_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "CONDITIONAL_CANDIDATE",
           "source": "MC-Task.dueAt",
-          "meaning": "dueAt — Mission ou dossier exécutable"
+          "meaning": "dueAt — Mission ou dossier exécutable",
+          "domain": {
+            "rule": "Optional explicit deadline only when task type permits open-ended work",
+            "source": "LC-15/AG-PA02",
+            "representation": "nonnegative exact logical instant"
+          }
         },
         {
           "name": "authority_ref",
@@ -5335,9 +5681,38 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Delegation.status",
-          "meaning": "status — Offre de mission et décision du destinataire"
+          "meaning": "status — Offre de mission et décision du destinataire",
+          "domain": {
+            "values": [
+              "OFFERED",
+              "ACCEPTED",
+              "REFUSED",
+              "EXPIRED",
+              "CANCELLED"
+            ],
+            "source": "DC-07/LC-13; candidate separate offer lifecycle",
+            "transitions": [
+              [
+                "OFFERED",
+                "ACCEPTED"
+              ],
+              [
+                "OFFERED",
+                "REFUSED"
+              ],
+              [
+                "OFFERED",
+                "EXPIRED"
+              ],
+              [
+                "OFFERED",
+                "CANCELLED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "task_076_task_id",
@@ -5511,9 +5886,37 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ExecutionPlan.status",
-          "meaning": "status — Plan d'exécution de décision"
+          "meaning": "status — Plan d'exécution de décision",
+          "domain": {
+            "values": [
+              "DRAFT",
+              "AUTHORIZED",
+              "SUPERSEDED",
+              "CANCELLED"
+            ],
+            "source": "MA-079/DC-08; candidate exact revision lifecycle",
+            "transitions": [
+              [
+                "DRAFT",
+                "AUTHORIZED"
+              ],
+              [
+                "DRAFT",
+                "CANCELLED"
+              ],
+              [
+                "AUTHORIZED",
+                "SUPERSEDED"
+              ],
+              [
+                "AUTHORIZED",
+                "CANCELLED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "enacted_act_079_act_id",
@@ -5592,16 +5995,30 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-TaskOutcome.status",
-          "meaning": "status — Résultat vérifié et preuve"
+          "meaning": "status — Résultat vérifié et preuve",
+          "domain": {
+            "values": [
+              "VERIFIED",
+              "REJECTED"
+            ],
+            "source": "SM-07/ES-30; immutable outcome attempt; correction new outcome",
+            "transitions": [],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "completed_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-TaskOutcome.completedAt",
-          "meaning": "completedAt — Résultat vérifié et preuve"
+          "meaning": "completedAt — Résultat vérifié et preuve",
+          "domain": {
+            "rule": "Required for verified or rejected outcome occurrence; distinct from task deadline",
+            "source": "ES-30/SM-07",
+            "representation": "nonnegative exact logical instant"
+          }
         },
         {
           "name": "proof_ref",
@@ -5692,9 +6109,28 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-AgendaReservation.status",
-          "meaning": "status — Créneau réservé atomiquement avec affectation"
+          "meaning": "status — Créneau réservé atomiquement avec affectation",
+          "domain": {
+            "values": [
+              "RESERVED",
+              "RELEASED",
+              "CONSUMED"
+            ],
+            "source": "DC-07/RG-10/RG-21; candidate occupancy lifecycle",
+            "transitions": [
+              [
+                "RESERVED",
+                "RELEASED"
+              ],
+              [
+                "RESERVED",
+                "CONSUMED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "agenda_074_agenda_id",
@@ -5780,7 +6216,8 @@
       ],
       "unique": [],
       "checks": [
-        "interval_to absent ou strictement supérieur à interval_from"
+        "interval_to absent ou strictement supérieur à interval_from",
+        "Reservation interval has finite positive duration for booked slot; active non-overlap checked at PA boundary"
       ]
     },
     {
@@ -5969,9 +6406,14 @@
         {
           "name": "effective_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "CONDITIONAL_CANDIDATE",
           "source": "MC-Judgment.effectiveAt",
-          "meaning": "effectiveAt — Jugement et exécutabilité"
+          "meaning": "effectiveAt — Jugement et exécutabilité",
+          "domain": {
+            "rule": "Present when judgment has legally defined enforceability; remedy cannot precede enforceability",
+            "source": "RG-14",
+            "representation": "nonnegative exact logical instant"
+          }
         },
         {
           "name": "status",
@@ -6062,9 +6504,14 @@
         {
           "name": "effective_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "CONDITIONAL_CANDIDATE",
           "source": "MC-Remedy.effectiveAt",
-          "meaning": "effectiveAt — Mesure ordonnée, application par propriétaire"
+          "meaning": "effectiveAt — Mesure ordonnée, application par propriétaire",
+          "domain": {
+            "rule": "Present when ordered remedy becomes effective; owner application remains distinct",
+            "source": "RG-14",
+            "representation": "nonnegative exact logical instant"
+          }
         },
         {
           "name": "judgment_084_judgment_id",
@@ -6143,9 +6590,14 @@
         {
           "name": "submitted_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-InterestDisclosure.submittedAt",
-          "meaning": "submittedAt — Déclaration d'intérêts et procédure applicable"
+          "meaning": "submittedAt — Déclaration d'intérêts et procédure applicable",
+          "domain": {
+            "rule": "Required for persisted disclosure submission; draft separate",
+            "source": "MC-InterestDisclosure",
+            "representation": "nonnegative exact logical instant"
+          }
         },
         {
           "name": "visibility",
@@ -7524,9 +7976,13 @@
         {
           "name": "value",
           "type": "EXACT_NUMBER",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-PriceObservation.value",
-          "meaning": "value — Prix observé et période"
+          "meaning": "value — Prix observé et période",
+          "domain": {
+            "rule": "Exact nonnegative price per declared currency/unit pair; zero valid only when market rule permits; unit and currency provenance required",
+            "source": "RG-11; candidate price contract"
+          }
         },
         {
           "name": "unit",
@@ -7635,9 +8091,13 @@
         {
           "name": "value",
           "type": "EXACT_NUMBER",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-EconomicIndicator.value",
-          "meaning": "value — Mesure publiée avec provenance, pas solde autoritatif"
+          "meaning": "value — Mesure publiée avec provenance, pas solde autoritatif",
+          "domain": {
+            "rule": "Exact value in declared unit; signedness per indicator definition; no authority over ledger",
+            "source": "MA-105/RG-16"
+          }
         },
         {
           "name": "unit",
@@ -7758,9 +8218,13 @@
         {
           "name": "value",
           "type": "EXACT_NUMBER",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-PolicyImpact.value",
-          "meaning": "value — Effet local attribué et modélisé"
+          "meaning": "value — Effet local attribué et modélisé",
+          "domain": {
+            "rule": "Signed exact local modeled impact with unit, model and provenance; no direct balance mutation",
+            "source": "AG-MM01"
+          }
         },
         {
           "name": "model_version",
@@ -7830,9 +8294,28 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-MarketAllocation.status",
-          "meaning": "status — Allocation réservée, règlement et livraison distincts"
+          "meaning": "status — Allocation réservée, règlement et livraison distincts",
+          "domain": {
+            "values": [
+              "RESERVED",
+              "FULFILLED",
+              "CANCELLED"
+            ],
+            "source": "RG-11/RG-22; fulfillment requires verified physical delivery, not payment",
+            "transitions": [
+              [
+                "RESERVED",
+                "FULFILLED"
+              ],
+              [
+                "RESERVED",
+                "CANCELLED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "clearing_result_100_clearing_id",
@@ -8208,9 +8691,28 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ProductionBatch.status",
-          "meaning": "status — Consommation d'intrants et production"
+          "meaning": "status — Consommation d'intrants et production",
+          "domain": {
+            "values": [
+              "PLANNED",
+              "COMMITTED",
+              "REJECTED"
+            ],
+            "source": "RG-22/AG-EE01; candidate batch atomic movements",
+            "transitions": [
+              [
+                "PLANNED",
+                "COMMITTED"
+              ],
+              [
+                "PLANNED",
+                "REJECTED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "enterprise_108_enterprise_id",
@@ -8813,9 +9315,28 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-SettlementInstruction.status",
-          "meaning": "status — Instruction de règlement au ledger PF"
+          "meaning": "status — Instruction de règlement au ledger PF",
+          "domain": {
+            "values": [
+              "REQUESTED",
+              "APPLIED",
+              "REJECTED"
+            ],
+            "source": "DC-06/RG-08; no payment success without PF receipt",
+            "transitions": [
+              [
+                "REQUESTED",
+                "APPLIED"
+              ],
+              [
+                "REQUESTED",
+                "REJECTED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "credit_contract_115_credit_id",
@@ -9260,16 +9781,44 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-DeliveryMilestone.status",
-          "meaning": "status — Jalon de réception avec preuve"
+          "meaning": "status — Jalon de réception avec preuve",
+          "domain": {
+            "values": [
+              "PENDING",
+              "VERIFIED",
+              "REJECTED"
+            ],
+            "source": "RG-09/RG-24; candidate reception, not payment",
+            "transitions": [
+              [
+                "PENDING",
+                "VERIFIED"
+              ],
+              [
+                "PENDING",
+                "REJECTED"
+              ],
+              [
+                "REJECTED",
+                "PENDING"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "verified_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "CONDITIONAL_CANDIDATE",
           "source": "MC-DeliveryMilestone.verifiedAt",
-          "meaning": "verifiedAt — Jalon de réception avec preuve"
+          "meaning": "verifiedAt — Jalon de réception avec preuve",
+          "domain": {
+            "rule": "Present iff current verified receipt; rejected attempt recorded separately",
+            "source": "RG-09/RG-24",
+            "representation": "nonnegative exact logical instant"
+          }
         },
         {
           "name": "infrastructure_project_120_project_id",
@@ -9310,7 +9859,9 @@
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "verified_at iff VERIFIED"
+      ]
     },
     {
       "name": "publication",
@@ -9350,9 +9901,17 @@
         {
           "name": "visibility",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Publication.visibility",
-          "meaning": "visibility — Publication datée et attribuée"
+          "meaning": "visibility — Publication datée et attribuée",
+          "domain": {
+            "values": [
+              "PUBLIC",
+              "RESTRICTED"
+            ],
+            "source": "DC-03/RG-05; classification only",
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         }
       ],
       "foreignKeys": [
@@ -9407,9 +9966,13 @@
         {
           "name": "confidence",
           "type": "EXACT_NUMBER",
-          "presence": "TO_QUALIFY",
+          "presence": "CONDITIONAL_CANDIDATE",
           "source": "MC-InformationClaim.confidence",
-          "meaning": "confidence — Assertion pouvant être incertaine ou fausse"
+          "meaning": "confidence — Assertion pouvant être incertaine ou fausse",
+          "domain": {
+            "rule": "Exact normalized confidence [0,1] if assessed; absent means unknown, not zero or truth",
+            "source": "DC-03/RG-05; candidate representation"
+          }
         },
         {
           "name": "source_ref",
@@ -9499,10 +10062,21 @@
         },
         {
           "name": "scope",
-          "type": "STRUCTURED_VALUE_PENDING",
-          "presence": "TO_QUALIFY",
+          "type": "TAGGED_VALUE_CONTRACT",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-AccessGrant.scope",
-          "meaning": "scope — Droit de consulter une information protégée"
+          "meaning": "scope — Droit de consulter une information protégée",
+          "domain": {
+            "schema": "CLAIM_ACCESS_V1",
+            "variants": [
+              {
+                "kind": "READ_CLAIM",
+                "required": []
+              }
+            ],
+            "rule": "Access only to linked claim and named recipient during applicable interval; no transitive grant, deny by default; additional scope extension requires owner review",
+            "source": "DC-03/RG-05/23"
+          }
         },
         {
           "name": "information_claim_124_claim_id",
@@ -9660,9 +10234,14 @@
         {
           "name": "expires_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "CONDITIONAL_CANDIDATE",
           "source": "MC-CollectiveDemand.expiresAt",
-          "meaning": "expiresAt — Demande attribuée et échéance"
+          "meaning": "expiresAt — Demande attribuée et échéance",
+          "domain": {
+            "rule": "Optional deadline; null means no declared deadline, not immediately expired",
+            "source": "MC-CollectiveDemand",
+            "representation": "nonnegative exact logical instant"
+          }
         },
         {
           "name": "organization_129_organization_id",
@@ -9746,9 +10325,14 @@
         {
           "name": "decided_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "CONDITIONAL_CANDIDATE",
           "source": "MC-OrganizationDecision.decidedAt",
-          "meaning": "decidedAt — Décision interne et action collective"
+          "meaning": "decidedAt — Décision interne et action collective",
+          "domain": {
+            "rule": "Present after decision; draft/undecided absent",
+            "source": "MC-OrganizationDecision",
+            "representation": "nonnegative exact logical instant"
+          }
         },
         {
           "name": "organization_128_organization_id",
@@ -10055,9 +10639,14 @@
         {
           "name": "effective_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "CONDITIONAL_CANDIDATE",
           "source": "MC-Treaty.effectiveAt",
-          "meaning": "effectiveAt — Texte et conditions d'effet"
+          "meaning": "effectiveAt — Texte et conditions d'effet",
+          "domain": {
+            "rule": "Present when entry into force determined; distinct from ratification",
+            "source": "RG-15",
+            "representation": "nonnegative exact logical instant"
+          }
         }
       ],
       "foreignKeys": [
@@ -10112,9 +10701,14 @@
         {
           "name": "decided_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "CONDITIONAL_CANDIDATE",
           "source": "MC-Ratification.decidedAt",
-          "meaning": "decidedAt — Décision par autorité compétente"
+          "meaning": "decidedAt — Décision par autorité compétente",
+          "domain": {
+            "rule": "Present after competent authority decision; not treaty effect",
+            "source": "MC-Ratification/RG-15",
+            "representation": "nonnegative exact logical instant"
+          }
         },
         {
           "name": "treaty_132_treaty_id",
@@ -10622,9 +11216,14 @@
         {
           "name": "deadline",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "CONDITIONAL_CANDIDATE",
           "source": "MC-ResponseNeed.deadline",
-          "meaning": "deadline — Besoin de réponse identifié"
+          "meaning": "deadline — Besoin de réponse identifié",
+          "domain": {
+            "rule": "Optional explicit deadline; absence does not imply immediate expiry",
+            "source": "MC-ResponseNeed",
+            "representation": "nonnegative exact logical instant"
+          }
         },
         {
           "name": "crisis_state_139_crisis_id",
@@ -10810,9 +11409,17 @@
         {
           "name": "visibility",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-StoryletTemplate.visibility",
-          "meaning": "visibility — Scène déclarative versionnée"
+          "meaning": "visibility — Scène déclarative versionnée",
+          "domain": {
+            "values": [
+              "PUBLIC",
+              "RESTRICTED"
+            ],
+            "source": "DC-03/RG-05; template classification does not grant access",
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "options",
@@ -10853,9 +11460,14 @@
         {
           "name": "expires_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-SceneInstance.expiresAt",
-          "meaning": "expiresAt — Occurrence de scène et statut"
+          "meaning": "expiresAt — Occurrence de scène et statut",
+          "domain": {
+            "rule": "Required expiry for candidate/presented scene; retained for historical scene",
+            "source": "SM-09/LC-20",
+            "representation": "nonnegative exact logical instant"
+          }
         },
         {
           "name": "status",
@@ -10987,9 +11599,23 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ChoiceProposal.status",
-          "meaning": "status — Choix et intention adressée au propriétaire"
+          "meaning": "status — Choix et intention adressée au propriétaire",
+          "domain": {
+            "values": [
+              "SUBMITTED",
+              "RESOLVED"
+            ],
+            "source": "SM-09/LC-19; receipt records success/refusal",
+            "transitions": [
+              [
+                "SUBMITTED",
+                "RESOLVED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "scene_instance_145_scene_id",
@@ -11061,7 +11687,9 @@
           "source": "MA-146"
         }
       ],
-      "checks": []
+      "checks": [
+        "RESOLVED requires matching committed receipt; receipt rejection resolves choice but creates no success fact"
+      ]
     },
     {
       "name": "chronicle_entry",
@@ -11413,9 +12041,37 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-MigrationRecord.status",
-          "meaning": "status — Migration validée et provenance"
+          "meaning": "status — Migration validée et provenance",
+          "domain": {
+            "values": [
+              "REQUESTED",
+              "VALIDATED",
+              "REJECTED",
+              "APPLIED"
+            ],
+            "source": "DC-08/RG-13; candidate migration attempt, not save status",
+            "transitions": [
+              [
+                "REQUESTED",
+                "VALIDATED"
+              ],
+              [
+                "REQUESTED",
+                "REJECTED"
+              ],
+              [
+                "VALIDATED",
+                "APPLIED"
+              ],
+              [
+                "VALIDATED",
+                "REJECTED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "save_envelope_151_save_id",
@@ -11747,9 +12403,23 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ElectorateSnapshot.status",
-          "meaning": "status — Photographie figée des effectifs admissibles et préférences au scrutin"
+          "meaning": "status — Photographie figée des effectifs admissibles et préférences au scrutin",
+          "domain": {
+            "values": [
+              "DRAFT",
+              "FROZEN"
+            ],
+            "source": "RG-17/LC-05; frozen version immutable",
+            "transitions": [
+              [
+                "DRAFT",
+                "FROZEN"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "rule_version_rule_id",
@@ -11814,7 +12484,9 @@
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "Frozen snapshot cannot mutate; new version required"
+      ]
     },
     {
       "name": "election_option",
@@ -12197,9 +12869,18 @@
         {
           "name": "kind",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-VoteSubject.kind",
-          "meaning": "kind — Objet de vote versionné: texte, amendement, confiance, nomination ou autre procédure"
+          "meaning": "kind — Objet de vote versionné: texte, amendement, confiance, nomination ou autre procédure",
+          "domain": {
+            "values": [
+              "BILL",
+              "AMENDMENT",
+              "GOVERNMENT_COMPOSITION"
+            ],
+            "source": "MA-167/168/169 covered kinds only; additional procedures remain owner extension",
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "status",
@@ -12341,7 +13022,8 @@
       ],
       "unique": [],
       "checks": [
-        "Covered subject kinds require exactly one applicable source; unknown procedure remains qualification blocker"
+        "Covered subject kinds require exactly one applicable source; unknown procedure remains qualification blocker",
+        "One complete typed target matching covered kind; unsupported kinds cannot instantiate until owner extension"
       ]
     },
     {
@@ -12385,9 +13067,28 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-TaskAssignment.status",
-          "meaning": "status — Affectation effective d'une mission, distincte de l'offre et réservation"
+          "meaning": "status — Affectation effective d'une mission, distincte de l'offre et réservation",
+          "domain": {
+            "values": [
+              "ACTIVE",
+              "ENDED",
+              "CANCELLED"
+            ],
+            "source": "RG-21/DC-07; historical assignment, not task status",
+            "transitions": [
+              [
+                "ACTIVE",
+                "ENDED"
+              ],
+              [
+                "ACTIVE",
+                "CANCELLED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "task_170_task_id",
@@ -12482,7 +13183,8 @@
         }
       ],
       "checks": [
-        "valid_interval_to absent ou strictement supérieur à valid_interval_from"
+        "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+        "Active assignment requires valid interval, maximum per task according to RG-21; historical assignment retained"
       ]
     },
     {
@@ -13347,9 +14049,23 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-AllocationDelivery.status",
-          "meaning": "status — Preuve de livraison ou exécution d'une allocation, distincte du règlement PF"
+          "meaning": "status — Preuve de livraison ou exécution d'une allocation, distincte du règlement PF",
+          "domain": {
+            "values": [
+              "VERIFIED",
+              "REVERSED"
+            ],
+            "source": "RG-22; candidate proof lifecycle; reversal requires compensating fact, not quantity mutation",
+            "transitions": [
+              [
+                "VERIFIED",
+                "REVERSED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "effective_at",
@@ -13754,9 +14470,13 @@
         {
           "name": "delta",
           "type": "EXACT_NUMBER",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-AssetIncidentImpact.delta",
-          "meaning": "delta — Impact physique décidé par IP sur actif, attribué à incident et modèle"
+          "meaning": "delta — Impact physique décidé par IP sur actif, attribué à incident et modèle",
+          "domain": {
+            "rule": "Signed exact change in owner-defined asset condition unit; bounded by owner condition policy",
+            "source": "RG-24"
+          }
         },
         {
           "name": "unit",
@@ -14454,9 +15174,19 @@
         {
           "name": "kind",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-SaveVersionBinding.kind",
-          "meaning": "kind — Version exacte de moteur, pack, règle ou format référencée par génération"
+          "meaning": "kind — Version exacte de moteur, pack, règle ou format référencée par génération",
+          "domain": {
+            "values": [
+              "ENGINE",
+              "PACK",
+              "RULE",
+              "FORMAT"
+            ],
+            "source": "MC-SaveVersionBinding/DC-08",
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "version",
@@ -20189,40 +20919,10 @@
   ],
   "openItems": [
     {
-      "relation": "world_session",
-      "field": "phase",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-WorldSession.phase"
-    },
-    {
       "relation": "world_country",
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-WorldCountry.status"
-    },
-    {
-      "relation": "scheduled_event",
-      "field": "phase",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ScheduledEvent.phase"
-    },
-    {
-      "relation": "scheduled_event",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ScheduledEvent.status"
-    },
-    {
-      "relation": "command_receipt",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-CommandReceipt.status"
-    },
-    {
-      "relation": "command_receipt",
-      "field": "committed_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-CommandReceipt.committedAt"
     },
     {
       "relation": "domain_fact",
@@ -20285,12 +20985,6 @@
       "source": "MC-Cohort.category"
     },
     {
-      "relation": "demographic_flow",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-DemographicFlow.kind"
-    },
-    {
       "relation": "opinion_observation",
       "field": "source_ref",
       "kind": "REFERENCE_TARGET",
@@ -20301,12 +20995,6 @@
       "field": "origin",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Character.origin"
-    },
-    {
-      "relation": "character",
-      "field": "life_status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Character.lifeStatus"
     },
     {
       "relation": "goal",
@@ -20328,39 +21016,9 @@
     },
     {
       "relation": "agent_intent",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-AgentIntent.status"
-    },
-    {
-      "relation": "agent_intent",
-      "field": "expires_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-AgentIntent.expiresAt"
-    },
-    {
-      "relation": "agent_intent",
       "field": "action_ref",
       "kind": "REFERENCE_TARGET",
       "source": "MC-AgentIntent.actionRef"
-    },
-    {
-      "relation": "relationship_modifier",
-      "field": "amplitude",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-RelationshipModifier.amplitude"
-    },
-    {
-      "relation": "relationship_modifier",
-      "field": "persistence_policy",
-      "kind": "VALUE_CONTRACT",
-      "source": "MC-RelationshipModifier.persistencePolicy"
-    },
-    {
-      "relation": "actor_observation",
-      "field": "visibility",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ActorObservation.visibility"
     },
     {
       "relation": "rule_version",
@@ -20393,58 +21051,10 @@
       "source": "MC-Party.recognitionStatus"
     },
     {
-      "relation": "nomination",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Nomination.status"
-    },
-    {
-      "relation": "nomination",
-      "field": "decided_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Nomination.decidedAt"
-    },
-    {
       "relation": "candidacy",
       "field": "route",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Candidacy.route"
-    },
-    {
-      "relation": "candidacy",
-      "field": "registered_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Candidacy.registeredAt"
-    },
-    {
-      "relation": "election",
-      "field": "open_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Election.openAt"
-    },
-    {
-      "relation": "election",
-      "field": "close_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Election.closeAt"
-    },
-    {
-      "relation": "ballot",
-      "field": "validity",
-      "kind": "VALUE_CONTRACT",
-      "source": "MC-Ballot.validity"
-    },
-    {
-      "relation": "certified_result",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-CertifiedResult.status"
-    },
-    {
-      "relation": "campaign_activity",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-CampaignActivity.status"
     },
     {
       "relation": "campaign_activity",
@@ -20457,12 +21067,6 @@
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-CampaignCommitment.status"
-    },
-    {
-      "relation": "campaign_commitment",
-      "field": "due_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-CampaignCommitment.dueAt"
     },
     {
       "relation": "party_decision",
@@ -20484,12 +21088,6 @@
     },
     {
       "relation": "session",
-      "field": "opens_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Session.opensAt"
-    },
-    {
-      "relation": "session",
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Session.status"
@@ -20501,28 +21099,10 @@
       "source": "MC-Session.quorumRef"
     },
     {
-      "relation": "bill",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Bill.status"
-    },
-    {
-      "relation": "bill",
-      "field": "submitted_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Bill.submittedAt"
-    },
-    {
       "relation": "amendment",
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Amendment.status"
-    },
-    {
-      "relation": "amendment",
-      "field": "proposed_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Amendment.proposedAt"
     },
     {
       "relation": "vote",
@@ -20531,46 +21111,16 @@
       "source": "MC-Vote.choice"
     },
     {
-      "relation": "enacted_act",
-      "field": "effective_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-EnactedAct.effectiveAt"
-    },
-    {
-      "relation": "enacted_act",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-EnactedAct.status"
-    },
-    {
       "relation": "government_composition",
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-GovernmentComposition.status"
     },
     {
-      "relation": "government_composition",
-      "field": "effective_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-GovernmentComposition.effectiveAt"
-    },
-    {
-      "relation": "task",
-      "field": "due_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Task.dueAt"
-    },
-    {
       "relation": "task",
       "field": "authority_ref",
       "kind": "REFERENCE_TARGET",
       "source": "MC-Task.authorityRef"
-    },
-    {
-      "relation": "delegation",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Delegation.status"
     },
     {
       "relation": "case",
@@ -20585,34 +21135,10 @@
       "source": "MC-Case.status"
     },
     {
-      "relation": "execution_plan",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ExecutionPlan.status"
-    },
-    {
-      "relation": "task_outcome",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-TaskOutcome.status"
-    },
-    {
-      "relation": "task_outcome",
-      "field": "completed_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-TaskOutcome.completedAt"
-    },
-    {
       "relation": "task_outcome",
       "field": "proof_ref",
       "kind": "REFERENCE_TARGET",
       "source": "MC-TaskOutcome.proofRef"
-    },
-    {
-      "relation": "agenda_reservation",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-AgendaReservation.status"
     },
     {
       "relation": "case_file",
@@ -20634,12 +21160,6 @@
     },
     {
       "relation": "judgment",
-      "field": "effective_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Judgment.effectiveAt"
-    },
-    {
-      "relation": "judgment",
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Judgment.status"
@@ -20655,18 +21175,6 @@
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Remedy.status"
-    },
-    {
-      "relation": "remedy",
-      "field": "effective_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Remedy.effectiveAt"
-    },
-    {
-      "relation": "interest_disclosure",
-      "field": "submitted_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-InterestDisclosure.submittedAt"
     },
     {
       "relation": "interest_disclosure",
@@ -20741,34 +21249,10 @@
       "source": "MC-ClearingResult.status"
     },
     {
-      "relation": "price_observation",
-      "field": "value",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-PriceObservation.value"
-    },
-    {
-      "relation": "economic_indicator",
-      "field": "value",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-EconomicIndicator.value"
-    },
-    {
       "relation": "economic_indicator",
       "field": "quality",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-EconomicIndicator.quality"
-    },
-    {
-      "relation": "policy_impact",
-      "field": "value",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-PolicyImpact.value"
-    },
-    {
-      "relation": "market_allocation",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-MarketAllocation.status"
     },
     {
       "relation": "enterprise",
@@ -20781,12 +21265,6 @@
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Enterprise.status"
-    },
-    {
-      "relation": "production_batch",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ProductionBatch.status"
     },
     {
       "relation": "employment_contract",
@@ -20813,12 +21291,6 @@
       "source": "MC-CreditContract.status"
     },
     {
-      "relation": "settlement_instruction",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-SettlementInstruction.status"
-    },
-    {
       "relation": "public_asset",
       "field": "kind",
       "kind": "PRESENCE_OR_DOMAIN",
@@ -20837,24 +21309,6 @@
       "source": "MC-PublicService.kind"
     },
     {
-      "relation": "delivery_milestone",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-DeliveryMilestone.status"
-    },
-    {
-      "relation": "delivery_milestone",
-      "field": "verified_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-DeliveryMilestone.verifiedAt"
-    },
-    {
-      "relation": "publication",
-      "field": "visibility",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Publication.visibility"
-    },
-    {
       "relation": "information_claim",
       "field": "kind",
       "kind": "PRESENCE_OR_DOMAIN",
@@ -20862,21 +21316,9 @@
     },
     {
       "relation": "information_claim",
-      "field": "confidence",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-InformationClaim.confidence"
-    },
-    {
-      "relation": "information_claim",
       "field": "source_ref",
       "kind": "REFERENCE_TARGET",
       "source": "MC-InformationClaim.sourceRef"
-    },
-    {
-      "relation": "access_grant",
-      "field": "scope",
-      "kind": "VALUE_CONTRACT",
-      "source": "MC-AccessGrant.scope"
     },
     {
       "relation": "organization",
@@ -20897,12 +21339,6 @@
       "source": "MC-CollectiveDemand.status"
     },
     {
-      "relation": "collective_demand",
-      "field": "expires_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-CollectiveDemand.expiresAt"
-    },
-    {
       "relation": "organization_decision",
       "field": "kind",
       "kind": "PRESENCE_OR_DOMAIN",
@@ -20913,12 +21349,6 @@
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-OrganizationDecision.status"
-    },
-    {
-      "relation": "organization_decision",
-      "field": "decided_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-OrganizationDecision.decidedAt"
     },
     {
       "relation": "organization_membership",
@@ -20939,22 +21369,10 @@
       "source": "MC-Treaty.status"
     },
     {
-      "relation": "treaty",
-      "field": "effective_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Treaty.effectiveAt"
-    },
-    {
       "relation": "ratification",
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Ratification.status"
-    },
-    {
-      "relation": "ratification",
-      "field": "decided_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Ratification.decidedAt"
     },
     {
       "relation": "cross_border_contract",
@@ -21005,12 +21423,6 @@
       "source": "MC-ResponseNeed.kind"
     },
     {
-      "relation": "response_need",
-      "field": "deadline",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ResponseNeed.deadline"
-    },
-    {
       "relation": "career_goal",
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
@@ -21030,33 +21442,9 @@
     },
     {
       "relation": "storylet_template",
-      "field": "visibility",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-StoryletTemplate.visibility"
-    },
-    {
-      "relation": "storylet_template",
       "field": "options",
       "kind": "VALUE_CONTRACT",
       "source": "MC-StoryletTemplate.options"
-    },
-    {
-      "relation": "scene_instance",
-      "field": "expires_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-SceneInstance.expiresAt"
-    },
-    {
-      "relation": "choice_proposal",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ChoiceProposal.status"
-    },
-    {
-      "relation": "migration_record",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-MigrationRecord.status"
     },
     {
       "relation": "session_ref",
@@ -21069,12 +21457,6 @@
       "field": "mode",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-SessionRef.mode"
-    },
-    {
-      "relation": "electorate_snapshot",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ElectorateSnapshot.status"
     },
     {
       "relation": "election_option",
@@ -21090,21 +21472,9 @@
     },
     {
       "relation": "vote_subject",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-VoteSubject.kind"
-    },
-    {
-      "relation": "vote_subject",
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-VoteSubject.status"
-    },
-    {
-      "relation": "task_assignment",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-TaskAssignment.status"
     },
     {
       "relation": "account_owner",
@@ -21125,22 +21495,10 @@
       "source": "MC-ProductDefinition.category"
     },
     {
-      "relation": "allocation_delivery",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-AllocationDelivery.status"
-    },
-    {
       "relation": "information_recipient",
       "field": "kind",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-InformationRecipient.kind"
-    },
-    {
-      "relation": "asset_incident_impact",
-      "field": "delta",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-AssetIncidentImpact.delta"
     },
     {
       "relation": "treaty_party",
@@ -21183,12 +21541,6 @@
       "field": "coverage_ref",
       "kind": "REFERENCE_TARGET",
       "source": "MC-TerritorialCoverage.coverageRef"
-    },
-    {
-      "relation": "save_version_binding",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-SaveVersionBinding.kind"
     },
     {
       "relation": "scheduled_event",
@@ -21726,6 +22078,1228 @@
       "packGuards": 9,
       "delta": "mcd-d03-proposed-delta.json",
       "scope": "candidate qualification only; no business acceptance"
+    },
+    "familyContracts": {
+      "sourceCommit": "adac08f8f763b391bf4197754826c36077251602",
+      "resolved": [
+        {
+          "relation": "world_session",
+          "field": "phase",
+          "domain": {
+            "values": [
+              "DUE_AUTHORITY",
+              "AUTONOMOUS_INTENT",
+              "OWNER_EXECUTION",
+              "PUBLICATION_OBSERVATION",
+              "NARRATIVE_SELECTION"
+            ],
+            "source": "DC-09 ordered five phases; names are candidate stable codes",
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "DC-09 ordered five phases; names are candidate stable codes",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "scheduled_event",
+          "field": "phase",
+          "domain": {
+            "values": [
+              "DUE_AUTHORITY",
+              "AUTONOMOUS_INTENT",
+              "OWNER_EXECUTION",
+              "PUBLICATION_OBSERVATION",
+              "NARRATIVE_SELECTION"
+            ],
+            "source": "DC-09 ordered five phases; names are candidate stable codes",
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "DC-09 ordered five phases; names are candidate stable codes",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "scheduled_event",
+          "field": "status",
+          "domain": {
+            "values": [
+              "PENDING",
+              "DISPATCHED",
+              "COMPLETED",
+              "CANCELLED",
+              "REJECTED"
+            ],
+            "source": "DC-09/AG-WT02; retry retains command identity; candidate states",
+            "transitions": [
+              [
+                "PENDING",
+                "DISPATCHED"
+              ],
+              [
+                "PENDING",
+                "CANCELLED"
+              ],
+              [
+                "DISPATCHED",
+                "COMPLETED"
+              ],
+              [
+                "DISPATCHED",
+                "REJECTED"
+              ],
+              [
+                "DISPATCHED",
+                "PENDING"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "DC-09/AG-WT02; retry retains command identity; candidate states",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "command_receipt",
+          "field": "status",
+          "domain": {
+            "values": [
+              "APPLIED",
+              "REJECTED"
+            ],
+            "source": "DC-05/DC-09 terminal receipt only; no mutable pending receipt",
+            "transitions": [],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "DC-05/DC-09 terminal receipt only; no mutable pending receipt",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "nomination",
+          "field": "status",
+          "domain": {
+            "values": [
+              "SUBMITTED",
+              "ACCEPTED",
+              "REFUSED"
+            ],
+            "source": "LC-02/ES-20; new attempt new identity",
+            "transitions": [
+              [
+                "SUBMITTED",
+                "ACCEPTED"
+              ],
+              [
+                "SUBMITTED",
+                "REFUSED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "LC-02/ES-20; new attempt new identity",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "bill",
+          "field": "status",
+          "domain": {
+            "values": [
+              "DRAFT",
+              "SUBMITTED",
+              "DELIBERATION",
+              "ADOPTED",
+              "REJECTED",
+              "WITHDRAWN"
+            ],
+            "source": "SM-05/LC-08/09; effect owned by enacted_act",
+            "transitions": [
+              [
+                "DRAFT",
+                "SUBMITTED"
+              ],
+              [
+                "SUBMITTED",
+                "DELIBERATION"
+              ],
+              [
+                "DELIBERATION",
+                "DELIBERATION"
+              ],
+              [
+                "DELIBERATION",
+                "ADOPTED"
+              ],
+              [
+                "DELIBERATION",
+                "REJECTED"
+              ],
+              [
+                "DELIBERATION",
+                "WITHDRAWN"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "SM-05/LC-08/09; effect owned by enacted_act",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "enacted_act",
+          "field": "status",
+          "domain": {
+            "values": [
+              "ADOPTED",
+              "EFFECTIVE"
+            ],
+            "source": "SM-05/LC-10; repeal/suspension extension remains pack-owned",
+            "transitions": [
+              [
+                "ADOPTED",
+                "EFFECTIVE"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "SM-05/LC-10; repeal/suspension extension remains pack-owned",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "delegation",
+          "field": "status",
+          "domain": {
+            "values": [
+              "OFFERED",
+              "ACCEPTED",
+              "REFUSED",
+              "EXPIRED",
+              "CANCELLED"
+            ],
+            "source": "DC-07/LC-13; candidate separate offer lifecycle",
+            "transitions": [
+              [
+                "OFFERED",
+                "ACCEPTED"
+              ],
+              [
+                "OFFERED",
+                "REFUSED"
+              ],
+              [
+                "OFFERED",
+                "EXPIRED"
+              ],
+              [
+                "OFFERED",
+                "CANCELLED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "DC-07/LC-13; candidate separate offer lifecycle",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "task_assignment",
+          "field": "status",
+          "domain": {
+            "values": [
+              "ACTIVE",
+              "ENDED",
+              "CANCELLED"
+            ],
+            "source": "RG-21/DC-07; historical assignment, not task status",
+            "transitions": [
+              [
+                "ACTIVE",
+                "ENDED"
+              ],
+              [
+                "ACTIVE",
+                "CANCELLED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "RG-21/DC-07; historical assignment, not task status",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "agenda_reservation",
+          "field": "status",
+          "domain": {
+            "values": [
+              "RESERVED",
+              "RELEASED",
+              "CONSUMED"
+            ],
+            "source": "DC-07/RG-10/RG-21; candidate occupancy lifecycle",
+            "transitions": [
+              [
+                "RESERVED",
+                "RELEASED"
+              ],
+              [
+                "RESERVED",
+                "CONSUMED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "DC-07/RG-10/RG-21; candidate occupancy lifecycle",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "choice_proposal",
+          "field": "status",
+          "domain": {
+            "values": [
+              "SUBMITTED",
+              "RESOLVED"
+            ],
+            "source": "SM-09/LC-19; receipt records success/refusal",
+            "transitions": [
+              [
+                "SUBMITTED",
+                "RESOLVED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "SM-09/LC-19; receipt records success/refusal",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "electorate_snapshot",
+          "field": "status",
+          "domain": {
+            "values": [
+              "DRAFT",
+              "FROZEN"
+            ],
+            "source": "RG-17/LC-05; frozen version immutable",
+            "transitions": [
+              [
+                "DRAFT",
+                "FROZEN"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "RG-17/LC-05; frozen version immutable",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "migration_record",
+          "field": "status",
+          "domain": {
+            "values": [
+              "REQUESTED",
+              "VALIDATED",
+              "REJECTED",
+              "APPLIED"
+            ],
+            "source": "DC-08/RG-13; candidate migration attempt, not save status",
+            "transitions": [
+              [
+                "REQUESTED",
+                "VALIDATED"
+              ],
+              [
+                "REQUESTED",
+                "REJECTED"
+              ],
+              [
+                "VALIDATED",
+                "APPLIED"
+              ],
+              [
+                "VALIDATED",
+                "REJECTED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "DC-08/RG-13; candidate migration attempt, not save status",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "agent_intent",
+          "field": "status",
+          "domain": {
+            "values": [
+              "PROPOSED",
+              "DISPATCHED",
+              "EXPIRED",
+              "WITHDRAWN",
+              "RESOLVED"
+            ],
+            "source": "ES-12/DC-09; candidate intent lifecycle, not action result",
+            "transitions": [
+              [
+                "PROPOSED",
+                "DISPATCHED"
+              ],
+              [
+                "PROPOSED",
+                "EXPIRED"
+              ],
+              [
+                "PROPOSED",
+                "WITHDRAWN"
+              ],
+              [
+                "DISPATCHED",
+                "RESOLVED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "ES-12/DC-09; candidate intent lifecycle, not action result",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "task_outcome",
+          "field": "status",
+          "domain": {
+            "values": [
+              "VERIFIED",
+              "REJECTED"
+            ],
+            "source": "SM-07/ES-30; immutable outcome attempt; correction new outcome",
+            "transitions": [],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "SM-07/ES-30; immutable outcome attempt; correction new outcome",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "delivery_milestone",
+          "field": "status",
+          "domain": {
+            "values": [
+              "PENDING",
+              "VERIFIED",
+              "REJECTED"
+            ],
+            "source": "RG-09/RG-24; candidate reception, not payment",
+            "transitions": [
+              [
+                "PENDING",
+                "VERIFIED"
+              ],
+              [
+                "PENDING",
+                "REJECTED"
+              ],
+              [
+                "REJECTED",
+                "PENDING"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "RG-09/RG-24; candidate reception, not payment",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "allocation_delivery",
+          "field": "status",
+          "domain": {
+            "values": [
+              "VERIFIED",
+              "REVERSED"
+            ],
+            "source": "RG-22; candidate proof lifecycle; reversal requires compensating fact, not quantity mutation",
+            "transitions": [
+              [
+                "VERIFIED",
+                "REVERSED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "RG-22; candidate proof lifecycle; reversal requires compensating fact, not quantity mutation",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "settlement_instruction",
+          "field": "status",
+          "domain": {
+            "values": [
+              "REQUESTED",
+              "APPLIED",
+              "REJECTED"
+            ],
+            "source": "DC-06/RG-08; no payment success without PF receipt",
+            "transitions": [
+              [
+                "REQUESTED",
+                "APPLIED"
+              ],
+              [
+                "REQUESTED",
+                "REJECTED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "DC-06/RG-08; no payment success without PF receipt",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "market_allocation",
+          "field": "status",
+          "domain": {
+            "values": [
+              "RESERVED",
+              "FULFILLED",
+              "CANCELLED"
+            ],
+            "source": "RG-11/RG-22; fulfillment requires verified physical delivery, not payment",
+            "transitions": [
+              [
+                "RESERVED",
+                "FULFILLED"
+              ],
+              [
+                "RESERVED",
+                "CANCELLED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "RG-11/RG-22; fulfillment requires verified physical delivery, not payment",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "production_batch",
+          "field": "status",
+          "domain": {
+            "values": [
+              "PLANNED",
+              "COMMITTED",
+              "REJECTED"
+            ],
+            "source": "RG-22/AG-EE01; candidate batch atomic movements",
+            "transitions": [
+              [
+                "PLANNED",
+                "COMMITTED"
+              ],
+              [
+                "PLANNED",
+                "REJECTED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "RG-22/AG-EE01; candidate batch atomic movements",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "campaign_activity",
+          "field": "status",
+          "domain": {
+            "values": [
+              "PLANNED",
+              "COMPLETED",
+              "CANCELLED"
+            ],
+            "source": "DC-04/LC-03; candidate activity within authorized time",
+            "transitions": [
+              [
+                "PLANNED",
+                "COMPLETED"
+              ],
+              [
+                "PLANNED",
+                "CANCELLED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "DC-04/LC-03; candidate activity within authorized time",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "certified_result",
+          "field": "status",
+          "domain": {
+            "values": [
+              "CERTIFIED",
+              "SUPERSEDED"
+            ],
+            "source": "RG-06/RG-17/DC-02; payload immutable; supersession recorded separately in owner history",
+            "transitions": [
+              [
+                "CERTIFIED",
+                "SUPERSEDED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "RG-06/RG-17/DC-02; payload immutable; supersession recorded separately in owner history",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "execution_plan",
+          "field": "status",
+          "domain": {
+            "values": [
+              "DRAFT",
+              "AUTHORIZED",
+              "SUPERSEDED",
+              "CANCELLED"
+            ],
+            "source": "MA-079/DC-08; candidate exact revision lifecycle",
+            "transitions": [
+              [
+                "DRAFT",
+                "AUTHORIZED"
+              ],
+              [
+                "DRAFT",
+                "CANCELLED"
+              ],
+              [
+                "AUTHORIZED",
+                "SUPERSEDED"
+              ],
+              [
+                "AUTHORIZED",
+                "CANCELLED"
+              ]
+            ],
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "MA-079/DC-08; candidate exact revision lifecycle",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "demographic_flow",
+          "field": "kind",
+          "domain": {
+            "values": [
+              "BIRTH",
+              "DEATH",
+              "INTERNAL_MOVE",
+              "IMMIGRATION",
+              "EMIGRATION"
+            ],
+            "source": "DC-01/RG-03; external moves candidate, separate conservation",
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "DC-01/RG-03; external moves candidate, separate conservation",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "character",
+          "field": "life_status",
+          "domain": {
+            "values": [
+              "ALIVE",
+              "DEAD"
+            ],
+            "source": "DC-01 living named count; candidate no resurrection",
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "DC-01 living named count; candidate no resurrection",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "save_version_binding",
+          "field": "kind",
+          "domain": {
+            "values": [
+              "ENGINE",
+              "PACK",
+              "RULE",
+              "FORMAT"
+            ],
+            "source": "MC-SaveVersionBinding/DC-08",
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "MC-SaveVersionBinding/DC-08",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "vote_subject",
+          "field": "kind",
+          "domain": {
+            "values": [
+              "BILL",
+              "AMENDMENT",
+              "GOVERNMENT_COMPOSITION"
+            ],
+            "source": "MA-167/168/169 covered kinds only; additional procedures remain owner extension",
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "MA-167/168/169 covered kinds only; additional procedures remain owner extension",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "actor_observation",
+          "field": "visibility",
+          "domain": {
+            "values": [
+              "PUBLIC",
+              "RESTRICTED"
+            ],
+            "source": "DC-03/RG-05; classification only, permission separate",
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "DC-03/RG-05; classification only, permission separate",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "publication",
+          "field": "visibility",
+          "domain": {
+            "values": [
+              "PUBLIC",
+              "RESTRICTED"
+            ],
+            "source": "DC-03/RG-05; classification only",
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "DC-03/RG-05; classification only",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "storylet_template",
+          "field": "visibility",
+          "domain": {
+            "values": [
+              "PUBLIC",
+              "RESTRICTED"
+            ],
+            "source": "DC-03/RG-05; template classification does not grant access",
+            "qualification": "logical candidate vocabulary; owner ratification pending"
+          },
+          "source": "DC-03/RG-05; template classification does not grant access",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "command_receipt",
+          "field": "committed_at",
+          "domain": {
+            "rule": "Required at durable terminal receipt; rejected receipt is not a successful domain fact",
+            "source": "DC-05/DC-09",
+            "representation": "nonnegative exact logical instant"
+          },
+          "source": "DC-05/DC-09",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "LOGICAL_INSTANT",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "nomination",
+          "field": "decided_at",
+          "domain": {
+            "rule": "Present iff ACCEPTED or REFUSED",
+            "source": "LC-02",
+            "representation": "nonnegative exact logical instant"
+          },
+          "source": "LC-02",
+          "presence": "CONDITIONAL_CANDIDATE",
+          "type": "LOGICAL_INSTANT",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "candidacy",
+          "field": "registered_at",
+          "domain": {
+            "rule": "Absent before successful registration; retained after WITHDRAWN or CLOSED; rejected/draft attempts do not register",
+            "source": "SM-02",
+            "representation": "nonnegative exact logical instant"
+          },
+          "source": "SM-02",
+          "presence": "CONDITIONAL_CANDIDATE",
+          "type": "LOGICAL_INSTANT",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "election",
+          "field": "open_at",
+          "domain": {
+            "rule": "Scheduled opening bound, required for scheduled election; not actual event time",
+            "source": "SM-03/LC-04",
+            "representation": "nonnegative exact logical instant"
+          },
+          "source": "SM-03/LC-04",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "LOGICAL_INSTANT",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "election",
+          "field": "close_at",
+          "domain": {
+            "rule": "Scheduled closing bound strictly after open_at; actual closure recorded as fact",
+            "source": "SM-03/LC-05",
+            "representation": "nonnegative exact logical instant"
+          },
+          "source": "SM-03/LC-05",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "LOGICAL_INSTANT",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "bill",
+          "field": "submitted_at",
+          "domain": {
+            "rule": "Absent in DRAFT; required after SUBMITTED and retained in subsequent revisions; actual submission occurrence",
+            "source": "SM-05",
+            "representation": "nonnegative exact logical instant"
+          },
+          "source": "SM-05",
+          "presence": "CONDITIONAL_CANDIDATE",
+          "type": "LOGICAL_INSTANT",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "amendment",
+          "field": "proposed_at",
+          "domain": {
+            "rule": "Required for persisted proposed amendment occurrence",
+            "source": "LC-08",
+            "representation": "nonnegative exact logical instant"
+          },
+          "source": "LC-08",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "LOGICAL_INSTANT",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "enacted_act",
+          "field": "effective_at",
+          "domain": {
+            "rule": "Present once legally scheduled/effective; may differ from adoption; pack legal retroactivity remains owner rule",
+            "source": "SM-05/LC-10",
+            "representation": "nonnegative exact logical instant"
+          },
+          "source": "SM-05/LC-10",
+          "presence": "CONDITIONAL_CANDIDATE",
+          "type": "LOGICAL_INSTANT",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "task_outcome",
+          "field": "completed_at",
+          "domain": {
+            "rule": "Required for verified or rejected outcome occurrence; distinct from task deadline",
+            "source": "ES-30/SM-07",
+            "representation": "nonnegative exact logical instant"
+          },
+          "source": "ES-30/SM-07",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "LOGICAL_INSTANT",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "delivery_milestone",
+          "field": "verified_at",
+          "domain": {
+            "rule": "Present iff current verified receipt; rejected attempt recorded separately",
+            "source": "RG-09/RG-24",
+            "representation": "nonnegative exact logical instant"
+          },
+          "source": "RG-09/RG-24",
+          "presence": "CONDITIONAL_CANDIDATE",
+          "type": "LOGICAL_INSTANT",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "interest_disclosure",
+          "field": "submitted_at",
+          "domain": {
+            "rule": "Required for persisted disclosure submission; draft separate",
+            "source": "MC-InterestDisclosure",
+            "representation": "nonnegative exact logical instant"
+          },
+          "source": "MC-InterestDisclosure",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "LOGICAL_INSTANT",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "session",
+          "field": "opens_at",
+          "domain": {
+            "rule": "Scheduled opening instant; actual opening separate committed fact",
+            "source": "ES-25",
+            "representation": "nonnegative exact logical instant"
+          },
+          "source": "ES-25",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "LOGICAL_INSTANT",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "agent_intent",
+          "field": "expires_at",
+          "domain": {
+            "rule": "Explicit expiry when time-bounded; absent only if rule permits open-ended intent",
+            "source": "DC-09",
+            "representation": "nonnegative exact logical instant"
+          },
+          "source": "DC-09",
+          "presence": "CONDITIONAL_CANDIDATE",
+          "type": "LOGICAL_INSTANT",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "scene_instance",
+          "field": "expires_at",
+          "domain": {
+            "rule": "Required expiry for candidate/presented scene; retained for historical scene",
+            "source": "SM-09/LC-20",
+            "representation": "nonnegative exact logical instant"
+          },
+          "source": "SM-09/LC-20",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "LOGICAL_INSTANT",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "collective_demand",
+          "field": "expires_at",
+          "domain": {
+            "rule": "Optional deadline; null means no declared deadline, not immediately expired",
+            "source": "MC-CollectiveDemand",
+            "representation": "nonnegative exact logical instant"
+          },
+          "source": "MC-CollectiveDemand",
+          "presence": "CONDITIONAL_CANDIDATE",
+          "type": "LOGICAL_INSTANT",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "campaign_commitment",
+          "field": "due_at",
+          "domain": {
+            "rule": "Optional explicit promise deadline, not a financial due date",
+            "source": "DC-04",
+            "representation": "nonnegative exact logical instant"
+          },
+          "source": "DC-04",
+          "presence": "CONDITIONAL_CANDIDATE",
+          "type": "LOGICAL_INSTANT",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "task",
+          "field": "due_at",
+          "domain": {
+            "rule": "Optional explicit deadline only when task type permits open-ended work",
+            "source": "LC-15/AG-PA02",
+            "representation": "nonnegative exact logical instant"
+          },
+          "source": "LC-15/AG-PA02",
+          "presence": "CONDITIONAL_CANDIDATE",
+          "type": "LOGICAL_INSTANT",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "response_need",
+          "field": "deadline",
+          "domain": {
+            "rule": "Optional explicit deadline; absence does not imply immediate expiry",
+            "source": "MC-ResponseNeed",
+            "representation": "nonnegative exact logical instant"
+          },
+          "source": "MC-ResponseNeed",
+          "presence": "CONDITIONAL_CANDIDATE",
+          "type": "LOGICAL_INSTANT",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "organization_decision",
+          "field": "decided_at",
+          "domain": {
+            "rule": "Present after decision; draft/undecided absent",
+            "source": "MC-OrganizationDecision",
+            "representation": "nonnegative exact logical instant"
+          },
+          "source": "MC-OrganizationDecision",
+          "presence": "CONDITIONAL_CANDIDATE",
+          "type": "LOGICAL_INSTANT",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "ratification",
+          "field": "decided_at",
+          "domain": {
+            "rule": "Present after competent authority decision; not treaty effect",
+            "source": "MC-Ratification/RG-15",
+            "representation": "nonnegative exact logical instant"
+          },
+          "source": "MC-Ratification/RG-15",
+          "presence": "CONDITIONAL_CANDIDATE",
+          "type": "LOGICAL_INSTANT",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "treaty",
+          "field": "effective_at",
+          "domain": {
+            "rule": "Present when entry into force determined; distinct from ratification",
+            "source": "RG-15",
+            "representation": "nonnegative exact logical instant"
+          },
+          "source": "RG-15",
+          "presence": "CONDITIONAL_CANDIDATE",
+          "type": "LOGICAL_INSTANT",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "judgment",
+          "field": "effective_at",
+          "domain": {
+            "rule": "Present when judgment has legally defined enforceability; remedy cannot precede enforceability",
+            "source": "RG-14",
+            "representation": "nonnegative exact logical instant"
+          },
+          "source": "RG-14",
+          "presence": "CONDITIONAL_CANDIDATE",
+          "type": "LOGICAL_INSTANT",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "remedy",
+          "field": "effective_at",
+          "domain": {
+            "rule": "Present when ordered remedy becomes effective; owner application remains distinct",
+            "source": "RG-14",
+            "representation": "nonnegative exact logical instant"
+          },
+          "source": "RG-14",
+          "presence": "CONDITIONAL_CANDIDATE",
+          "type": "LOGICAL_INSTANT",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "government_composition",
+          "field": "effective_at",
+          "domain": {
+            "rule": "Present once composition legally takes effect; no intrinsic mandate",
+            "source": "AG-LG03/RG-07",
+            "representation": "nonnegative exact logical instant"
+          },
+          "source": "AG-LG03/RG-07",
+          "presence": "CONDITIONAL_CANDIDATE",
+          "type": "LOGICAL_INSTANT",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "relationship_modifier",
+          "field": "amplitude",
+          "domain": {
+            "rule": "Signed exact contribution in relationship score points; no direct automatic action; final projection clamped 0..100; calibration per rule",
+            "source": "REL-01..08"
+          },
+          "source": "REL-01..08",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "EXACT_NUMBER",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "information_claim",
+          "field": "confidence",
+          "domain": {
+            "rule": "Exact normalized confidence [0,1] if assessed; absent means unknown, not zero or truth",
+            "source": "DC-03/RG-05; candidate representation"
+          },
+          "source": "DC-03/RG-05",
+          "presence": "CONDITIONAL_CANDIDATE",
+          "type": "EXACT_NUMBER",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "policy_impact",
+          "field": "value",
+          "domain": {
+            "rule": "Signed exact local modeled impact with unit, model and provenance; no direct balance mutation",
+            "source": "AG-MM01"
+          },
+          "source": "AG-MM01",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "EXACT_NUMBER",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "asset_incident_impact",
+          "field": "delta",
+          "domain": {
+            "rule": "Signed exact change in owner-defined asset condition unit; bounded by owner condition policy",
+            "source": "RG-24"
+          },
+          "source": "RG-24",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "EXACT_NUMBER",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "economic_indicator",
+          "field": "value",
+          "domain": {
+            "rule": "Exact value in declared unit; signedness per indicator definition; no authority over ledger",
+            "source": "MA-105/RG-16"
+          },
+          "source": "MA-105/RG-16",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "EXACT_NUMBER",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "price_observation",
+          "field": "value",
+          "domain": {
+            "rule": "Exact nonnegative price per declared currency/unit pair; zero valid only when market rule permits; unit and currency provenance required",
+            "source": "RG-11; candidate price contract"
+          },
+          "source": "RG-11",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "EXACT_NUMBER",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "relationship_modifier",
+          "field": "persistence_policy",
+          "domain": {
+            "schema": "REL_PERSISTENCE_V1",
+            "variants": [
+              {
+                "kind": "UNTIL",
+                "required": [
+                  "end_at"
+                ]
+              },
+              {
+                "kind": "DECAY",
+                "required": [
+                  "curve_id",
+                  "curve_version",
+                  "end_at"
+                ]
+              },
+              {
+                "kind": "DURABLE",
+                "required": []
+              }
+            ],
+            "rule": "end_at > created_at; versioned curve; durable does not mean permanent memory; no global decay",
+            "source": "REL-04/08"
+          },
+          "source": "REL-04/08",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "TAGGED_VALUE_CONTRACT",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "ballot",
+          "field": "validity",
+          "domain": {
+            "schema": "BALLOT_VALIDITY_V1",
+            "variants": [
+              {
+                "kind": "VALID",
+                "required": []
+              },
+              {
+                "kind": "INVALID",
+                "required": [
+                  "reason_code"
+                ]
+              }
+            ],
+            "rule": "Reason codes and blank/null vote handling from pinned electoral rule; no secret voter identity",
+            "source": "RG-17/LC-06"
+          },
+          "source": "RG-17/LC-06",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "TAGGED_VALUE_CONTRACT",
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "access_grant",
+          "field": "scope",
+          "domain": {
+            "schema": "CLAIM_ACCESS_V1",
+            "variants": [
+              {
+                "kind": "READ_CLAIM",
+                "required": []
+              }
+            ],
+            "rule": "Access only to linked claim and named recipient during applicable interval; no transitive grant, deny by default; additional scope extension requires owner review",
+            "source": "DC-03/RG-05/23"
+          },
+          "source": "DC-03/RG-05/23",
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "TAGGED_VALUE_CONTRACT",
+          "disposition": "CANDIDATE_CONTRACT"
+        }
+      ],
+      "remaining": 106,
+      "commandCatalog": 62,
+      "scope": "Candidate logical decisions only; new symbolic vocabularies are not legal facts"
     }
   },
   "crossContracts": [

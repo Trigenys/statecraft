@@ -1,4 +1,4 @@
-# GT — modèle logique candidat v0.4
+# GT — modèle logique candidat v0.5
 
 ## country_pack_manifest
 PK: pack_id, version

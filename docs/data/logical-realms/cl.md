@@ -1,4 +1,4 @@
-# CL — modèle logique candidat v0.4
+# CL — modèle logique candidat v0.5
 
 ## rule_version
 PK: world_id, rule_id, version

@@ -1,4 +1,4 @@
-# LG — modèle logique candidat v0.4
+# LG — modèle logique candidat v0.5
 
 ## assembly
 PK: world_id, assembly_id
@@ -18,7 +18,7 @@ PK: world_id, session_id
 
 - `world_id` : ID / REQUIRED — MC-Session.worldId
 - `session_id` : ID / REQUIRED — MC-Session.sessionId
-- `opens_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Session.opensAt
+- `opens_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-Session.opensAt ; {"rule":"Scheduled opening instant; actual opening separate committed fact","source":"ES-25","representation":"nonnegative exact logical instant"}
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-Session.status
 - `quorum_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-Session.quorumRef
 - `assembly_065_assembly_id` : ID / REQUIRED — MA-065
@@ -34,12 +34,12 @@ PK: world_id, bill_id, version
 - `world_id` : ID / REQUIRED — MC-Bill.worldId
 - `bill_id` : ID / REQUIRED — MC-Bill.billId
 - `version` : VERSION_TOKEN / REQUIRED — MC-Bill.version
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-Bill.status
-- `submitted_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Bill.submittedAt
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Bill.status ; {"values":["DRAFT","SUBMITTED","DELIBERATION","ADOPTED","REJECTED","WITHDRAWN"],"source":"SM-05/LC-08/09; effect owned by enacted_act","transitions":[["DRAFT","SUBMITTED"],["SUBMITTED","DELIBERATION"],["DELIBERATION","DELIBERATION"],["DELIBERATION","ADOPTED"],["DELIBERATION","REJECTED"],["DELIBERATION","WITHDRAWN"]],"qualification":"logical candidate vocabulary; owner ratification pending"}
+- `submitted_at` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-Bill.submittedAt ; {"rule":"Absent in DRAFT; required after SUBMITTED and retained in subsequent revisions; actual submission occurrence","source":"SM-05","representation":"nonnegative exact logical instant"}
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
-
+- Contrainte candidate : submitted_at required after DRAFT
 
 ## amendment
 PK: world_id, amendment_id
@@ -47,7 +47,7 @@ PK: world_id, amendment_id
 - `world_id` : ID / REQUIRED — MC-Amendment.worldId
 - `amendment_id` : ID / REQUIRED — MC-Amendment.amendmentId
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-Amendment.status
-- `proposed_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Amendment.proposedAt
+- `proposed_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-Amendment.proposedAt ; {"rule":"Required for persisted proposed amendment occurrence","source":"LC-08","representation":"nonnegative exact logical instant"}
 - `bill_067_bill_id` : ID / REQUIRED — MA-067
 - `bill_067_version` : VERSION_TOKEN / REQUIRED — MA-067
 
@@ -85,8 +85,8 @@ PK: world_id, act_id, version
 - `act_id` : ID / REQUIRED — MC-EnactedAct.actId
 - `version` : VERSION_TOKEN / REQUIRED — MC-EnactedAct.version
 - `adopted_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-EnactedAct.adoptedAt ; {"rule":"Nonnegative logical instant; owner records occurrence, not wall-clock","source":"SM-05/RG-07"}
-- `effective_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-EnactedAct.effectiveAt
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-EnactedAct.status
+- `effective_at` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-EnactedAct.effectiveAt ; {"rule":"Present once legally scheduled/effective; may differ from adoption; pack legal retroactivity remains owner rule","source":"SM-05/LC-10","representation":"nonnegative exact logical instant"}
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-EnactedAct.status ; {"values":["ADOPTED","EFFECTIVE"],"source":"SM-05/LC-10; repeal/suspension extension remains pack-owned","transitions":[["ADOPTED","EFFECTIVE"]],"qualification":"logical candidate vocabulary; owner ratification pending"}
 - `bill_071_bill_id` : ID / REQUIRED — MA-071
 - `bill_071_version` : VERSION_TOKEN / REQUIRED — MA-071
 
@@ -102,7 +102,7 @@ PK: world_id, formation_id, version
 - `formation_id` : ID / REQUIRED — MC-GovernmentComposition.formationId
 - `version` : VERSION_TOKEN / REQUIRED — MC-GovernmentComposition.version
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-GovernmentComposition.status
-- `effective_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-GovernmentComposition.effectiveAt
+- `effective_at` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-GovernmentComposition.effectiveAt ; {"rule":"Present once composition legally takes effect; no intrinsic mandate","source":"AG-LG03/RG-07","representation":"nonnegative exact logical instant"}
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
@@ -114,7 +114,7 @@ PK: world_id, subject_id, version
 - `world_id` : ID / REQUIRED — MC-VoteSubject.worldId
 - `subject_id` : ID / REQUIRED — MC-VoteSubject.subjectId
 - `version` : VERSION_TOKEN / REQUIRED — MC-VoteSubject.version
-- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-VoteSubject.kind
+- `kind` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-VoteSubject.kind ; {"values":["BILL","AMENDMENT","GOVERNMENT_COMPOSITION"],"source":"MA-167/168/169 covered kinds only; additional procedures remain owner extension","qualification":"logical candidate vocabulary; owner ratification pending"}
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-VoteSubject.status
 - `bill_167_bill_id` : ID / OPTIONAL_GROUP — MA-167
 - `bill_167_version` : VERSION_TOKEN / OPTIONAL_GROUP — MA-167
@@ -131,6 +131,7 @@ PK: world_id, subject_id, version
 - FK MC-VoteSubject.ruleVersionRef: (world_id, rule_version_rule_id, rule_version_version) → rule_version(world_id, rule_id, version) requise
 
 - Contrainte candidate : Covered subject kinds require exactly one applicable source; unknown procedure remains qualification blocker
+- Contrainte candidate : One complete typed target matching covered kind; unsupported kinds cannot instantiate until owner extension
 
 ## link_ma_066_session_bill
 PK: world_id, left_session_id, right_bill_id, right_version

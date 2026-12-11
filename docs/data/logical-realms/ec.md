@@ -1,4 +1,4 @@
-# EC — modèle logique candidat v0.4
+# EC — modèle logique candidat v0.5
 
 ## incident
 PK: world_id, incident_id
@@ -49,7 +49,7 @@ PK: world_id, need_id
 - `kind` : DOMAIN_CODE / TO_QUALIFY — MC-ResponseNeed.kind
 - `quantity` : EXACT_NUMBER / REQUIRED_CANDIDATE — MC-ResponseNeed.quantity ; {"rule":"nonnegative exact quantity; precision, units and strictly positive cases owner-qualified","source":"D03 candidate intrinsic logical domain"}
 - `unit` : UNIT_CODE / REQUIRED_CANDIDATE — MC-ResponseNeed.unit ; {"rule":"versioned unit code; no implicit conversion","source":"D03 candidate intrinsic logical domain"}
-- `deadline` : LOGICAL_INSTANT / TO_QUALIFY — MC-ResponseNeed.deadline
+- `deadline` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-ResponseNeed.deadline ; {"rule":"Optional explicit deadline; absence does not imply immediate expiry","source":"MC-ResponseNeed","representation":"nonnegative exact logical instant"}
 - `crisis_state_139_crisis_id` : ID / OPTIONAL_GROUP — MA-139
 - `incident_140_incident_id` : ID / OPTIONAL_GROUP — MA-140
 

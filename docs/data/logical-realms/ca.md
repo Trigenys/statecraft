@@ -1,4 +1,4 @@
-# CA — modèle logique candidat v0.4
+# CA — modèle logique candidat v0.5
 
 ## character
 PK: world_id, character_id
@@ -7,7 +7,7 @@ PK: world_id, character_id
 - `character_id` : ID / REQUIRED — MC-Character.characterId
 - `origin` : DOMAIN_CODE / TO_QUALIFY — MC-Character.origin
 - `traits` : PROFILE_PROJECTION / DERIVED_CANDIDATE — MC-Character.traits
-- `life_status` : DOMAIN_CODE / TO_QUALIFY — MC-Character.lifeStatus
+- `life_status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Character.lifeStatus ; {"values":["ALIVE","DEAD"],"source":"DC-01 living named count; candidate no resurrection","qualification":"logical candidate vocabulary; owner ratification pending"}
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
@@ -67,8 +67,8 @@ PK: world_id, intent_id
 
 - `world_id` : ID / REQUIRED — MC-AgentIntent.worldId
 - `intent_id` : ID / REQUIRED — MC-AgentIntent.intentId
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-AgentIntent.status
-- `expires_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-AgentIntent.expiresAt
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-AgentIntent.status ; {"values":["PROPOSED","DISPATCHED","EXPIRED","WITHDRAWN","RESOLVED"],"source":"ES-12/DC-09; candidate intent lifecycle, not action result","transitions":[["PROPOSED","DISPATCHED"],["PROPOSED","EXPIRED"],["PROPOSED","WITHDRAWN"],["DISPATCHED","RESOLVED"]],"qualification":"logical candidate vocabulary; owner ratification pending"}
+- `expires_at` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-AgentIntent.expiresAt ; {"rule":"Explicit expiry when time-bounded; absent only if rule permits open-ended intent","source":"DC-09","representation":"nonnegative exact logical instant"}
 - `action_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-AgentIntent.actionRef
 - `character_031_character_id` : ID / REQUIRED — MA-031
 
@@ -83,9 +83,9 @@ PK: world_id, modifier_id
 - `world_id` : ID / REQUIRED — MC-RelationshipModifier.worldId
 - `modifier_id` : ID / REQUIRED — MC-RelationshipModifier.modifierId
 - `dimension` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-RelationshipModifier.dimension ; {"values":["AFFINITY","TRUST","COMPETENCE_RESPECT","IDEOLOGICAL_COMPATIBILITY"],"source":"REL-01..08"}
-- `amplitude` : EXACT_NUMBER / TO_QUALIFY — MC-RelationshipModifier.amplitude
+- `amplitude` : EXACT_NUMBER / REQUIRED_CANDIDATE — MC-RelationshipModifier.amplitude ; {"rule":"Signed exact contribution in relationship score points; no direct automatic action; final projection clamped 0..100; calibration per rule","source":"REL-01..08"}
 - `created_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-RelationshipModifier.createdAt ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
-- `persistence_policy` : STRUCTURED_VALUE_PENDING / TO_QUALIFY — MC-RelationshipModifier.persistencePolicy
+- `persistence_policy` : TAGGED_VALUE_CONTRACT / REQUIRED_CANDIDATE — MC-RelationshipModifier.persistencePolicy ; {"schema":"REL_PERSISTENCE_V1","variants":[{"kind":"UNTIL","required":["end_at"]},{"kind":"DECAY","required":["curve_id","curve_version","end_at"]},{"kind":"DURABLE","required":[]}],"rule":"end_at > created_at; versioned curve; durable does not mean permanent memory; no global decay","source":"REL-04/08"}
 - `relationship_025_observer_id` : ID / REQUIRED — MA-025
 - `relationship_025_subject_id` : ID / REQUIRED — MA-025
 - `actor_observation_026_observation_id` : ID / REQUIRED — MA-026
@@ -106,7 +106,7 @@ PK: world_id, observation_id
 - `world_id` : ID / REQUIRED — MC-ActorObservation.worldId
 - `observation_id` : ID / REQUIRED — MC-ActorObservation.observationId
 - `observed_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-ActorObservation.observedAt ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
-- `visibility` : DOMAIN_CODE / TO_QUALIFY — MC-ActorObservation.visibility
+- `visibility` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-ActorObservation.visibility ; {"values":["PUBLIC","RESTRICTED"],"source":"DC-03/RG-05; classification only, permission separate","qualification":"logical candidate vocabulary; owner ratification pending"}
 - `character_030_character_id` : ID / REQUIRED — MA-030
 - `claim_claim_id` : ID / OPTIONAL_GROUP — MA-032
 - `fact_fact_id` : ID / OPTIONAL_GROUP — MA-033

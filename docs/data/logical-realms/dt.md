@@ -1,4 +1,4 @@
-# DT — modèle logique candidat v0.4
+# DT — modèle logique candidat v0.5
 
 ## state_relation
 PK: world_id, relation_id
@@ -24,7 +24,7 @@ PK: world_id, treaty_id, version
 - `treaty_id` : ID / REQUIRED — MC-Treaty.treatyId
 - `version` : VERSION_TOKEN / REQUIRED — MC-Treaty.version
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-Treaty.status
-- `effective_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Treaty.effectiveAt
+- `effective_at` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-Treaty.effectiveAt ; {"rule":"Present when entry into force determined; distinct from ratification","source":"RG-15","representation":"nonnegative exact logical instant"}
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
@@ -36,7 +36,7 @@ PK: world_id, ratification_id
 - `world_id` : ID / REQUIRED — MC-Ratification.worldId
 - `ratification_id` : ID / REQUIRED — MC-Ratification.ratificationId
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-Ratification.status
-- `decided_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Ratification.decidedAt
+- `decided_at` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-Ratification.decidedAt ; {"rule":"Present after competent authority decision; not treaty effect","source":"MC-Ratification/RG-15","representation":"nonnegative exact logical instant"}
 - `treaty_132_treaty_id` : ID / REQUIRED — MA-132
 - `treaty_132_version` : VERSION_TOKEN / REQUIRED — MA-132
 - `world_country_133_country_instance_id` : ID / REQUIRED — MA-133

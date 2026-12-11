@@ -1,4 +1,4 @@
-# PA — modèle logique candidat v0.4
+# PA — modèle logique candidat v0.5
 
 ## agenda
 PK: world_id, agenda_id
@@ -21,7 +21,7 @@ PK: world_id, task_id
 - `world_id` : ID / REQUIRED — MC-Task.worldId
 - `task_id` : ID / REQUIRED — MC-Task.taskId
 - `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Task.status ; {"values":["OPEN","OFFERED","ASSIGNED","RUNNING","BLOCKED","DONE","EXPIRED","CANCELLED"],"source":"docs/domain/state-machines.md"}
-- `due_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-Task.dueAt
+- `due_at` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-Task.dueAt ; {"rule":"Optional explicit deadline only when task type permits open-ended work","source":"LC-15/AG-PA02","representation":"nonnegative exact logical instant"}
 - `authority_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-Task.authorityRef
 - `case_078_case_id` : ID / OPTIONAL_GROUP — MA-078
 - `execution_plan_080_plan_id` : ID / OPTIONAL_GROUP — MA-080
@@ -40,7 +40,7 @@ PK: world_id, offer_id
 - `offer_id` : ID / REQUIRED — MC-Delegation.offerId
 - `offered_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-Delegation.offeredAt ; {"rule":"Nonnegative logical instant; owner records occurrence, not wall-clock","source":"DC-07"}
 - `expires_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-Delegation.expiresAt ; {"rule":"Nonnegative logical instant; owner records occurrence, not wall-clock","source":"DC-07"}
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-Delegation.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Delegation.status ; {"values":["OFFERED","ACCEPTED","REFUSED","EXPIRED","CANCELLED"],"source":"DC-07/LC-13; candidate separate offer lifecycle","transitions":[["OFFERED","ACCEPTED"],["OFFERED","REFUSED"],["OFFERED","EXPIRED"],["OFFERED","CANCELLED"]],"qualification":"logical candidate vocabulary; owner ratification pending"}
 - `task_076_task_id` : ID / REQUIRED — MA-076
 - `character_077_character_id` : ID / REQUIRED — MA-077
 
@@ -69,7 +69,7 @@ PK: world_id, plan_id, version
 - `world_id` : ID / REQUIRED — MC-ExecutionPlan.worldId
 - `plan_id` : ID / REQUIRED — MC-ExecutionPlan.planId
 - `version` : VERSION_TOKEN / REQUIRED — MC-ExecutionPlan.version ; {"rule":"nonempty immutable version token; owner resolution required","source":"D03 candidate intrinsic logical domain"}
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-ExecutionPlan.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-ExecutionPlan.status ; {"values":["DRAFT","AUTHORIZED","SUPERSEDED","CANCELLED"],"source":"MA-079/DC-08; candidate exact revision lifecycle","transitions":[["DRAFT","AUTHORIZED"],["DRAFT","CANCELLED"],["AUTHORIZED","SUPERSEDED"],["AUTHORIZED","CANCELLED"]],"qualification":"logical candidate vocabulary; owner ratification pending"}
 - `enacted_act_079_act_id` : ID / REQUIRED — MA-079
 - `enacted_act_079_version` : VERSION_TOKEN / REQUIRED — MA-079
 
@@ -83,8 +83,8 @@ PK: world_id, outcome_id
 
 - `world_id` : ID / REQUIRED — MC-TaskOutcome.worldId
 - `outcome_id` : ID / REQUIRED — MC-TaskOutcome.outcomeId
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-TaskOutcome.status
-- `completed_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-TaskOutcome.completedAt
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-TaskOutcome.status ; {"values":["VERIFIED","REJECTED"],"source":"SM-07/ES-30; immutable outcome attempt; correction new outcome","transitions":[],"qualification":"logical candidate vocabulary; owner ratification pending"}
+- `completed_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-TaskOutcome.completedAt ; {"rule":"Required for verified or rejected outcome occurrence; distinct from task deadline","source":"ES-30/SM-07","representation":"nonnegative exact logical instant"}
 - `proof_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-TaskOutcome.proofRef
 - `task_081_task_id` : ID / REQUIRED — MA-081
 
@@ -100,7 +100,7 @@ PK: world_id, reservation_id
 - `reservation_id` : ID / REQUIRED — MC-AgendaReservation.reservationId
 - `interval_from` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-AgendaReservation.interval
 - `interval_to` : LOGICAL_INSTANT / OPTIONAL — MC-AgendaReservation.interval
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-AgendaReservation.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-AgendaReservation.status ; {"values":["RESERVED","RELEASED","CONSUMED"],"source":"DC-07/RG-10/RG-21; candidate occupancy lifecycle","transitions":[["RESERVED","RELEASED"],["RESERVED","CONSUMED"]],"qualification":"logical candidate vocabulary; owner ratification pending"}
 - `agenda_074_agenda_id` : ID / REQUIRED — MA-074
 - `task_075_task_id` : ID / OPTIONAL_GROUP — MA-075
 - `task_assignment_173_assignment_id` : ID / OPTIONAL_GROUP — MA-173
@@ -111,6 +111,7 @@ PK: world_id, reservation_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 - Contrainte candidate : interval_to absent ou strictement supérieur à interval_from
+- Contrainte candidate : Reservation interval has finite positive duration for booked slot; active non-overlap checked at PA boundary
 
 ## task_assignment
 PK: world_id, assignment_id
@@ -119,7 +120,7 @@ PK: world_id, assignment_id
 - `assignment_id` : ID / REQUIRED — MC-TaskAssignment.assignmentId
 - `valid_interval_from` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-TaskAssignment.validInterval
 - `valid_interval_to` : LOGICAL_INSTANT / OPTIONAL — MC-TaskAssignment.validInterval
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-TaskAssignment.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-TaskAssignment.status ; {"values":["ACTIVE","ENDED","CANCELLED"],"source":"RG-21/DC-07; historical assignment, not task status","transitions":[["ACTIVE","ENDED"],["ACTIVE","CANCELLED"]],"qualification":"logical candidate vocabulary; owner ratification pending"}
 - `task_170_task_id` : ID / REQUIRED — MA-170
 - `character_171_character_id` : ID / REQUIRED — MA-171
 - `delegation_172_offer_id` : ID / OPTIONAL_GROUP — MA-172
@@ -130,3 +131,4 @@ PK: world_id, assignment_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 - Unique (world_id, delegation_172_offer_id) — reference present ; MA-172
 - Contrainte candidate : valid_interval_to absent ou strictement supérieur à valid_interval_from
+- Contrainte candidate : Active assignment requires valid interval, maximum per task according to RG-21; historical assignment retained

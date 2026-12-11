@@ -1,4 +1,4 @@
-# EE — modèle logique candidat v0.4
+# EE — modèle logique candidat v0.5
 
 ## enterprise
 PK: world_id, enterprise_id
@@ -42,7 +42,7 @@ PK: world_id, batch_id
 - `world_id` : ID / REQUIRED — MC-ProductionBatch.worldId
 - `batch_id` : ID / REQUIRED — MC-ProductionBatch.batchId
 - `period` : PERIOD_KEY / REQUIRED_CANDIDATE — MC-ProductionBatch.period ; {"rule":"explicit logical period key, start/end owner contract pending","source":"D03 candidate intrinsic logical domain"}
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-ProductionBatch.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-ProductionBatch.status ; {"values":["PLANNED","COMMITTED","REJECTED"],"source":"RG-22/AG-EE01; candidate batch atomic movements","transitions":[["PLANNED","COMMITTED"],["PLANNED","REJECTED"]],"qualification":"logical candidate vocabulary; owner ratification pending"}
 - `enterprise_108_enterprise_id` : ID / REQUIRED — MA-108
 
 - FK MA-108: (world_id, enterprise_108_enterprise_id) → enterprise(world_id, enterprise_id) requise
