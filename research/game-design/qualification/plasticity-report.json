@@ -1,0 +1,294 @@
+{
+  "archetypes": {
+    "INTJ": {
+      "initialRateMean": 27.125,
+      "initialRateMin": 20,
+      "initialRateMax": 35,
+      "meanTraitShift": 44,
+      "finalRateMean": 20
+    },
+    "INTP": {
+      "initialRateMean": 37.625,
+      "initialRateMin": 27,
+      "initialRateMax": 46,
+      "meanTraitShift": 67.625,
+      "finalRateMean": 24.25
+    },
+    "ENTJ": {
+      "initialRateMean": 48.625,
+      "initialRateMin": 38,
+      "initialRateMax": 57,
+      "meanTraitShift": 73.375,
+      "finalRateMean": 33.625
+    },
+    "ENTP": {
+      "initialRateMean": 59.625,
+      "initialRateMin": 49,
+      "initialRateMax": 68,
+      "meanTraitShift": 100,
+      "finalRateMean": 44.625
+    },
+    "INFJ": {
+      "initialRateMean": 29.75,
+      "initialRateMin": 20,
+      "initialRateMax": 38,
+      "meanTraitShift": 46.625,
+      "finalRateMean": 20.5
+    },
+    "INFP": {
+      "initialRateMean": 40.625,
+      "initialRateMin": 30,
+      "initialRateMax": 49,
+      "meanTraitShift": 71.875,
+      "finalRateMean": 26.25
+    },
+    "ENFJ": {
+      "initialRateMean": 51.625,
+      "initialRateMin": 41,
+      "initialRateMax": 60,
+      "meanTraitShift": 76.625,
+      "finalRateMean": 36.625
+    },
+    "ENFP": {
+      "initialRateMean": 62.625,
+      "initialRateMin": 52,
+      "initialRateMax": 71,
+      "meanTraitShift": 103.25,
+      "finalRateMean": 47.625
+    },
+    "ISTJ": {
+      "initialRateMean": 32.625,
+      "initialRateMin": 22,
+      "initialRateMax": 41,
+      "meanTraitShift": 38.5,
+      "finalRateMean": 21.375
+    },
+    "ISFJ": {
+      "initialRateMean": 43.625,
+      "initialRateMin": 33,
+      "initialRateMax": 52,
+      "meanTraitShift": 48.5,
+      "finalRateMean": 28.875
+    },
+    "ESTJ": {
+      "initialRateMean": 54.625,
+      "initialRateMin": 44,
+      "initialRateMax": 63,
+      "meanTraitShift": 63.125,
+      "finalRateMean": 39.625
+    },
+    "ESFJ": {
+      "initialRateMean": 65.625,
+      "initialRateMin": 55,
+      "initialRateMax": 74,
+      "meanTraitShift": 70.625,
+      "finalRateMean": 50.625
+    },
+    "ISTP": {
+      "initialRateMean": 35.625,
+      "initialRateMin": 25,
+      "initialRateMax": 44,
+      "meanTraitShift": 53.375,
+      "finalRateMean": 23
+    },
+    "ISFP": {
+      "initialRateMean": 46.625,
+      "initialRateMin": 36,
+      "initialRateMax": 55,
+      "meanTraitShift": 66.25,
+      "finalRateMean": 31.625
+    },
+    "ESTP": {
+      "initialRateMean": 57.625,
+      "initialRateMin": 47,
+      "initialRateMax": 66,
+      "meanTraitShift": 81.875,
+      "finalRateMean": 42.625
+    },
+    "ESFP": {
+      "initialRateMean": 28,
+      "initialRateMin": 20,
+      "initialRateMax": 36,
+      "meanTraitShift": 48.875,
+      "finalRateMean": 20.125
+    }
+  },
+  "isolatedRuns": 384,
+  "isolatedReplays": 384,
+  "years": 5,
+  "quietChecks": 128,
+  "recoveryChecks": 128,
+  "rateChange": 125,
+  "atLimit": 0,
+  "legacyAtLimit": 32,
+  "matchedCases": 128,
+  "maxStep": 2,
+  "speed": {
+    "25": [
+      {
+        "year": 1,
+        "caution": 50,
+        "empathy": 52,
+        "assertiveness": 50,
+        "openness": 55,
+        "stress": 0,
+        "cooperation": 71,
+        "rate": 31
+      },
+      {
+        "year": 2,
+        "caution": 50,
+        "empathy": 55,
+        "assertiveness": 50,
+        "openness": 61,
+        "stress": 0,
+        "cooperation": 83,
+        "rate": 37
+      },
+      {
+        "year": 3,
+        "caution": 50,
+        "empathy": 59,
+        "assertiveness": 50,
+        "openness": 67,
+        "stress": 0,
+        "cooperation": 84,
+        "rate": 43
+      },
+      {
+        "year": 4,
+        "caution": 50,
+        "empathy": 63,
+        "assertiveness": 50,
+        "openness": 73,
+        "stress": 0,
+        "cooperation": 84,
+        "rate": 49
+      },
+      {
+        "year": 5,
+        "caution": 50,
+        "empathy": 67,
+        "assertiveness": 50,
+        "openness": 78,
+        "stress": 0,
+        "cooperation": 84,
+        "rate": 55
+      }
+    ],
+    "50": [
+      {
+        "year": 1,
+        "caution": 50,
+        "empathy": 54,
+        "assertiveness": 50,
+        "openness": 59,
+        "stress": 0,
+        "cooperation": 71,
+        "rate": 56
+      },
+      {
+        "year": 2,
+        "caution": 50,
+        "empathy": 60,
+        "assertiveness": 50,
+        "openness": 68,
+        "stress": 0,
+        "cooperation": 83,
+        "rate": 62
+      },
+      {
+        "year": 3,
+        "caution": 50,
+        "empathy": 65,
+        "assertiveness": 50,
+        "openness": 76,
+        "stress": 0,
+        "cooperation": 84,
+        "rate": 68
+      },
+      {
+        "year": 4,
+        "caution": 50,
+        "empathy": 70,
+        "assertiveness": 50,
+        "openness": 82,
+        "stress": 0,
+        "cooperation": 84,
+        "rate": 74
+      },
+      {
+        "year": 5,
+        "caution": 50,
+        "empathy": 74,
+        "assertiveness": 50,
+        "openness": 86,
+        "stress": 0,
+        "cooperation": 84,
+        "rate": 80
+      }
+    ],
+    "80": [
+      {
+        "year": 1,
+        "caution": 50,
+        "empathy": 57,
+        "assertiveness": 50,
+        "openness": 63,
+        "stress": 0,
+        "cooperation": 71,
+        "rate": 85
+      },
+      {
+        "year": 2,
+        "caution": 50,
+        "empathy": 64,
+        "assertiveness": 50,
+        "openness": 75,
+        "stress": 0,
+        "cooperation": 83,
+        "rate": 85
+      },
+      {
+        "year": 3,
+        "caution": 50,
+        "empathy": 70,
+        "assertiveness": 50,
+        "openness": 82,
+        "stress": 0,
+        "cooperation": 84,
+        "rate": 85
+      },
+      {
+        "year": 4,
+        "caution": 50,
+        "empathy": 75,
+        "assertiveness": 50,
+        "openness": 86,
+        "stress": 0,
+        "cooperation": 84,
+        "rate": 85
+      },
+      {
+        "year": 5,
+        "caution": 50,
+        "empathy": 79,
+        "assertiveness": 50,
+        "openness": 89,
+        "stress": 0,
+        "cooperation": 84,
+        "rate": 85
+      }
+    ]
+  },
+  "fullLab": {
+    "runs": 96,
+    "replays": 96,
+    "freedom": 1152,
+    "causalChecks": 23088,
+    "distinctSignatures": 96,
+    "duplicateChecks": 1,
+    "privateChecks": 1
+  },
+  "limits": "Fictional 16 presets, overlapping initial rate distributions, not empirical MBTI or validated Big Five. Six coefficients configured; inertia, sensitivity, resilience, persistence, adaptability and plasticity affect specific paths. Fixed convictions and initial archetype label; no inferred real personality. Five-year tests are isolated, full lab one year only; 0/100 cannot occur for traits by construction, 5/95 saturation remains observable. No browser, native CI or human test."
+}

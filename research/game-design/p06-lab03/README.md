@@ -15,3 +15,6 @@ Optional checkbox now selects feedback, while API true still selects previous ma
 
 ## Personality mode
 Optional checkbox selects personality; prior API modes unchanged. Four illustrative slow traits, stress, cooperation expectation, explicit public/private observations, deduplication by actor/source/rule, one monthly trait revision cap per axis. NPC initiative utility with no-op; player options unchanged by personality. Player values remain fixed in fixture; no political ideology inference. Private NPC diagnostics only in export. Node qualification: ../qualification/personality.mjs.
+
+## Plasticity mode
+The checkbox now selects plasticity; previous API modes remain. Six individual coefficients, 16 fictional type labels used as starting presets, deterministic individual variation, fixed-point carry, bounded trait updates and adaptation of plasticity. Player selects initial archetype only, legal options remain independent of profile. Run ../qualification/plasticity.mjs. No empirical MBTI speed inference or political identity assignment.

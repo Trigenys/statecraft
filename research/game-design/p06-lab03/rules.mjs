@@ -8,12 +8,65 @@ function makeProfiles(){
  const initial={amina:[40,80,60,78],marc:[70,50,45,65],estelle:[85,42,55,35],noor:[45,75,72,60],player:[50,50,50,50]};
  return Object.fromEntries(ACTORS.map(id=>[id,{traits:Object.fromEntries(TRAITS.map((k,i)=>[k,initial[id][i]])),stress:20,cooperation:50,evidence:Object.fromEntries(TRAITS.map(k=>[k,0])),lastExperienceMonth:0,lastTraitMonth:0,experienceCount:0,values:{publicService:70,proceduralIntegrity:70},seen:[],history:[]}]));
 }
-function personalityMode(s){return s.experiment==="personality";}
+
+const ARCHETYPES=["INTJ","INTP","ENTJ","ENTP","INFJ","INFP","ENFJ","ENFP","ISTJ","ISFJ","ESTJ","ESFJ","ISTP","ISFP","ESTP","ESFP"];
+const PLASTIC_RULE="CA-PLASTICITY-LAB-v2";
+function plasticMode(s){return s.experiment==="plasticity";}
+function configureProfile(p,type,seed,actor){
+ const ix=ARCHETYPES.indexOf(type);if(ix<0)throw Error("unknown fictional archetype");
+ const jitter=(k,span)=>rnd(seed,0,800+actor*17+k)%(2*span+1)-span;
+ // Fictional presets, not measured MBTI correlations. The rates are deliberately overlapping.
+ const anchor={caution:type[3]==="J"?62:38,empathy:type[2]==="F"?62:38,assertiveness:type[0]==="E"?62:38,openness:type[1]==="N"?62:38};
+ p.traits=Object.fromEntries(TRAITS.map((k,i)=>[k,anchor[k]+jitter(i,12)]));
+ p.archetype=type;p.coefficients={
+  plasticity:Math.max(20,Math.min(85,30+((ix*11)%41)+jitter(4,14))),
+  sensitivity:50+jitter(5,20),resilience:50+jitter(6,20),persistence:65+jitter(7,15),inertia:50+jitter(8,20),adaptability:50+jitter(9,20)
+ };
+ p.residual=Object.fromEntries(TRAITS.map(k=>[k,0]));p.plasticEvidence=0;p.lastPersonalCause=null;
+ return p;
+}
+function makePlasticProfiles(seed,playerType){
+ const p=makeProfiles();const types=["ENFJ","ISTP","ISTJ","ENFP",playerType];
+ for(let i=0;i<ACTORS.length;i++)configureProfile(p[ACTORS[i]],types[i],seed,i);
+ return p;
+}
+function plasticAppraisal(p,event,delta,stress,cooperation){
+ const c=p.coefficients;
+ const scaledStress=Math.trunc(stress*(50+c.sensitivity)/100);
+ const soft=(x,d)=>Math.trunc(d*(d>=0?100-x:x)/50);
+ p.stress=clamp(p.stress+soft(p.stress,scaledStress));
+ p.cooperation=clamp(p.cooperation+soft(p.cooperation,cooperation));
+ for(const k of TRAITS)p.evidence[k]=Math.max(-1200,Math.min(1200,p.evidence[k]+delta[k]*(50+c.sensitivity)));
+ const signal=event==="service-recovery"||event==="heard"?2:event==="service-strain"||event==="declined"||event==="unanswered"?-1:0;
+ p.plasticEvidence=Math.max(-12,Math.min(12,p.plasticEvidence+signal));
+}
+function closePlasticMonth(s,id,p){
+ const c=p.coefficients,priorRate=c.plasticity;
+ p.stress=Math.max(0,p.stress-(1+Math.floor(c.resilience/20)));
+ const parents=[...(p.lastPersonalCause?[p.lastPersonalCause]:[]),...p.history.filter(h=>h.month===s.month).map(h=>h.appraisal)];
+ const changes={};
+ for(const k of TRAITS){
+  const e=p.evidence[k],headroom=e>=0?Math.max(0,95-p.traits[k]):Math.max(0,p.traits[k]-5);
+  const rate=Math.trunc(c.plasticity*(100-c.inertia/2)/100);
+  const drive=Math.trunc(e*rate*headroom/10000);
+  p.residual[k]+=drive;
+  const step=Math.max(-2,Math.min(2,Math.trunc(p.residual[k]/100)));
+  if(step){const old=p.traits[k];p.traits[k]=Math.max(5,Math.min(95,old+step));p.residual[k]-=step*100;if(old!==p.traits[k])changes[k]=p.traits[k]-old;}
+  if((p.traits[k]===95&&p.residual[k]>0)||(p.traits[k]===5&&p.residual[k]<0))p.residual[k]=0;
+  p.evidence[k]=Math.trunc(e*c.persistence/100);
+ }
+ if(Math.abs(p.plasticEvidence)>=4){c.plasticity=Math.max(20,Math.min(85,c.plasticity+Math.sign(p.plasticEvidence)));p.plasticEvidence-=4*Math.sign(p.plasticEvidence);}
+ else if(p.lastExperienceMonth!==s.month)p.plasticEvidence-=Math.sign(p.plasticEvidence);
+ if(parents.length&&(p.lastExperienceMonth===s.month||Object.keys(changes).length||priorRate!==c.plasticity||TRAITS.some(k=>p.evidence[k]!==0||p.residual[k]!==0)))
+  p.lastPersonalCause=causal(s,"plasticity-state",parents,{actor:id,changes,plasticityBefore:priorRate,plasticityAfter:c.plasticity,evidence:{...p.evidence},residual:{...p.residual},rule:PLASTIC_RULE});
+}
+
+function personalityMode(s){return s.experiment==="personality"||plasticMode(s);}
 function feedbackMode(s){return s.experiment==="feedback"||personalityMode(s);}
 function observePerson(s,id,event,source,access){
  if(!personalityMode(s)||!ACTORS.includes(id)||!source||!s.causalNodes.some(x=>x.id===source))throw Error("invalid personality observation");
  if(!(access==="public"||access==="private:"+id))return false;
- const p=s.profiles[id],key=source+":"+id+":"+PERSON_RULE;
+ const p=s.profiles[id],rule=plasticMode(s)?PLASTIC_RULE:PERSON_RULE,key=source+":"+id+":"+rule;
  if(p.seen.includes(key))return false;
  const t=p.traits,delta={caution:0,empathy:0,assertiveness:0,openness:0};let stress=0,cooperation=0;
  // Same observation, distinct appraisal based on fictional traits. No clinical model.
@@ -31,10 +84,10 @@ function observePerson(s,id,event,source,access){
  }else if(event==="maintenance-authorized"){
   stress=-3;delta.caution=1;delta.assertiveness=1;cooperation=2;
  }else throw Error("unknown appraisal");
- p.seen.push(key);p.experienceCount++;p.lastExperienceMonth=s.month;p.stress=clamp(p.stress+stress);p.cooperation=clamp(p.cooperation+cooperation);
- for(const k of TRAITS)p.evidence[k]=Math.max(-12,Math.min(12,p.evidence[k]+delta[k]));
- const obs=causal(s,"person-observation",[source],{actor:id,event,access,rule:PERSON_RULE});
- const appraisal=causal(s,"person-appraisal",[obs],{actor:id,event,stress,cooperation,delta,rule:PERSON_RULE});
+ p.seen.push(key);p.experienceCount++;p.lastExperienceMonth=s.month;if(plasticMode(s))plasticAppraisal(p,event,delta,stress,cooperation);else{p.stress=clamp(p.stress+stress);p.cooperation=clamp(p.cooperation+cooperation);
+ for(const k of TRAITS)p.evidence[k]=Math.max(-12,Math.min(12,p.evidence[k]+delta[k]));}
+ const obs=causal(s,"person-observation",[source],{actor:id,event,access,rule});
+ const appraisal=causal(s,"person-appraisal",[obs],{actor:id,event,stress,cooperation,delta,rule});
  p.history.push({month:s.month,event,source,appraisal,delta,stress,cooperation});
  return true;
 }
@@ -42,6 +95,7 @@ function closePersonalMonth(s){
  if(!personalityMode(s))return;
  for(const id of ACTORS){
   const p=s.profiles[id];if(p.lastTraitMonth===s.month)throw Error("duplicate personality close");p.lastTraitMonth=s.month;
+  if(plasticMode(s)){closePlasticMonth(s,id,p);continue;}
   p.stress=Math.max(0,p.stress-3);
   const changes={};for(const k of TRAITS){const e=p.evidence[k];if(Math.abs(e)>=4){const old=p.traits[k];p.traits[k]=clamp(old+Math.sign(e));p.evidence[k]-=4*Math.sign(e);if(p.traits[k]!==old)changes[k]=p.traits[k]-old;}else if(p.lastExperienceMonth!==s.month)p.evidence[k]=e-Math.sign(e);}
   if(Object.keys(changes).length){const parents=p.history.filter(h=>h.month<=s.month&&h.month>=s.month-5).map(h=>h.appraisal);causal(s,"trait-revision",parents,{actor:id,changes,rule:PERSON_RULE});}
@@ -49,16 +103,16 @@ function closePersonalMonth(s){
 }
 function selectPersonalInitiative(s,id,candidates,drawDomain){
  const p=s.profiles[id],t=p.traits;
- const scores=candidates.map(c=>({kind:c.kind,score:c.base+Math.trunc((t[c.trait]-50)/5)+Math.trunc((p.cooperation-50)*c.coop/10)+Math.trunc(p.stress*c.stress/10)+(rnd(s.seed,s.month,drawDomain+c.offset)%9)-4,urgency:c.urgency}));
+ const scores=candidates.map(c=>({kind:c.kind,score:c.base+Math.trunc((t[c.trait]-50)/5)+Math.trunc((p.cooperation-50)*c.coop/10)+Math.trunc(p.stress*c.stress/10)+(plasticMode(s)?Math.trunc((p.coefficients.adaptability-50)*c.coop/10):0)+(rnd(s.seed,s.month,drawDomain+c.offset)%9)-4,urgency:c.urgency}));
  // No-op competes with the initiatives. Legal/role eligibility still lives outside this selector.
  scores.push({kind:null,score:10+Math.trunc(p.stress/12),urgency:0});
  scores.sort((a,b)=>b.score-a.score||(String(a.kind)<String(b.kind)?-1:1));
  return scores[0];
 }
 
-function start(seed=42,prior="reference",experiment=false){
+function start(seed=42,prior="reference",experiment=false,playerType="INTJ"){
  if(!Number.isInteger(seed)||seed<0||seed>4294967295||!["reference","dialogue"].includes(prior))throw Error("invalid start");
- return {seed,prior,experiment,...((experiment==="feedback"||experiment==="personality")?{marketActivity:6,pressure:0,pressureBand:"normal",lastServiceCause:null,lastBudgetCause:null,lastPressureCause:null,publicReports:[]}:{}),...(experiment==="personality"?{profiles:makeProfiles()}:{}),phase:"READY",month:0,budget:3,committed:3,service:2,memories:[{actor:"marc",kind:"report",at:-24},{actor:"noor",kind:"heard",at:-23},{actor:"noor",kind:prior==="reference"?"unanswered":"heard",at:-18},{actor:"marc",kind:"followup-delegated",at:-12},{actor:"player",kind:"review-requested",at:0}],requests:[],events:[],lastScene:{},scene:null,choices:[],ended:false,pendingRepairs:[],causalNodes:[],causalEdges:[],repairAuthority:experiment?2:0};
+ return {seed,prior,experiment,...((experiment==="feedback"||experiment==="personality"||experiment==="plasticity")?{marketActivity:6,pressure:0,pressureBand:"normal",lastServiceCause:null,lastBudgetCause:null,lastPressureCause:null,publicReports:[]}:{}),...(experiment==="personality"?{profiles:makeProfiles()}:experiment==="plasticity"?{profiles:makePlasticProfiles(seed,playerType)}:{}),phase:"READY",month:0,budget:3,committed:3,service:2,memories:[{actor:"marc",kind:"report",at:-24},{actor:"noor",kind:"heard",at:-23},{actor:"noor",kind:prior==="reference"?"unanswered":"heard",at:-18},{actor:"marc",kind:"followup-delegated",at:-12},{actor:"player",kind:"review-requested",at:0}],requests:[],events:[],lastScene:{},scene:null,choices:[],ended:false,pendingRepairs:[],causalNodes:[],causalEdges:[],repairAuthority:experiment?2:0};
 }
 function options(s){if(s.ended||s.phase!=="AWAIT_ACTION")return [];if(!s.scene)return ["wait"];const a=["respond","delegate","defer","decline"];const r=s.requests.find(x=>x.id===s.scene);if(s.experiment&&s.month<12&&s.service<2&&s.budget>=1&&s.repairAuthority>0&&r?.actor==="marc")a.push("repair");return a;}
 function causal(s,kind,parents=[],detail={}){
@@ -73,6 +127,7 @@ function check(s){
  if(s.choices.length!==s.month-(s.phase==="AWAIT_ACTION"?1:0)||new Set(s.choices.map(x=>x.month)).size!==s.choices.length)throw Error("phase receipts");
  if(feedbackMode(s)&&(!Number.isInteger(s.pressure)||s.pressure<0||s.pressure>6||s.marketActivity!==2+2*s.service||s.publicReports.length!==s.month))throw Error("feedback invariant");
  if(personalityMode(s)){for(const id of ACTORS){const p=s.profiles[id];if(TRAITS.some(k=>!Number.isInteger(p.traits[k])||p.traits[k]<0||p.traits[k]>100)||p.stress<0||p.stress>100||p.cooperation<0||p.cooperation>100||p.seen.length!==new Set(p.seen).size||p.lastTraitMonth!==s.choices.length)throw Error("personality invariant");}}
+ if(plasticMode(s)){for(const p of Object.values(s.profiles)){if(!ARCHETYPES.includes(p.archetype)||Object.values(p.coefficients).some(v=>!Number.isInteger(v)||v<0||v>100)||p.coefficients.plasticity<20||p.coefficients.plasticity>85||TRAITS.some(k=>p.traits[k]<5||p.traits[k]>95||Math.abs(p.evidence[k])>1200))throw Error("plasticity invariant");}}
  if(new Set(s.requests.map(x=>x.id)).size!==s.requests.length)throw Error("duplicate request");
  if(s.requests.some(x=>x.created>s.month||x.expires<=s.month))throw Error("stale request");
  if(s.scene&&!s.requests.some(x=>x.id===s.scene))throw Error("scene without fact");
@@ -145,4 +200,4 @@ function act(s,action){
  n.scene=null;n.phase=n.month===12?"ENDED":"READY";if(n.month===12)n.ended=true;
  check(n);return n;
 }
-export {rnd,start,options,check,tick,act,observePerson,closePersonalMonth,makeProfiles,selectPersonalInitiative,causal};
+export {rnd,start,options,check,tick,act,observePerson,closePersonalMonth,makeProfiles,selectPersonalInitiative,causal,ARCHETYPES,configureProfile,makePlasticProfiles};
