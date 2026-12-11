@@ -1,0 +1,30 @@
+name: Statecraft lab qualification
+on:
+  pull_request:
+    paths:
+      - 'research/game-design/**'
+      - '.github/workflows/gameplay-qualification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce bounded labs
+        run: |
+          cd research/game-design
+          node p06-lab02/qualify.mjs
+          node p06-lab03/qualify.mjs
+          node qualification/qualify.mjs
+          node qualification/algorithms.mjs
+          node qualification/feedback.mjs
+          node qualification/personality.mjs
+          node qualification/plasticity.mjs
+          node qualification/ocean.mjs
+          node qualification/complete.mjs
