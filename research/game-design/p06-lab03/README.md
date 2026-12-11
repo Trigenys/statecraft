@@ -9,3 +9,6 @@ NPC agendas are lightweight heuristics, not full personalities; delegation resol
 
 ## Correction de phase et expérience maintenance
 Le cycle READY → AWAIT_ACTION → READY/ENDED exige exactement un reçu par mois, y compris les mois calmes. L'interface propose une expérience facultative, désactivée par défaut : autorisation fictive préexistante de deux maintenances maximum, coût d'une unité, réception au mois suivant, service plafonné à 2. Aucun nouveau crédit ni acte légal implicite. Les paramètres sont illustratifs. Les règles historiques restent le contrôle; voir ../qualification/algorithm-report.json.
+
+## Feedback mode
+Optional checkbox now selects feedback, while API true still selects previous maintenance-only experiment. Monthly service-derived activity proxy, bounded pressure with hysteresis, eligible actor initiatives from public observations and budget. Fictional coefficients, no tax/cash generation. Existing algorithms report unchanged. Run ../qualification/feedback.mjs with Node.
