@@ -28,3 +28,12 @@ jobs:
           node qualification/plasticity.mjs
           node qualification/ocean.mjs
           node qualification/complete.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium test dependency
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+      - name: Browser save and resume smoke
+        run: python research/game-design/qualification/browser-smoke.py

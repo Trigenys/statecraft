@@ -18,7 +18,7 @@ const OCEAN_RULE="CA-OCEAN-LAB-v3";
 
 const COMPLETE_RULE="CA-OCEAN-LAB-v4";
 const VALUE_KEYS=["publicService","proceduralIntegrity"];
-const CONFIGS={restrained:{base:8,wait:13,noise:3},balanced:{base:11,wait:12,noise:4},active:{base:13,wait:10,noise:4}};
+const CONFIGS={restrained:{base:8,wait:13,noise:3},balanced:{base:11,wait:12,noise:4},active:{base:13,wait:10,noise:4},moderate:{base:10,wait:12,noise:4},variable:{base:11,wait:13,noise:5}};
 function completeMode(s){return s.experiment==="ocean-v4";}
 function makeCompleteProfiles(seed,playerType){
  const p=makeOceanProfiles(seed,playerType);
@@ -74,9 +74,9 @@ function encodeSave(s){
 function decodeSave(raw){
  if(typeof raw!=="string"||raw.length>20000)throw Error("invalid save size");
  const e=JSON.parse(raw);
- if(!e||e.version!==1||e.rule!==COMPLETE_RULE||!Array.isArray(e.commands)||e.commands.length>12||!["READY","AWAIT_ACTION","ENDED"].includes(e.phase))throw Error("invalid save envelope");
+ if(!e||e.version!==1||e.rule!==COMPLETE_RULE||!Number.isInteger(e.seed)||e.seed<0||e.seed>4294967295||!["reference","dialogue"].includes(e.prior)||!ARCHETYPES.includes(e.playerType)||!Object.hasOwn(CONFIGS,e.configuration)||!Array.isArray(e.commands)||e.commands.length>12||!["READY","AWAIT_ACTION","ENDED"].includes(e.phase))throw Error("invalid save envelope");
  let s=start(e.seed,e.prior,"ocean-v4",e.playerType,e.configuration);
- for(const c of e.commands){if(!c||!STANCES.includes(c.stance))throw Error("invalid saved command");s=tick(s);if(c.month!==s.month||c.scene!==s.scene)throw Error("save receipt mismatch");s=act(s,c.action,c.stance);}
+ for(const c of e.commands){if(!c||!STANCES.includes(c.stance)||typeof c.action!=="string"||!Number.isInteger(c.month))throw Error("invalid saved command");s=tick(s);if(c.month!==s.month||c.scene!==s.scene)throw Error("save receipt mismatch");s=act(s,c.action,c.stance);}
  if(e.phase==="AWAIT_ACTION")s=tick(s);
  if(s.phase!==e.phase)throw Error("save phase mismatch");
  check(s);return s;
@@ -227,7 +227,7 @@ function selectPersonalInitiative(s,id,candidates,drawDomain){
  return scores[0];
 }
 
-function start(seed=42,prior="reference",experiment=false,playerType="INTJ",configuration="active"){
+function start(seed=42,prior="reference",experiment=false,playerType="INTJ",configuration="moderate"){
  if(!Number.isInteger(seed)||seed<0||seed>4294967295||!["reference","dialogue"].includes(prior))throw Error("invalid start");
  if(experiment==="ocean-v4"&&!Object.hasOwn(CONFIGS,configuration))throw Error("invalid configuration");
  return {seed,prior,experiment,...(experiment==="ocean-v4"?{configuration,agendaCounts:{}}:{}),...((experiment==="feedback"||experiment==="personality"||experiment==="plasticity"||experiment==="ocean"||experiment==="ocean-v4")?{marketActivity:6,pressure:0,pressureBand:"normal",lastServiceCause:null,lastBudgetCause:null,lastPressureCause:null,publicReports:[]}:{}),...(experiment==="personality"?{profiles:makeProfiles()}:experiment==="plasticity"?{profiles:makePlasticProfiles(seed,playerType)}:experiment==="ocean"?{profiles:makeOceanProfiles(seed,playerType)}:experiment==="ocean-v4"?{profiles:makeCompleteProfiles(seed,playerType)}:{}),phase:"READY",month:0,budget:3,committed:3,service:2,memories:[{actor:"marc",kind:"report",at:-24},{actor:"noor",kind:"heard",at:-23},{actor:"noor",kind:prior==="reference"?"unanswered":"heard",at:-18},{actor:"marc",kind:"followup-delegated",at:-12},{actor:"player",kind:"review-requested",at:0}],requests:[],events:[],lastScene:{},scene:null,choices:[],ended:false,pendingRepairs:[],causalNodes:[],causalEdges:[],repairAuthority:experiment?2:0};
