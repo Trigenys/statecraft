@@ -1,4 +1,4 @@
-# CN — modèle logique candidat v0.2
+# CN — modèle logique candidat v0.3
 
 ## career_goal
 PK: world_id, goal_id
@@ -56,7 +56,7 @@ PK: world_id, choice_id
 - FK MA-145: (world_id, scene_instance_145_scene_id) → scene_instance(world_id, scene_id) requise
 - FK MA-146: (world_id, command_receipt_146_command_id) → command_receipt(world_id, command_id) optionnelle
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
-- UNIQUE candidate: (world_id, command_receipt_146_command_id) — MA-146
+- Unique (world_id, command_receipt_146_command_id) — reference present ; MA-146
 
 
 ## chronicle_entry

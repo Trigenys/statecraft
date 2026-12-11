@@ -1,4 +1,4 @@
-# IP — modèle logique candidat v0.2
+# IP — modèle logique candidat v0.3
 
 ## public_asset
 PK: world_id, asset_id

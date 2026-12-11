@@ -1,30 +1,38 @@
 {
-  "sourceCommit": "e9a0664ca4ba744bba513acfb246124e877b07b1",
-  "checks": 516,
-  "passed": 516,
+  "sourceCommit": "0925afe4c7cf18be2ea95d0df8e11a47268688e5",
+  "checks": 542,
+  "passed": 542,
   "results": [
+    {
+      "name": "unique relations",
+      "pass": true
+    },
+    {
+      "name": "MCD entity coverage",
+      "pass": true
+    },
     {
       "name": "20 realms",
       "pass": true
     },
     {
-      "name": "136 concepts",
+      "name": "association identity",
       "pass": true
     },
     {
-      "name": "196 associations",
+      "name": "cardinality coverage",
       "pass": true
     },
     {
-      "name": "25 rules",
+      "name": "seven original derived",
       "pass": true
     },
     {
-      "name": "110 source labels",
+      "name": "rules",
       "pass": true
     },
     {
-      "name": "7 original derived",
+      "name": "source concepts",
       "pass": true
     },
     {
@@ -48,6 +56,14 @@
       "pass": true
     },
     {
+      "name": "scheduled_event unique world_id,sequence",
+      "pass": true
+    },
+    {
+      "name": "scheduled_event unique world_id,command_id",
+      "pass": true
+    },
+    {
       "name": "scheduled_event FK MA-009",
       "pass": true
     },
@@ -65,6 +81,10 @@
     },
     {
       "name": "domain_fact PK",
+      "pass": true
+    },
+    {
+      "name": "domain_fact unique world_id,commit_sequence",
       "pass": true
     },
     {
@@ -272,6 +292,10 @@
       "pass": true
     },
     {
+      "name": "relationship_modifier unique world_id,relationship_025_observer_id,relationship_025_subject_id,actor_observation_026_observation_id,rule_version_027_rule_id,rule_version_027_version,dimension",
+      "pass": true
+    },
+    {
       "name": "relationship_modifier FK MA-025",
       "pass": true
     },
@@ -288,11 +312,11 @@
       "pass": true
     },
     {
-      "name": "relationship_modifier unique RG-04/REL-08",
+      "name": "actor_observation PK",
       "pass": true
     },
     {
-      "name": "actor_observation PK",
+      "name": "actor_observation unique world_id,observation_id,character_030_character_id",
       "pass": true
     },
     {
@@ -341,6 +365,10 @@
     },
     {
       "name": "mandate PK",
+      "pass": true
+    },
+    {
+      "name": "mandate unique world_id,mandate_id,character_038_character_id",
       "pass": true
     },
     {
@@ -532,6 +560,10 @@
       "pass": true
     },
     {
+      "name": "campaign_activity unique world_id,agenda_reservation_061_reservation_id",
+      "pass": true
+    },
+    {
       "name": "campaign_activity FK MA-058",
       "pass": true
     },
@@ -541,10 +573,6 @@
     },
     {
       "name": "campaign_activity FK SCOPE-WORLD",
-      "pass": true
-    },
-    {
-      "name": "campaign_activity unique MA-061",
       "pass": true
     },
     {
@@ -625,6 +653,10 @@
     },
     {
       "name": "vote PK",
+      "pass": true
+    },
+    {
+      "name": "vote unique world_id,voter_character_id,vote_subject_166_subject_id,vote_subject_166_version,round_id",
       "pass": true
     },
     {
@@ -1428,6 +1460,10 @@
       "pass": true
     },
     {
+      "name": "choice_proposal unique world_id,command_receipt_146_command_id",
+      "pass": true
+    },
+    {
       "name": "choice_proposal FK MA-145",
       "pass": true
     },
@@ -1437,10 +1473,6 @@
     },
     {
       "name": "choice_proposal FK SCOPE-WORLD",
-      "pass": true
-    },
-    {
-      "name": "choice_proposal unique MA-146",
       "pass": true
     },
     {
@@ -1616,6 +1648,10 @@
       "pass": true
     },
     {
+      "name": "task_assignment unique world_id,delegation_172_offer_id",
+      "pass": true
+    },
+    {
       "name": "task_assignment FK MA-170",
       "pass": true
     },
@@ -1629,10 +1665,6 @@
     },
     {
       "name": "task_assignment FK SCOPE-WORLD",
-      "pass": true
-    },
-    {
-      "name": "task_assignment unique MA-172",
       "pass": true
     },
     {
@@ -1673,6 +1705,22 @@
     },
     {
       "name": "obligation_source PK",
+      "pass": true
+    },
+    {
+      "name": "obligation_source unique world_id,obligation_id",
+      "pass": true
+    },
+    {
+      "name": "obligation_source unique world_id,obligation_id,source_kind",
+      "pass": true
+    },
+    {
+      "name": "obligation_source unique world_id,alt_tax_assessment_assessment_id",
+      "pass": true
+    },
+    {
+      "name": "obligation_source unique world_id,alt_wage_obligation_wage_id",
       "pass": true
     },
     {
@@ -1888,6 +1936,10 @@
       "pass": true
     },
     {
+      "name": "save_version_binding unique world_id,save_id,kind,dependency_id",
+      "pass": true
+    },
+    {
       "name": "save_version_binding FK MA-196",
       "pass": true
     },
@@ -2066,7 +2118,58 @@
     {
       "name": "link_ma_193_actor_observation_relationship_assessment FK SCOPE-WORLD",
       "pass": true
+    },
+    {
+      "name": "character_psychology PK",
+      "pass": true
+    },
+    {
+      "name": "character_psychology FK CA-PROFILE",
+      "pass": true
+    },
+    {
+      "name": "character_psychology FK CA-LAST-FACT",
+      "pass": true
+    },
+    {
+      "name": "character_trait_state PK",
+      "pass": true
+    },
+    {
+      "name": "character_trait_state FK CA-TRAIT-PROFILE",
+      "pass": true
+    },
+    {
+      "name": "character_appraisal_receipt PK",
+      "pass": true
+    },
+    {
+      "name": "character_appraisal_receipt FK CA-APPRAISAL-OBS",
+      "pass": true
+    },
+    {
+      "name": "character_appraisal_receipt FK CA-APPRAISAL-PROFILE",
+      "pass": true
+    },
+    {
+      "name": "character_appraisal_receipt FK CA-APPRAISAL-RULE",
+      "pass": true
+    },
+    {
+      "name": "character_appraisal_receipt FK CA-APPRAISAL-FACT",
+      "pass": true
+    },
+    {
+      "name": "open item integrity",
+      "pass": true
+    },
+    {
+      "name": "all unresolved fields tracked",
+      "pass": true
+    },
+    {
+      "name": "pack coverage",
+      "pass": true
     }
-  ],
-  "limitations": "Authoring JS structural checks, no native CI or business proof."
+  ]
 }

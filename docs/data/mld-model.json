@@ -1,6 +1,6 @@
 {
-  "version": "0.2",
-  "status": "D03_DRAFT_NOT_ACCEPTED",
+  "version": "0.3",
+  "status": "CANDIDATE_CONSOLIDATION_NOT_ACCEPTED",
   "sourceCommit": "279fc47740af72015465f9c006320df319c281ab",
   "scope": "Logical candidate only; no physical schema; D01/D02 and country rules pending.",
   "relations": [
@@ -228,6 +228,69 @@
           "presence": "REQUIRED_CANDIDATE",
           "source": "D03-AUDIT",
           "meaning": "DC-09 stable order tie-breaker within world"
+        },
+        {
+          "name": "command_id",
+          "type": "ID",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "DC-09",
+          "meaning": "Stable command id for retry/receipt",
+          "domain": {}
+        },
+        {
+          "name": "owner_realm",
+          "type": "DOMAIN_CODE",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "DC-09",
+          "meaning": "Owner realm",
+          "domain": {
+            "values": [
+              "WT",
+              "GT",
+              "PD",
+              "CA",
+              "CL",
+              "EP",
+              "LG",
+              "PA",
+              "JA",
+              "PF",
+              "MM",
+              "EE",
+              "BM",
+              "IP",
+              "MO",
+              "SO",
+              "DT",
+              "EC",
+              "CN",
+              "SP"
+            ]
+          }
+        },
+        {
+          "name": "command_kind",
+          "type": "DOMAIN_CODE",
+          "presence": "TO_QUALIFY",
+          "source": "DC-09",
+          "meaning": "Versioned owner command kind",
+          "domain": {}
+        },
+        {
+          "name": "command_version",
+          "type": "VERSION_TOKEN",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "DC-09",
+          "meaning": "Owner command schema version",
+          "domain": {}
+        },
+        {
+          "name": "command_payload",
+          "type": "STRUCTURED_VALUE_PENDING",
+          "presence": "TO_QUALIFY",
+          "source": "DC-09",
+          "meaning": "Canonical typed command body",
+          "domain": {}
         }
       ],
       "foreignKeys": [
@@ -260,8 +323,27 @@
           "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
         }
       ],
-      "unique": [],
-      "checks": []
+      "unique": [
+        {
+          "columns": [
+            "world_id",
+            "sequence"
+          ],
+          "when": "always",
+          "source": "DC-09"
+        },
+        {
+          "columns": [
+            "world_id",
+            "command_id"
+          ],
+          "when": "always",
+          "source": "DC-09 retry retains id"
+        }
+      ],
+      "checks": [
+        "Strict future (tick,phase) relative to trigger; stable (due_time,phase,priority,sequence,schedule_id); committed receipt lookup by command_id; payload fingerprint match"
+      ]
     },
     {
       "name": "command_receipt",
@@ -441,6 +523,16 @@
           "presence": "OPTIONAL_GROUP",
           "source": "MC-DomainFact.ruleVersion",
           "meaning": "rule_version.version"
+        },
+        {
+          "name": "commit_sequence",
+          "type": "COMMIT_WATERMARK",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "RG-12/DC-08",
+          "meaning": "Stable order of committed fact within world",
+          "domain": {
+            "rule": "positive monotonic sequence, unique in world"
+          }
         }
       ],
       "foreignKeys": [
@@ -475,8 +567,19 @@
           "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
         }
       ],
-      "unique": [],
-      "checks": []
+      "unique": [
+        {
+          "columns": [
+            "world_id",
+            "commit_sequence"
+          ],
+          "when": "always",
+          "source": "RG-12"
+        }
+      ],
+      "checks": [
+        "occurred_at <= recorded_at; source_ref owner contract still open; commit_sequence never reused"
+      ]
     },
     {
       "name": "causal_link",
@@ -1523,10 +1626,10 @@
         },
         {
           "name": "traits",
-          "type": "STRUCTURED_VALUE_PENDING",
-          "presence": "TO_QUALIFY",
+          "type": "PROFILE_PROJECTION",
+          "presence": "DERIVED_CANDIDATE",
           "source": "MC-Character.traits",
-          "meaning": "traits — Personnage fictif stable, indépendamment des rôles"
+          "meaning": "Legacy conceptual attribute; derived from character_trait_state, not stored independently"
         },
         {
           "name": "life_status",
@@ -1552,7 +1655,9 @@
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "Profile absent until detailed simulation activated; exactly five trait rows when activated"
+      ]
     },
     {
       "name": "goal",
@@ -2261,7 +2366,17 @@
           "scopeRule": "Root membership; not an additional MCD association"
         }
       ],
-      "unique": [],
+      "unique": [
+        {
+          "columns": [
+            "world_id",
+            "observation_id",
+            "character_030_character_id"
+          ],
+          "when": "always",
+          "source": "CA appraisal actor consistency"
+        }
+      ],
       "checks": [
         "Exactly one primary object (claim or fact) per observed occurrence; permission at observation and projection"
       ]
@@ -2676,7 +2791,17 @@
           "scopeRule": "Root membership; not an additional MCD association"
         }
       ],
-      "unique": [],
+      "unique": [
+        {
+          "columns": [
+            "world_id",
+            "mandate_id",
+            "character_038_character_id"
+          ],
+          "when": "always",
+          "source": "RG-18 candidate referenced superkey"
+        }
+      ],
       "checks": [
         "valid_interval_to absent ou strictement supérieur à valid_interval_from"
       ]
@@ -4609,6 +4734,14 @@
           "presence": "REQUIRED_CANDIDATE",
           "source": "D03-AUDIT",
           "meaning": "RG-18 round identity within vote subject and session; owner contract pending"
+        },
+        {
+          "name": "voter_character_id",
+          "type": "ID",
+          "presence": "REQUIRED",
+          "source": "RG-18",
+          "meaning": "Holder projected for enforceable uniqueness; mandate is authority",
+          "domain": {}
         }
       ],
       "foreignKeys": [
@@ -4631,12 +4764,14 @@
           "association": "MA-069",
           "columns": [
             "world_id",
-            "mandate_mandate_id"
+            "mandate_mandate_id",
+            "voter_character_id"
           ],
           "target": "mandate",
           "targetColumns": [
             "world_id",
-            "mandate_id"
+            "mandate_id",
+            "character_038_character_id"
           ],
           "optional": false,
           "unique": false,
@@ -4673,9 +4808,22 @@
           "scopeRule": "Root membership; not an additional MCD association"
         }
       ],
-      "unique": [],
+      "unique": [
+        {
+          "columns": [
+            "world_id",
+            "voter_character_id",
+            "vote_subject_166_subject_id",
+            "vote_subject_166_version",
+            "round_id"
+          ],
+          "when": "always",
+          "source": "RG-18 subject-scoped round; owner contract pending"
+        }
+      ],
       "checks": [
-        "RG-18 unique voter character / subject version / round (derive from mandate, not mandate id alone); validate owner at cast_at"
+        "RG-18 unique voter character / subject version / round (derive from mandate, not mandate id alone); validate owner at cast_at",
+        "Mandate validity and authority at cast_at; round scoped to subject version"
       ]
     },
     {
@@ -5009,6 +5157,14 @@
           "presence": "OPTIONAL_GROUP",
           "source": "MA-080",
           "meaning": "décompose: ExecutionPlan.planId"
+        },
+        {
+          "name": "execution_plan_080_version",
+          "type": "VERSION_TOKEN",
+          "presence": "OPTIONAL_GROUP",
+          "source": "MA-080",
+          "meaning": "Exact plan revision",
+          "domain": {}
         }
       ],
       "foreignKeys": [
@@ -5031,12 +5187,14 @@
           "association": "MA-080",
           "columns": [
             "world_id",
-            "execution_plan_080_plan_id"
+            "execution_plan_080_plan_id",
+            "execution_plan_080_version"
           ],
           "target": "execution_plan",
           "targetColumns": [
             "world_id",
-            "plan_id"
+            "plan_id",
+            "version"
           ],
           "optional": true,
           "unique": false,
@@ -5057,7 +5215,9 @@
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "MA-080 optional plan id/version both present or absent"
+      ]
     },
     {
       "name": "delegation",
@@ -5238,7 +5398,8 @@
       "scope": "WORLD",
       "pk": [
         "world_id",
-        "plan_id"
+        "plan_id",
+        "version"
       ],
       "fields": [
         {
@@ -5258,7 +5419,7 @@
         {
           "name": "version",
           "type": "VERSION_TOKEN",
-          "presence": "REQUIRED_CANDIDATE",
+          "presence": "REQUIRED",
           "source": "MC-ExecutionPlan.version",
           "meaning": "version — Plan d'exécution de décision",
           "domain": {
@@ -7310,6 +7471,7 @@
       "scope": "WORLD",
       "pk": [
         "world_id",
+        "world_country_105_country_instance_id",
         "indicator_id",
         "period",
         "version"
@@ -11220,7 +11382,8 @@
       "pk": [
         "world_id",
         "household_id",
-        "cohort_id"
+        "cohort_id",
+        "valid_interval_from"
       ],
       "fields": [
         {
@@ -11258,7 +11421,7 @@
         {
           "name": "valid_interval_from",
           "type": "LOGICAL_INSTANT",
-          "presence": "REQUIRED_CANDIDATE",
+          "presence": "REQUIRED",
           "source": "MC-HouseholdCohortWeight.validInterval",
           "meaning": "Borne from de validInterval; [from,to)"
         },
@@ -11317,7 +11480,8 @@
       ],
       "unique": [],
       "checks": [
-        "valid_interval_to absent ou strictement supérieur à valid_interval_from"
+        "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+        "RG-02: no overlapping intervals for same household/cohort; adjacency allowed"
       ]
     },
     {
@@ -12376,14 +12540,33 @@
           "type": "DOMAIN_CODE",
           "presence": "TO_QUALIFY",
           "source": "MC-ObligationSource.sourceKind",
-          "meaning": "sourceKind — Provenance typée d'obligation, sans multiplier les soldes ou créer obligation fictive"
+          "meaning": "sourceKind — Provenance typée d'obligation, sans multiplier les soldes ou créer obligation fictive",
+          "domain": {
+            "values": [
+              "TAX_ASSESSMENT",
+              "PUBLIC_DEBT",
+              "PROCUREMENT_CONTRACT",
+              "WAGE_OBLIGATION",
+              "CAMPAIGN_ACTIVITY",
+              "MARKET_ALLOCATION",
+              "SETTLEMENT_INSTRUCTION"
+            ],
+            "rule": "candidate taxonomy, not exhaustive"
+          }
         },
         {
           "name": "source_role",
           "type": "DOMAIN_CODE",
           "presence": "REQUIRED_CANDIDATE",
           "source": "D03-AUDIT",
-          "meaning": "RG-19 primary vs supporting provenance"
+          "meaning": "RG-19 primary vs supporting provenance",
+          "domain": {
+            "values": [
+              "PRIMARY",
+              "SUPPORTING"
+            ],
+            "rule": "candidate roles"
+          }
         },
         {
           "name": "alt_tax_assessment_assessment_id",
@@ -12570,8 +12753,44 @@
           "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
         }
       ],
-      "unique": [],
-      "checks": [],
+      "unique": [
+        {
+          "columns": [
+            "world_id",
+            "obligation_id"
+          ],
+          "when": "source_role = PRIMARY",
+          "source": "RG-19 max one primary"
+        },
+        {
+          "columns": [
+            "world_id",
+            "obligation_id",
+            "source_kind"
+          ],
+          "when": "always",
+          "source": "MA-093/094/095/097/103/113/116 each category max one source per obligation"
+        },
+        {
+          "columns": [
+            "world_id",
+            "alt_tax_assessment_assessment_id"
+          ],
+          "when": "source_kind = TAX_ASSESSMENT",
+          "source": "MA-093/113 inverse max one obligation"
+        },
+        {
+          "columns": [
+            "world_id",
+            "alt_wage_obligation_wage_id"
+          ],
+          "when": "source_kind = WAGE_OBLIGATION",
+          "source": "MA-093/113 inverse max one obligation"
+        }
+      ],
+      "checks": [
+        "exactly one typed alternative; discriminator matches; committed obligation exactly one PRIMARY source; source category compatible; supporting provenance cannot bypass maxima"
+      ],
       "unionGroups": [
         {
           "discriminator": "source_kind",
@@ -13999,6 +14218,14 @@
             "rule": "digest with explicit algorithm/version; format pending",
             "source": "D03 candidate intrinsic logical domain"
           }
+        },
+        {
+          "name": "dependency_id",
+          "type": "ID",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "RG-25",
+          "meaning": "Stable dependency identity within kind, not version",
+          "domain": {}
         }
       ],
       "foreignKeys": [
@@ -14031,7 +14258,18 @@
           "scopeRule": "Root membership; not an additional MCD association"
         }
       ],
-      "unique": [],
+      "unique": [
+        {
+          "columns": [
+            "world_id",
+            "save_id",
+            "kind",
+            "dependency_id"
+          ],
+          "when": "always",
+          "source": "RG-13/25"
+        }
+      ],
       "checks": []
     },
     {
@@ -14967,6 +15205,522 @@
       ],
       "unique": [],
       "checks": []
+    },
+    {
+      "name": "character_psychology",
+      "realm": "CA",
+      "concept": null,
+      "extension": "D03_CA_CANDIDATE",
+      "scope": "WORLD",
+      "pk": [
+        "world_id",
+        "character_id"
+      ],
+      "fields": [
+        {
+          "name": "world_id",
+          "type": "ID",
+          "presence": "REQUIRED",
+          "source": "CA/OCEAN",
+          "meaning": "World scope",
+          "domain": {}
+        },
+        {
+          "name": "character_id",
+          "type": "ID",
+          "presence": "REQUIRED",
+          "source": "CA/OCEAN",
+          "meaning": "Character identity",
+          "domain": {}
+        },
+        {
+          "name": "model_version",
+          "type": "VERSION_TOKEN",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "CA/OCEAN-v4",
+          "meaning": "Rule and initialization version",
+          "domain": {}
+        },
+        {
+          "name": "initial_archetype",
+          "type": "DOMAIN_CODE",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "CA/OCEAN-v4",
+          "meaning": "Fictional preset provenance",
+          "domain": {
+            "values": [
+              "INTJ",
+              "INTP",
+              "ENTJ",
+              "ENTP",
+              "INFJ",
+              "INFP",
+              "ENFJ",
+              "ENFP",
+              "ISTJ",
+              "ISFJ",
+              "ESTJ",
+              "ESFJ",
+              "ISTP",
+              "ISFP",
+              "ESTP",
+              "ESFP"
+            ]
+          }
+        },
+        {
+          "name": "plasticity",
+          "type": "BOUNDED_SCORE",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "CA/OCEAN-v4",
+          "meaning": "plasticity",
+          "domain": {
+            "min": 20,
+            "max": 85,
+            "scale": 0
+          }
+        },
+        {
+          "name": "sensitivity",
+          "type": "BOUNDED_SCORE",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "CA/OCEAN-v4",
+          "meaning": "sensitivity",
+          "domain": {
+            "min": 0,
+            "max": 100,
+            "scale": 0
+          }
+        },
+        {
+          "name": "resilience",
+          "type": "BOUNDED_SCORE",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "CA/OCEAN-v4",
+          "meaning": "resilience",
+          "domain": {
+            "min": 0,
+            "max": 100,
+            "scale": 0
+          }
+        },
+        {
+          "name": "persistence",
+          "type": "BOUNDED_SCORE",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "CA/OCEAN-v4",
+          "meaning": "persistence",
+          "domain": {
+            "min": 0,
+            "max": 100,
+            "scale": 0
+          }
+        },
+        {
+          "name": "inertia",
+          "type": "BOUNDED_SCORE",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "CA/OCEAN-v4",
+          "meaning": "inertia",
+          "domain": {
+            "min": 0,
+            "max": 100,
+            "scale": 0
+          }
+        },
+        {
+          "name": "adaptability",
+          "type": "BOUNDED_SCORE",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "CA/OCEAN-v4",
+          "meaning": "adaptability",
+          "domain": {
+            "min": 0,
+            "max": 100,
+            "scale": 0
+          }
+        },
+        {
+          "name": "stress",
+          "type": "BOUNDED_SCORE",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "CA/OCEAN-v4",
+          "meaning": "stress",
+          "domain": {
+            "min": 0,
+            "max": 100,
+            "scale": 0
+          }
+        },
+        {
+          "name": "cooperation",
+          "type": "BOUNDED_SCORE",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "CA/OCEAN-v4",
+          "meaning": "cooperation",
+          "domain": {
+            "min": 0,
+            "max": 100,
+            "scale": 0
+          }
+        },
+        {
+          "name": "public_service_priority",
+          "type": "BOUNDED_SCORE",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "CA/OCEAN-v4",
+          "meaning": "public_service_priority",
+          "domain": {
+            "min": 5,
+            "max": 95,
+            "scale": 0
+          }
+        },
+        {
+          "name": "procedural_integrity_priority",
+          "type": "BOUNDED_SCORE",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "CA/OCEAN-v4",
+          "meaning": "procedural_integrity_priority",
+          "domain": {
+            "min": 5,
+            "max": 95,
+            "scale": 0
+          }
+        },
+        {
+          "name": "plastic_evidence",
+          "type": "SIGNED_INTEGER",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "CA/OCEAN-v4",
+          "meaning": "Plasticity accumulator",
+          "domain": {
+            "min": -12,
+            "max": 12
+          }
+        },
+        {
+          "name": "last_revision_at",
+          "type": "LOGICAL_INSTANT",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "CA/OCEAN-v4",
+          "meaning": "Latest committed integration point",
+          "domain": {}
+        },
+        {
+          "name": "last_fact_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "CA/OCEAN-v4",
+          "meaning": "Latest psychological revision fact",
+          "domain": {}
+        },
+        {
+          "name": "public_service_evidence",
+          "type": "SIGNED_INTEGER",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "CA/OCEAN-v4",
+          "meaning": "Priority evidence",
+          "domain": {
+            "min": -12,
+            "max": 12
+          }
+        },
+        {
+          "name": "public_service_carry",
+          "type": "SIGNED_INTEGER",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "CA/OCEAN-v4",
+          "meaning": "Exact residual priority integration",
+          "domain": {}
+        },
+        {
+          "name": "procedural_integrity_evidence",
+          "type": "SIGNED_INTEGER",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "CA/OCEAN-v4",
+          "meaning": "Priority evidence",
+          "domain": {
+            "min": -12,
+            "max": 12
+          }
+        },
+        {
+          "name": "procedural_integrity_carry",
+          "type": "SIGNED_INTEGER",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "CA/OCEAN-v4",
+          "meaning": "Exact residual priority integration",
+          "domain": {}
+        }
+      ],
+      "foreignKeys": [
+        {
+          "association": "CA-PROFILE",
+          "columns": [
+            "world_id",
+            "character_id"
+          ],
+          "target": "character",
+          "targetColumns": [
+            "world_id",
+            "character_id"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Same world; exact candidate key"
+        },
+        {
+          "association": "CA-LAST-FACT",
+          "columns": [
+            "world_id",
+            "last_fact_id"
+          ],
+          "target": "domain_fact",
+          "targetColumns": [
+            "world_id",
+            "fact_id"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world; exact candidate key"
+        }
+      ],
+      "unique": [],
+      "checks": [
+        "Named activated characters only; archetype provenance; player priorities explicit command; NPC changes observed evidence; atomic with traits and receipts"
+      ]
+    },
+    {
+      "name": "character_trait_state",
+      "realm": "CA",
+      "concept": null,
+      "extension": "D03_CA_CANDIDATE",
+      "scope": "WORLD",
+      "pk": [
+        "world_id",
+        "character_id",
+        "dimension"
+      ],
+      "fields": [
+        {
+          "name": "world_id",
+          "type": "ID",
+          "presence": "REQUIRED",
+          "source": "CA/OCEAN",
+          "meaning": "World scope",
+          "domain": {}
+        },
+        {
+          "name": "character_id",
+          "type": "ID",
+          "presence": "REQUIRED",
+          "source": "CA/OCEAN",
+          "meaning": "Character identity",
+          "domain": {}
+        },
+        {
+          "name": "dimension",
+          "type": "DOMAIN_CODE",
+          "presence": "REQUIRED",
+          "source": "CA/OCEAN-v4",
+          "meaning": "OCEAN dimension",
+          "domain": {
+            "values": [
+              "openness",
+              "conscientiousness",
+              "extraversion",
+              "agreeableness",
+              "neuroticism"
+            ]
+          }
+        },
+        {
+          "name": "value",
+          "type": "BOUNDED_SCORE",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "CA/OCEAN-v4",
+          "meaning": "value",
+          "domain": {
+            "min": 5,
+            "max": 95,
+            "scale": 0
+          }
+        },
+        {
+          "name": "evidence",
+          "type": "SIGNED_INTEGER",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "CA/OCEAN-v4",
+          "meaning": "Exact evidence",
+          "domain": {
+            "min": -1200,
+            "max": 1200
+          }
+        },
+        {
+          "name": "residual",
+          "type": "SIGNED_INTEGER",
+          "presence": "REQUIRED_CANDIDATE",
+          "source": "CA/OCEAN-v4",
+          "meaning": "Exact fixed-point carry; width pending",
+          "domain": {}
+        }
+      ],
+      "foreignKeys": [
+        {
+          "association": "CA-TRAIT-PROFILE",
+          "columns": [
+            "world_id",
+            "character_id"
+          ],
+          "target": "character_psychology",
+          "targetColumns": [
+            "world_id",
+            "character_id"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Same world; exact candidate key"
+        }
+      ],
+      "unique": [],
+      "checks": [
+        "Exactly one row per five dimensions at activation; no redundant four-trait or current MBTI type"
+      ]
+    },
+    {
+      "name": "character_appraisal_receipt",
+      "realm": "CA",
+      "concept": null,
+      "extension": "D03_CA_CANDIDATE",
+      "scope": "WORLD",
+      "pk": [
+        "world_id",
+        "observation_id",
+        "rule_id",
+        "rule_version"
+      ],
+      "fields": [
+        {
+          "name": "world_id",
+          "type": "ID",
+          "presence": "REQUIRED",
+          "source": "CA/OCEAN",
+          "meaning": "World scope",
+          "domain": {}
+        },
+        {
+          "name": "character_id",
+          "type": "ID",
+          "presence": "REQUIRED",
+          "source": "CA/OCEAN",
+          "meaning": "Character identity",
+          "domain": {}
+        },
+        {
+          "name": "observation_id",
+          "type": "ID",
+          "presence": "REQUIRED",
+          "source": "CA/OCEAN-v4",
+          "meaning": "Accessible observation identity",
+          "domain": {}
+        },
+        {
+          "name": "rule_id",
+          "type": "ID",
+          "presence": "REQUIRED",
+          "source": "CA/OCEAN-v4",
+          "meaning": "Appraisal rule identity",
+          "domain": {}
+        },
+        {
+          "name": "rule_version",
+          "type": "VERSION_TOKEN",
+          "presence": "REQUIRED",
+          "source": "CA/OCEAN-v4",
+          "meaning": "Exact version",
+          "domain": {}
+        },
+        {
+          "name": "applied_fact_id",
+          "type": "ID",
+          "presence": "REQUIRED",
+          "source": "CA/OCEAN-v4",
+          "meaning": "Committed appraisal outcome fact",
+          "domain": {}
+        }
+      ],
+      "foreignKeys": [
+        {
+          "association": "CA-APPRAISAL-OBS",
+          "columns": [
+            "world_id",
+            "observation_id",
+            "character_id"
+          ],
+          "target": "actor_observation",
+          "targetColumns": [
+            "world_id",
+            "observation_id",
+            "character_030_character_id"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Same world; exact candidate key"
+        },
+        {
+          "association": "CA-APPRAISAL-PROFILE",
+          "columns": [
+            "world_id",
+            "character_id"
+          ],
+          "target": "character_psychology",
+          "targetColumns": [
+            "world_id",
+            "character_id"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Same world; exact candidate key"
+        },
+        {
+          "association": "CA-APPRAISAL-RULE",
+          "columns": [
+            "world_id",
+            "rule_id",
+            "rule_version"
+          ],
+          "target": "rule_version",
+          "targetColumns": [
+            "world_id",
+            "rule_id",
+            "version"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Same world; exact candidate key"
+        },
+        {
+          "association": "CA-APPRAISAL-FACT",
+          "columns": [
+            "world_id",
+            "applied_fact_id"
+          ],
+          "target": "domain_fact",
+          "targetColumns": [
+            "world_id",
+            "fact_id"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Same world; exact candidate key"
+        }
+      ],
+      "unique": [],
+      "checks": [
+        "Idempotent by observation/rule version; owner commits profile revision and receipt atomically; accessible observation only; event-level dedup across exposures remains open"
+      ]
     }
   ],
   "associations": [
@@ -16085,7 +16839,8 @@
       "relation": "vote",
       "columns": [
         "world_id",
-        "mandate_mandate_id"
+        "mandate_mandate_id",
+        "voter_character_id"
       ]
     },
     {
@@ -16262,7 +17017,8 @@
       "relation": "task",
       "columns": [
         "world_id",
-        "execution_plan_080_plan_id"
+        "execution_plan_080_plan_id",
+        "execution_plan_080_version"
       ]
     },
     {
@@ -18127,7 +18883,7 @@
   "unions": [
     {
       "relation": "account_owner",
-      "field": "source_ref",
+      "field": null,
       "discriminator": "owner_kind",
       "alternatives": [
         "character",
@@ -18137,11 +18893,12 @@
         "world_country",
         "organization"
       ],
-      "rule": "exactly one declared alternative; exhaustive owner taxonomy pending"
+      "rule": "exactly one declared alternative; exhaustive owner taxonomy pending",
+      "representation": "TYPED_GROUP"
     },
     {
       "relation": "obligation_source",
-      "field": "source_ref",
+      "field": null,
       "discriminator": "source_kind",
       "alternatives": [
         "tax_assessment",
@@ -18152,11 +18909,12 @@
         "market_allocation",
         "settlement_instruction"
       ],
-      "rule": "one primary source per obligation; roles and completeness pending; reconcile MA-093/094/095/097/103/113/116"
+      "rule": "one primary source per obligation; roles and completeness pending; reconcile MA-093/094/095/097/103/113/116",
+      "representation": "TYPED_GROUP"
     },
     {
       "relation": "information_recipient",
-      "field": "subject_ref",
+      "field": null,
       "discriminator": "kind",
       "alternatives": [
         "character",
@@ -18164,7 +18922,8 @@
         "cohort",
         "office_definition"
       ],
-      "rule": "one alternative; role/group authorization semantics pending"
+      "rule": "one alternative; role/group authorization semantics pending",
+      "representation": "TYPED_GROUP"
     },
     {
       "relation": "domain_fact",
@@ -19239,7 +19998,7 @@
     {
       "relation": "reference_dataset",
       "field": "as_of",
-      "kind": "REFERENCE_TARGET",
+      "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-ReferenceDataset.asOf"
     },
     {
@@ -19289,12 +20048,6 @@
       "field": "origin",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Character.origin"
-    },
-    {
-      "relation": "character",
-      "field": "traits",
-      "kind": "VALUE_CONTRACT",
-      "source": "MC-Character.traits"
     },
     {
       "relation": "character",
@@ -20285,6 +21038,18 @@
       "field": "kind",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-SaveVersionBinding.kind"
+    },
+    {
+      "relation": "scheduled_event",
+      "field": "command_kind",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "DC-09"
+    },
+    {
+      "relation": "scheduled_event",
+      "field": "command_payload",
+      "kind": "VALUE_CONTRACT",
+      "source": "DC-09"
     }
   ],
   "audit": {
@@ -20540,6 +21305,222 @@
       "vote round and voter identity contract; electoral snapshot content",
       "domain fact owner reference and command envelope contracts",
       "D01/D02 ratification and independent review"
-    ]
-  }
+    ],
+    "consolidation": {
+      "sourceCommit": "0925afe4c7cf18be2ea95d0df8e11a47268688e5",
+      "changes": [
+        {
+          "relation": "household_cohort_weight",
+          "change": "PK world_id + household_id + cohort_id + valid_interval_from",
+          "reason": "RG-02/20 recurring intervals"
+        },
+        {
+          "relation": "economic_indicator",
+          "change": "PK world_id + world_country_105_country_instance_id + indicator_id + period + version",
+          "reason": "RG-16 country-scoped series"
+        },
+        {
+          "relation": "execution_plan",
+          "change": "PK world_id + plan_id + version",
+          "reason": "DC-08 immutable plan revision candidate"
+        }
+      ],
+      "crossContracts": [
+        "D03-X01",
+        "D03-X02",
+        "D03-X03",
+        "D03-X04",
+        "D03-X05",
+        "D03-X06",
+        "D03-X07",
+        "D03-X08",
+        "D03-X09",
+        "D03-X10"
+      ],
+      "note": "Candidate; D02 identity and CA extension ratification required"
+    }
+  },
+  "crossContracts": [
+    {
+      "id": "D03-X01",
+      "rule": "RG-02/20",
+      "status": "CANDIDATE_GUARD",
+      "owner": "PD",
+      "contract": "Repeated intervals and exclusion"
+    },
+    {
+      "id": "D03-X02",
+      "rule": "RG-16",
+      "status": "CANDIDATE_KEY",
+      "owner": "MM",
+      "contract": "Country-scoped series"
+    },
+    {
+      "id": "D03-X03",
+      "rule": "DC-08",
+      "status": "CANDIDATE_KEY",
+      "owner": "PA",
+      "contract": "Plan revision and task reference"
+    },
+    {
+      "id": "D03-X04",
+      "rule": "RG-18",
+      "status": "PARTIAL",
+      "owner": "LG/CL",
+      "contract": "Voter uniqueness and holder; legal round contract open"
+    },
+    {
+      "id": "D03-X05",
+      "rule": "RG-19",
+      "status": "PARTIAL",
+      "owner": "PF",
+      "contract": "Primary min/category/role owner transaction remains"
+    },
+    {
+      "id": "D03-X06",
+      "rule": "RG-01",
+      "status": "OPEN",
+      "owner": "GT/WT",
+      "contract": "Owning country path for pack references",
+      "links": [
+        {
+          "relation": "world_country",
+          "association": "MA-002",
+          "target": "country_pack_manifest",
+          "columns": [
+            "country_pack_manifest_002_pack_id",
+            "country_pack_manifest_002_version"
+          ],
+          "guard": "PIN_AUTHORITY"
+        },
+        {
+          "relation": "cohort",
+          "association": "MA-015",
+          "target": "territory",
+          "columns": [
+            "territory_pack_id",
+            "territory_version",
+            "territory_territory_id"
+          ],
+          "guard": "OWNER_PATH_REQUIRED"
+        },
+        {
+          "relation": "election",
+          "association": "MA-054",
+          "target": "constituency",
+          "columns": [
+            "constituency_054_pack_id",
+            "constituency_054_version",
+            "constituency_054_constituency_id"
+          ],
+          "guard": "OWNER_PATH_REQUIRED"
+        },
+        {
+          "relation": "market",
+          "association": "MA-179",
+          "target": "product_definition",
+          "columns": [
+            "product_definition_179_pack_id",
+            "product_definition_179_version",
+            "product_definition_179_product_id"
+          ],
+          "guard": "OWNER_PATH_REQUIRED"
+        },
+        {
+          "relation": "enterprise",
+          "association": "MC-Enterprise.territoryRef",
+          "target": "territory",
+          "columns": [
+            "territory_pack_id",
+            "territory_version",
+            "territory_territory_id"
+          ],
+          "guard": "OWNER_PATH_REQUIRED"
+        },
+        {
+          "relation": "inventory",
+          "association": "MA-176",
+          "target": "product_definition",
+          "columns": [
+            "product_definition_176_pack_id",
+            "product_definition_176_version",
+            "product_definition_176_product_id"
+          ],
+          "guard": "OWNER_PATH_REQUIRED"
+        },
+        {
+          "relation": "public_asset",
+          "association": "MC-PublicAsset.territoryRef",
+          "target": "territory",
+          "columns": [
+            "territory_pack_id",
+            "territory_version",
+            "territory_territory_id"
+          ],
+          "guard": "OWNER_PATH_REQUIRED"
+        },
+        {
+          "relation": "scene_instance",
+          "association": "MA-143",
+          "target": "storylet_template",
+          "columns": [
+            "template_pack_id",
+            "template_version",
+            "template_storylet_id"
+          ],
+          "guard": "OWNER_PATH_REQUIRED"
+        },
+        {
+          "relation": "production_movement",
+          "association": "MA-178",
+          "target": "product_definition",
+          "columns": [
+            "product_definition_178_pack_id",
+            "product_definition_178_version",
+            "product_definition_178_product_id"
+          ],
+          "guard": "OWNER_PATH_REQUIRED"
+        },
+        {
+          "relation": "link_ma_037_territory_jurisdiction",
+          "association": "MA-037",
+          "target": "territory",
+          "columns": [
+            "left_pack_id",
+            "left_version",
+            "left_territory_id"
+          ],
+          "guard": "OWNER_PATH_REQUIRED"
+        }
+      ]
+    },
+    {
+      "id": "D03-X07",
+      "rule": "RG-12",
+      "status": "PARTIAL",
+      "owner": "WT/ALL",
+      "contract": "Commit sequence; owner fact schema registry open"
+    },
+    {
+      "id": "D03-X08",
+      "rule": "DC-09",
+      "status": "PARTIAL",
+      "owner": "WT/ALL",
+      "contract": "Command id; payload and phase policy open"
+    },
+    {
+      "id": "D03-X09",
+      "rule": "CA/OCEAN-v4",
+      "status": "CANDIDATE_EXTENSION",
+      "owner": "CA",
+      "contract": "Profile, traits and appraisal; D02 ratification, retention and storage outstanding"
+    },
+    {
+      "id": "D03-X10",
+      "rule": "RG-13/25",
+      "status": "CANDIDATE_KEY",
+      "owner": "SP",
+      "contract": "Dependency identity within save kind"
+    }
+  ]
 }

@@ -1,4 +1,4 @@
-# PF — modèle logique candidat v0.2
+# PF — modèle logique candidat v0.3
 
 ## account
 PK: world_id, account_id
@@ -179,8 +179,8 @@ PK: world_id, obligation_id, source_id
 - `world_id` : ID / REQUIRED — MC-ObligationSource.worldId
 - `obligation_id` : ID / REQUIRED — MC-ObligationSource.obligationId
 - `source_id` : ID / REQUIRED — MC-ObligationSource.sourceId
-- `source_kind` : DOMAIN_CODE / TO_QUALIFY — MC-ObligationSource.sourceKind
-- `source_role` : DOMAIN_CODE / REQUIRED_CANDIDATE — D03-AUDIT
+- `source_kind` : DOMAIN_CODE / TO_QUALIFY — MC-ObligationSource.sourceKind ; {"values":["TAX_ASSESSMENT","PUBLIC_DEBT","PROCUREMENT_CONTRACT","WAGE_OBLIGATION","CAMPAIGN_ACTIVITY","MARKET_ALLOCATION","SETTLEMENT_INSTRUCTION"],"rule":"candidate taxonomy, not exhaustive"}
+- `source_role` : DOMAIN_CODE / REQUIRED_CANDIDATE — D03-AUDIT ; {"values":["PRIMARY","SUPPORTING"],"rule":"candidate roles"}
 - `alt_tax_assessment_assessment_id` : ID / OPTIONAL_GROUP — MC-ObligationSource.sourceRef:tax_assessment
 - `alt_public_debt_debt_id` : ID / OPTIONAL_GROUP — MC-ObligationSource.sourceRef:public_debt
 - `alt_procurement_contract_procurement_id` : ID / OPTIONAL_GROUP — MC-ObligationSource.sourceRef:procurement_contract
@@ -198,5 +198,8 @@ PK: world_id, obligation_id, source_id
 - FK MC-ObligationSource.sourceRef:campaign_activity: (world_id, alt_campaign_activity_activity_id) → campaign_activity(world_id, activity_id) optionnelle
 - FK MC-ObligationSource.sourceRef:market_allocation: (world_id, alt_market_allocation_allocation_id) → market_allocation(world_id, allocation_id) optionnelle
 - FK MC-ObligationSource.sourceRef:settlement_instruction: (world_id, alt_settlement_instruction_instruction_id) → settlement_instruction(world_id, instruction_id) optionnelle
-
-
+- Unique (world_id, obligation_id) — source_role = PRIMARY ; RG-19 max one primary
+- Unique (world_id, obligation_id, source_kind) — always ; MA-093/094/095/097/103/113/116 each category max one source per obligation
+- Unique (world_id, alt_tax_assessment_assessment_id) — source_kind = TAX_ASSESSMENT ; MA-093/113 inverse max one obligation
+- Unique (world_id, alt_wage_obligation_wage_id) — source_kind = WAGE_OBLIGATION ; MA-093/113 inverse max one obligation
+- Contrainte candidate : exactly one typed alternative; discriminator matches; committed obligation exactly one PRIMARY source; source category compatible; supporting provenance cannot bypass maxima

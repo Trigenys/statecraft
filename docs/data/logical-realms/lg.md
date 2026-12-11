@@ -1,4 +1,4 @@
-# LG — modèle logique candidat v0.2
+# LG — modèle logique candidat v0.3
 
 ## assembly
 PK: world_id, assembly_id
@@ -68,13 +68,15 @@ PK: world_id, vote_id
 - `vote_subject_166_subject_id` : ID / REQUIRED — MA-166
 - `vote_subject_166_version` : VERSION_TOKEN / REQUIRED — MA-166
 - `round_id` : ID / REQUIRED_CANDIDATE — D03-AUDIT
+- `voter_character_id` : ID / REQUIRED — RG-18 ; {}
 
 - FK MA-068: (world_id, session_068_session_id) → session(world_id, session_id) requise
-- FK MA-069: (world_id, mandate_mandate_id) → mandate(world_id, mandate_id) requise
+- FK MA-069: (world_id, mandate_mandate_id, voter_character_id) → mandate(world_id, mandate_id, character_038_character_id) requise
 - FK MA-166: (world_id, vote_subject_166_subject_id, vote_subject_166_version) → vote_subject(world_id, subject_id, version) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
-
+- Unique (world_id, voter_character_id, vote_subject_166_subject_id, vote_subject_166_version, round_id) — always ; RG-18 subject-scoped round; owner contract pending
 - Contrainte candidate : RG-18 unique voter character / subject version / round (derive from mandate, not mandate id alone); validate owner at cast_at
+- Contrainte candidate : Mandate validity and authority at cast_at; round scoped to subject version
 
 ## enacted_act
 PK: world_id, act_id, version

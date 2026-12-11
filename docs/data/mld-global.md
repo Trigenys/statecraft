@@ -1,30 +1,11 @@
-# D03 — MLD global v0.2
+# D03 — MLD global v0.3
 
-Statut : candidat, non accepté. Source D02 279fc47740af72015465f9c006320df319c281ab. D01/D02 non fusionnés. Aucun SQL, choix moteur ou migration.
-
-147 relations candidates (136 entités et 11 associations N:N), 935 champs logiques, 196 dispositions d'associations, 25 règles, 20 realms. Sept associations dérivées D02, MA-070 et sept liens de provenance financière proposés dérivés ne sont pas matérialisés en doublon. Voir mld-audit.md pour les arbitrages.
+Statut candidat non accepté. D02 source 279fc47740af72015465f9c006320df319c281ab. 150 relations : 136 entités D02, 11 relations d'association et trois extensions CA candidates. 977 champs logiques, 196 associations, 25 règles, 20 realms, 188 champs ouverts. Aucun SQL ni choix moteur.
 
 ## Conventions
-- Clés composites avec world_id partagé; références de catalogue par version exacte, jamais le dernier pack implicite. Les liens world→pack doivent être compatibles avec le WorldCountry propriétaire; contrôle inter-relation à qualifier.
-- Les PK et FK sont logiques, pas des prescriptions SQL. Les minima sur côté parent (1..N, 2..N) exigent contrôle de cycle de vie, non une simple FK. Les groupes FK optionnels sont entièrement présents ou absents hors clé de scope partagée. Les FK de versions ne sont pas des références à une version courante.
-- MONEY_EXACT et EXACT_NUMBER sont des valeurs exactes à échelle/unité explicite à qualifier, pas des flottants; pas de précision physique fixée. LOGICAL_INSTANT est indépendant du calendrier réel. Les périodes et versions sont des clés stables. Les valeurs structurées et références non résolues restent en registre ouvert, sans blob ou FK polymorphe imposé. Les champs TO_QUALIFY ne sont pas déclarés nullable par défaut.
-- Les références doublonnées explicitement liées sont remplacées par leur groupe FK; les références encore non réconciliées restent candidates, non des colonnes physiques supplémentaires. Les attributs structurés seront décomposés si leur dépendance ou cardinalité le justifie. Les relations historisées et les projections ne sont pas confondues.
-- Le registre PF est unique; aucun solde indépendant dans BM/MM. Les jauges CA sont des projections des observations, mémoires et modificateurs; assessment conserve uniquement une évaluation significative. WT conserve les liens de causalité multiples et ordonnés; une absence d'effet est valide. SP n'est pas propriétaire des faits.
+Clés de monde et références typées à version exacte. Minima et exclusion temporelle contrôlés à la frontière propriétaire. Les valeurs exactes nécessitent précision et unités explicites. Projection traits reconstruite, pas de duplication du score ou registre financier. Les extensions CA et changements d'identité requièrent ratification D02. Les fiches de realms, registre et modèle JSON sont synchronisés.
 
-## Unions à normaliser
-- **account_owner** : character, party, enterprise, bank, world_country, organization — exactly one declared alternative; exhaustive owner taxonomy pending.
-- **obligation_source** : tax_assessment, public_debt, procurement_contract, wage_obligation, campaign_activity, market_allocation, settlement_instruction — one primary source per obligation; roles and completeness pending; reconcile MA-093/094/095/097/103/113/116.
-- **information_recipient** : character, organization, cohort, office_definition — one alternative; role/group authorization semantics pending.
-- **domain_fact** : catalogue des contrats propriétaires à compléter — owner realm and versioned fact contract; owner aggregate catalog pending.
-- **actor_observation** : information_claim, domain_fact — MA-032/033: one primary observed object; visibility constraints RG-05.
-- **vote_subject** : bill, amendment, government_composition — MA-167/168/169 mutually exclusive for covered kinds; additional procedures pending.
-- **employment_contract** : household, character — MA-110/111 exactly one worker representation; no double counting.
-- **demographic_flow** : cohort — MA-019/020 origin/destination conditional on flow kind; conservation RG-03.
-
-Proposition D03 : chaque alternative confirmée sera un groupe de clés typées exclusif ou une relation de sous-type avec clé du parent et FK réelle. Pas de couple type/id sans contrôle. Les listes ne sont pas ratifiées et ne sont pas exhaustives; aucune validation métier n'est revendiquée.
-
-## Relations par realm
-### WT
+## WT
 - `world_session` (world_id)
 - `world_country` (world_id, country_instance_id)
 - `scheduled_event` (world_id, schedule_id)
@@ -32,7 +13,7 @@ Proposition D03 : chaque alternative confirmée sera un groupe de clés typées 
 - `domain_fact` (world_id, fact_id)
 - `causal_link` (world_id, cause_ref, effect_ref, relation_kind)
 
-### GT
+## GT
 - `country_pack_manifest` (pack_id, version)
 - `territory` (pack_id, version, territory_id)
 - `boundary_version` (pack_id, version, boundary_id)
@@ -41,15 +22,15 @@ Proposition D03 : chaque alternative confirmée sera un groupe de clés typées 
 - `territorial_coverage` (pack_id, version, coverage_id)
 - `link_ma_008_country_pack_manifest_reference_dataset` (left_pack_id, left_version, right_dataset_id, right_version)
 
-### PD
+## PD
 - `cohort` (world_id, cohort_id)
 - `household` (world_id, household_id)
 - `demographic_flow` (world_id, flow_id)
 - `cohort_membership` (world_id, character_id, membership_period_id)
 - `opinion_observation` (world_id, observation_id)
-- `household_cohort_weight` (world_id, household_id, cohort_id)
+- `household_cohort_weight` (world_id, household_id, cohort_id, valid_interval_from)
 
-### CA
+## CA
 - `character` (world_id, character_id)
 - `goal` (world_id, goal_id)
 - `relationship` (world_id, observer_id, subject_id)
@@ -59,8 +40,11 @@ Proposition D03 : chaque alternative confirmée sera un groupe de clés typées 
 - `actor_observation` (world_id, observation_id)
 - `relationship_assessment` (world_id, assessment_id)
 - `link_ma_193_actor_observation_relationship_assessment` (world_id, left_observation_id, right_assessment_id)
+- `character_psychology` (world_id, character_id)
+- `character_trait_state` (world_id, character_id, dimension)
+- `character_appraisal_receipt` (world_id, observation_id, rule_id, rule_version)
 
-### CL
+## CL
 - `rule_version` (world_id, rule_id, version)
 - `office_definition` (world_id, office_id, version)
 - `mandate` (world_id, mandate_id)
@@ -70,7 +54,7 @@ Proposition D03 : chaque alternative confirmée sera un groupe de clés typées 
 - `link_ma_037_territory_jurisdiction` (left_pack_id, left_version, left_territory_id, world_id, right_jurisdiction_id)
 - `link_ma_072_government_composition_mandate` (world_id, left_formation_id, left_version, right_mandate_id)
 
-### EP
+## EP
 - `party` (world_id, party_id)
 - `membership` (world_id, membership_id)
 - `nomination` (world_id, nomination_id)
@@ -88,7 +72,7 @@ Proposition D03 : chaque alternative confirmée sera un groupe de clés typées 
 - `link_ma_063_party_decision_party` (world_id, left_decision_id, right_party_id)
 - `link_ma_163_candidacy_election_option` (world_id, left_candidacy_id, right_election_id, right_option_id)
 
-### LG
+## LG
 - `assembly` (world_id, assembly_id)
 - `session` (world_id, session_id)
 - `bill` (world_id, bill_id, version)
@@ -99,24 +83,24 @@ Proposition D03 : chaque alternative confirmée sera un groupe de clés typées 
 - `vote_subject` (world_id, subject_id, version)
 - `link_ma_066_session_bill` (world_id, left_session_id, right_bill_id, right_version)
 
-### PA
+## PA
 - `agenda` (world_id, agenda_id)
 - `task` (world_id, task_id)
 - `delegation` (world_id, offer_id)
 - `case` (world_id, case_id)
-- `execution_plan` (world_id, plan_id)
+- `execution_plan` (world_id, plan_id, version)
 - `task_outcome` (world_id, outcome_id)
 - `agenda_reservation` (world_id, reservation_id)
 - `task_assignment` (world_id, assignment_id)
 
-### JA
+## JA
 - `case_file` (world_id, review_id)
 - `audit_finding` (world_id, finding_id)
 - `judgment` (world_id, judgment_id, version)
 - `remedy` (world_id, remedy_id)
 - `interest_disclosure` (world_id, disclosure_id)
 
-### PF
+## PF
 - `account` (world_id, account_id)
 - `journal_entry` (world_id, journal_entry_id)
 - `posting` (world_id, journal_entry_id, line_id)
@@ -130,18 +114,18 @@ Proposition D03 : chaque alternative confirmée sera un groupe de clés typées 
 - `account_owner` (world_id, owner_id)
 - `obligation_source` (world_id, obligation_id, source_id)
 
-### MM
+## MM
 - `market` (world_id, market_id)
 - `order` (world_id, order_id)
 - `clearing_result` (world_id, clearing_id)
 - `price_observation` (world_id, price_observation_id)
-- `economic_indicator` (world_id, indicator_id, period, version)
+- `economic_indicator` (world_id, world_country_105_country_instance_id, indicator_id, period, version)
 - `policy_impact` (world_id, impact_id)
 - `market_allocation` (world_id, allocation_id)
 - `allocation_delivery` (world_id, delivery_id)
 - `link_ma_106_domain_fact_policy_impact` (world_id, left_fact_id, right_impact_id)
 
-### EE
+## EE
 - `enterprise` (world_id, enterprise_id)
 - `inventory` (world_id, enterprise_id, item_id)
 - `production_batch` (world_id, batch_id)
@@ -150,13 +134,13 @@ Proposition D03 : chaque alternative confirmée sera un groupe de clés typées 
 - `product_definition` (pack_id, version, product_id)
 - `production_movement` (world_id, movement_id)
 
-### BM
+## BM
 - `bank` (world_id, bank_id)
 - `credit_contract` (world_id, credit_id)
 - `monetary_policy` (world_id, monetary_policy_id, version)
 - `settlement_instruction` (world_id, instruction_id)
 
-### IP
+## IP
 - `public_asset` (world_id, asset_id)
 - `public_service` (world_id, service_id)
 - `demand_estimate` (world_id, estimate_id)
@@ -166,19 +150,19 @@ Proposition D03 : chaque alternative confirmée sera un groupe de clés typées 
 - `asset_incident_impact` (world_id, impact_id)
 - `link_ma_121_infrastructure_project_public_asset` (world_id, left_project_id, right_asset_id)
 
-### MO
+## MO
 - `publication` (world_id, publication_id)
 - `information_claim` (world_id, claim_id)
 - `access_grant` (world_id, grant_id)
 - `information_recipient` (world_id, recipient_id)
 
-### SO
+## SO
 - `organization` (world_id, organization_id)
 - `collective_demand` (world_id, demand_id)
 - `organization_decision` (world_id, decision_id)
 - `organization_membership` (world_id, organization_id, character_id, period_id)
 
-### DT
+## DT
 - `state_relation` (world_id, relation_id)
 - `treaty` (world_id, treaty_id, version)
 - `ratification` (world_id, ratification_id)
@@ -187,14 +171,14 @@ Proposition D03 : chaque alternative confirmée sera un groupe de clés typées 
 - `treaty_party` (world_id, treaty_id, version, country_instance_id)
 - `international_membership` (world_id, membership_id)
 
-### EC
+## EC
 - `incident` (world_id, incident_id)
 - `hazard` (world_id, hazard_id, version)
 - `crisis_state` (world_id, crisis_id)
 - `response_need` (world_id, need_id)
 - `link_ma_138_incident_crisis_state` (world_id, left_incident_id, right_crisis_id)
 
-### CN
+## CN
 - `career_goal` (world_id, goal_id)
 - `storylet_template` (pack_id, version, storylet_id)
 - `scene_instance` (world_id, scene_id)
@@ -202,7 +186,7 @@ Proposition D03 : chaque alternative confirmée sera un groupe de clés typées 
 - `chronicle_entry` (world_id, entry_id)
 - `scene_participant` (world_id, scene_id, character_id)
 
-### SP
+## SP
 - `save_envelope` (world_id, save_id)
 - `snapshot_component` (world_id, save_id, component_id)
 - `migration_record` (world_id, migration_id)
@@ -211,9 +195,4 @@ Proposition D03 : chaque alternative confirmée sera un groupe de clés typées 
 - `save_version_binding` (world_id, save_id, binding_id)
 - `link_ma_154_replay_manifest_save_envelope` (world_id, left_replay_id, right_save_id)
 
-## Qualification
-Le registre des règles est tracé dans mld-model.json; le contrôle structurel ne prouve ni 3NF complète, ni cardinalités légales, ni atomicité, ni exclusion temporelle. Les groupes de références et présences ouverts, les identités pays, les unités, les codes, les périodes et la conservation restent à qualifier avant clôture D03. Voir mld-open-items.csv. Les règles 1..N/2..N sont conservées dans mld-associations.csv.
-
-## Audit v0.2
-
-Voir [mld-audit.md](mld-audit.md). Les unions AccountOwner, ObligationSource et InformationRecipient disposent de clés typées candidates exclusives; leur exhaustivité et les contraintes de cycle de vie restent ouvertes. Les domaines intrinsèques qualifiés restent des propositions.
+Voir mld-cross-contracts.json et mld-consolidation.md pour les blocages non levés.

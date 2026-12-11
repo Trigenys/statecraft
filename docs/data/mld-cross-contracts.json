@@ -1,0 +1,183 @@
+[
+  {
+    "id": "D03-X01",
+    "rule": "RG-02/20",
+    "status": "CANDIDATE_GUARD",
+    "owner": "PD",
+    "contract": "Repeated intervals and exclusion"
+  },
+  {
+    "id": "D03-X02",
+    "rule": "RG-16",
+    "status": "CANDIDATE_KEY",
+    "owner": "MM",
+    "contract": "Country-scoped series"
+  },
+  {
+    "id": "D03-X03",
+    "rule": "DC-08",
+    "status": "CANDIDATE_KEY",
+    "owner": "PA",
+    "contract": "Plan revision and task reference"
+  },
+  {
+    "id": "D03-X04",
+    "rule": "RG-18",
+    "status": "PARTIAL",
+    "owner": "LG/CL",
+    "contract": "Voter uniqueness and holder; legal round contract open"
+  },
+  {
+    "id": "D03-X05",
+    "rule": "RG-19",
+    "status": "PARTIAL",
+    "owner": "PF",
+    "contract": "Primary min/category/role owner transaction remains"
+  },
+  {
+    "id": "D03-X06",
+    "rule": "RG-01",
+    "status": "OPEN",
+    "owner": "GT/WT",
+    "contract": "Owning country path for pack references",
+    "links": [
+      {
+        "relation": "world_country",
+        "association": "MA-002",
+        "target": "country_pack_manifest",
+        "columns": [
+          "country_pack_manifest_002_pack_id",
+          "country_pack_manifest_002_version"
+        ],
+        "guard": "PIN_AUTHORITY"
+      },
+      {
+        "relation": "cohort",
+        "association": "MA-015",
+        "target": "territory",
+        "columns": [
+          "territory_pack_id",
+          "territory_version",
+          "territory_territory_id"
+        ],
+        "guard": "OWNER_PATH_REQUIRED"
+      },
+      {
+        "relation": "election",
+        "association": "MA-054",
+        "target": "constituency",
+        "columns": [
+          "constituency_054_pack_id",
+          "constituency_054_version",
+          "constituency_054_constituency_id"
+        ],
+        "guard": "OWNER_PATH_REQUIRED"
+      },
+      {
+        "relation": "market",
+        "association": "MA-179",
+        "target": "product_definition",
+        "columns": [
+          "product_definition_179_pack_id",
+          "product_definition_179_version",
+          "product_definition_179_product_id"
+        ],
+        "guard": "OWNER_PATH_REQUIRED"
+      },
+      {
+        "relation": "enterprise",
+        "association": "MC-Enterprise.territoryRef",
+        "target": "territory",
+        "columns": [
+          "territory_pack_id",
+          "territory_version",
+          "territory_territory_id"
+        ],
+        "guard": "OWNER_PATH_REQUIRED"
+      },
+      {
+        "relation": "inventory",
+        "association": "MA-176",
+        "target": "product_definition",
+        "columns": [
+          "product_definition_176_pack_id",
+          "product_definition_176_version",
+          "product_definition_176_product_id"
+        ],
+        "guard": "OWNER_PATH_REQUIRED"
+      },
+      {
+        "relation": "public_asset",
+        "association": "MC-PublicAsset.territoryRef",
+        "target": "territory",
+        "columns": [
+          "territory_pack_id",
+          "territory_version",
+          "territory_territory_id"
+        ],
+        "guard": "OWNER_PATH_REQUIRED"
+      },
+      {
+        "relation": "scene_instance",
+        "association": "MA-143",
+        "target": "storylet_template",
+        "columns": [
+          "template_pack_id",
+          "template_version",
+          "template_storylet_id"
+        ],
+        "guard": "OWNER_PATH_REQUIRED"
+      },
+      {
+        "relation": "production_movement",
+        "association": "MA-178",
+        "target": "product_definition",
+        "columns": [
+          "product_definition_178_pack_id",
+          "product_definition_178_version",
+          "product_definition_178_product_id"
+        ],
+        "guard": "OWNER_PATH_REQUIRED"
+      },
+      {
+        "relation": "link_ma_037_territory_jurisdiction",
+        "association": "MA-037",
+        "target": "territory",
+        "columns": [
+          "left_pack_id",
+          "left_version",
+          "left_territory_id"
+        ],
+        "guard": "OWNER_PATH_REQUIRED"
+      }
+    ]
+  },
+  {
+    "id": "D03-X07",
+    "rule": "RG-12",
+    "status": "PARTIAL",
+    "owner": "WT/ALL",
+    "contract": "Commit sequence; owner fact schema registry open"
+  },
+  {
+    "id": "D03-X08",
+    "rule": "DC-09",
+    "status": "PARTIAL",
+    "owner": "WT/ALL",
+    "contract": "Command id; payload and phase policy open"
+  },
+  {
+    "id": "D03-X09",
+    "rule": "CA/OCEAN-v4",
+    "status": "CANDIDATE_EXTENSION",
+    "owner": "CA",
+    "contract": "Profile, traits and appraisal; D02 ratification, retention and storage outstanding"
+  },
+  {
+    "id": "D03-X10",
+    "rule": "RG-13/25",
+    "status": "CANDIDATE_KEY",
+    "owner": "SP",
+    "contract": "Dependency identity within save kind"
+  }
+]

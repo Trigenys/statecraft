@@ -1,4 +1,4 @@
-# MO — modèle logique candidat v0.2
+# MO — modèle logique candidat v0.3
 
 ## publication
 PK: world_id, publication_id

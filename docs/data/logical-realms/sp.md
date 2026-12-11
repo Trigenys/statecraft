@@ -1,4 +1,4 @@
-# SP — modèle logique candidat v0.2
+# SP — modèle logique candidat v0.3
 
 ## save_envelope
 PK: world_id, save_id
@@ -77,10 +77,11 @@ PK: world_id, save_id, binding_id
 - `kind` : DOMAIN_CODE / TO_QUALIFY — MC-SaveVersionBinding.kind
 - `version` : VERSION_TOKEN / REQUIRED_CANDIDATE — MC-SaveVersionBinding.version ; {"rule":"nonempty immutable version token; owner resolution required","source":"D03 candidate intrinsic logical domain"}
 - `content_hash` : DIGEST / REQUIRED_CANDIDATE — MC-SaveVersionBinding.contentHash ; {"rule":"digest with explicit algorithm/version; format pending","source":"D03 candidate intrinsic logical domain"}
+- `dependency_id` : ID / REQUIRED_CANDIDATE — RG-25 ; {}
 
 - FK MA-196: (world_id, save_id) → save_envelope(world_id, save_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
-
+- Unique (world_id, save_id, kind, dependency_id) — always ; RG-13/25
 
 
 ## link_ma_154_replay_manifest_save_envelope

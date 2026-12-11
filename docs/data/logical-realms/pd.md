@@ -1,4 +1,4 @@
-# PD — modèle logique candidat v0.2
+# PD — modèle logique candidat v0.3
 
 ## cohort
 PK: world_id, cohort_id
@@ -79,13 +79,13 @@ PK: world_id, observation_id
 
 
 ## household_cohort_weight
-PK: world_id, household_id, cohort_id
+PK: world_id, household_id, cohort_id, valid_interval_from
 
 - `world_id` : ID / REQUIRED — MC-HouseholdCohortWeight.worldId
 - `household_id` : ID / REQUIRED — MC-HouseholdCohortWeight.householdId
 - `cohort_id` : ID / REQUIRED — MC-HouseholdCohortWeight.cohortId
 - `represented_persons` : EXACT_NUMBER / REQUIRED_CANDIDATE — MC-HouseholdCohortWeight.representedPersons ; {"rule":"nonnegative exact quantity; precision, units and strictly positive cases owner-qualified","source":"D03 candidate intrinsic logical domain"}
-- `valid_interval_from` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-HouseholdCohortWeight.validInterval
+- `valid_interval_from` : LOGICAL_INSTANT / REQUIRED — MC-HouseholdCohortWeight.validInterval
 - `valid_interval_to` : LOGICAL_INSTANT / OPTIONAL — MC-HouseholdCohortWeight.validInterval
 
 - FK MA-155: (world_id, household_id) → household(world_id, household_id) requise
@@ -93,3 +93,4 @@ PK: world_id, household_id, cohort_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 - Contrainte candidate : valid_interval_to absent ou strictement supérieur à valid_interval_from
+- Contrainte candidate : RG-02: no overlapping intervals for same household/cohort; adjacency allowed

@@ -1,4 +1,4 @@
-# CA — modèle logique candidat v0.2
+# CA — modèle logique candidat v0.3
 
 ## character
 PK: world_id, character_id
@@ -6,12 +6,12 @@ PK: world_id, character_id
 - `world_id` : ID / REQUIRED — MC-Character.worldId
 - `character_id` : ID / REQUIRED — MC-Character.characterId
 - `origin` : DOMAIN_CODE / TO_QUALIFY — MC-Character.origin
-- `traits` : STRUCTURED_VALUE_PENDING / TO_QUALIFY — MC-Character.traits
+- `traits` : PROFILE_PROJECTION / DERIVED_CANDIDATE — MC-Character.traits
 - `life_status` : DOMAIN_CODE / TO_QUALIFY — MC-Character.lifeStatus
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
-
+- Contrainte candidate : Profile absent until detailed simulation activated; exactly five trait rows when activated
 
 ## goal
 PK: world_id, goal_id
@@ -97,7 +97,7 @@ PK: world_id, modifier_id
 - FK MA-026: (world_id, actor_observation_026_observation_id) → actor_observation(world_id, observation_id) requise
 - FK MA-027: (world_id, rule_version_027_rule_id, rule_version_027_version) → rule_version(world_id, rule_id, version) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
-- UNIQUE candidate: (world_id, relationship_025_observer_id, relationship_025_subject_id, actor_observation_026_observation_id, rule_version_027_rule_id, rule_version_027_version, dimension) — RG-04/REL-08
+- Unique (world_id, relationship_025_observer_id, relationship_025_subject_id, actor_observation_026_observation_id, rule_version_027_rule_id, rule_version_027_version, dimension) — always ; RG-04/REL-08
 
 
 ## actor_observation
@@ -115,7 +115,7 @@ PK: world_id, observation_id
 - FK MA-032: (world_id, claim_claim_id) → information_claim(world_id, claim_id) optionnelle
 - FK MA-033: (world_id, fact_fact_id) → domain_fact(world_id, fact_id) optionnelle
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
-
+- Unique (world_id, observation_id, character_030_character_id) — always ; CA appraisal actor consistency
 - Contrainte candidate : Exactly one primary object (claim or fact) per observed occurrence; permission at observation and projection
 
 ## relationship_assessment
@@ -150,3 +150,64 @@ PK: world_id, left_observation_id, right_assessment_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 
+
+## character_psychology — extension candidate
+PK: world_id, character_id
+
+- `world_id` : ID / REQUIRED — CA/OCEAN ; {}
+- `character_id` : ID / REQUIRED — CA/OCEAN ; {}
+- `model_version` : VERSION_TOKEN / REQUIRED_CANDIDATE — CA/OCEAN-v4 ; {}
+- `initial_archetype` : DOMAIN_CODE / REQUIRED_CANDIDATE — CA/OCEAN-v4 ; {"values":["INTJ","INTP","ENTJ","ENTP","INFJ","INFP","ENFJ","ENFP","ISTJ","ISFJ","ESTJ","ESFJ","ISTP","ISFP","ESTP","ESFP"]}
+- `plasticity` : BOUNDED_SCORE / REQUIRED_CANDIDATE — CA/OCEAN-v4 ; {"min":20,"max":85,"scale":0}
+- `sensitivity` : BOUNDED_SCORE / REQUIRED_CANDIDATE — CA/OCEAN-v4 ; {"min":0,"max":100,"scale":0}
+- `resilience` : BOUNDED_SCORE / REQUIRED_CANDIDATE — CA/OCEAN-v4 ; {"min":0,"max":100,"scale":0}
+- `persistence` : BOUNDED_SCORE / REQUIRED_CANDIDATE — CA/OCEAN-v4 ; {"min":0,"max":100,"scale":0}
+- `inertia` : BOUNDED_SCORE / REQUIRED_CANDIDATE — CA/OCEAN-v4 ; {"min":0,"max":100,"scale":0}
+- `adaptability` : BOUNDED_SCORE / REQUIRED_CANDIDATE — CA/OCEAN-v4 ; {"min":0,"max":100,"scale":0}
+- `stress` : BOUNDED_SCORE / REQUIRED_CANDIDATE — CA/OCEAN-v4 ; {"min":0,"max":100,"scale":0}
+- `cooperation` : BOUNDED_SCORE / REQUIRED_CANDIDATE — CA/OCEAN-v4 ; {"min":0,"max":100,"scale":0}
+- `public_service_priority` : BOUNDED_SCORE / REQUIRED_CANDIDATE — CA/OCEAN-v4 ; {"min":5,"max":95,"scale":0}
+- `procedural_integrity_priority` : BOUNDED_SCORE / REQUIRED_CANDIDATE — CA/OCEAN-v4 ; {"min":5,"max":95,"scale":0}
+- `plastic_evidence` : SIGNED_INTEGER / REQUIRED_CANDIDATE — CA/OCEAN-v4 ; {"min":-12,"max":12}
+- `last_revision_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — CA/OCEAN-v4 ; {}
+- `last_fact_id` : ID / OPTIONAL_GROUP — CA/OCEAN-v4 ; {}
+- `public_service_evidence` : SIGNED_INTEGER / REQUIRED_CANDIDATE — CA/OCEAN-v4 ; {"min":-12,"max":12}
+- `public_service_carry` : SIGNED_INTEGER / REQUIRED_CANDIDATE — CA/OCEAN-v4 ; {}
+- `procedural_integrity_evidence` : SIGNED_INTEGER / REQUIRED_CANDIDATE — CA/OCEAN-v4 ; {"min":-12,"max":12}
+- `procedural_integrity_carry` : SIGNED_INTEGER / REQUIRED_CANDIDATE — CA/OCEAN-v4 ; {}
+
+- FK CA-PROFILE: (world_id, character_id) → character(world_id, character_id) requise
+- FK CA-LAST-FACT: (world_id, last_fact_id) → domain_fact(world_id, fact_id) optionnelle
+
+- Contrainte candidate : Named activated characters only; archetype provenance; player priorities explicit command; NPC changes observed evidence; atomic with traits and receipts
+
+## character_trait_state — extension candidate
+PK: world_id, character_id, dimension
+
+- `world_id` : ID / REQUIRED — CA/OCEAN ; {}
+- `character_id` : ID / REQUIRED — CA/OCEAN ; {}
+- `dimension` : DOMAIN_CODE / REQUIRED — CA/OCEAN-v4 ; {"values":["openness","conscientiousness","extraversion","agreeableness","neuroticism"]}
+- `value` : BOUNDED_SCORE / REQUIRED_CANDIDATE — CA/OCEAN-v4 ; {"min":5,"max":95,"scale":0}
+- `evidence` : SIGNED_INTEGER / REQUIRED_CANDIDATE — CA/OCEAN-v4 ; {"min":-1200,"max":1200}
+- `residual` : SIGNED_INTEGER / REQUIRED_CANDIDATE — CA/OCEAN-v4 ; {}
+
+- FK CA-TRAIT-PROFILE: (world_id, character_id) → character_psychology(world_id, character_id) requise
+
+- Contrainte candidate : Exactly one row per five dimensions at activation; no redundant four-trait or current MBTI type
+
+## character_appraisal_receipt — extension candidate
+PK: world_id, observation_id, rule_id, rule_version
+
+- `world_id` : ID / REQUIRED — CA/OCEAN ; {}
+- `character_id` : ID / REQUIRED — CA/OCEAN ; {}
+- `observation_id` : ID / REQUIRED — CA/OCEAN-v4 ; {}
+- `rule_id` : ID / REQUIRED — CA/OCEAN-v4 ; {}
+- `rule_version` : VERSION_TOKEN / REQUIRED — CA/OCEAN-v4 ; {}
+- `applied_fact_id` : ID / REQUIRED — CA/OCEAN-v4 ; {}
+
+- FK CA-APPRAISAL-OBS: (world_id, observation_id, character_id) → actor_observation(world_id, observation_id, character_030_character_id) requise
+- FK CA-APPRAISAL-PROFILE: (world_id, character_id) → character_psychology(world_id, character_id) requise
+- FK CA-APPRAISAL-RULE: (world_id, rule_id, rule_version) → rule_version(world_id, rule_id, version) requise
+- FK CA-APPRAISAL-FACT: (world_id, applied_fact_id) → domain_fact(world_id, fact_id) requise
+
+- Contrainte candidate : Idempotent by observation/rule version; owner commits profile revision and receipt atomically; accessible observation only; event-level dedup across exposures remains open

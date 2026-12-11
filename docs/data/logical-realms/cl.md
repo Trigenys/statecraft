@@ -1,4 +1,4 @@
-# CL — modèle logique candidat v0.2
+# CL — modèle logique candidat v0.3
 
 ## rule_version
 PK: world_id, rule_id, version
@@ -56,7 +56,7 @@ PK: world_id, mandate_id
 - FK MA-040: (world_id, jurisdiction_040_jurisdiction_id) → jurisdiction(world_id, jurisdiction_id) requise
 - FK MA-057: (world_id, certified_result_057_election_id, certified_result_057_result_version) → certified_result(world_id, election_id, result_version) optionnelle
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
-
+- Unique (world_id, mandate_id, character_038_character_id) — always ; RG-18 candidate referenced superkey
 - Contrainte candidate : valid_interval_to absent ou strictement supérieur à valid_interval_from
 
 ## mandate_status_history

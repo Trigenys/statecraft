@@ -1,4 +1,4 @@
-# JA — modèle logique candidat v0.2
+# JA — modèle logique candidat v0.3
 
 ## case_file
 PK: world_id, review_id

@@ -1,4 +1,4 @@
-# WT — modèle logique candidat v0.2
+# WT — modèle logique candidat v0.3
 
 ## world_session
 PK: world_id
@@ -39,11 +39,17 @@ PK: world_id, schedule_id
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-ScheduledEvent.status
 - `causation_fact_id` : ID / OPTIONAL_GROUP — MC-ScheduledEvent.causationRef
 - `sequence` : NONNEG_INTEGER / REQUIRED_CANDIDATE — D03-AUDIT
+- `command_id` : ID / REQUIRED_CANDIDATE — DC-09 ; {}
+- `owner_realm` : DOMAIN_CODE / REQUIRED_CANDIDATE — DC-09 ; {"values":["WT","GT","PD","CA","CL","EP","LG","PA","JA","PF","MM","EE","BM","IP","MO","SO","DT","EC","CN","SP"]}
+- `command_kind` : DOMAIN_CODE / TO_QUALIFY — DC-09 ; {}
+- `command_version` : VERSION_TOKEN / REQUIRED_CANDIDATE — DC-09 ; {}
+- `command_payload` : STRUCTURED_VALUE_PENDING / TO_QUALIFY — DC-09 ; {}
 
 - FK MA-009: (world_id) → world_session(world_id) requise
 - FK MC-ScheduledEvent.causationRef: (world_id, causation_fact_id) → domain_fact(world_id, fact_id) optionnelle
-
-
+- Unique (world_id, sequence) — always ; DC-09
+- Unique (world_id, command_id) — always ; DC-09 retry retains id
+- Contrainte candidate : Strict future (tick,phase) relative to trigger; stable (due_time,phase,priority,sequence,schedule_id); committed receipt lookup by command_id; payload fingerprint match
 
 ## command_receipt
 PK: world_id, command_id
@@ -70,11 +76,12 @@ PK: world_id, fact_id
 - `recorded_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-DomainFact.recordedAt ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
 - `rule_version_rule_id` : ID / OPTIONAL_GROUP — MC-DomainFact.ruleVersion
 - `rule_version_version` : VERSION_TOKEN / OPTIONAL_GROUP — MC-DomainFact.ruleVersion
+- `commit_sequence` : COMMIT_WATERMARK / REQUIRED_CANDIDATE — RG-12/DC-08 ; {"rule":"positive monotonic sequence, unique in world"}
 
 - FK MA-011: (world_id) → world_session(world_id) requise
 - FK MC-DomainFact.ruleVersion: (world_id, rule_version_rule_id, rule_version_version) → rule_version(world_id, rule_id, version) optionnelle
-
-
+- Unique (world_id, commit_sequence) — always ; RG-12
+- Contrainte candidate : occurred_at <= recorded_at; source_ref owner contract still open; commit_sequence never reused
 
 ## causal_link
 PK: world_id, cause_ref, effect_ref, relation_kind

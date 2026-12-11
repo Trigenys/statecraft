@@ -1,4 +1,4 @@
-# MM — modèle logique candidat v0.2
+# MM — modèle logique candidat v0.3
 
 ## market
 PK: world_id, market_id
@@ -64,7 +64,7 @@ PK: world_id, price_observation_id
 
 
 ## economic_indicator
-PK: world_id, indicator_id, period, version
+PK: world_id, world_country_105_country_instance_id, indicator_id, period, version
 
 - `world_id` : ID / REQUIRED — MC-EconomicIndicator.worldId
 - `indicator_id` : ID / REQUIRED — MC-EconomicIndicator.indicatorId

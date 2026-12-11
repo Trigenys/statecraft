@@ -1,4 +1,4 @@
-# PA — modèle logique candidat v0.2
+# PA — modèle logique candidat v0.3
 
 ## agenda
 PK: world_id, agenda_id
@@ -25,12 +25,13 @@ PK: world_id, task_id
 - `authority_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-Task.authorityRef
 - `case_078_case_id` : ID / OPTIONAL_GROUP — MA-078
 - `execution_plan_080_plan_id` : ID / OPTIONAL_GROUP — MA-080
+- `execution_plan_080_version` : VERSION_TOKEN / OPTIONAL_GROUP — MA-080 ; {}
 
 - FK MA-078: (world_id, case_078_case_id) → case(world_id, case_id) optionnelle
-- FK MA-080: (world_id, execution_plan_080_plan_id) → execution_plan(world_id, plan_id) optionnelle
+- FK MA-080: (world_id, execution_plan_080_plan_id, execution_plan_080_version) → execution_plan(world_id, plan_id, version) optionnelle
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
-
+- Contrainte candidate : MA-080 optional plan id/version both present or absent
 
 ## delegation
 PK: world_id, offer_id
@@ -63,11 +64,11 @@ PK: world_id, case_id
 
 
 ## execution_plan
-PK: world_id, plan_id
+PK: world_id, plan_id, version
 
 - `world_id` : ID / REQUIRED — MC-ExecutionPlan.worldId
 - `plan_id` : ID / REQUIRED — MC-ExecutionPlan.planId
-- `version` : VERSION_TOKEN / REQUIRED_CANDIDATE — MC-ExecutionPlan.version ; {"rule":"nonempty immutable version token; owner resolution required","source":"D03 candidate intrinsic logical domain"}
+- `version` : VERSION_TOKEN / REQUIRED — MC-ExecutionPlan.version ; {"rule":"nonempty immutable version token; owner resolution required","source":"D03 candidate intrinsic logical domain"}
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-ExecutionPlan.status
 - `enacted_act_079_act_id` : ID / REQUIRED — MA-079
 - `enacted_act_079_version` : VERSION_TOKEN / REQUIRED — MA-079
@@ -127,5 +128,5 @@ PK: world_id, assignment_id
 - FK MA-171: (world_id, character_171_character_id) → character(world_id, character_id) requise
 - FK MA-172: (world_id, delegation_172_offer_id) → delegation(world_id, offer_id) optionnelle
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
-- UNIQUE candidate: (world_id, delegation_172_offer_id) — MA-172
+- Unique (world_id, delegation_172_offer_id) — reference present ; MA-172
 - Contrainte candidate : valid_interval_to absent ou strictement supérieur à valid_interval_from

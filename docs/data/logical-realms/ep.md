@@ -1,4 +1,4 @@
-# EP — modèle logique candidat v0.2
+# EP — modèle logique candidat v0.3
 
 ## party
 PK: world_id, party_id
@@ -139,7 +139,7 @@ PK: world_id, activity_id
 - FK MA-058: (world_id, candidacy_058_candidacy_id) → candidacy(world_id, candidacy_id) requise
 - FK MA-061: (world_id, agenda_reservation_061_reservation_id) → agenda_reservation(world_id, reservation_id) optionnelle
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
-- UNIQUE candidate: (world_id, agenda_reservation_061_reservation_id) — MA-061
+- Unique (world_id, agenda_reservation_061_reservation_id) — reference present ; MA-061
 - Contrainte candidate : window_to absent ou strictement supérieur à window_from
 
 ## campaign_commitment
