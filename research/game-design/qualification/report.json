@@ -82,12 +82,14 @@
   "phaseProbes": [
     {
       "id": "duplicate-action-same-month",
-      "result": "ACCEPTED",
+      "result": "REJECTED",
+      "reason": "invalid action",
       "expectation": "REJECTED"
     },
     {
       "id": "skip-quiet-month-action",
-      "result": "ACCEPTED",
+      "result": "REJECTED",
+      "reason": "resolve scene first",
       "expectation": "REJECTED"
     },
     {
@@ -120,6 +122,6 @@
     "LAB03 is partial handoff fixture, not general LAB02 import",
     "Policies differ in narrative trajectory but not physical service in LAB03; budget fixed, no meaningful resource tradeoff in this lab",
     "No calibrated political or economic model",
-    "Probes reveal protocol defects; no product acceptance"
+    "Phase probes now pass; experimental mode measured separately."
   ]
 }
