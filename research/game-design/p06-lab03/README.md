@@ -18,3 +18,6 @@ Optional checkbox selects personality; prior API modes unchanged. Four illustrat
 
 ## Plasticity mode
 The checkbox now selects plasticity; previous API modes remain. Six individual coefficients, 16 fictional type labels used as starting presets, deterministic individual variation, fixed-point carry, bounded trait updates and adaptation of plasticity. Player selects initial archetype only, legal options remain independent of profile. Run ../qualification/plasticity.mjs. No empirical MBTI speed inference or political identity assignment.
+
+## OCEAN mode
+Checkbox selects OCEAN. Existing API modes remain. The five continuous traits replace the four provisional axes in this mode; the same plasticity integrator handles all five. Neuroticism is emotional reactivity, not current stress or a diagnosis. The 16 labels are fictional starting presets with independent individual variation; no empirical MBTI mapping. Player options unchanged. Run ../qualification/ocean.mjs.

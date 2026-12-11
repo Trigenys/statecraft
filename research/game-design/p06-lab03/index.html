@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Statecraft — Une année à Valmont</title><style>*{box-sizing:border-box}body{margin:0;background:#111b23;color:#f4efe5;font:16px/1.6 system-ui}main{max-width:760px;margin:auto;padding:24px 18px 48px}h1{font-size:clamp(28px,6vw,46px);line-height:1.15}.eyebrow,small{color:#dfbf83}.panel{padding:18px;border:1px solid #405461;border-radius:12px;background:#1b2933;margin:14px 0}.actions{display:grid;gap:8px}button,input,select{font:inherit;background:#253846;color:#f4efe5;border:1px solid #667d8a;border-radius:8px;padding:12px}button{cursor:pointer;text-align:left}button:focus-visible{outline:2px solid #e3ba73}label{display:block;margin:8px 0}.muted{color:#b4c0c5}.stats{display:flex;flex-wrap:wrap;gap:12px}.stats>div{flex:1;min-width:100px}blockquote{border-left:3px solid #e3ba73;margin:12px 0;padding:12px;background:#15232c}</style></head><body><main><small>STATECRAFT · P06-LAB03 · FICTION</small><h1>Une année à Valmont</h1><p class="muted">Les autres personnages n'attendent plus votre prochain chapitre.</p><details class="panel"><summary>Comparer une autre trajectoire</summary><label>Graine <input id="seed" type="number" min="0" max="4294967295" value="42"></label><label>Passé <select id="prior"><option value="reference">Entretien reporté (référence)</option><option value="dialogue">Entretien accepté (contrefactuel)</option></select></label><label><input id="experiment" type="checkbox"> Activer les archétypes et la plasticité</label><label>Archétype fictif initial <select id="archetype"><option value="INTJ">INTJ</option><option value="INTP">INTP</option><option value="ENTJ">ENTJ</option><option value="ENTP">ENTP</option><option value="INFJ">INFJ</option><option value="INFP">INFP</option><option value="ENFJ">ENFJ</option><option value="ENFP">ENFP</option><option value="ISTJ">ISTJ</option><option value="ISFJ">ISFJ</option><option value="ESTJ">ESTJ</option><option value="ESFJ">ESFJ</option><option value="ISTP">ISTP</option><option value="ISFP">ISFP</option><option value="ESTP">ESTP</option><option value="ESFP">ESFP</option></select></label><button id="restart">Recommencer</button></details><div id="game" aria-live="polite"></div><footer class="muted">Laboratoire de conception, règles fictives. Aucun service externe.</footer></main><script>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Statecraft — Une année à Valmont</title><style>*{box-sizing:border-box}body{margin:0;background:#111b23;color:#f4efe5;font:16px/1.6 system-ui}main{max-width:760px;margin:auto;padding:24px 18px 48px}h1{font-size:clamp(28px,6vw,46px);line-height:1.15}.eyebrow,small{color:#dfbf83}.panel{padding:18px;border:1px solid #405461;border-radius:12px;background:#1b2933;margin:14px 0}.actions{display:grid;gap:8px}button,input,select{font:inherit;background:#253846;color:#f4efe5;border:1px solid #667d8a;border-radius:8px;padding:12px}button{cursor:pointer;text-align:left}button:focus-visible{outline:2px solid #e3ba73}label{display:block;margin:8px 0}.muted{color:#b4c0c5}.stats{display:flex;flex-wrap:wrap;gap:12px}.stats>div{flex:1;min-width:100px}blockquote{border-left:3px solid #e3ba73;margin:12px 0;padding:12px;background:#15232c}</style></head><body><main><small>STATECRAFT · P06-LAB03 · FICTION</small><h1>Une année à Valmont</h1><p class="muted">Les autres personnages n'attendent plus votre prochain chapitre.</p><details class="panel"><summary>Comparer une autre trajectoire</summary><label>Graine <input id="seed" type="number" min="0" max="4294967295" value="42"></label><label>Passé <select id="prior"><option value="reference">Entretien reporté (référence)</option><option value="dialogue">Entretien accepté (contrefactuel)</option></select></label><label><input id="experiment" type="checkbox"> Activer Big Five et la plasticité</label><label>Archétype fictif initial <select id="archetype"><option value="INTJ">INTJ</option><option value="INTP">INTP</option><option value="ENTJ">ENTJ</option><option value="ENTP">ENTP</option><option value="INFJ">INFJ</option><option value="INFP">INFP</option><option value="ENFJ">ENFJ</option><option value="ENFP">ENFP</option><option value="ISTJ">ISTJ</option><option value="ISFJ">ISFJ</option><option value="ESTJ">ESTJ</option><option value="ESFJ">ESFJ</option><option value="ISTP">ISTP</option><option value="ISFP">ISFP</option><option value="ESTP">ESTP</option><option value="ESFP">ESFP</option></select></label><button id="restart">Recommencer</button></details><div id="game" aria-live="polite"></div><footer class="muted">Laboratoire de conception, règles fictives. Aucun service externe.</footer></main><script>
 function rnd(seed,month,domain){let h=(seed^Math.imul(month+1,0x9e3779b9)^domain)>>>0;h=Math.imul(h^(h>>>16),0x7feb352d)>>>0;h=Math.imul(h^(h>>>15),0x846ca68b)>>>0;return(h^(h>>>16))>>>0;}
 
 const PERSON_RULE="CA-PERSONALITY-LAB-v1";
@@ -12,7 +12,55 @@ function makeProfiles(){
 
 const ARCHETYPES=["INTJ","INTP","ENTJ","ENTP","INFJ","INFP","ENFJ","ENFP","ISTJ","ISFJ","ESTJ","ESFJ","ISTP","ISFP","ESTP","ESFP"];
 const PLASTIC_RULE="CA-PLASTICITY-LAB-v2";
-function plasticMode(s){return s.experiment==="plasticity";}
+
+const OCEAN=["openness","conscientiousness","extraversion","agreeableness","neuroticism"];
+const OCEAN_RULE="CA-OCEAN-LAB-v3";
+function oceanMode(s){return s.experiment==="ocean";}
+function axes(p){return p.model==="OCEAN"?OCEAN:TRAITS;}
+function makeOceanProfiles(seed,playerType){
+ const profiles=makePlasticProfiles(seed,playerType);
+ for(let i=0;i<ACTORS.length;i++){
+  const p=profiles[ACTORS[i]],t=p.archetype;
+  // Fictional presets only: no psychometric crosswalk. N is independent of the four letters.
+  const a=[t[1]==="N"?62:38,t[3]==="J"?62:38,t[0]==="E"?62:38,t[2]==="F"?58:42,50];
+  p.model="OCEAN";
+  p.traits=Object.fromEntries(OCEAN.map((k,j)=>[k,a[j]+rnd(seed,0,1800+i*19+j)%25-12]));
+  p.evidence=Object.fromEntries(OCEAN.map(k=>[k,0]));p.residual=Object.fromEntries(OCEAN.map(k=>[k,0]));
+  // Individual rate has wide variation and only a small fictional preset offset.
+  p.coefficients.plasticity=Math.max(20,Math.min(85,52+(t[3]==="P"?3:-3)+rnd(seed,0,1900+i*19)%45-22));
+ }
+ return profiles;
+}
+function oceanAppraisal(t,event,actor){
+ const delta=Object.fromEntries(OCEAN.map(k=>[k,0]));let stress=0,cooperation=0;
+ const {openness:o,conscientiousness:c,extraversion:e,agreeableness:a,neuroticism:n}=t;
+ if(event==="service-strain"){
+  stress=4+Math.floor(n/15);cooperation=a>=60?1:-2;
+  delta.openness=o>=60?1:-1;delta.conscientiousness=c>=50?2:1;
+  delta.extraversion=e>=60?1:0;delta.agreeableness=a>=60?1:-1;delta.neuroticism=2;
+ }else if(event==="service-recovery"){
+  stress=-8;cooperation=3;delta.openness=2;delta.conscientiousness=1;delta.agreeableness=1;delta.neuroticism=-2;
+ }else if(event==="heard"){
+  stress=-4;cooperation=3;delta.openness=1;delta.extraversion=1;delta.agreeableness=2;delta.neuroticism=-1;
+ }else if(event==="unanswered"||event==="declined"){
+  // A decision maker and a recipient do not experience the same act identically.
+  stress=actor==="player"?2:5+Math.floor(n/25);cooperation=-2;
+  delta.openness=-1;delta.agreeableness=-1;delta.neuroticism=1;
+  delta.extraversion=actor==="player"?0:e>=60?1:-1;
+ }else if(event==="delegated"){
+  stress=-2;cooperation=1;delta.conscientiousness=2;delta.extraversion=1;
+ }else if(event==="maintenance-authorized"){
+  stress=-3;cooperation=2;delta.conscientiousness=2;delta.neuroticism=-1;
+ }else throw Error("unknown OCEAN appraisal");
+ return {delta,stress,cooperation};
+}
+function oceanUtility(p,c){
+ const t=p.traits;
+ const weights=c.kind==="trade-pressure"?{extraversion:2,agreeableness:-1,neuroticism:1,conscientiousness:1}:c.kind==="mutual-aid"?{agreeableness:2,openness:1,extraversion:1,conscientiousness:1,neuroticism:-1}:{};
+ return Math.trunc(Object.entries(weights).reduce((sum,[k,w])=>sum+(t[k]-50)*w,0)/20);
+}
+
+function plasticMode(s){return s.experiment==="plasticity"||oceanMode(s);}
 function configureProfile(p,type,seed,actor){
  const ix=ARCHETYPES.indexOf(type);if(ix<0)throw Error("unknown fictional archetype");
  const jitter=(k,span)=>rnd(seed,0,800+actor*17+k)%(2*span+1)-span;
@@ -37,7 +85,7 @@ function plasticAppraisal(p,event,delta,stress,cooperation){
  const soft=(x,d)=>Math.trunc(d*(d>=0?100-x:x)/50);
  p.stress=clamp(p.stress+soft(p.stress,scaledStress));
  p.cooperation=clamp(p.cooperation+soft(p.cooperation,cooperation));
- for(const k of TRAITS)p.evidence[k]=Math.max(-1200,Math.min(1200,p.evidence[k]+delta[k]*(50+c.sensitivity)));
+ for(const k of axes(p))p.evidence[k]=Math.max(-1200,Math.min(1200,p.evidence[k]+delta[k]*(50+c.sensitivity)));
  const signal=event==="service-recovery"||event==="heard"?2:event==="service-strain"||event==="declined"||event==="unanswered"?-1:0;
  p.plasticEvidence=Math.max(-12,Math.min(12,p.plasticEvidence+signal));
 }
@@ -46,7 +94,7 @@ function closePlasticMonth(s,id,p){
  p.stress=Math.max(0,p.stress-(1+Math.floor(c.resilience/20)));
  const parents=[...(p.lastPersonalCause?[p.lastPersonalCause]:[]),...p.history.filter(h=>h.month===s.month).map(h=>h.appraisal)];
  const changes={};
- for(const k of TRAITS){
+ for(const k of axes(p)){
   const e=p.evidence[k],headroom=e>=0?Math.max(0,95-p.traits[k]):Math.max(0,p.traits[k]-5);
   const rate=Math.trunc(c.plasticity*(100-c.inertia/2)/100);
   const drive=Math.trunc(e*rate*headroom/10000);
@@ -58,8 +106,8 @@ function closePlasticMonth(s,id,p){
  }
  if(Math.abs(p.plasticEvidence)>=4){c.plasticity=Math.max(20,Math.min(85,c.plasticity+Math.sign(p.plasticEvidence)));p.plasticEvidence-=4*Math.sign(p.plasticEvidence);}
  else if(p.lastExperienceMonth!==s.month)p.plasticEvidence-=Math.sign(p.plasticEvidence);
- if(parents.length&&(p.lastExperienceMonth===s.month||Object.keys(changes).length||priorRate!==c.plasticity||TRAITS.some(k=>p.evidence[k]!==0||p.residual[k]!==0)))
-  p.lastPersonalCause=causal(s,"plasticity-state",parents,{actor:id,changes,plasticityBefore:priorRate,plasticityAfter:c.plasticity,evidence:{...p.evidence},residual:{...p.residual},rule:PLASTIC_RULE});
+ if(parents.length&&(p.lastExperienceMonth===s.month||Object.keys(changes).length||priorRate!==c.plasticity||axes(p).some(k=>p.evidence[k]!==0||p.residual[k]!==0)))
+  p.lastPersonalCause=causal(s,"plasticity-state",parents,{actor:id,changes,plasticityBefore:priorRate,plasticityAfter:c.plasticity,evidence:{...p.evidence},residual:{...p.residual},rule:oceanMode(s)?OCEAN_RULE:PLASTIC_RULE});
 }
 
 function personalityMode(s){return s.experiment==="personality"||plasticMode(s);}
@@ -67,11 +115,12 @@ function feedbackMode(s){return s.experiment==="feedback"||personalityMode(s);}
 function observePerson(s,id,event,source,access){
  if(!personalityMode(s)||!ACTORS.includes(id)||!source||!s.causalNodes.some(x=>x.id===source))throw Error("invalid personality observation");
  if(!(access==="public"||access==="private:"+id))return false;
- const p=s.profiles[id],rule=plasticMode(s)?PLASTIC_RULE:PERSON_RULE,key=source+":"+id+":"+rule;
+ const p=s.profiles[id],rule=oceanMode(s)?OCEAN_RULE:plasticMode(s)?PLASTIC_RULE:PERSON_RULE,key=source+":"+id+":"+rule;
  if(p.seen.includes(key))return false;
- const t=p.traits,delta={caution:0,empathy:0,assertiveness:0,openness:0};let stress=0,cooperation=0;
+ const t=p.traits;let delta={caution:0,empathy:0,assertiveness:0,openness:0},stress=0,cooperation=0;
  // Same observation, distinct appraisal based on fictional traits. No clinical model.
- if(event==="service-strain"){
+ if(oceanMode(s)){({delta,stress,cooperation}=oceanAppraisal(t,event,id));}
+ else if(event==="service-strain"){
   stress=t.caution>=65?8:4;delta.caution=t.caution>=65?2:0;delta.empathy=t.empathy>=65?2:0;
   delta.assertiveness=t.assertiveness>=60?2:0;cooperation=t.openness>=65?1:-2;
  }else if(event==="service-recovery"){
@@ -104,7 +153,7 @@ function closePersonalMonth(s){
 }
 function selectPersonalInitiative(s,id,candidates,drawDomain){
  const p=s.profiles[id],t=p.traits;
- const scores=candidates.map(c=>({kind:c.kind,score:c.base+Math.trunc((t[c.trait]-50)/5)+Math.trunc((p.cooperation-50)*c.coop/10)+Math.trunc(p.stress*c.stress/10)+(plasticMode(s)?Math.trunc((p.coefficients.adaptability-50)*c.coop/10):0)+(rnd(s.seed,s.month,drawDomain+c.offset)%9)-4,urgency:c.urgency}));
+ const scores=candidates.map(c=>({kind:c.kind,score:c.base+(oceanMode(s)?oceanUtility(p,c):Math.trunc((t[c.trait]-50)/5))+Math.trunc((p.cooperation-50)*c.coop/10)+Math.trunc(p.stress*c.stress/10)+(plasticMode(s)?Math.trunc((p.coefficients.adaptability-50)*c.coop/10):0)+(rnd(s.seed,s.month,drawDomain+c.offset)%9)-4,urgency:c.urgency}));
  // No-op competes with the initiatives. Legal/role eligibility still lives outside this selector.
  scores.push({kind:null,score:10+Math.trunc(p.stress/12),urgency:0});
  scores.sort((a,b)=>b.score-a.score||(String(a.kind)<String(b.kind)?-1:1));
@@ -113,7 +162,7 @@ function selectPersonalInitiative(s,id,candidates,drawDomain){
 
 function start(seed=42,prior="reference",experiment=false,playerType="INTJ"){
  if(!Number.isInteger(seed)||seed<0||seed>4294967295||!["reference","dialogue"].includes(prior))throw Error("invalid start");
- return {seed,prior,experiment,...((experiment==="feedback"||experiment==="personality"||experiment==="plasticity")?{marketActivity:6,pressure:0,pressureBand:"normal",lastServiceCause:null,lastBudgetCause:null,lastPressureCause:null,publicReports:[]}:{}),...(experiment==="personality"?{profiles:makeProfiles()}:experiment==="plasticity"?{profiles:makePlasticProfiles(seed,playerType)}:{}),phase:"READY",month:0,budget:3,committed:3,service:2,memories:[{actor:"marc",kind:"report",at:-24},{actor:"noor",kind:"heard",at:-23},{actor:"noor",kind:prior==="reference"?"unanswered":"heard",at:-18},{actor:"marc",kind:"followup-delegated",at:-12},{actor:"player",kind:"review-requested",at:0}],requests:[],events:[],lastScene:{},scene:null,choices:[],ended:false,pendingRepairs:[],causalNodes:[],causalEdges:[],repairAuthority:experiment?2:0};
+ return {seed,prior,experiment,...((experiment==="feedback"||experiment==="personality"||experiment==="plasticity"||experiment==="ocean")?{marketActivity:6,pressure:0,pressureBand:"normal",lastServiceCause:null,lastBudgetCause:null,lastPressureCause:null,publicReports:[]}:{}),...(experiment==="personality"?{profiles:makeProfiles()}:experiment==="plasticity"?{profiles:makePlasticProfiles(seed,playerType)}:experiment==="ocean"?{profiles:makeOceanProfiles(seed,playerType)}:{}),phase:"READY",month:0,budget:3,committed:3,service:2,memories:[{actor:"marc",kind:"report",at:-24},{actor:"noor",kind:"heard",at:-23},{actor:"noor",kind:prior==="reference"?"unanswered":"heard",at:-18},{actor:"marc",kind:"followup-delegated",at:-12},{actor:"player",kind:"review-requested",at:0}],requests:[],events:[],lastScene:{},scene:null,choices:[],ended:false,pendingRepairs:[],causalNodes:[],causalEdges:[],repairAuthority:experiment?2:0};
 }
 function options(s){if(s.ended||s.phase!=="AWAIT_ACTION")return [];if(!s.scene)return ["wait"];const a=["respond","delegate","defer","decline"];const r=s.requests.find(x=>x.id===s.scene);if(s.experiment&&s.month<12&&s.service<2&&s.budget>=1&&s.repairAuthority>0&&r?.actor==="marc")a.push("repair");return a;}
 function causal(s,kind,parents=[],detail={}){
@@ -127,8 +176,8 @@ function check(s){
  if(s.budget+s.committed!==6||s.budget<0||s.service<0||s.month>12)throw Error("resources");
  if(s.choices.length!==s.month-(s.phase==="AWAIT_ACTION"?1:0)||new Set(s.choices.map(x=>x.month)).size!==s.choices.length)throw Error("phase receipts");
  if(feedbackMode(s)&&(!Number.isInteger(s.pressure)||s.pressure<0||s.pressure>6||s.marketActivity!==2+2*s.service||s.publicReports.length!==s.month))throw Error("feedback invariant");
- if(personalityMode(s)){for(const id of ACTORS){const p=s.profiles[id];if(TRAITS.some(k=>!Number.isInteger(p.traits[k])||p.traits[k]<0||p.traits[k]>100)||p.stress<0||p.stress>100||p.cooperation<0||p.cooperation>100||p.seen.length!==new Set(p.seen).size||p.lastTraitMonth!==s.choices.length)throw Error("personality invariant");}}
- if(plasticMode(s)){for(const p of Object.values(s.profiles)){if(!ARCHETYPES.includes(p.archetype)||Object.values(p.coefficients).some(v=>!Number.isInteger(v)||v<0||v>100)||p.coefficients.plasticity<20||p.coefficients.plasticity>85||TRAITS.some(k=>p.traits[k]<5||p.traits[k]>95||Math.abs(p.evidence[k])>1200))throw Error("plasticity invariant");}}
+ if(personalityMode(s)){for(const id of ACTORS){const p=s.profiles[id];if(axes(p).some(k=>!Number.isInteger(p.traits[k])||p.traits[k]<0||p.traits[k]>100)||p.stress<0||p.stress>100||p.cooperation<0||p.cooperation>100||p.seen.length!==new Set(p.seen).size||p.lastTraitMonth!==s.choices.length)throw Error("personality invariant");}}
+ if(plasticMode(s)){for(const p of Object.values(s.profiles)){if(!ARCHETYPES.includes(p.archetype)||Object.values(p.coefficients).some(v=>!Number.isInteger(v)||v<0||v>100)||p.coefficients.plasticity<20||p.coefficients.plasticity>85||axes(p).some(k=>p.traits[k]<5||p.traits[k]>95||Math.abs(p.evidence[k])>1200))throw Error("plasticity invariant");}}
  if(new Set(s.requests.map(x=>x.id)).size!==s.requests.length)throw Error("duplicate request");
  if(s.requests.some(x=>x.created>s.month||x.expires<=s.month))throw Error("stale request");
  if(s.scene&&!s.requests.some(x=>x.id===s.scene))throw Error("scene without fact");
@@ -210,11 +259,11 @@ function render(){
  const r=s.requests.find(x=>x.id===s.scene);
  let h='<section class="panel stats"><div><small>Mois</small><br>'+s.month+'/12</div><div><small>Budget restant</small><br>'+s.budget+'</div><div><small>Service</small><br>'+s.service+'</div></section>';
  if(feedbackMode(s))h+='<section class="panel"><small>Activité du marché (indice fictif)</small><p>'+s.marketActivity+'/6</p></section>';
- if(personalityMode(s)){const p=s.profiles.player;h+='<section class="panel"><h2>Évolution de votre personnage</h2><p>Prudence : '+p.traits.caution+' · Empathie : '+p.traits.empathy+' · Assurance : '+p.traits.assertiveness+' · Ouverture : '+p.traits.openness+'</p><p>Stress : '+p.stress+'/100 · Confiance dans la coopération : '+p.cooperation+'/100</p>'+(plasticMode(s)?'<p>Archétype initial : '+p.archetype+' · Plasticité : '+p.coefficients.plasticity+'/100</p>':'')+'<p class="muted">Ces indicateurs fictifs ne retirent aucune action. Les états privés des autres personnages restent cachés.</p></section>';}
+ if(personalityMode(s)){const p=s.profiles.player;h+='<section class="panel"><h2>Évolution de votre personnage</h2><p>'+ (oceanMode(s)?[['Ouverture','openness'],['Conscienciosité','conscientiousness'],['Extraversion','extraversion'],['Agréabilité','agreeableness'],['Réactivité émotionnelle','neuroticism']].map(([label,key])=>label+' : '+p.traits[key]).join(' · '):'Prudence : '+p.traits.caution+' · Empathie : '+p.traits.empathy+' · Assurance : '+p.traits.assertiveness+' · Ouverture : '+p.traits.openness)+'</p><p>Stress : '+p.stress+'/100 · Confiance dans la coopération : '+p.cooperation+'/100</p>'+(plasticMode(s)?'<p>Archétype initial : '+p.archetype+' · Plasticité : '+p.coefficients.plasticity+'/100</p>':'')+'<p class="muted">Ces indicateurs fictifs ne retirent aucune action. Les états privés des autres personnages restent cachés.</p></section>';}
  if(s.ended){h+='<section class="panel"><h2>Une année s’achève</h2><p>Votre histoire demeure ouverte. Les demandes encore valides : '+s.requests.length+'.</p><button id="export">Exporter le diagnostic JSON</button></section>'}
  else {h+='<section class="panel">'+(r?'<small>'+names[r.actor]+'</small><h2>'+titles[r.kind]+'</h2><blockquote>'+dialog[r.kind]+'</blockquote>':'<h2>Un mois sans scène</h2><p>Le monde évolue sans solliciter votre attention.</p>')+'<div class="actions">'+options(s).map(a=>'<button data-action="'+a+'">'+labels[a]+'</button>').join("")+'</div></section>'}
  h+='<section class="panel"><h2>Chronique publique</h2><ol>'+s.events.filter(e=>e.type==="market"||e.type==="repair"||e.type==="world"||e.type==="scene"||e.type==="decision"||e.type==="quiet").map(e=>'<li>M'+e.month+' — '+(names[e.actor]||"Monde")+' : '+(titles[e.detail]||e.detail)+'</li>').join("")+'</ol></section>';
  root.innerHTML=h;root.querySelectorAll("[data-action]").forEach(b=>b.onclick=()=>{s=act(s,b.dataset.action);if(!s.ended)s=tick(s);render()});const e=document.getElementById("export");if(e)e.onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,state:s},null,2)],{type:"application/json"}));a.download="statecraft-lab03.json";a.click();URL.revokeObjectURL(a.href)};
 }
-document.getElementById("restart").onclick=()=>{try{s=tick(start(Number(document.getElementById("seed").value),document.getElementById("prior").value,document.getElementById("experiment").checked?"plasticity":false,document.getElementById("archetype").value));render()}catch{alert("Configuration invalide")}};render();
+document.getElementById("restart").onclick=()=>{try{s=tick(start(Number(document.getElementById("seed").value),document.getElementById("prior").value,document.getElementById("experiment").checked?"ocean":false,document.getElementById("archetype").value));render()}catch{alert("Configuration invalide")}};render();
 </script></body></html>
