@@ -81,6 +81,98 @@ def seed(db):
         db.rollback(); raise
 
 
+def full_schema_audit(db, root):
+    """Native structural/DML compilation coverage, not semantic acceptance."""
+    expected = json.loads((root/'schema-summary.json').read_text())
+    def require(value, label):
+        if not value:
+            raise AssertionError(label)
+    def qi(name):
+        return '"' + name.replace('"', '""') + '"'
+    def pragma(kind, name):
+        return db.execute(f'PRAGMA {kind}({qi(name)})').fetchall()
+
+    tables = sorted(r[0] for r in db.execute(
+        "SELECT name FROM sqlite_schema WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name!='_schema_migration'"))
+    require(len(tables) == expected['relations'], 'domain table count')
+    require(db.execute('PRAGMA foreign_keys').fetchone() == (1,), 'FK enforcement')
+    columns, keys, prefixes, foreign_keys = {}, {}, {}, {}
+    for table in tables:
+        info = pragma('table_info', table)
+        columns[table] = {r[1]: r for r in info}
+        pk = tuple(r[1] for r in sorted((r for r in info if r[5]), key=lambda r: r[5]))
+        require(bool(pk), f'{table}: primary key missing')
+        keys[table] = {pk}
+        prefixes[table] = {pk}
+        for idx in pragma('index_list', table):
+            if idx[4]:  # partial indexes cannot guarantee general FK lookup coverage
+                continue
+            fields = tuple(r[2] for r in pragma('index_info', idx[1]))
+            if not fields or any(f is None for f in fields):
+                continue
+            prefixes[table].add(fields)
+            if idx[2]:
+                keys[table].add(fields)
+        groups = {}
+        for row in pragma('foreign_key_list', table):
+            groups.setdefault(row[0], []).append(row)
+        foreign_keys[table] = [sorted(rows, key=lambda row: row[1]) for rows in groups.values()]
+
+    explicit_indexes = db.execute("SELECT count(*) FROM sqlite_schema WHERE type='index' AND sql IS NOT NULL").fetchone()[0]
+    triggers = {r[0] for r in db.execute("SELECT name FROM sqlite_schema WHERE type='trigger'")}
+    require(sum(len(c) for c in columns.values()) == expected['physicalColumns'], 'column count')
+    require(sum(len(f) for f in foreign_keys.values()) == expected['foreignKeys'], 'FK count')
+    require(explicit_indexes == expected['indexes'], 'index count')
+    require(len(triggers) == expected['triggers'], 'trigger count')
+    blocked = {t for t in tables if f'unqualified_{t}_insert' in triggers}
+    require(len(blocked) == expected['blockedTables'], 'blocked table count')
+    require(all(f'unqualified_{t}_update' in triggers for t in blocked), 'missing update guard')
+    required_edges, coverage = [], []
+    for table in tables:
+        q = qi(table)
+        column = next(iter(columns[table]))
+        # EXPLAIN compiles each DML statement without executing any write.
+        # This exposes native FK mismatch errors even when the database is empty.
+        for statement in (f'INSERT INTO {q} DEFAULT VALUES',
+                          f'UPDATE {q} SET {qi(column)}={qi(column)} WHERE 0',
+                          f'DELETE FROM {q} WHERE 0'):
+            require(bool(db.execute('EXPLAIN ' + statement).fetchall()), f'{table}: DML compilation')
+        for rows in foreign_keys[table]:
+            parent = rows[0][2]
+            local = tuple(row[3] for row in rows)
+            remote = tuple(row[4] for row in rows)
+            require(parent in keys and remote in keys[parent], f'{table}: invalid FK parent key {parent} {remote}')
+            require(any(k[:len(local)] == local for k in prefixes[table]), f'{table}: unindexed FK {local}')
+            if all(columns[table][c][3] or columns[table][c][5] for c in local):
+                required_edges.append((table, parent))
+        coverage.append({'table':table, 'columns':len(columns[table]),
+                         'foreign_keys':len(foreign_keys[table]), 'dml_compiled':3,
+                         'direct_write_guard':table in blocked})
+
+    # A required FK to a blocked parent makes fresh inserts transitively unavailable.
+    # This is a conservative structural dependency classification, not a feature decision.
+    unavailable = set(blocked)
+    reasons = {}
+    while True:
+        before = len(unavailable)
+        for child, parent in required_edges:
+            if parent in unavailable and child not in unavailable:
+                unavailable.add(child)
+                reasons[child] = parent
+        if before == len(unavailable):
+            break
+    return {'domain_tables':len(tables), 'columns':sum(len(c) for c in columns.values()),
+            'foreign_keys':sum(len(f) for f in foreign_keys.values()),
+            'indexed_foreign_keys':sum(len(f) for f in foreign_keys.values()),
+            'explicit_indexes':explicit_indexes, 'triggers':len(triggers),
+            'dml_compilation_checks':3*len(tables),
+            'directly_blocked':sorted(blocked),
+            'required_dependency_blocked':dict(sorted(reasons.items())),
+            'not_blocked_by_required_fk':sorted(set(tables)-unavailable),
+            'coverage':coverage,
+            'limits':'Native DML preparation only; no full-row behavioral coverage, owner contract acceptance, or production readiness.'}
+
+
 def qualify(root,subset=False):
     sql=scripts(root,subset); out=[]
     def ck(name,v): assert v,name; out.append(name)
@@ -143,9 +235,10 @@ def qualify(root,subset=False):
             reject('blocked '+table,lambda t=table:db.execute(f'INSERT INTO "{t}" DEFAULT VALUES'),message='D04_UNQUALIFIED:'+table)
         db.close(); db=connect(d/'old.sqlite'); ck('durable reopen',db.execute('SELECT count(*) FROM character_trait_state').fetchone()==(5,))
         ck('reopened integrity',db.execute('PRAGMA integrity_check').fetchone()==('ok',))
+        audit = None if subset else full_schema_audit(db, root)
         db.close(); direct.close()
         unknown=connect(d/'unknown.sqlite'); unknown.execute('CREATE TABLE foreign_data(id INTEGER)'); reject('unversioned nonempty rejected',lambda:migrate(unknown,sql),(ValueError,)); unknown.close()
-    return {'sqlite':sqlite3.sqlite_version,'mode':'dependency-closed 16-table subset' if subset else 'full schema','schema_sha256':[sha(s) for s in sql],'checks':len(out),'results':out,'limits':'Synthetic data and candidate SQL only. No country qualification, production owner API, platform qualification, full D05 invariants or crash proof.'}
+    return {'sqlite':sqlite3.sqlite_version,'mode':'dependency-closed 16-table subset' if subset else 'full schema','schema_sha256':[sha(s) for s in sql],'checks':len(out),'results':out,**({'native_schema_audit':audit} if audit is not None else {}),'limits':'Synthetic data and candidate SQL only. No country qualification, production owner API, platform qualification, full D05 invariants or crash proof.'}
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(); p.add_argument('--schema-dir',type=Path,default=Path(__file__).resolve().parent); p.add_argument('--subset',action='store_true'); a=p.parse_args()
