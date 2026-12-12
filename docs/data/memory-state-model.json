@@ -301,7 +301,9 @@
       "relation": "campaign_activity",
       "owner": "EP",
       "storage": "CANONICAL_WORLD_CANDIDATE",
-      "projectionFields": [],
+      "projectionFields": [
+        "resource_ref"
+      ],
       "visibility": "OWNER_POLICY_REQUIRED",
       "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
     },

@@ -1,6 +1,6 @@
-# D03 — MLD global v0.7
+# D03 — MLD global v0.8
 
-Statut candidat non accepté. D02 source 279fc47740af72015465f9c006320df319c281ab. 150 relations : 136 entités D02, 11 relations d'association et trois extensions CA candidates. 1000 champs logiques, 196 associations, 25 règles, 20 realms, 68 champs ouverts. Aucun SQL ni choix moteur.
+Statut candidat non accepté. D02 source 279fc47740af72015465f9c006320df319c281ab. 150 relations : 136 entités D02, 11 relations d'association et trois extensions CA candidates. 1000 champs logiques, 196 associations, 25 règles, 20 realms, 39 champs ouverts. Aucun SQL ni choix moteur.
 
 ## Conventions
 Clés de monde et références typées à version exacte. Minima et exclusion temporelle contrôlés à la frontière propriétaire. Les valeurs exactes nécessitent précision et unités explicites. Projection traits reconstruite, pas de duplication du score ou registre financier. Les extensions CA et changements d'identité requièrent ratification D02. Les fiches de realms, registre et modèle JSON sont synchronisés.
@@ -208,3 +208,6 @@ Voir mld-cross-contracts.json et mld-consolidation.md pour les blocages non lev�
 
 ## v0.7 — readiness
 25 nouveaux contrats candidats; 68 ouverts ({"SLICE_OR_FOUNDATION":40,"EXTENSION_CANDIDATE":28}). Audit 150 relations, no formal 3NF proof; memory-state model and D04 gate register. D03 remains not accepted; D04 production blocked. No scope deferral ratified.
+
+## v0.8 — tranche locale
+29/40 contrats candidats précisés, 11 restent coeur; 28 extensions candidates non arbitrées. Six schémas de faits et trois commandes illustrés, pas de registre complet. Réconciliation D02 proposée, pas ratifiée. D04 non accepté.

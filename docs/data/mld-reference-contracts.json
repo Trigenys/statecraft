@@ -493,5 +493,35 @@
       "Owner guard mandatory; schema validity not authority",
       "Unsupported command/version rejected; canonical fingerprint policy not finalized"
     ]
-  }
+  },
+  "superseded": [
+    {
+      "relation": "campaign_activity",
+      "field": "resource_ref",
+      "domain": {
+        "rule": "Derived resource view: MA-061 exact agenda reservation; optional PF obligations via MA-097 and obligation_source. Time-only activity supported, money never inferred; monetary extension requires PF guard.",
+        "paths": [
+          "MA-061",
+          "MA-097"
+        ],
+        "qualification": "Candidate no duplicated resource column"
+      },
+      "presence": "DERIVED_CANDIDATE",
+      "type": "REFERENCE_PROJECTION"
+    },
+    {
+      "relation": "relationship_assessment",
+      "field": "context_ref",
+      "domain": {
+        "schema": "REL_CONTEXT_LOCAL_V1",
+        "fields": {
+          "purpose": "DECISION_REVIEW",
+          "evaluation_version": "version token"
+        },
+        "rule": "Evidence comes from MA-193 observation links, as_of and actor pair; optional decision via existing typed reference. No hidden state snapshot or option list asserted; owner checks observer and time; reconstructibility and retention still D05."
+      },
+      "presence": "REQUIRED_CANDIDATE",
+      "type": "STRUCTURED_CONTRACT"
+    }
+  ]
 }

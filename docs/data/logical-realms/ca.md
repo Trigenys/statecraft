@@ -1,11 +1,11 @@
-# CA — modèle logique candidat v0.7
+# CA — modèle logique candidat v0.8
 
 ## character
 PK: world_id, character_id
 
 - `world_id` : ID / REQUIRED — MC-Character.worldId
 - `character_id` : ID / REQUIRED — MC-Character.characterId
-- `origin` : DOMAIN_CODE / TO_QUALIFY — MC-Character.origin
+- `origin` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Character.origin ; {"values":["CITIZEN","ACTIVIST","COMMUNITY_ACTOR"],"rule":"NEW-GAME/P07 V01: three fictional background presets proposed; no mandate or legal entitlement conferred; distinct from difficulty","qualification":"Fictional local slice supported vocabulary only; owner/pack ratification pending"}
 - `traits` : PROFILE_PROJECTION / DERIVED_CANDIDATE — MC-Character.traits
 - `life_status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Character.lifeStatus ; {"values":["ALIVE","DEAD"],"source":"DC-01 living named count; candidate no resurrection","qualification":"logical candidate vocabulary; owner ratification pending"}
 
@@ -18,7 +18,7 @@ PK: world_id, goal_id
 
 - `world_id` : ID / REQUIRED — MC-Goal.worldId
 - `goal_id` : ID / REQUIRED — MC-Goal.goalId
-- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-Goal.kind
+- `kind` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Goal.kind ; {"values":["PUBLIC_SERVICE","POLITICAL_ENTRY","COMMUNITY_INTEREST"],"rule":"CA lab and P07; fictional priority goals; other motivations not yet supported","qualification":"Fictional local slice supported vocabulary only; owner/pack ratification pending"}
 - `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Goal.status ; {"values":["ACTIVE","ACHIEVED","ABANDONED"],"rule":"AG-CA01; candidate goal lifecycle independent of mandate","qualification":"Candidate internal vocabulary; owner ratification pending"}
 - `priority` : SIGNED_INTEGER / REQUIRED_CANDIDATE — MC-Goal.priority ; {"rule":"integer; owner bounds pending","source":"D03 candidate intrinsic logical domain"}
 - `character_022_character_id` : ID / REQUIRED — MA-022
@@ -52,7 +52,7 @@ PK: world_id, memory_id
 - `world_id` : ID / REQUIRED — MC-Memory.worldId
 - `memory_id` : ID / REQUIRED — MC-Memory.memoryId
 - `observed_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-Memory.observedAt ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
-- `significance` : EXACT_NUMBER / TO_QUALIFY — MC-Memory.significance
+- `significance` : EXACT_NUMBER / REQUIRED_CANDIDATE — MC-Memory.significance ; {"rule":"Candidate normalized integer ordinal 0..100, 0 permitted, no interpretation as probability; calibration and forgetting policy R03, no automatic erasure","min":0,"max":100,"scale":0}
 - `character_028_character_id` : ID / REQUIRED — MA-028
 - `actor_observation_029_observation_id` : ID / REQUIRED — MA-029
 
@@ -124,7 +124,7 @@ PK: world_id, assessment_id
 - `world_id` : ID / REQUIRED — MC-RelationshipAssessment.worldId
 - `assessment_id` : ID / REQUIRED — MC-RelationshipAssessment.assessmentId
 - `as_of` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-RelationshipAssessment.asOf ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
-- `context_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-RelationshipAssessment.contextRef
+- `context_ref` : STRUCTURED_CONTRACT / REQUIRED_CANDIDATE — MC-RelationshipAssessment.contextRef ; {"schema":"REL_CONTEXT_LOCAL_V1","fields":{"purpose":"DECISION_REVIEW","evaluation_version":"version token"},"rule":"Evidence comes from MA-193 observation links, as_of and actor pair; optional decision via existing typed reference. No hidden state snapshot or option list asserted; owner checks observer and time; reconstructibility and retention still D05."}
 - `decision_ref` : REFERENCE_PROJECTION / DERIVED_CANDIDATE — MC-RelationshipAssessment.decisionRef ; {"discriminator":"decision_ref_kind","alternatives":[{"kind":"INTENT","target":"agent_intent","columns":["world_id","decision_ref_intent_intent_id"]},{"kind":"RECEIPT","target":"command_receipt","columns":["world_id","decision_ref_receipt_command_id"]}],"optional":true,"rule":"Optional linked actual intent or terminal command receipt; not an invented decision; owner/actor consistency required"}
 - `relationship_observer_id` : ID / REQUIRED — MA-192
 - `relationship_subject_id` : ID / REQUIRED — MA-192
@@ -142,6 +142,7 @@ PK: world_id, assessment_id
 - FK D03-REF-relationship_assessment-decision_ref:RECEIPT: (world_id, decision_ref_receipt_command_id) → command_receipt(world_id, command_id) optionnelle
 
 - Contrainte candidate : Decision reference is optional and exactly one typed alternative when present; cannot infer permission
+- Contrainte candidate : All MA-193 observations belong to assessment observer and occurred no later than as_of; observation access valid at exposure; no privileged view.
 
 ## link_ma_193_actor_observation_relationship_assessment
 PK: world_id, left_observation_id, right_assessment_id

@@ -1,4 +1,4 @@
-# DT — modèle logique candidat v0.7
+# DT — modèle logique candidat v0.8
 
 ## state_relation
 PK: world_id, relation_id

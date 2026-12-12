@@ -1,4 +1,4 @@
-# PD — modèle logique candidat v0.7
+# PD — modèle logique candidat v0.8
 
 ## cohort
 PK: world_id, cohort_id
@@ -6,7 +6,7 @@ PK: world_id, cohort_id
 - `world_id` : ID / REQUIRED — MC-Cohort.worldId
 - `cohort_id` : ID / REQUIRED — MC-Cohort.cohortId
 - `total` : NONNEG_INTEGER / REQUIRED_CANDIDATE — MC-Cohort.total ; {"rule":"integer >= 0; owner-specific caps pending","source":"D03 candidate intrinsic logical domain"}
-- `category` : DOMAIN_CODE / TO_QUALIFY — MC-Cohort.category
+- `category` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Cohort.category ; {"values":["RESIDENT_POPULATION"],"rule":"P07 V04: synthetic residual/named count within resident aggregate; segmentation requires further owner model","qualification":"Fictional local slice supported vocabulary only; owner/pack ratification pending"}
 - `world_country_014_country_instance_id` : ID / REQUIRED — MA-014
 - `territory_pack_id` : ID / REQUIRED — MA-015
 - `territory_version` : VERSION_TOKEN / REQUIRED — MA-015

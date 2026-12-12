@@ -1,4 +1,4 @@
-# MM — modèle logique candidat v0.7
+# MM — modèle logique candidat v0.8
 
 ## market
 PK: world_id, market_id

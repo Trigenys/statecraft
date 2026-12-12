@@ -1,4 +1,4 @@
-# EP — modèle logique candidat v0.7
+# EP — modèle logique candidat v0.8
 
 ## party
 PK: world_id, party_id
@@ -11,7 +11,8 @@ PK: world_id, party_id
 
 - FK MA-045: (world_id, world_country_045_country_instance_id) → world_country(world_id, country_instance_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
-
+- FK D03-PARTY-CURRENT-STATUTE: (world_id, party_id, statute_version) → party_statute_version(world_id, party_id, version) requise
+- Unique (world_id, party_id, statute_version) — always ; Candidate exact current statute reference superkey
 
 
 ## membership
@@ -44,7 +45,7 @@ PK: world_id, nomination_id
 - FK MA-048: (world_id, party_048_party_id) → party(world_id, party_id) requise
 - FK MA-049: (world_id, character_049_character_id) → character(world_id, character_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
-
+- Unique (world_id, nomination_id, character_049_character_id) — always ; EP same nominee candidate superkey
 - Contrainte candidate : decided_at present iff ACCEPTED/REFUSED
 
 ## candidacy
@@ -52,7 +53,7 @@ PK: world_id, candidacy_id
 
 - `world_id` : ID / REQUIRED — MC-Candidacy.worldId
 - `candidacy_id` : ID / REQUIRED — MC-Candidacy.candidacyId
-- `route` : DOMAIN_CODE / TO_QUALIFY — MC-Candidacy.route
+- `route` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Candidacy.route ; {"values":["PARTY_NOMINATION","INDEPENDENT"],"rule":"NEW-GAME: must be enabled by pinned electoral procedure; independent not universally legal","qualification":"Fictional local slice supported vocabulary only; owner/pack ratification pending"}
 - `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Candidacy.status ; {"values":["DRAFT","SUBMITTED","REGISTERED","REJECTED","WITHDRAWN","CLOSED"],"source":"docs/domain/state-machines.md"}
 - `registered_at` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-Candidacy.registeredAt ; {"rule":"Absent before successful registration; retained after WITHDRAWN or CLOSED; rejected/draft attempts do not register","source":"SM-02","representation":"nonnegative exact logical instant"}
 - `character_050_character_id` : ID / REQUIRED — MA-050
@@ -60,11 +61,12 @@ PK: world_id, candidacy_id
 - `election_052_election_id` : ID / REQUIRED — MA-052
 
 - FK MA-050: (world_id, character_050_character_id) → character(world_id, character_id) requise
-- FK MA-051: (world_id, nomination_051_nomination_id) → nomination(world_id, nomination_id) optionnelle
+- FK MA-051: (world_id, nomination_051_nomination_id, character_050_character_id) → nomination(world_id, nomination_id, character_049_character_id) optionnelle ; optional nomination_051_nomination_id
 - FK MA-052: (world_id, election_052_election_id) → election(world_id, election_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
-
+- Unique (world_id, candidacy_id, election_052_election_id) — always ; EP same election reference superkey
 - Contrainte candidate : registered_at required for REGISTERED/WITHDRAWN/CLOSED
+- Contrainte candidate : Route permitted by exact election rule; PARTY_NOMINATION requires accepted nomination of same character; INDEPENDENT requires no nomination and explicit permission.
 
 ## election
 PK: world_id, election_id
@@ -133,7 +135,7 @@ PK: world_id, activity_id
 - `window_from` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-CampaignActivity.window
 - `window_to` : LOGICAL_INSTANT / OPTIONAL — MC-CampaignActivity.window
 - `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-CampaignActivity.status ; {"values":["PLANNED","COMPLETED","CANCELLED"],"source":"DC-04/LC-03; candidate activity within authorized time","transitions":[["PLANNED","COMPLETED"],["PLANNED","CANCELLED"]],"qualification":"logical candidate vocabulary; owner ratification pending"}
-- `resource_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-CampaignActivity.resourceRef
+- `resource_ref` : REFERENCE_PROJECTION / DERIVED_CANDIDATE — MC-CampaignActivity.resourceRef ; {"rule":"Derived resource view: MA-061 exact agenda reservation; optional PF obligations via MA-097 and obligation_source. Time-only activity supported, money never inferred; monetary extension requires PF guard.","paths":["MA-061","MA-097"],"qualification":"Candidate no duplicated resource column"}
 - `candidacy_058_candidacy_id` : ID / REQUIRED — MA-058
 - `agenda_reservation_061_reservation_id` : ID / OPTIONAL_GROUP — MA-061
 
@@ -142,6 +144,7 @@ PK: world_id, activity_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 - Unique (world_id, agenda_reservation_061_reservation_id) — reference present ; MA-061
 - Contrainte candidate : window_to absent ou strictement supérieur à window_from
+- Contrainte candidate : Resource projection never creates payment, booking or balance.
 
 ## campaign_commitment
 PK: world_id, pledge_id
@@ -165,8 +168,8 @@ PK: world_id, decision_id
 
 - `world_id` : ID / REQUIRED — MC-PartyDecision.worldId
 - `decision_id` : ID / REQUIRED — MC-PartyDecision.decisionId
-- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-PartyDecision.kind
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-PartyDecision.status
+- `kind` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-PartyDecision.kind ; {"values":["ADMISSION","NOMINATION"],"rule":"ES-18/20 supported local entry decisions; coalition/foundation not included","qualification":"Fictional local slice supported vocabulary only; owner/pack ratification pending"}
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-PartyDecision.status ; {"values":["PENDING","ACCEPTED","REFUSED"],"rule":"ES-18/20 internal decision separate from election registration","qualification":"Fictional local slice supported vocabulary only; owner/pack ratification pending"}
 - `party_062_party_id` : ID / REQUIRED — MA-062
 - `party_statute_version_165_version` : VERSION_TOKEN / REQUIRED — MA-165
 
@@ -199,13 +202,13 @@ PK: world_id, election_id, option_id
 - `world_id` : ID / REQUIRED — MC-ElectionOption.worldId
 - `election_id` : ID / REQUIRED — MC-ElectionOption.electionId
 - `option_id` : ID / REQUIRED — MC-ElectionOption.optionId
-- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-ElectionOption.kind
+- `kind` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-ElectionOption.kind ; {"values":["CANDIDATE","LIST","BLANK"],"rule":"MC-ElectionOption: pack enables choices; blank is not equivalent to invalid","qualification":"Fictional local slice supported vocabulary only; owner/pack ratification pending"}
 - `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-ElectionOption.status ; {"values":["ADMISSIBLE","WITHDRAWN"],"rule":"RG-17; frozen snapshot retains historical option","qualification":"Candidate internal vocabulary; owner ratification pending"}
 
 - FK MA-159: (world_id, election_id) → election(world_id, election_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
-
+- Contrainte candidate : CANDIDATE exactly one associated candidacy in same election; LIST membership/ordering pack-qualified; BLANK no linked candidacy.
 
 ## result_allocation
 PK: world_id, election_id, result_version, allocation_id
@@ -265,7 +268,7 @@ PK: world_id, left_candidacy_id, right_election_id, right_option_id
 - `right_election_id` : ID / REQUIRED — MA-163
 - `right_option_id` : ID / REQUIRED — MA-163
 
-- FK MA-163: (world_id, left_candidacy_id) → candidacy(world_id, candidacy_id) requise
+- FK MA-163: (world_id, left_candidacy_id, right_election_id) → candidacy(world_id, candidacy_id, election_052_election_id) requise
 - FK MA-163: (world_id, right_election_id, right_option_id) → election_option(world_id, election_id, option_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 

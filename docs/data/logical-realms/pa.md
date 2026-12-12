@@ -1,4 +1,4 @@
-# PA — modèle logique candidat v0.7
+# PA — modèle logique candidat v0.8
 
 ## agenda
 PK: world_id, agenda_id
@@ -64,7 +64,7 @@ PK: world_id, case_id
 
 - `world_id` : ID / REQUIRED — MC-Case.worldId
 - `case_id` : ID / REQUIRED — MC-Case.caseId
-- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-Case.kind
+- `kind` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Case.kind ; {"values":["SERVICE_REQUEST","PROJECT_FOLLOWUP"],"rule":"P07 V03 supported administrative cases; justice file separate","qualification":"Fictional local slice supported vocabulary only; owner/pack ratification pending"}
 - `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Case.status ; {"values":["OPEN","CLOSED"],"rule":"AG-PA02; case closure not successful task","qualification":"Candidate internal vocabulary; owner ratification pending"}
 - `opened_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-Case.openedAt ; {"rule":"Nonnegative logical instant; owner records occurrence, not wall-clock","source":"MC-Case"}
 

@@ -1,4 +1,4 @@
-# CN — modèle logique candidat v0.7
+# CN — modèle logique candidat v0.8
 
 ## career_goal
 PK: world_id, goal_id
@@ -6,7 +6,7 @@ PK: world_id, goal_id
 - `world_id` : ID / REQUIRED — MC-CareerGoal.worldId
 - `goal_id` : ID / REQUIRED — MC-CareerGoal.goalId
 - `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-CareerGoal.status ; {"values":["ACTIVE","ACHIEVED","ABANDONED"],"rule":"AG-CN01/ES-41; voluntary change retains prior goal history","qualification":"Candidate internal vocabulary; owner ratification pending"}
-- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-CareerGoal.kind
+- `kind` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-CareerGoal.kind ; {"values":["ENTER_POLITICS","SERVE_LOCAL_COMMUNITY","RECOVER_AFTER_SETBACK"],"rule":"NEW-01..08/P07; initial ambition, not guaranteed progression","qualification":"Fictional local slice supported vocabulary only; owner/pack ratification pending"}
 - `character_142_character_id` : ID / REQUIRED — MA-142
 
 - FK MA-142: (world_id, character_142_character_id) → character(world_id, character_id) requise

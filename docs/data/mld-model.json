@@ -1,5 +1,5 @@
 {
-  "version": "0.7",
+  "version": "0.8",
   "status": "CANDIDATE_CONSOLIDATION_NOT_ACCEPTED",
   "sourceCommit": "279fc47740af72015465f9c006320df319c281ab",
   "scope": "Logical candidate only; no physical schema; D01/D02 and country rules pending.",
@@ -955,9 +955,17 @@
         {
           "name": "kind",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Territory.kind",
-          "meaning": "kind — Territoire de référence et hiérarchie administrative"
+          "meaning": "kind — Territoire de référence et hiérarchie administrative",
+          "domain": {
+            "values": [
+              "COUNTRY",
+              "LOCAL_ADMINISTRATIVE"
+            ],
+            "rule": "NEW-01/04: normalized local category, actual administrative label and hierarchy from pack; not a legal equivalence",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          }
         },
         {
           "name": "valid_interval_from",
@@ -1178,9 +1186,16 @@
         {
           "name": "kind",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Constituency.kind",
-          "meaning": "kind — Circonscription versionnée"
+          "meaning": "kind — Circonscription versionnée",
+          "domain": {
+            "values": [
+              "LOCAL_ELECTORAL"
+            ],
+            "rule": "P07 V02: local electoral constituency, never assume identical boundary to municipality",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          }
         },
         {
           "name": "valid_interval_from",
@@ -1331,9 +1346,16 @@
         {
           "name": "category",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Cohort.category",
-          "meaning": "category — Population agrégée incluant les nommés"
+          "meaning": "category — Population agrégée incluant les nommés",
+          "domain": {
+            "values": [
+              "RESIDENT_POPULATION"
+            ],
+            "rule": "P07 V04: synthetic residual/named count within resident aggregate; segmentation requires further owner model",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          }
         },
         {
           "name": "world_country_014_country_instance_id",
@@ -1840,9 +1862,18 @@
         {
           "name": "origin",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Character.origin",
-          "meaning": "origin — Personnage fictif stable, indépendamment des rôles"
+          "meaning": "origin — Personnage fictif stable, indépendamment des rôles",
+          "domain": {
+            "values": [
+              "CITIZEN",
+              "ACTIVIST",
+              "COMMUNITY_ACTOR"
+            ],
+            "rule": "NEW-GAME/P07 V01: three fictional background presets proposed; no mandate or legal entitlement conferred; distinct from difficulty",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          }
         },
         {
           "name": "traits",
@@ -1914,9 +1945,18 @@
         {
           "name": "kind",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Goal.kind",
-          "meaning": "kind — Objectif propre d'un acteur"
+          "meaning": "kind — Objectif propre d'un acteur",
+          "domain": {
+            "values": [
+              "PUBLIC_SERVICE",
+              "POLITICAL_ENTRY",
+              "COMMUNITY_INTEREST"
+            ],
+            "rule": "CA lab and P07; fictional priority goals; other motivations not yet supported",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          }
         },
         {
           "name": "status",
@@ -2146,9 +2186,15 @@
         {
           "name": "significance",
           "type": "EXACT_NUMBER",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Memory.significance",
-          "meaning": "significance — Souvenir significatif d'un acteur, distinct de sa contribution active"
+          "meaning": "significance — Souvenir significatif d'un acteur, distinct de sa contribution active",
+          "domain": {
+            "rule": "Candidate normalized integer ordinal 0..100, 0 permitted, no interpretation as probability; calibration and forgetting policy R03, no automatic erasure",
+            "min": 0,
+            "max": 100,
+            "scale": 0
+          }
         },
         {
           "name": "character_028_character_id",
@@ -2858,9 +2904,17 @@
         {
           "name": "kind",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-OfficeDefinition.kind",
-          "meaning": "kind — Office et compétences institutionnelles"
+          "meaning": "kind — Office et compétences institutionnelles",
+          "domain": {
+            "values": [
+              "LOCAL_COUNCILLOR",
+              "LOCAL_EXECUTIVE"
+            ],
+            "rule": "NEW-GAME: normalized role categories, actual legal powers, offices and procedures remain pack-bound",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          }
         },
         {
           "name": "valid_interval_from",
@@ -3610,9 +3664,36 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Root membership; not an additional MCD association"
+        },
+        {
+          "association": "D03-PARTY-CURRENT-STATUTE",
+          "columns": [
+            "world_id",
+            "party_id",
+            "statute_version"
+          ],
+          "target": "party_statute_version",
+          "targetColumns": [
+            "world_id",
+            "party_id",
+            "version"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Same party; cyclic creation needs owner transaction/deferrable FK D04"
         }
       ],
-      "unique": [],
+      "unique": [
+        {
+          "columns": [
+            "world_id",
+            "party_id",
+            "statute_version"
+          ],
+          "when": "always",
+          "source": "Candidate exact current statute reference superkey"
+        }
+      ],
       "checks": []
     },
     {
@@ -3857,7 +3938,17 @@
           "scopeRule": "Root membership; not an additional MCD association"
         }
       ],
-      "unique": [],
+      "unique": [
+        {
+          "columns": [
+            "world_id",
+            "nomination_id",
+            "character_049_character_id"
+          ],
+          "when": "always",
+          "source": "EP same nominee candidate superkey"
+        }
+      ],
       "checks": [
         "decided_at present iff ACCEPTED/REFUSED"
       ]
@@ -3889,9 +3980,17 @@
         {
           "name": "route",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Candidacy.route",
-          "meaning": "route — Inscription à un scrutin, voie et dossier"
+          "meaning": "route — Inscription à un scrutin, voie et dossier",
+          "domain": {
+            "values": [
+              "PARTY_NOMINATION",
+              "INDEPENDENT"
+            ],
+            "rule": "NEW-GAME: must be enabled by pinned electoral procedure; independent not universally legal",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          }
         },
         {
           "name": "status",
@@ -3965,16 +4064,21 @@
           "association": "MA-051",
           "columns": [
             "world_id",
-            "nomination_051_nomination_id"
+            "nomination_051_nomination_id",
+            "character_050_character_id"
           ],
           "target": "nomination",
           "targetColumns": [
             "world_id",
-            "nomination_id"
+            "nomination_id",
+            "character_049_character_id"
           ],
           "optional": true,
           "unique": false,
-          "scopeRule": "Same world / exact referenced pack version; optional group excludes shared scope keys."
+          "scopeRule": "Same world / exact referenced pack version; optional group excludes shared scope keys.",
+          "optionalGroupColumns": [
+            "nomination_051_nomination_id"
+          ]
         },
         {
           "association": "MA-052",
@@ -4005,9 +4109,20 @@
           "scopeRule": "Root membership; not an additional MCD association"
         }
       ],
-      "unique": [],
+      "unique": [
+        {
+          "columns": [
+            "world_id",
+            "candidacy_id",
+            "election_052_election_id"
+          ],
+          "when": "always",
+          "source": "EP same election reference superkey"
+        }
+      ],
       "checks": [
-        "registered_at required for REGISTERED/WITHDRAWN/CLOSED"
+        "registered_at required for REGISTERED/WITHDRAWN/CLOSED",
+        "Route permitted by exact election rule; PARTY_NOMINATION requires accepted nomination of same character; INDEPENDENT requires no nomination and explicit permission."
       ]
     },
     {
@@ -4544,14 +4659,22 @@
         },
         {
           "name": "resource_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
+          "type": "REFERENCE_PROJECTION",
+          "presence": "DERIVED_CANDIDATE",
           "source": "MC-CampaignActivity.resourceRef",
           "meaning": "resourceRef — Activité fictive bornée par candidature et agenda",
           "candidateContract": {
             "owner": "EP/PF/PA",
             "proposal": "Reuse MA-061 reservation and derived MA-097 financial obligation; no generic resource balance",
             "evidence": "Ratify time-only vs monetary slice, source role and multiple resource cardinality"
+          },
+          "domain": {
+            "rule": "Derived resource view: MA-061 exact agenda reservation; optional PF obligations via MA-097 and obligation_source. Time-only activity supported, money never inferred; monetary extension requires PF guard.",
+            "paths": [
+              "MA-061",
+              "MA-097"
+            ],
+            "qualification": "Candidate no duplicated resource column"
           }
         },
         {
@@ -4625,7 +4748,8 @@
         }
       ],
       "checks": [
-        "window_to absent ou strictement supérieur à window_from"
+        "window_to absent ou strictement supérieur à window_from",
+        "Resource projection never creates payment, booking or balance."
       ]
     },
     {
@@ -4781,16 +4905,33 @@
         {
           "name": "kind",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-PartyDecision.kind",
-          "meaning": "kind — Décision interne, congrès, alliance ou reconnaissance"
+          "meaning": "kind — Décision interne, congrès, alliance ou reconnaissance",
+          "domain": {
+            "values": [
+              "ADMISSION",
+              "NOMINATION"
+            ],
+            "rule": "ES-18/20 supported local entry decisions; coalition/foundation not included",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          }
         },
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-PartyDecision.status",
-          "meaning": "status — Décision interne, congrès, alliance ou reconnaissance"
+          "meaning": "status — Décision interne, congrès, alliance ou reconnaissance",
+          "domain": {
+            "values": [
+              "PENDING",
+              "ACCEPTED",
+              "REFUSED"
+            ],
+            "rule": "ES-18/20 internal decision separate from election registration",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          }
         },
         {
           "name": "party_062_party_id",
@@ -4884,9 +5025,16 @@
         {
           "name": "kind",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Assembly.kind",
-          "meaning": "kind — Institution délibérante"
+          "meaning": "kind — Institution délibérante",
+          "domain": {
+            "values": [
+              "LOCAL_COUNCIL"
+            ],
+            "rule": "P07 V03 local council only; no assertion of real country composition",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          }
         },
         {
           "name": "jurisdiction_064_jurisdiction_id",
@@ -5310,9 +5458,18 @@
         {
           "name": "choice",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Vote.choice",
-          "meaning": "choice — Expression d'un votant admissible sur objet versionné"
+          "meaning": "choice — Expression d'un votant admissible sur objet versionné",
+          "domain": {
+            "values": [
+              "FOR",
+              "AGAINST",
+              "ABSTAIN"
+            ],
+            "rule": "LG local deliberation only; not electoral ballot; procedure decides admissibility",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          }
         },
         {
           "name": "cast_at",
@@ -5612,9 +5769,18 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-GovernmentComposition.status",
-          "meaning": "status — Décision de formation et composition versionnée"
+          "meaning": "status — Décision de formation et composition versionnée",
+          "domain": {
+            "values": [
+              "PROPOSED",
+              "AUTHORIZED",
+              "EFFECTIVE"
+            ],
+            "rule": "ES-27; actual authority and effective date require applicable pack",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          }
         },
         {
           "name": "effective_at",
@@ -6229,9 +6395,17 @@
         {
           "name": "kind",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Case.kind",
-          "meaning": "kind — Dossier administratif et suivi"
+          "meaning": "kind — Dossier administratif et suivi",
+          "domain": {
+            "values": [
+              "SERVICE_REQUEST",
+              "PROJECT_FOLLOWUP"
+            ],
+            "rule": "P07 V03 supported administrative cases; justice file separate",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          }
         },
         {
           "name": "status",
@@ -7842,9 +8016,18 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-FinancialObligation.status",
-          "meaning": "status — Obligation contractuelle, fiscale ou salariale"
+          "meaning": "status — Obligation contractuelle, fiscale ou salariale",
+          "domain": {
+            "values": [
+              "OPEN",
+              "SETTLED",
+              "CANCELLED"
+            ],
+            "rule": "DC-06/RG-08/09: partial payment remains OPEN; outstanding and paid net derived from PF; cancellation only unpaid remainder, compensation separate",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          }
         },
         {
           "name": "commitment_090_commitment_id",
@@ -7886,7 +8069,8 @@
       ],
       "unique": [],
       "checks": [
-        "RG-19 exactly one primary provenance; sum effective allocations <= due; no balance duplication"
+        "RG-19 exactly one primary provenance; sum effective allocations <= due; no balance duplication",
+        "SETTLED requires effective allocation total equal due; OPEN may include partial; CANCELLED cannot erase paid history; remaining cancellation/compensation owner PF."
       ]
     },
     {
@@ -9925,9 +10109,16 @@
         {
           "name": "kind",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-PublicAsset.kind",
-          "meaning": "kind — Équipement public physique"
+          "meaning": "kind — Équipement public physique",
+          "domain": {
+            "values": [
+              "SERVICE_EQUIPMENT"
+            ],
+            "rule": "P07 V03 synthetic physical asset category; not a universal asset taxonomy",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          }
         },
         {
           "name": "condition",
@@ -10053,9 +10244,16 @@
         {
           "name": "kind",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-PublicService.kind",
-          "meaning": "kind — Service et capacité issue des actifs"
+          "meaning": "kind — Service et capacité issue des actifs",
+          "domain": {
+            "values": [
+              "LOCAL_WATER_SERVICE"
+            ],
+            "rule": "P06 lab water-service incident; fictional local service only",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          }
         },
         {
           "name": "capacity_unit",
@@ -10748,16 +10946,32 @@
         {
           "name": "kind",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Organization.kind",
-          "meaning": "kind — Organisation collective non partisane"
+          "meaning": "kind — Organisation collective non partisane",
+          "domain": {
+            "values": [
+              "COMMUNITY_ASSOCIATION",
+              "TRADE_ASSOCIATION"
+            ],
+            "rule": "LAB03/ES-37: fictional represented organizations; statutory form and recognition not inferred",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          }
         },
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Organization.status",
-          "meaning": "status — Organisation collective non partisane"
+          "meaning": "status — Organisation collective non partisane",
+          "domain": {
+            "values": [
+              "ACTIVE",
+              "INACTIVE"
+            ],
+            "rule": "ES-37 active organization required; no deletion of historical membership",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          }
         }
       ],
       "foreignKeys": [
@@ -10899,16 +11113,32 @@
         {
           "name": "kind",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-OrganizationDecision.kind",
-          "meaning": "kind — Décision interne et action collective"
+          "meaning": "kind — Décision interne et action collective",
+          "domain": {
+            "values": [
+              "COLLECTIVE_DEMAND"
+            ],
+            "rule": "ES-37 supported decision, no binding governmental effect",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          }
         },
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-OrganizationDecision.status",
-          "meaning": "status — Décision interne et action collective"
+          "meaning": "status — Décision interne et action collective",
+          "domain": {
+            "values": [
+              "PENDING",
+              "ACCEPTED",
+              "REFUSED"
+            ],
+            "rule": "ES-37 explicit decision and occurrence",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          }
         },
         {
           "name": "decided_at",
@@ -11020,9 +11250,17 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-OrganizationMembership.status",
-          "meaning": "status — Adhésion temporelle à association"
+          "meaning": "status — Adhésion temporelle à association",
+          "domain": {
+            "values": [
+              "ACTIVE",
+              "ENDED"
+            ],
+            "rule": "RG-02; effective interval and status consistent",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          }
         }
       ],
       "foreignKeys": [
@@ -11551,9 +11789,17 @@
         {
           "name": "kind",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Incident.kind",
-          "meaning": "kind — Occurrence exogène sourcée"
+          "meaning": "kind — Occurrence exogène sourcée",
+          "domain": {
+            "values": [
+              "SERVICE_DISRUPTION",
+              "DELIVERY_DELAY"
+            ],
+            "rule": "P06 lab service and delivery incidents; no actual hazard model assumed",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          }
         },
         {
           "name": "severity",
@@ -11724,9 +11970,17 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-CrisisState.status",
-          "meaning": "status — Évolution d'une crise"
+          "meaning": "status — Évolution d'une crise",
+          "domain": {
+            "values": [
+              "OPEN",
+              "RESOLVED"
+            ],
+            "rule": "EC local fixture; escalation policy still model-owned",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          }
         },
         {
           "name": "period",
@@ -11785,9 +12039,16 @@
         {
           "name": "kind",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ResponseNeed.kind",
-          "meaning": "kind — Besoin de réponse identifié"
+          "meaning": "kind — Besoin de réponse identifié",
+          "domain": {
+            "values": [
+              "SERVICE_RESTORATION"
+            ],
+            "rule": "P06 lab repair need, quantity and unit separate",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          }
         },
         {
           "name": "quantity",
@@ -11929,9 +12190,18 @@
         {
           "name": "kind",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-CareerGoal.kind",
-          "meaning": "kind — Ambition modifiable du personnage joueur"
+          "meaning": "kind — Ambition modifiable du personnage joueur",
+          "domain": {
+            "values": [
+              "ENTER_POLITICS",
+              "SERVE_LOCAL_COMMUNITY",
+              "RECOVER_AFTER_SETBACK"
+            ],
+            "rule": "NEW-01..08/P07; initial ambition, not guaranteed progression",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          }
         },
         {
           "name": "character_142_character_id",
@@ -13169,9 +13439,18 @@
         {
           "name": "kind",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ElectionOption.kind",
-          "meaning": "kind — Option admissible de scrutin: candidat, liste, blanc ou autre selon pack"
+          "meaning": "kind — Option admissible de scrutin: candidat, liste, blanc ou autre selon pack",
+          "domain": {
+            "values": [
+              "CANDIDATE",
+              "LIST",
+              "BLANK"
+            ],
+            "rule": "MC-ElectionOption: pack enables choices; blank is not equivalent to invalid",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          }
         },
         {
           "name": "status",
@@ -13220,7 +13499,9 @@
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "CANDIDATE exactly one associated candidacy in same election; LIST membership/ordering pack-qualified; BLANK no linked candidacy."
+      ]
     },
     {
       "name": "result_allocation",
@@ -15727,14 +16008,22 @@
         },
         {
           "name": "context_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
+          "type": "STRUCTURED_CONTRACT",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-RelationshipAssessment.contextRef",
           "meaning": "contextRef — Évaluation décisionnelle significative d'une relation en contexte; non nécessaire pour chaque tick",
           "candidateContract": {
             "owner": "CA/MO",
             "proposal": "Use MA-193 observation evidence plus decision-context metadata, not hidden world snapshot",
             "evidence": "Qualify retained context and option admissibility, observation access/as-of, reconstruction/retention"
+          },
+          "domain": {
+            "schema": "REL_CONTEXT_LOCAL_V1",
+            "fields": {
+              "purpose": "DECISION_REVIEW",
+              "evaluation_version": "version token"
+            },
+            "rule": "Evidence comes from MA-193 observation links, as_of and actor pair; optional decision via existing typed reference. No hidden state snapshot or option list asserted; owner checks observer and time; reconstructibility and retention still D05."
           }
         },
         {
@@ -15911,7 +16200,8 @@
       ],
       "unique": [],
       "checks": [
-        "Decision reference is optional and exactly one typed alternative when present; cannot infer permission"
+        "Decision reference is optional and exactly one typed alternative when present; cannot infer permission",
+        "All MA-193 observations belong to assessment observer and occurred no later than as_of; observation access valid at exposure; no privileged view."
       ],
       "unionGroups": [
         {
@@ -17021,12 +17311,14 @@
           "association": "MA-163",
           "columns": [
             "world_id",
-            "left_candidacy_id"
+            "left_candidacy_id",
+            "right_election_id"
           ],
           "target": "candidacy",
           "targetColumns": [
             "world_id",
-            "candidacy_id"
+            "candidacy_id",
+            "election_052_election_id"
           ],
           "optional": false,
           "unique": false,
@@ -18486,7 +18778,8 @@
       "relation": "candidacy",
       "columns": [
         "world_id",
-        "nomination_051_nomination_id"
+        "nomination_051_nomination_id",
+        "character_050_character_id"
       ]
     },
     {
@@ -21898,52 +22191,16 @@
       "source": "MC-DomainFact.sourceRef"
     },
     {
-      "relation": "territory",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Territory.kind"
-    },
-    {
-      "relation": "constituency",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Constituency.kind"
-    },
-    {
       "relation": "reference_dataset",
       "field": "quality",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-ReferenceDataset.quality"
     },
     {
-      "relation": "cohort",
-      "field": "category",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Cohort.category"
-    },
-    {
       "relation": "opinion_observation",
       "field": "source_ref",
       "kind": "REFERENCE_TARGET",
       "source": "MC-OpinionObservation.sourceRef"
-    },
-    {
-      "relation": "character",
-      "field": "origin",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Character.origin"
-    },
-    {
-      "relation": "goal",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Goal.kind"
-    },
-    {
-      "relation": "memory",
-      "field": "significance",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Memory.significance"
     },
     {
       "relation": "agent_intent",
@@ -21958,64 +22215,10 @@
       "source": "MC-RuleVersion.sourceRef"
     },
     {
-      "relation": "office_definition",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-OfficeDefinition.kind"
-    },
-    {
       "relation": "party",
       "field": "recognition_status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Party.recognitionStatus"
-    },
-    {
-      "relation": "candidacy",
-      "field": "route",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Candidacy.route"
-    },
-    {
-      "relation": "campaign_activity",
-      "field": "resource_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-CampaignActivity.resourceRef"
-    },
-    {
-      "relation": "party_decision",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-PartyDecision.kind"
-    },
-    {
-      "relation": "party_decision",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-PartyDecision.status"
-    },
-    {
-      "relation": "assembly",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Assembly.kind"
-    },
-    {
-      "relation": "vote",
-      "field": "choice",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Vote.choice"
-    },
-    {
-      "relation": "government_composition",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-GovernmentComposition.status"
-    },
-    {
-      "relation": "case",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Case.kind"
     },
     {
       "relation": "case_file",
@@ -22070,12 +22273,6 @@
       "field": "terms_ref",
       "kind": "REFERENCE_TARGET",
       "source": "MC-PublicDebt.termsRef"
-    },
-    {
-      "relation": "financial_obligation",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-FinancialObligation.status"
     },
     {
       "relation": "procurement_contract",
@@ -22139,51 +22336,9 @@
     },
     {
       "relation": "public_asset",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-PublicAsset.kind"
-    },
-    {
-      "relation": "public_asset",
       "field": "condition",
       "kind": "VALUE_CONTRACT",
       "source": "MC-PublicAsset.condition"
-    },
-    {
-      "relation": "public_service",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-PublicService.kind"
-    },
-    {
-      "relation": "organization",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Organization.kind"
-    },
-    {
-      "relation": "organization",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Organization.status"
-    },
-    {
-      "relation": "organization_decision",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-OrganizationDecision.kind"
-    },
-    {
-      "relation": "organization_decision",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-OrganizationDecision.status"
-    },
-    {
-      "relation": "organization_membership",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-OrganizationMembership.status"
     },
     {
       "relation": "state_relation",
@@ -22223,12 +22378,6 @@
     },
     {
       "relation": "incident",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Incident.kind"
-    },
-    {
-      "relation": "incident",
       "field": "severity",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Incident.severity"
@@ -22238,30 +22387,6 @@
       "field": "exposure_ref",
       "kind": "REFERENCE_TARGET",
       "source": "MC-Hazard.exposureRef"
-    },
-    {
-      "relation": "crisis_state",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-CrisisState.status"
-    },
-    {
-      "relation": "response_need",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ResponseNeed.kind"
-    },
-    {
-      "relation": "career_goal",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-CareerGoal.kind"
-    },
-    {
-      "relation": "election_option",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ElectionOption.kind"
     },
     {
       "relation": "product_definition",
@@ -22280,12 +22405,6 @@
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-InternationalMembership.status"
-    },
-    {
-      "relation": "relationship_assessment",
-      "field": "context_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-RelationshipAssessment.contextRef"
     },
     {
       "relation": "scheduled_event",
@@ -25636,6 +25755,579 @@
         }
       ],
       "normalization": "All 150 relations inspected against declared keys; no proof of full 3NF"
+    },
+    "slicePass": {
+      "sourceCommit": "052ece7cbecba0d50208c1512d5b5fd216529117",
+      "resolved": [
+        {
+          "relation": "territory",
+          "field": "kind",
+          "domain": {
+            "values": [
+              "COUNTRY",
+              "LOCAL_ADMINISTRATIVE"
+            ],
+            "rule": "NEW-01/04: normalized local category, actual administrative label and hierarchy from pack; not a legal equivalence",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "constituency",
+          "field": "kind",
+          "domain": {
+            "values": [
+              "LOCAL_ELECTORAL"
+            ],
+            "rule": "P07 V02: local electoral constituency, never assume identical boundary to municipality",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "cohort",
+          "field": "category",
+          "domain": {
+            "values": [
+              "RESIDENT_POPULATION"
+            ],
+            "rule": "P07 V04: synthetic residual/named count within resident aggregate; segmentation requires further owner model",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "character",
+          "field": "origin",
+          "domain": {
+            "values": [
+              "CITIZEN",
+              "ACTIVIST",
+              "COMMUNITY_ACTOR"
+            ],
+            "rule": "NEW-GAME/P07 V01: three fictional background presets proposed; no mandate or legal entitlement conferred; distinct from difficulty",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "goal",
+          "field": "kind",
+          "domain": {
+            "values": [
+              "PUBLIC_SERVICE",
+              "POLITICAL_ENTRY",
+              "COMMUNITY_INTEREST"
+            ],
+            "rule": "CA lab and P07; fictional priority goals; other motivations not yet supported",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "career_goal",
+          "field": "kind",
+          "domain": {
+            "values": [
+              "ENTER_POLITICS",
+              "SERVE_LOCAL_COMMUNITY",
+              "RECOVER_AFTER_SETBACK"
+            ],
+            "rule": "NEW-01..08/P07; initial ambition, not guaranteed progression",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "office_definition",
+          "field": "kind",
+          "domain": {
+            "values": [
+              "LOCAL_COUNCILLOR",
+              "LOCAL_EXECUTIVE"
+            ],
+            "rule": "NEW-GAME: normalized role categories, actual legal powers, offices and procedures remain pack-bound",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "assembly",
+          "field": "kind",
+          "domain": {
+            "values": [
+              "LOCAL_COUNCIL"
+            ],
+            "rule": "P07 V03 local council only; no assertion of real country composition",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "candidacy",
+          "field": "route",
+          "domain": {
+            "values": [
+              "PARTY_NOMINATION",
+              "INDEPENDENT"
+            ],
+            "rule": "NEW-GAME: must be enabled by pinned electoral procedure; independent not universally legal",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "election_option",
+          "field": "kind",
+          "domain": {
+            "values": [
+              "CANDIDATE",
+              "LIST",
+              "BLANK"
+            ],
+            "rule": "MC-ElectionOption: pack enables choices; blank is not equivalent to invalid",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "vote",
+          "field": "choice",
+          "domain": {
+            "values": [
+              "FOR",
+              "AGAINST",
+              "ABSTAIN"
+            ],
+            "rule": "LG local deliberation only; not electoral ballot; procedure decides admissibility",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "party_decision",
+          "field": "kind",
+          "domain": {
+            "values": [
+              "ADMISSION",
+              "NOMINATION"
+            ],
+            "rule": "ES-18/20 supported local entry decisions; coalition/foundation not included",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "party_decision",
+          "field": "status",
+          "domain": {
+            "values": [
+              "PENDING",
+              "ACCEPTED",
+              "REFUSED"
+            ],
+            "rule": "ES-18/20 internal decision separate from election registration",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "government_composition",
+          "field": "status",
+          "domain": {
+            "values": [
+              "PROPOSED",
+              "AUTHORIZED",
+              "EFFECTIVE"
+            ],
+            "rule": "ES-27; actual authority and effective date require applicable pack",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "case",
+          "field": "kind",
+          "domain": {
+            "values": [
+              "SERVICE_REQUEST",
+              "PROJECT_FOLLOWUP"
+            ],
+            "rule": "P07 V03 supported administrative cases; justice file separate",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "financial_obligation",
+          "field": "status",
+          "domain": {
+            "values": [
+              "OPEN",
+              "SETTLED",
+              "CANCELLED"
+            ],
+            "rule": "DC-06/RG-08/09: partial payment remains OPEN; outstanding and paid net derived from PF; cancellation only unpaid remainder, compensation separate",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "public_asset",
+          "field": "kind",
+          "domain": {
+            "values": [
+              "SERVICE_EQUIPMENT"
+            ],
+            "rule": "P07 V03 synthetic physical asset category; not a universal asset taxonomy",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "public_service",
+          "field": "kind",
+          "domain": {
+            "values": [
+              "LOCAL_WATER_SERVICE"
+            ],
+            "rule": "P06 lab water-service incident; fictional local service only",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "organization",
+          "field": "kind",
+          "domain": {
+            "values": [
+              "COMMUNITY_ASSOCIATION",
+              "TRADE_ASSOCIATION"
+            ],
+            "rule": "LAB03/ES-37: fictional represented organizations; statutory form and recognition not inferred",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "organization",
+          "field": "status",
+          "domain": {
+            "values": [
+              "ACTIVE",
+              "INACTIVE"
+            ],
+            "rule": "ES-37 active organization required; no deletion of historical membership",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "organization_decision",
+          "field": "kind",
+          "domain": {
+            "values": [
+              "COLLECTIVE_DEMAND"
+            ],
+            "rule": "ES-37 supported decision, no binding governmental effect",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "organization_decision",
+          "field": "status",
+          "domain": {
+            "values": [
+              "PENDING",
+              "ACCEPTED",
+              "REFUSED"
+            ],
+            "rule": "ES-37 explicit decision and occurrence",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "organization_membership",
+          "field": "status",
+          "domain": {
+            "values": [
+              "ACTIVE",
+              "ENDED"
+            ],
+            "rule": "RG-02; effective interval and status consistent",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "incident",
+          "field": "kind",
+          "domain": {
+            "values": [
+              "SERVICE_DISRUPTION",
+              "DELIVERY_DELAY"
+            ],
+            "rule": "P06 lab service and delivery incidents; no actual hazard model assumed",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "crisis_state",
+          "field": "status",
+          "domain": {
+            "values": [
+              "OPEN",
+              "RESOLVED"
+            ],
+            "rule": "EC local fixture; escalation policy still model-owned",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "response_need",
+          "field": "kind",
+          "domain": {
+            "values": [
+              "SERVICE_RESTORATION"
+            ],
+            "rule": "P06 lab repair need, quantity and unit separate",
+            "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "campaign_activity",
+          "field": "resource_ref",
+          "domain": {
+            "rule": "Derived resource view: MA-061 exact agenda reservation; optional PF obligations via MA-097 and obligation_source. Time-only activity supported, money never inferred; monetary extension requires PF guard.",
+            "paths": [
+              "MA-061",
+              "MA-097"
+            ],
+            "qualification": "Candidate no duplicated resource column"
+          },
+          "presence": "DERIVED_CANDIDATE",
+          "type": "REFERENCE_PROJECTION"
+        },
+        {
+          "relation": "relationship_assessment",
+          "field": "context_ref",
+          "domain": {
+            "schema": "REL_CONTEXT_LOCAL_V1",
+            "fields": {
+              "purpose": "DECISION_REVIEW",
+              "evaluation_version": "version token"
+            },
+            "rule": "Evidence comes from MA-193 observation links, as_of and actor pair; optional decision via existing typed reference. No hidden state snapshot or option list asserted; owner checks observer and time; reconstructibility and retention still D05."
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "STRUCTURED_CONTRACT"
+        },
+        {
+          "relation": "memory",
+          "field": "significance",
+          "domain": {
+            "rule": "Candidate normalized integer ordinal 0..100, 0 permitted, no interpretation as probability; calibration and forgetting policy R03, no automatic erasure",
+            "min": 0,
+            "max": 100,
+            "scale": 0
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "EXACT_NUMBER"
+        }
+      ],
+      "remainingCore": [
+        {
+          "relation": "domain_fact",
+          "field": "source_ref",
+          "kind": "REFERENCE_TARGET",
+          "source": "MC-DomainFact.sourceRef",
+          "realm": "WT",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Provide owner fact schemas, supported aggregate-to-relation mappings and committed source validation",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "reference_dataset",
+          "field": "quality",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-ReferenceDataset.quality",
+          "realm": "GT",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-defined unit, bounds, precision and missing-value policy; R03 evidence",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "opinion_observation",
+          "field": "source_ref",
+          "kind": "REFERENCE_TARGET",
+          "source": "MC-OpinionObservation.sourceRef",
+          "realm": "PD",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Define R03 measurement method/version and privacy-safe aggregation; do not duplicate claim FK",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "agent_intent",
+          "field": "action_ref",
+          "kind": "REFERENCE_TARGET",
+          "source": "MC-AgentIntent.actionRef",
+          "realm": "CA",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Qualify command schema/authority, actor bindings, and correlation before selecting command",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "rule_version",
+          "field": "source_ref",
+          "kind": "REFERENCE_TARGET",
+          "source": "MC-RuleVersion.sourceRef",
+          "realm": "CL",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Prove both original legal source and amendment provenance; local pack evidence and authority rules",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "party",
+          "field": "recognition_status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Party.recognitionStatus",
+          "realm": "EP",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "economic_indicator",
+          "field": "quality",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-EconomicIndicator.quality",
+          "realm": "MM",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-defined unit, bounds, precision and missing-value policy; R03 evidence",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "public_asset",
+          "field": "condition",
+          "kind": "VALUE_CONTRACT",
+          "source": "MC-PublicAsset.condition",
+          "realm": "IP",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Define asset-specific units, condition dimensions, inspection facts, repair and degradation; no universal scalar",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "incident",
+          "field": "severity",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Incident.severity",
+          "realm": "EC",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-defined unit, bounds, precision and missing-value policy; R03 evidence",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "scheduled_event",
+          "field": "command_kind",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "DC-09",
+          "realm": "WT",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "scheduled_event",
+          "field": "command_payload",
+          "kind": "VALUE_CONTRACT",
+          "source": "DC-09",
+          "realm": "WT",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Qualify canonical schema and fingerprints per command; only three illustrative schemas tested",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        }
+      ],
+      "corrections": [
+        {
+          "relation": "nomination",
+          "kind": "UNIQUE",
+          "columns": [
+            "world_id",
+            "nomination_id",
+            "character_049_character_id"
+          ],
+          "when": "always",
+          "source": "EP same nominee candidate superkey"
+        },
+        {
+          "relation": "candidacy",
+          "kind": "FK",
+          "source": "same nominee; optional nomination id only"
+        },
+        {
+          "relation": "candidacy",
+          "kind": "UNIQUE",
+          "columns": [
+            "world_id",
+            "candidacy_id",
+            "election_052_election_id"
+          ],
+          "when": "always",
+          "source": "EP same election reference superkey"
+        },
+        {
+          "relation": "link_ma_163_candidacy_election_option",
+          "kind": "FK",
+          "source": "same election for candidacy/option"
+        },
+        {
+          "relation": "party",
+          "kind": "UNIQUE",
+          "columns": [
+            "world_id",
+            "party_id",
+            "statute_version"
+          ],
+          "when": "always",
+          "source": "Candidate exact current statute reference superkey"
+        },
+        {
+          "relation": "party",
+          "kind": "FK",
+          "source": "current statute pointer exact version; cyclic creation needs D04 proof"
+        }
+      ]
     }
   },
   "crossContracts": [

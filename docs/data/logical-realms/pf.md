@@ -1,4 +1,4 @@
-# PF — modèle logique candidat v0.7
+# PF — modèle logique candidat v0.8
 
 ## account
 PK: world_id, account_id
@@ -110,13 +110,14 @@ PK: world_id, obligation_id
 - `amount` : MONEY_EXACT / REQUIRED_CANDIDATE — MC-FinancialObligation.amount ; {"rule":"nonnegative exact amount; currency scale/rounding and compensation rules pending","source":"D03 candidate intrinsic logical domain"}
 - `currency` : CURRENCY_CODE / REQUIRED_CANDIDATE — MC-FinancialObligation.currency ; {"rule":"versioned currency identifier; same currency unless explicit FX contract","source":"D03 candidate intrinsic logical domain"}
 - `due_at` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-FinancialObligation.dueAt ; {"rule":"Exact nonnegative logical instant for payable dated obligation; absence only when explicit owner rule permits open-ended obligation; no inferred date","source":"DC-06/RG-08/09"}
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-FinancialObligation.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-FinancialObligation.status ; {"values":["OPEN","SETTLED","CANCELLED"],"rule":"DC-06/RG-08/09: partial payment remains OPEN; outstanding and paid net derived from PF; cancellation only unpaid remainder, compensation separate","qualification":"Fictional local slice supported vocabulary only; owner/pack ratification pending"}
 - `commitment_090_commitment_id` : ID / OPTIONAL_GROUP — MA-090
 
 - FK MA-090: (world_id, commitment_090_commitment_id) → commitment(world_id, commitment_id) optionnelle
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
 - Contrainte candidate : RG-19 exactly one primary provenance; sum effective allocations <= due; no balance duplication
+- Contrainte candidate : SETTLED requires effective allocation total equal due; OPEN may include partial; CANCELLED cannot erase paid history; remaining cancellation/compensation owner PF.
 
 ## payment_allocation
 PK: world_id, allocation_id

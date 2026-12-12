@@ -191,10 +191,17 @@
       "field": "kind",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-Territory.kind",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "COUNTRY",
+          "LOCAL_ADMINISTRATIVE"
+        ],
+        "rule": "NEW-01/04: normalized local category, actual administrative label and hierarchy from pack; not a legal equivalence",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "GT",
@@ -220,10 +227,16 @@
       "field": "kind",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-Constituency.kind",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "LOCAL_ELECTORAL"
+        ],
+        "rule": "P07 V02: local electoral constituency, never assume identical boundary to municipality",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "GT",
@@ -275,10 +288,16 @@
       "field": "category",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-Cohort.category",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "RESIDENT_POPULATION"
+        ],
+        "rule": "P07 V04: synthetic residual/named count within resident aggregate; segmentation requires further owner model",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "PD",
@@ -318,10 +337,18 @@
       "field": "origin",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-Character.origin",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "CITIZEN",
+          "ACTIVIST",
+          "COMMUNITY_ACTOR"
+        ],
+        "rule": "NEW-GAME/P07 V01: three fictional background presets proposed; no mandate or legal entitlement conferred; distinct from difficulty",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "CA",
@@ -347,10 +374,18 @@
       "field": "kind",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-Goal.kind",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "PUBLIC_SERVICE",
+          "POLITICAL_ENTRY",
+          "COMMUNITY_INTEREST"
+        ],
+        "rule": "CA lab and P07; fictional priority goals; other motivations not yet supported",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "CA",
@@ -377,10 +412,15 @@
       "field": "significance",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "EXACT_NUMBER",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-Memory.significance",
-      "contract": "Exact numeric representation with owner-defined dimension, bounds, signedness and precision; qualify via R03 and relevant conservation rules.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "rule": "Candidate normalized integer ordinal 0..100, 0 permitted, no interpretation as probability; calibration and forgetting policy R03, no automatic erasure",
+        "min": 0,
+        "max": 100,
+        "scale": 0
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "CA",
@@ -531,10 +571,17 @@
       "field": "kind",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-OfficeDefinition.kind",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "LOCAL_COUNCILLOR",
+          "LOCAL_EXECUTIVE"
+        ],
+        "rule": "NEW-GAME: normalized role categories, actual legal powers, offices and procedures remain pack-bound",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "CL",
@@ -632,10 +679,17 @@
       "field": "route",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-Candidacy.route",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "PARTY_NOMINATION",
+          "INDEPENDENT"
+        ],
+        "rule": "NEW-GAME: must be enabled by pinned electoral procedure; independent not universally legal",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "EP",
@@ -767,11 +821,18 @@
       "relation": "campaign_activity",
       "field": "resource_ref",
       "family": "REFERENCE_TARGET",
-      "type": "TYPED_REFERENCE_PENDING",
-      "disposition": "OPEN_OWNER_PROOF",
+      "type": "REFERENCE_PROJECTION",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-CampaignActivity.resourceRef",
-      "contract": "Time reservation and optional PF funding; no generic resource balance.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "rule": "Derived resource view: MA-061 exact agenda reservation; optional PF obligations via MA-097 and obligation_source. Time-only activity supported, money never inferred; monetary extension requires PF guard.",
+        "paths": [
+          "MA-061",
+          "MA-097"
+        ],
+        "qualification": "Candidate no duplicated resource column"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "EP",
@@ -813,10 +874,17 @@
       "field": "kind",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-PartyDecision.kind",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "ADMISSION",
+          "NOMINATION"
+        ],
+        "rule": "ES-18/20 supported local entry decisions; coalition/foundation not included",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "EP",
@@ -824,10 +892,18 @@
       "field": "status",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-PartyDecision.status",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "PENDING",
+          "ACCEPTED",
+          "REFUSED"
+        ],
+        "rule": "ES-18/20 internal decision separate from election registration",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "LG",
@@ -835,10 +911,16 @@
       "field": "kind",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-Assembly.kind",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "LOCAL_COUNCIL"
+        ],
+        "rule": "P07 V03 local council only; no assertion of real country composition",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "LG",
@@ -998,10 +1080,18 @@
       "field": "choice",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-Vote.choice",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "FOR",
+          "AGAINST",
+          "ABSTAIN"
+        ],
+        "rule": "LG local deliberation only; not electoral ballot; procedure decides admissibility",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "LG",
@@ -1048,10 +1138,18 @@
       "field": "status",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-GovernmentComposition.status",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "PROPOSED",
+          "AUTHORIZED",
+          "EFFECTIVE"
+        ],
+        "rule": "ES-27; actual authority and effective date require applicable pack",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "LG",
@@ -1171,10 +1269,17 @@
       "field": "kind",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-Case.kind",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "SERVICE_REQUEST",
+          "PROJECT_FOLLOWUP"
+        ],
+        "rule": "P07 V03 supported administrative cases; justice file separate",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "PA",
@@ -1527,10 +1632,18 @@
       "field": "status",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-FinancialObligation.status",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "OPEN",
+          "SETTLED",
+          "CANCELLED"
+        ],
+        "rule": "DC-06/RG-08/09: partial payment remains OPEN; outstanding and paid net derived from PF; cancellation only unpaid remainder, compensation separate",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "PF",
@@ -1796,10 +1909,16 @@
       "field": "kind",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-PublicAsset.kind",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "SERVICE_EQUIPMENT"
+        ],
+        "rule": "P07 V03 synthetic physical asset category; not a universal asset taxonomy",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "IP",
@@ -1818,10 +1937,16 @@
       "field": "kind",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-PublicService.kind",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "LOCAL_WATER_SERVICE"
+        ],
+        "rule": "P06 lab water-service incident; fictional local service only",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "IP",
@@ -1980,10 +2105,17 @@
       "field": "kind",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-Organization.kind",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "COMMUNITY_ASSOCIATION",
+          "TRADE_ASSOCIATION"
+        ],
+        "rule": "LAB03/ES-37: fictional represented organizations; statutory form and recognition not inferred",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "SO",
@@ -1991,10 +2123,17 @@
       "field": "status",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-Organization.status",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "ACTIVE",
+          "INACTIVE"
+        ],
+        "rule": "ES-37 active organization required; no deletion of historical membership",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "SO",
@@ -2037,10 +2176,16 @@
       "field": "kind",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-OrganizationDecision.kind",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "COLLECTIVE_DEMAND"
+        ],
+        "rule": "ES-37 supported decision, no binding governmental effect",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "SO",
@@ -2048,10 +2193,18 @@
       "field": "status",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-OrganizationDecision.status",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "PENDING",
+          "ACCEPTED",
+          "REFUSED"
+        ],
+        "rule": "ES-37 explicit decision and occurrence",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "SO",
@@ -2074,10 +2227,17 @@
       "field": "status",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-OrganizationMembership.status",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "ACTIVE",
+          "ENDED"
+        ],
+        "rule": "RG-02; effective interval and status consistent",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "DT",
@@ -2181,10 +2341,17 @@
       "field": "kind",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-Incident.kind",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "SERVICE_DISRUPTION",
+          "DELIVERY_DELAY"
+        ],
+        "rule": "P06 lab service and delivery incidents; no actual hazard model assumed",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "EC",
@@ -2214,10 +2381,17 @@
       "field": "status",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-CrisisState.status",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "OPEN",
+          "RESOLVED"
+        ],
+        "rule": "EC local fixture; escalation policy still model-owned",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "EC",
@@ -2225,10 +2399,16 @@
       "field": "kind",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-ResponseNeed.kind",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "SERVICE_RESTORATION"
+        ],
+        "rule": "P06 lab repair need, quantity and unit separate",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "EC",
@@ -2270,10 +2450,18 @@
       "field": "kind",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-CareerGoal.kind",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "ENTER_POLITICS",
+          "SERVE_LOCAL_COMMUNITY",
+          "RECOVER_AFTER_SETBACK"
+        ],
+        "rule": "NEW-01..08/P07; initial ambition, not guaranteed progression",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "CN",
@@ -2479,10 +2667,18 @@
       "field": "kind",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-ElectionOption.kind",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "CANDIDATE",
+          "LIST",
+          "BLANK"
+        ],
+        "rule": "MC-ElectionOption: pack enables choices; blank is not equivalent to invalid",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "EP",
@@ -2748,11 +2944,18 @@
       "relation": "relationship_assessment",
       "field": "context_ref",
       "family": "REFERENCE_TARGET",
-      "type": "TYPED_REFERENCE_PENDING",
-      "disposition": "OPEN_OWNER_PROOF",
+      "type": "STRUCTURED_CONTRACT",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-RelationshipAssessment.contextRef",
-      "contract": "Decision-context reference to known facts and options, not omniscient world snapshot.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "schema": "REL_CONTEXT_LOCAL_V1",
+        "fields": {
+          "purpose": "DECISION_REVIEW",
+          "evaluation_version": "version token"
+        },
+        "rule": "Evidence comes from MA-193 observation links, as_of and actor pair; optional decision via existing typed reference. No hidden state snapshot or option list asserted; owner checks observer and time; reconstructibility and retention still D05."
+      },
+      "proof": "v0.8 local slice candidate"
     },
     {
       "realm": "CA",

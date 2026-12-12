@@ -1,4 +1,4 @@
-# WT — modèle logique candidat v0.7
+# WT — modèle logique candidat v0.8
 
 ## world_session
 PK: world_id

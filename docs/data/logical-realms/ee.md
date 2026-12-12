@@ -1,4 +1,4 @@
-# EE — modèle logique candidat v0.7
+# EE — modèle logique candidat v0.8
 
 ## enterprise
 PK: world_id, enterprise_id

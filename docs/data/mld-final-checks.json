@@ -1,5 +1,5 @@
 {
-  "passed": 186,
+  "passed": 192,
   "results": [
     "all relations reviewed",
     "all remaining gate items tracked",
@@ -181,6 +181,12 @@
     "information_recipient duplicate guard fixture",
     "information_recipient unique guard exists",
     "information_recipient duplicate guard fixture",
+    "nomination unique guard exists",
+    "nomination duplicate guard fixture",
+    "candidacy unique guard exists",
+    "candidacy duplicate guard fixture",
+    "party unique guard exists",
+    "party duplicate guard fixture",
     "accepted offer identity",
     "offer task mismatch",
     "offer actor mismatch",

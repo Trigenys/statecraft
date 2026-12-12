@@ -1,4 +1,4 @@
-# GT — modèle logique candidat v0.7
+# GT — modèle logique candidat v0.8
 
 ## country_pack_manifest
 PK: pack_id, version
@@ -20,7 +20,7 @@ PK: pack_id, version, territory_id
 - `version` : VERSION_TOKEN / REQUIRED — MC-Territory.version
 - `territory_id` : ID / REQUIRED — MC-Territory.territoryId
 - `name` : TEXT / REQUIRED_CANDIDATE — MC-Territory.name ; {"rule":"nonempty label; not identifier","source":"D03 candidate intrinsic logical domain"}
-- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-Territory.kind
+- `kind` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Territory.kind ; {"values":["COUNTRY","LOCAL_ADMINISTRATIVE"],"rule":"NEW-01/04: normalized local category, actual administrative label and hierarchy from pack; not a legal equivalence","qualification":"Fictional local slice supported vocabulary only; owner/pack ratification pending"}
 - `valid_interval_from` : REFERENCE_INSTANT / REQUIRED_CANDIDATE — MC-Territory.validInterval
 - `valid_interval_to` : REFERENCE_INSTANT / OPTIONAL — MC-Territory.validInterval
 - `territory_004_territory_id` : ID / OPTIONAL_GROUP — MA-004
@@ -55,7 +55,7 @@ PK: pack_id, version, constituency_id
 - `pack_id` : ID / REQUIRED — MC-Constituency.packId
 - `version` : VERSION_TOKEN / REQUIRED — MC-Constituency.version
 - `constituency_id` : ID / REQUIRED — MC-Constituency.constituencyId
-- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-Constituency.kind
+- `kind` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Constituency.kind ; {"values":["LOCAL_ELECTORAL"],"rule":"P07 V02: local electoral constituency, never assume identical boundary to municipality","qualification":"Fictional local slice supported vocabulary only; owner/pack ratification pending"}
 - `valid_interval_from` : REFERENCE_INSTANT / REQUIRED_CANDIDATE — MC-Constituency.validInterval
 - `valid_interval_to` : REFERENCE_INSTANT / OPTIONAL — MC-Constituency.validInterval
 

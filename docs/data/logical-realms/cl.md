@@ -1,4 +1,4 @@
-# CL — modèle logique candidat v0.7
+# CL — modèle logique candidat v0.8
 
 ## rule_version
 PK: world_id, rule_id, version
@@ -23,7 +23,7 @@ PK: world_id, office_id, version
 - `world_id` : ID / REQUIRED — MC-OfficeDefinition.worldId
 - `office_id` : ID / REQUIRED — MC-OfficeDefinition.officeId
 - `version` : VERSION_TOKEN / REQUIRED — MC-OfficeDefinition.version
-- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-OfficeDefinition.kind
+- `kind` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-OfficeDefinition.kind ; {"values":["LOCAL_COUNCILLOR","LOCAL_EXECUTIVE"],"rule":"NEW-GAME: normalized role categories, actual legal powers, offices and procedures remain pack-bound","qualification":"Fictional local slice supported vocabulary only; owner/pack ratification pending"}
 - `valid_interval_from` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-OfficeDefinition.validInterval
 - `valid_interval_to` : LOGICAL_INSTANT / OPTIONAL — MC-OfficeDefinition.validInterval
 - `world_country_035_country_instance_id` : ID / REQUIRED — MA-035

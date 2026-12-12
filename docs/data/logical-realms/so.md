@@ -1,12 +1,12 @@
-# SO — modèle logique candidat v0.7
+# SO — modèle logique candidat v0.8
 
 ## organization
 PK: world_id, organization_id
 
 - `world_id` : ID / REQUIRED — MC-Organization.worldId
 - `organization_id` : ID / REQUIRED — MC-Organization.organizationId
-- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-Organization.kind
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-Organization.status
+- `kind` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Organization.kind ; {"values":["COMMUNITY_ASSOCIATION","TRADE_ASSOCIATION"],"rule":"LAB03/ES-37: fictional represented organizations; statutory form and recognition not inferred","qualification":"Fictional local slice supported vocabulary only; owner/pack ratification pending"}
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Organization.status ; {"values":["ACTIVE","INACTIVE"],"rule":"ES-37 active organization required; no deletion of historical membership","qualification":"Fictional local slice supported vocabulary only; owner/pack ratification pending"}
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
@@ -31,8 +31,8 @@ PK: world_id, decision_id
 
 - `world_id` : ID / REQUIRED — MC-OrganizationDecision.worldId
 - `decision_id` : ID / REQUIRED — MC-OrganizationDecision.decisionId
-- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-OrganizationDecision.kind
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-OrganizationDecision.status
+- `kind` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-OrganizationDecision.kind ; {"values":["COLLECTIVE_DEMAND"],"rule":"ES-37 supported decision, no binding governmental effect","qualification":"Fictional local slice supported vocabulary only; owner/pack ratification pending"}
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-OrganizationDecision.status ; {"values":["PENDING","ACCEPTED","REFUSED"],"rule":"ES-37 explicit decision and occurrence","qualification":"Fictional local slice supported vocabulary only; owner/pack ratification pending"}
 - `decided_at` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-OrganizationDecision.decidedAt ; {"rule":"Present after decision; draft/undecided absent","source":"MC-OrganizationDecision","representation":"nonnegative exact logical instant"}
 - `organization_128_organization_id` : ID / REQUIRED — MA-128
 
@@ -50,7 +50,7 @@ PK: world_id, organization_id, character_id, period_id
 - `period_id` : ID / REQUIRED — MC-OrganizationMembership.periodId
 - `valid_interval_from` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-OrganizationMembership.validInterval
 - `valid_interval_to` : LOGICAL_INSTANT / OPTIONAL — MC-OrganizationMembership.validInterval
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-OrganizationMembership.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-OrganizationMembership.status ; {"values":["ACTIVE","ENDED"],"rule":"RG-02; effective interval and status consistent","qualification":"Fictional local slice supported vocabulary only; owner/pack ratification pending"}
 
 - FK MA-126: (world_id, organization_id) → organization(world_id, organization_id) requise
 - FK MA-127: (world_id, character_id) → character(world_id, character_id) requise

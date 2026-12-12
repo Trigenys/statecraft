@@ -1,11 +1,11 @@
-# IP — modèle logique candidat v0.7
+# IP — modèle logique candidat v0.8
 
 ## public_asset
 PK: world_id, asset_id
 
 - `world_id` : ID / REQUIRED — MC-PublicAsset.worldId
 - `asset_id` : ID / REQUIRED — MC-PublicAsset.assetId
-- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-PublicAsset.kind
+- `kind` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-PublicAsset.kind ; {"values":["SERVICE_EQUIPMENT"],"rule":"P07 V03 synthetic physical asset category; not a universal asset taxonomy","qualification":"Fictional local slice supported vocabulary only; owner/pack ratification pending"}
 - `condition` : STRUCTURED_VALUE_PENDING / TO_QUALIFY — MC-PublicAsset.condition
 - `territory_pack_id` : ID / REQUIRED — MC-PublicAsset.territoryRef
 - `territory_version` : VERSION_TOKEN / REQUIRED — MC-PublicAsset.territoryRef
@@ -23,7 +23,7 @@ PK: world_id, service_id
 
 - `world_id` : ID / REQUIRED — MC-PublicService.worldId
 - `service_id` : ID / REQUIRED — MC-PublicService.serviceId
-- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-PublicService.kind
+- `kind` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-PublicService.kind ; {"values":["LOCAL_WATER_SERVICE"],"rule":"P06 lab water-service incident; fictional local service only","qualification":"Fictional local slice supported vocabulary only; owner/pack ratification pending"}
 - `capacity_unit` : UNIT_CODE / REQUIRED_CANDIDATE — MC-PublicService.capacityUnit ; {"rule":"versioned unit code; no implicit conversion","source":"D03 candidate intrinsic logical domain"}
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise

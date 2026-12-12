@@ -167,9 +167,7 @@
       "projectedFields": [],
       "persistedFields": 8,
       "knownDependencies": [],
-      "openFields": [
-        "kind"
-      ],
+      "openFields": [],
       "verdict": "OWNER_SEMANTICS_OPEN",
       "normalForm": "NOT_PROVEN"
     },
@@ -207,9 +205,7 @@
       "projectedFields": [],
       "persistedFields": 6,
       "knownDependencies": [],
-      "openFields": [
-        "kind"
-      ],
+      "openFields": [],
       "verdict": "OWNER_SEMANTICS_OPEN",
       "normalForm": "NOT_PROVEN"
     },
@@ -245,9 +241,7 @@
       "projectedFields": [],
       "persistedFields": 8,
       "knownDependencies": [],
-      "openFields": [
-        "category"
-      ],
+      "openFields": [],
       "verdict": "OWNER_SEMANTICS_OPEN",
       "normalForm": "NOT_PROVEN"
     },
@@ -337,9 +331,7 @@
       ],
       "persistedFields": 4,
       "knownDependencies": [],
-      "openFields": [
-        "origin"
-      ],
+      "openFields": [],
       "verdict": "OWNER_SEMANTICS_OPEN",
       "normalForm": "NOT_PROVEN"
     },
@@ -356,9 +348,7 @@
       "projectedFields": [],
       "persistedFields": 6,
       "knownDependencies": [],
-      "openFields": [
-        "kind"
-      ],
+      "openFields": [],
       "verdict": "OWNER_SEMANTICS_OPEN",
       "normalForm": "NOT_PROVEN"
     },
@@ -393,9 +383,7 @@
       "projectedFields": [],
       "persistedFields": 6,
       "knownDependencies": [],
-      "openFields": [
-        "significance"
-      ],
+      "openFields": [],
       "verdict": "OWNER_SEMANTICS_OPEN",
       "normalForm": "NOT_PROVEN"
     },
@@ -502,9 +490,7 @@
       "projectedFields": [],
       "persistedFields": 9,
       "knownDependencies": [],
-      "openFields": [
-        "kind"
-      ],
+      "openFields": [],
       "verdict": "OWNER_SEMANTICS_OPEN",
       "normalForm": "NOT_PROVEN"
     },
@@ -597,7 +583,13 @@
         "party_id"
       ],
       "declaredAlternateKeys": [],
-      "referenceSuperkeys": [],
+      "referenceSuperkeys": [
+        [
+          "world_id",
+          "party_id",
+          "statute_version"
+        ]
+      ],
       "conditionalUniqueness": [],
       "projectedFields": [],
       "persistedFields": 5,
@@ -633,7 +625,13 @@
         "nomination_id"
       ],
       "declaredAlternateKeys": [],
-      "referenceSuperkeys": [],
+      "referenceSuperkeys": [
+        [
+          "world_id",
+          "nomination_id",
+          "character_049_character_id"
+        ]
+      ],
       "conditionalUniqueness": [],
       "projectedFields": [],
       "persistedFields": 6,
@@ -650,14 +648,18 @@
         "candidacy_id"
       ],
       "declaredAlternateKeys": [],
-      "referenceSuperkeys": [],
+      "referenceSuperkeys": [
+        [
+          "world_id",
+          "candidacy_id",
+          "election_052_election_id"
+        ]
+      ],
       "conditionalUniqueness": [],
       "projectedFields": [],
       "persistedFields": 8,
       "knownDependencies": [],
-      "openFields": [
-        "route"
-      ],
+      "openFields": [],
       "verdict": "OWNER_SEMANTICS_OPEN",
       "normalForm": "NOT_PROVEN"
     },
@@ -731,12 +733,12 @@
           "when": "reference present"
         }
       ],
-      "projectedFields": [],
-      "persistedFields": 8,
-      "knownDependencies": [],
-      "openFields": [
+      "projectedFields": [
         "resource_ref"
       ],
+      "persistedFields": 7,
+      "knownDependencies": [],
+      "openFields": [],
       "verdict": "OWNER_SEMANTICS_OPEN",
       "normalForm": "NOT_PROVEN"
     },
@@ -770,10 +772,7 @@
       "projectedFields": [],
       "persistedFields": 6,
       "knownDependencies": [],
-      "openFields": [
-        "kind",
-        "status"
-      ],
+      "openFields": [],
       "verdict": "OWNER_SEMANTICS_OPEN",
       "normalForm": "NOT_PROVEN"
     },
@@ -790,9 +789,7 @@
       "projectedFields": [],
       "persistedFields": 4,
       "knownDependencies": [],
-      "openFields": [
-        "kind"
-      ],
+      "openFields": [],
       "verdict": "OWNER_SEMANTICS_OPEN",
       "normalForm": "NOT_PROVEN"
     },
@@ -873,9 +870,7 @@
       "knownDependencies": [
         "voter_character_id determined by mandate; deliberate constrained redundancy for duplicate-vote guard"
       ],
-      "openFields": [
-        "choice"
-      ],
+      "openFields": [],
       "verdict": "EXPLICIT_DEPENDENCY_REVIEW",
       "normalForm": "NOT_PROVEN"
     },
@@ -911,9 +906,7 @@
       "projectedFields": [],
       "persistedFields": 5,
       "knownDependencies": [],
-      "openFields": [
-        "status"
-      ],
+      "openFields": [],
       "verdict": "OWNER_SEMANTICS_OPEN",
       "normalForm": "NOT_PROVEN"
     },
@@ -990,9 +983,7 @@
       "projectedFields": [],
       "persistedFields": 5,
       "knownDependencies": [],
-      "openFields": [
-        "kind"
-      ],
+      "openFields": [],
       "verdict": "OWNER_SEMANTICS_OPEN",
       "normalForm": "NOT_PROVEN"
     },
@@ -1285,9 +1276,7 @@
       "projectedFields": [],
       "persistedFields": 7,
       "knownDependencies": [],
-      "openFields": [
-        "status"
-      ],
+      "openFields": [],
       "verdict": "OWNER_SEMANTICS_OPEN",
       "normalForm": "NOT_PROVEN"
     },
@@ -1643,7 +1632,6 @@
       "persistedFields": 8,
       "knownDependencies": [],
       "openFields": [
-        "kind",
         "condition"
       ],
       "verdict": "OWNER_SEMANTICS_OPEN",
@@ -1662,9 +1650,7 @@
       "projectedFields": [],
       "persistedFields": 4,
       "knownDependencies": [],
-      "openFields": [
-        "kind"
-      ],
+      "openFields": [],
       "verdict": "OWNER_SEMANTICS_OPEN",
       "normalForm": "NOT_PROVEN"
     },
@@ -1785,10 +1771,7 @@
       "projectedFields": [],
       "persistedFields": 4,
       "knownDependencies": [],
-      "openFields": [
-        "kind",
-        "status"
-      ],
+      "openFields": [],
       "verdict": "OWNER_SEMANTICS_OPEN",
       "normalForm": "NOT_PROVEN"
     },
@@ -1822,10 +1805,7 @@
       "projectedFields": [],
       "persistedFields": 6,
       "knownDependencies": [],
-      "openFields": [
-        "kind",
-        "status"
-      ],
+      "openFields": [],
       "verdict": "OWNER_SEMANTICS_OPEN",
       "normalForm": "NOT_PROVEN"
     },
@@ -1844,9 +1824,7 @@
       "projectedFields": [],
       "persistedFields": 7,
       "knownDependencies": [],
-      "openFields": [
-        "status"
-      ],
+      "openFields": [],
       "verdict": "OWNER_SEMANTICS_OPEN",
       "normalForm": "NOT_PROVEN"
     },
@@ -1961,7 +1939,6 @@
       "persistedFields": 7,
       "knownDependencies": [],
       "openFields": [
-        "kind",
         "severity"
       ],
       "verdict": "OWNER_SEMANTICS_OPEN",
@@ -2000,9 +1977,7 @@
       "projectedFields": [],
       "persistedFields": 4,
       "knownDependencies": [],
-      "openFields": [
-        "status"
-      ],
+      "openFields": [],
       "verdict": "OWNER_SEMANTICS_OPEN",
       "normalForm": "NOT_PROVEN"
     },
@@ -2019,9 +1994,7 @@
       "projectedFields": [],
       "persistedFields": 8,
       "knownDependencies": [],
-      "openFields": [
-        "kind"
-      ],
+      "openFields": [],
       "verdict": "OWNER_SEMANTICS_OPEN",
       "normalForm": "NOT_PROVEN"
     },
@@ -2038,9 +2011,7 @@
       "projectedFields": [],
       "persistedFields": 5,
       "knownDependencies": [],
-      "openFields": [
-        "kind"
-      ],
+      "openFields": [],
       "verdict": "OWNER_SEMANTICS_OPEN",
       "normalForm": "NOT_PROVEN"
     },
@@ -2258,9 +2229,7 @@
       "projectedFields": [],
       "persistedFields": 5,
       "knownDependencies": [],
-      "openFields": [
-        "kind"
-      ],
+      "openFields": [],
       "verdict": "OWNER_SEMANTICS_OPEN",
       "normalForm": "NOT_PROVEN"
     },
@@ -2674,9 +2643,7 @@
       ],
       "persistedFields": 12,
       "knownDependencies": [],
-      "openFields": [
-        "context_ref"
-      ],
+      "openFields": [],
       "verdict": "OWNER_SEMANTICS_OPEN",
       "normalForm": "NOT_PROVEN"
     },
@@ -3139,6 +3106,54 @@
       ],
       "when": "kind = OFFICE_DEFINITION",
       "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+    },
+    {
+      "relation": "nomination",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "nomination_id",
+        "character_049_character_id"
+      ],
+      "when": "always",
+      "source": "EP same nominee candidate superkey"
+    },
+    {
+      "relation": "candidacy",
+      "kind": "FK",
+      "source": "same nominee; optional nomination id only"
+    },
+    {
+      "relation": "candidacy",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "candidacy_id",
+        "election_052_election_id"
+      ],
+      "when": "always",
+      "source": "EP same election reference superkey"
+    },
+    {
+      "relation": "link_ma_163_candidacy_election_option",
+      "kind": "FK",
+      "source": "same election for candidacy/option"
+    },
+    {
+      "relation": "party",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "party_id",
+        "statute_version"
+      ],
+      "when": "always",
+      "source": "Candidate exact current statute reference superkey"
+    },
+    {
+      "relation": "party",
+      "kind": "FK",
+      "source": "current statute pointer exact version; cyclic creation needs D04 proof"
     }
   ]
 }

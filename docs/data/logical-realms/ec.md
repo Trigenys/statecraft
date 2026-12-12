@@ -1,11 +1,11 @@
-# EC — modèle logique candidat v0.7
+# EC — modèle logique candidat v0.8
 
 ## incident
 PK: world_id, incident_id
 
 - `world_id` : ID / REQUIRED — MC-Incident.worldId
 - `incident_id` : ID / REQUIRED — MC-Incident.incidentId
-- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-Incident.kind
+- `kind` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Incident.kind ; {"values":["SERVICE_DISRUPTION","DELIVERY_DELAY"],"rule":"P06 lab service and delivery incidents; no actual hazard model assumed","qualification":"Fictional local slice supported vocabulary only; owner/pack ratification pending"}
 - `severity` : EXACT_NUMBER / TO_QUALIFY — MC-Incident.severity
 - `occurred_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-Incident.occurredAt ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
 - `hazard_137_hazard_id` : ID / OPTIONAL_GROUP — MA-137
@@ -34,7 +34,7 @@ PK: world_id, crisis_id
 
 - `world_id` : ID / REQUIRED — MC-CrisisState.worldId
 - `crisis_id` : ID / REQUIRED — MC-CrisisState.crisisId
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-CrisisState.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-CrisisState.status ; {"values":["OPEN","RESOLVED"],"rule":"EC local fixture; escalation policy still model-owned","qualification":"Fictional local slice supported vocabulary only; owner/pack ratification pending"}
 - `period` : PERIOD_KEY / REQUIRED_CANDIDATE — MC-CrisisState.period ; {"rule":"explicit logical period key, start/end owner contract pending","source":"D03 candidate intrinsic logical domain"}
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
@@ -46,7 +46,7 @@ PK: world_id, need_id
 
 - `world_id` : ID / REQUIRED — MC-ResponseNeed.worldId
 - `need_id` : ID / REQUIRED — MC-ResponseNeed.needId
-- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-ResponseNeed.kind
+- `kind` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-ResponseNeed.kind ; {"values":["SERVICE_RESTORATION"],"rule":"P06 lab repair need, quantity and unit separate","qualification":"Fictional local slice supported vocabulary only; owner/pack ratification pending"}
 - `quantity` : EXACT_NUMBER / REQUIRED_CANDIDATE — MC-ResponseNeed.quantity ; {"rule":"nonnegative exact quantity; precision, units and strictly positive cases owner-qualified","source":"D03 candidate intrinsic logical domain"}
 - `unit` : UNIT_CODE / REQUIRED_CANDIDATE — MC-ResponseNeed.unit ; {"rule":"versioned unit code; no implicit conversion","source":"D03 candidate intrinsic logical domain"}
 - `deadline` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-ResponseNeed.deadline ; {"rule":"Optional explicit deadline; absence does not imply immediate expiry","source":"MC-ResponseNeed","representation":"nonnegative exact logical instant"}

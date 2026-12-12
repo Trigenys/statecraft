@@ -49,7 +49,7 @@
 "MA-048","MC-Party","MC-Nomination","1","0..N","FK","nomination","world_id party_048_party_id","Décision distincte de candidature.",""
 "MA-049","MC-Character","MC-Nomination","1","0..N","FK","nomination","world_id character_049_character_id","Période et statut.",""
 "MA-050","MC-Character","MC-Candidacy","1","0..N","FK","candidacy","world_id character_050_character_id","Voie autorisée.",""
-"MA-051","MC-Nomination","MC-Candidacy","0..1","0..N","FK","candidacy","world_id nomination_051_nomination_id","Indépendant sans nomination; restriction d'usage selon pack.",""
+"MA-051","MC-Nomination","MC-Candidacy","0..1","0..N","FK","candidacy","world_id nomination_051_nomination_id character_050_character_id","Indépendant sans nomination; restriction d'usage selon pack.",""
 "MA-052","MC-Election","MC-Candidacy","1","0..N","FK","candidacy","world_id election_052_election_id","Échéance et éligibilité.",""
 "MA-053","MC-OfficeDefinition","MC-Election","1","0..N","FK","election","world_id office_definition_053_office_id office_definition_053_version","Type de scrutin et office.",""
 "MA-054","MC-Constituency","MC-Election","1","0..N","FK","election","constituency_054_pack_id constituency_054_version constituency_054_constituency_id","Version et périmètre figés.",""

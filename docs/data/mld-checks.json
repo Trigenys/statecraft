@@ -1,7 +1,7 @@
 {
-  "sourceCommit": "80d137734b27b6f6081403a6df12231550a9c4b6",
-  "checks": 575,
-  "passed": 575,
+  "sourceCommit": "052ece7cbecba0d50208c1512d5b5fd216529117",
+  "checks": 579,
+  "passed": 579,
   "results": [
     {
       "name": "unique relations",
@@ -456,11 +456,19 @@
       "pass": true
     },
     {
+      "name": "party unique world_id,party_id,statute_version",
+      "pass": true
+    },
+    {
       "name": "party FK MA-045",
       "pass": true
     },
     {
       "name": "party FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "party FK D03-PARTY-CURRENT-STATUTE",
       "pass": true
     },
     {
@@ -484,6 +492,10 @@
       "pass": true
     },
     {
+      "name": "nomination unique world_id,nomination_id,character_049_character_id",
+      "pass": true
+    },
+    {
       "name": "nomination FK MA-048",
       "pass": true
     },
@@ -497,6 +509,10 @@
     },
     {
       "name": "candidacy PK",
+      "pass": true
+    },
+    {
+      "name": "candidacy unique world_id,candidacy_id,election_052_election_id",
       "pass": true
     },
     {

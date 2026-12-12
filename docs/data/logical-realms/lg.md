@@ -1,11 +1,11 @@
-# LG — modèle logique candidat v0.7
+# LG — modèle logique candidat v0.8
 
 ## assembly
 PK: world_id, assembly_id
 
 - `world_id` : ID / REQUIRED — MC-Assembly.worldId
 - `assembly_id` : ID / REQUIRED — MC-Assembly.assemblyId
-- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-Assembly.kind
+- `kind` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Assembly.kind ; {"values":["LOCAL_COUNCIL"],"rule":"P07 V03 local council only; no assertion of real country composition","qualification":"Fictional local slice supported vocabulary only; owner/pack ratification pending"}
 - `jurisdiction_064_jurisdiction_id` : ID / REQUIRED — MA-064
 
 - FK MA-064: (world_id, jurisdiction_064_jurisdiction_id) → jurisdiction(world_id, jurisdiction_id) requise
@@ -64,7 +64,7 @@ PK: world_id, vote_id
 
 - `world_id` : ID / REQUIRED — MC-Vote.worldId
 - `vote_id` : ID / REQUIRED — MC-Vote.voteId
-- `choice` : DOMAIN_CODE / TO_QUALIFY — MC-Vote.choice
+- `choice` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Vote.choice ; {"values":["FOR","AGAINST","ABSTAIN"],"rule":"LG local deliberation only; not electoral ballot; procedure decides admissibility","qualification":"Fictional local slice supported vocabulary only; owner/pack ratification pending"}
 - `cast_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-Vote.castAt ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
 - `session_068_session_id` : ID / REQUIRED — MA-068
 - `mandate_mandate_id` : ID / REQUIRED — MA-069
@@ -104,7 +104,7 @@ PK: world_id, formation_id, version
 - `world_id` : ID / REQUIRED — MC-GovernmentComposition.worldId
 - `formation_id` : ID / REQUIRED — MC-GovernmentComposition.formationId
 - `version` : VERSION_TOKEN / REQUIRED — MC-GovernmentComposition.version
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-GovernmentComposition.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-GovernmentComposition.status ; {"values":["PROPOSED","AUTHORIZED","EFFECTIVE"],"rule":"ES-27; actual authority and effective date require applicable pack","qualification":"Fictional local slice supported vocabulary only; owner/pack ratification pending"}
 - `effective_at` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-GovernmentComposition.effectiveAt ; {"rule":"Present once composition legally takes effect; no intrinsic mandate","source":"AG-LG03/RG-07","representation":"nonnegative exact logical instant"}
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise

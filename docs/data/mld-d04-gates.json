@@ -13,26 +13,6 @@
       "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
     },
     {
-      "relation": "territory",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Territory.kind",
-      "realm": "GT",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
-      "relation": "constituency",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Constituency.kind",
-      "realm": "GT",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
       "relation": "reference_dataset",
       "field": "quality",
       "kind": "PRESENCE_OR_DOMAIN",
@@ -43,16 +23,6 @@
       "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
     },
     {
-      "relation": "cohort",
-      "field": "category",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Cohort.category",
-      "realm": "PD",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
       "relation": "opinion_observation",
       "field": "source_ref",
       "kind": "REFERENCE_TARGET",
@@ -60,36 +30,6 @@
       "realm": "PD",
       "classification": "SLICE_OR_FOUNDATION",
       "evidence": "Define R03 measurement method/version and privacy-safe aggregation; do not duplicate claim FK",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
-      "relation": "character",
-      "field": "origin",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Character.origin",
-      "realm": "CA",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
-      "relation": "goal",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Goal.kind",
-      "realm": "CA",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
-      "relation": "memory",
-      "field": "significance",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Memory.significance",
-      "realm": "CA",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-defined unit, bounds, precision and missing-value policy; R03 evidence",
       "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
     },
     {
@@ -113,101 +53,11 @@
       "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
     },
     {
-      "relation": "office_definition",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-OfficeDefinition.kind",
-      "realm": "CL",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
       "relation": "party",
       "field": "recognition_status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Party.recognitionStatus",
       "realm": "EP",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
-      "relation": "candidacy",
-      "field": "route",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Candidacy.route",
-      "realm": "EP",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
-      "relation": "campaign_activity",
-      "field": "resource_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-CampaignActivity.resourceRef",
-      "realm": "EP",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Ratify time-only vs monetary slice, source role and multiple resource cardinality",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
-      "relation": "party_decision",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-PartyDecision.kind",
-      "realm": "EP",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
-      "relation": "party_decision",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-PartyDecision.status",
-      "realm": "EP",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
-      "relation": "assembly",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Assembly.kind",
-      "realm": "LG",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
-      "relation": "vote",
-      "field": "choice",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Vote.choice",
-      "realm": "LG",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
-      "relation": "government_composition",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-GovernmentComposition.status",
-      "realm": "LG",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
-      "relation": "case",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Case.kind",
-      "realm": "PA",
       "classification": "SLICE_OR_FOUNDATION",
       "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
       "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
@@ -301,16 +151,6 @@
       "classification": "EXTENSION_CANDIDATE",
       "evidence": "Specify issuer, creditor, interest conventions, exact dates and schedule identities",
       "activation": "No feature activation or seed data until qualified; deferral not approved"
-    },
-    {
-      "relation": "financial_obligation",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-FinancialObligation.status",
-      "realm": "PF",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
     },
     {
       "relation": "procurement_contract",
@@ -414,82 +254,12 @@
     },
     {
       "relation": "public_asset",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-PublicAsset.kind",
-      "realm": "IP",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
-      "relation": "public_asset",
       "field": "condition",
       "kind": "VALUE_CONTRACT",
       "source": "MC-PublicAsset.condition",
       "realm": "IP",
       "classification": "SLICE_OR_FOUNDATION",
       "evidence": "Define asset-specific units, condition dimensions, inspection facts, repair and degradation; no universal scalar",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
-      "relation": "public_service",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-PublicService.kind",
-      "realm": "IP",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
-      "relation": "organization",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Organization.kind",
-      "realm": "SO",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
-      "relation": "organization",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Organization.status",
-      "realm": "SO",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
-      "relation": "organization_decision",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-OrganizationDecision.kind",
-      "realm": "SO",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
-      "relation": "organization_decision",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-OrganizationDecision.status",
-      "realm": "SO",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
-      "relation": "organization_membership",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-OrganizationMembership.status",
-      "realm": "SO",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
       "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
     },
     {
@@ -554,16 +324,6 @@
     },
     {
       "relation": "incident",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Incident.kind",
-      "realm": "EC",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
-      "relation": "incident",
       "field": "severity",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Incident.severity",
@@ -581,46 +341,6 @@
       "classification": "EXTENSION_CANDIDATE",
       "evidence": "Qualify hazard-specific exposure dimensions and source data",
       "activation": "No feature activation or seed data until qualified; deferral not approved"
-    },
-    {
-      "relation": "crisis_state",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-CrisisState.status",
-      "realm": "EC",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
-      "relation": "response_need",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ResponseNeed.kind",
-      "realm": "EC",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
-      "relation": "career_goal",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-CareerGoal.kind",
-      "realm": "CN",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
-      "relation": "election_option",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ElectionOption.kind",
-      "realm": "EP",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
     },
     {
       "relation": "product_definition",
@@ -653,16 +373,6 @@
       "activation": "No feature activation or seed data until qualified; deferral not approved"
     },
     {
-      "relation": "relationship_assessment",
-      "field": "context_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-RelationshipAssessment.contextRef",
-      "realm": "CA",
-      "classification": "SLICE_OR_FOUNDATION",
-      "evidence": "Qualify retained context and option admissibility, observation access/as-of, reconstruction/retention",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
-    },
-    {
       "relation": "scheduled_event",
       "field": "command_kind",
       "kind": "PRESENCE_OR_DOMAIN",
@@ -688,6 +398,8 @@
     "A01/R02 physical storage decision",
     "owner fact/command schema and visibility",
     "physical types and numeric precision",
-    "native CI and D05 atomicity"
+    "native CI and D05 atomicity",
+    "Country pilot not selected/qualified; fixture codes are not legal codes",
+    "Owner registries partial; source/payload authorization and fingerprints not fully qualified"
   ]
 }

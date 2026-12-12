@@ -1,4 +1,4 @@
-# BM — modèle logique candidat v0.7
+# BM — modèle logique candidat v0.8
 
 ## bank
 PK: world_id, bank_id
