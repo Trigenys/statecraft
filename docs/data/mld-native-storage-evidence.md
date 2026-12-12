@@ -1,0 +1,2 @@
+# D03 / R02 — native proof before D04
+See research/storage/r02-sqlite-kernel. Candidate event/command envelope in mld-event-command-contract.json. 40 native SQLite assertions repeated twice. No changes to the MLD, no field closed on incomplete registry evidence. R02 comparison and D04 remain open; D02 reconciliation and real pack/R03 calibration not ratified. Next: R02 compare file/SQLite on identical workloads, crash/migration tests, A01 storage decision, then physical schema with exact MLD mappings.
