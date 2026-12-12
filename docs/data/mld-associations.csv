@@ -170,7 +170,7 @@
 "MA-169","MC-GovernmentComposition","MC-VoteSubject","0..1","0..N","FK","vote_subject","world_id government_composition_169_formation_id government_composition_169_version","Source et procédure applicables.",""
 "MA-170","MC-Task","MC-TaskAssignment","1","0..N","FK","task_assignment","world_id task_170_task_id","Au plus une affectation active selon règle.",""
 "MA-171","MC-Character","MC-TaskAssignment","1","0..N","FK","task_assignment","world_id character_171_character_id","Compétence et disponibilité au commit.",""
-"MA-172","MC-Delegation","MC-TaskAssignment","0..1","0..1","FK","task_assignment","world_id delegation_172_offer_id","Affectation directe ou offre acceptée.",""
+"MA-172","MC-Delegation","MC-TaskAssignment","0..1","0..1","FK","task_assignment","world_id delegation_172_offer_id task_170_task_id character_171_character_id","Affectation directe ou offre acceptée.",""
 "MA-173","MC-TaskAssignment","MC-AgendaReservation","0..1","0..N","FK","agenda_reservation","world_id task_assignment_173_assignment_id","Réservation et affectation atomiques dans PA.",""
 "MA-174","MC-AccountOwner","MC-Account","1","0..N","FK","account","world_id account_owner_owner_id","Titulaire typé unique; compte distinct par finalité/devise si nécessaire.",""
 "MA-175","MC-FinancialObligation","MC-ObligationSource","1","1..N","FK","obligation_source","world_id obligation_id","Sources typées et cohérentes; une source primaire canonique.",""

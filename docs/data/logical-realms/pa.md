@@ -1,4 +1,4 @@
-# PA — modèle logique candidat v0.6
+# PA — modèle logique candidat v0.7
 
 ## agenda
 PK: world_id, agenda_id
@@ -56,7 +56,7 @@ PK: world_id, offer_id
 - FK MA-076: (world_id, task_076_task_id) → task(world_id, task_id) requise
 - FK MA-077: (world_id, character_077_character_id) → character(world_id, character_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
-
+- Unique (world_id, offer_id, task_076_task_id, character_077_character_id) — always ; RG-21 referenced superkey
 - Contrainte candidate : offered_at < expires_at; no acceptance at/after expiry
 
 ## case
@@ -65,7 +65,7 @@ PK: world_id, case_id
 - `world_id` : ID / REQUIRED — MC-Case.worldId
 - `case_id` : ID / REQUIRED — MC-Case.caseId
 - `kind` : DOMAIN_CODE / TO_QUALIFY — MC-Case.kind
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-Case.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Case.status ; {"values":["OPEN","CLOSED"],"rule":"AG-PA02; case closure not successful task","qualification":"Candidate internal vocabulary; owner ratification pending"}
 - `opened_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-Case.openedAt ; {"rule":"Nonnegative logical instant; owner records occurrence, not wall-clock","source":"MC-Case"}
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
@@ -138,8 +138,10 @@ PK: world_id, assignment_id
 
 - FK MA-170: (world_id, task_170_task_id) → task(world_id, task_id) requise
 - FK MA-171: (world_id, character_171_character_id) → character(world_id, character_id) requise
-- FK MA-172: (world_id, delegation_172_offer_id) → delegation(world_id, offer_id) optionnelle
+- FK MA-172: (world_id, delegation_172_offer_id, task_170_task_id, character_171_character_id) → delegation(world_id, offer_id, task_076_task_id, character_077_character_id) optionnelle ; optional delegation_172_offer_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 - Unique (world_id, delegation_172_offer_id) — reference present ; MA-172
+- Unique (world_id, task_170_task_id) — status = ACTIVE ; RG-21 candidate local slice max one active assignment; scope extension must revisit
 - Contrainte candidate : valid_interval_to absent ou strictement supérieur à valid_interval_from
 - Contrainte candidate : Active assignment requires valid interval, maximum per task according to RG-21; historical assignment retained
+- Contrainte candidate : Optional offer must be ACCEPTED and match same task and actor; active assignment and reservation committed atomically at PA boundary

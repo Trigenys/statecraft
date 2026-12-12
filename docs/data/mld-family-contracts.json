@@ -27,10 +27,17 @@
       "field": "status",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-WorldCountry.status",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "ACTIVE",
+          "INACTIVE"
+        ],
+        "rule": "ES-05; activation only with qualified pin, no deletion of history",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
     },
     {
       "realm": "WT",
@@ -165,10 +172,18 @@
       "field": "status",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-CountryPackManifest.status",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "DRAFT",
+          "QUALIFIED",
+          "REJECTED"
+        ],
+        "rule": "ES-02; qualified content immutable, qualification changes recorded separately; new edition for corrections",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
     },
     {
       "realm": "GT",
@@ -235,10 +250,13 @@
       "field": "license",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "TEXT",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-ReferenceDataset.license",
-      "contract": "Owner-defined value contract with explicit presence, provenance and validation; no default guessed.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "rule": "Explicit nonempty license expression or rights statement with edition provenance; no guessed license; activation blocked when rights unresolved",
+        "source": "ES-02/RG-01"
+      },
+      "proof": "v0.7 candidate owner contract"
     },
     {
       "realm": "GT",
@@ -340,10 +358,18 @@
       "field": "status",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-Goal.status",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "ACTIVE",
+          "ACHIEVED",
+          "ABANDONED"
+        ],
+        "rule": "AG-CA01; candidate goal lifecycle independent of mandate",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
     },
     {
       "realm": "CA",
@@ -753,10 +779,18 @@
       "field": "status",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-CampaignCommitment.status",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "OPEN",
+          "FULFILLED",
+          "WITHDRAWN"
+        ],
+        "rule": "DC-04; narrative pledge not obligation; overdue derived from deadline",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
     },
     {
       "realm": "EP",
@@ -827,10 +861,19 @@
       "field": "status",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-Session.status",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "SCHEDULED",
+          "OPEN",
+          "CLOSED",
+          "CANCELLED"
+        ],
+        "rule": "AG-LG01/ES-25; no vote outside admissible session",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
     },
     {
       "realm": "LG",
@@ -920,10 +963,19 @@
       "field": "status",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-Amendment.status",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "PROPOSED",
+          "ADOPTED",
+          "REJECTED",
+          "WITHDRAWN"
+        ],
+        "rule": "LC-08/SM-05; result owner LG; no automatic law",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
     },
     {
       "realm": "LG",
@@ -1130,10 +1182,17 @@
       "field": "status",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-Case.status",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "OPEN",
+          "CLOSED"
+        ],
+        "rule": "AG-PA02; case closure not successful task",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
     },
     {
       "realm": "PA",
@@ -1371,10 +1430,17 @@
       "field": "visibility",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-InterestDisclosure.visibility",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "PUBLIC",
+          "RESTRICTED"
+        ],
+        "rule": "DC-03; disclosure policy and actual rights owner-specific",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
     },
     {
       "realm": "JA",
@@ -1393,10 +1459,17 @@
       "field": "status",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-Account.status",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "OPEN",
+          "CLOSED"
+        ],
+        "rule": "RG-08; no deletion of entries; close only under owner settlement policy",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
     },
     {
       "realm": "PF",
@@ -1404,10 +1477,13 @@
       "field": "due_at",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "LOGICAL_INSTANT",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-TaxAssessment.dueAt",
-      "contract": "Nonnegative logical instant; required on transition that creates the event, absent before that transition if entity pre-exists. Owner state machine must specify presence and order.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "rule": "Exact nonnegative logical instant for payable dated obligation; absence only when explicit owner rule permits open-ended obligation; no inferred date",
+        "source": "DC-06/RG-08/09"
+      },
+      "proof": "v0.7 candidate owner contract"
     },
     {
       "realm": "PF",
@@ -1437,10 +1513,13 @@
       "field": "due_at",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "LOGICAL_INSTANT",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-FinancialObligation.dueAt",
-      "contract": "Nonnegative logical instant; required on transition that creates the event, absent before that transition if entity pre-exists. Owner state machine must specify presence and order.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "rule": "Exact nonnegative logical instant for payable dated obligation; absence only when explicit owner rule permits open-ended obligation; no inferred date",
+        "source": "DC-06/RG-08/09"
+      },
+      "proof": "v0.7 candidate owner contract"
     },
     {
       "realm": "PF",
@@ -1492,10 +1571,18 @@
       "field": "status",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-ClearingResult.status",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "DRAFT",
+          "COMMITTED",
+          "REJECTED"
+        ],
+        "rule": "AG-MM02; committed version immutable; no automatic settlement",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
     },
     {
       "realm": "MM",
@@ -1808,10 +1895,17 @@
       "field": "kind",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-InformationClaim.kind",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "REPORT",
+          "ASSERTION"
+        ],
+        "rule": "DC-03; candidate presentation categories, not truth status",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
     },
     {
       "realm": "MO",
@@ -1908,10 +2002,19 @@
       "field": "status",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-CollectiveDemand.status",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "OPEN",
+          "RESOLVED",
+          "WITHDRAWN",
+          "EXPIRED"
+        ],
+        "rule": "ES-37; resolution may be refusal; no automatic effect",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
     },
     {
       "realm": "SO",
@@ -2148,10 +2251,18 @@
       "field": "status",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-CareerGoal.status",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "ACTIVE",
+          "ACHIEVED",
+          "ABANDONED"
+        ],
+        "rule": "AG-CN01/ES-41; voluntary change retains prior goal history",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
     },
     {
       "realm": "CN",
@@ -2309,10 +2420,17 @@
       "field": "status",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-SessionRef.status",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "ACTIVE",
+          "CLOSED"
+        ],
+        "rule": "DC-08; session identity not save generation",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
     },
     {
       "realm": "SP",
@@ -2320,10 +2438,16 @@
       "field": "mode",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-SessionRef.mode",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "LOCAL_OFFLINE"
+        ],
+        "rule": "P07 V06 solo offline; other modes disabled until scope approval",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
     },
     {
       "realm": "EP",
@@ -2366,10 +2490,17 @@
       "field": "status",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-ElectionOption.status",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "ADMISSIBLE",
+          "WITHDRAWN"
+        ],
+        "rule": "RG-17; frozen snapshot retains historical option",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
     },
     {
       "realm": "LG",
@@ -2396,10 +2527,17 @@
       "field": "status",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-VoteSubject.status",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "OPEN",
+          "CLOSED"
+        ],
+        "rule": "RG-18; owner decides round eligibility",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
     },
     {
       "realm": "PA",
@@ -2436,10 +2574,22 @@
       "field": "owner_kind",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-AccountOwner.ownerKind",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "CHARACTER",
+          "PARTY",
+          "ENTERPRISE",
+          "BANK",
+          "WORLD_COUNTRY",
+          "ORGANIZATION"
+        ],
+        "rule": "Only existing typed alternatives supported; extension requires explicit owner review; no fallback owner",
+        "source": "RG-19/23",
+        "qualification": "candidate current supported subset"
+      },
+      "proof": "v0.7 candidate owner contract"
     },
     {
       "realm": "PF",
@@ -2447,10 +2597,23 @@
       "field": "source_kind",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-ObligationSource.sourceKind",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "TAX_ASSESSMENT",
+          "PUBLIC_DEBT",
+          "PROCUREMENT_CONTRACT",
+          "WAGE_OBLIGATION",
+          "CAMPAIGN_ACTIVITY",
+          "MARKET_ALLOCATION",
+          "SETTLEMENT_INSTRUCTION"
+        ],
+        "rule": "Only existing typed alternatives supported; extension requires explicit owner review; no fallback owner",
+        "source": "RG-19/23",
+        "qualification": "candidate current supported subset"
+      },
+      "proof": "v0.7 candidate owner contract"
     },
     {
       "realm": "EE",
@@ -2493,10 +2656,20 @@
       "field": "kind",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-InformationRecipient.kind",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "CHARACTER",
+          "ORGANIZATION",
+          "COHORT",
+          "OFFICE_DEFINITION"
+        ],
+        "rule": "Only existing typed alternatives supported; extension requires explicit owner review; no fallback owner",
+        "source": "RG-19/23",
+        "qualification": "candidate current supported subset"
+      },
+      "proof": "v0.7 candidate owner contract"
     },
     {
       "realm": "IP",
@@ -2540,10 +2713,17 @@
       "field": "role",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-SceneParticipant.role",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "PLAYER",
+          "NPC"
+        ],
+        "rule": "P07 V04/V05; explicit participant role for minimal slice; other role kinds deferred",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
     },
     {
       "realm": "CN",
@@ -2551,10 +2731,17 @@
       "field": "status",
       "family": "PRESENCE_OR_DOMAIN",
       "type": "DOMAIN_CODE",
-      "disposition": "OPEN_OWNER_PROOF",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-SceneParticipant.status",
-      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "values": [
+          "AVAILABLE",
+          "UNAVAILABLE"
+        ],
+        "rule": "RG-05/CN; current eligibility not access grant",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
     },
     {
       "realm": "CA",

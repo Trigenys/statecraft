@@ -375,5 +375,160 @@
       "optional": true
     }
   ],
-  "note": "Reference extensions v0.6 require reconciliation; no D02 rewrite."
+  "note": "D02 source unchanged; candidate identity/association/FD reconciliation requires explicit review.",
+  "normalizationCorrections": [
+    {
+      "relation": "inventory",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "enterprise_id",
+        "product_definition_176_pack_id",
+        "product_definition_176_version",
+        "product_definition_176_product_id"
+      ],
+      "when": "always",
+      "source": "RG-22 aggregate stock per enterprise/product in local slice; lot/location requires explicit future split"
+    },
+    {
+      "relation": "result_allocation",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "election_id",
+        "result_version",
+        "election_option_162_option_id"
+      ],
+      "when": "always",
+      "source": "RG-17 one aggregate tally per option/result version"
+    },
+    {
+      "relation": "delegation",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "offer_id",
+        "task_076_task_id",
+        "character_077_character_id"
+      ],
+      "when": "always",
+      "source": "RG-21 referenced superkey"
+    },
+    {
+      "relation": "task_assignment",
+      "kind": "FK",
+      "source": "RG-21 offer must match exact task and actor"
+    },
+    {
+      "relation": "task_assignment",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "task_170_task_id"
+      ],
+      "when": "status = ACTIVE",
+      "source": "RG-21 candidate local slice max one active assignment; scope extension must revisit"
+    },
+    {
+      "relation": "account_owner",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "alt_character_character_id"
+      ],
+      "when": "owner_kind = CHARACTER",
+      "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+    },
+    {
+      "relation": "account_owner",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "alt_party_party_id"
+      ],
+      "when": "owner_kind = PARTY",
+      "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+    },
+    {
+      "relation": "account_owner",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "alt_enterprise_enterprise_id"
+      ],
+      "when": "owner_kind = ENTERPRISE",
+      "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+    },
+    {
+      "relation": "account_owner",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "alt_bank_bank_id"
+      ],
+      "when": "owner_kind = BANK",
+      "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+    },
+    {
+      "relation": "account_owner",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "alt_world_country_country_instance_id"
+      ],
+      "when": "owner_kind = WORLD_COUNTRY",
+      "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+    },
+    {
+      "relation": "account_owner",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "alt_organization_organization_id"
+      ],
+      "when": "owner_kind = ORGANIZATION",
+      "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+    },
+    {
+      "relation": "information_recipient",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "alt_character_character_id"
+      ],
+      "when": "kind = CHARACTER",
+      "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+    },
+    {
+      "relation": "information_recipient",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "alt_organization_organization_id"
+      ],
+      "when": "kind = ORGANIZATION",
+      "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+    },
+    {
+      "relation": "information_recipient",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "alt_cohort_cohort_id"
+      ],
+      "when": "kind = COHORT",
+      "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+    },
+    {
+      "relation": "information_recipient",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "alt_office_definition_office_id",
+        "alt_office_definition_version"
+      ],
+      "when": "kind = OFFICE_DEFINITION",
+      "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+    }
+  ]
 }

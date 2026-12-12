@@ -1,4 +1,4 @@
-# EP — modèle logique candidat v0.6
+# EP — modèle logique candidat v0.7
 
 ## party
 PK: world_id, party_id
@@ -133,7 +133,7 @@ PK: world_id, activity_id
 - `window_from` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-CampaignActivity.window
 - `window_to` : LOGICAL_INSTANT / OPTIONAL — MC-CampaignActivity.window
 - `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-CampaignActivity.status ; {"values":["PLANNED","COMPLETED","CANCELLED"],"source":"DC-04/LC-03; candidate activity within authorized time","transitions":[["PLANNED","COMPLETED"],["PLANNED","CANCELLED"]],"qualification":"logical candidate vocabulary; owner ratification pending"}
-- `resource_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-CampaignActivity.resourceRef ; OPEN {"owner":"EP/PF/PA","proposal":"Reuse MA-061 reservation and derived MA-097 financial obligation; no generic resource balance","evidence":"Ratify time-only vs monetary slice, source role and multiple resource cardinality"}
+- `resource_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-CampaignActivity.resourceRef
 - `candidacy_058_candidacy_id` : ID / REQUIRED — MA-058
 - `agenda_reservation_061_reservation_id` : ID / OPTIONAL_GROUP — MA-061
 
@@ -149,7 +149,7 @@ PK: world_id, pledge_id
 - `world_id` : ID / REQUIRED — MC-CampaignCommitment.worldId
 - `pledge_id` : ID / REQUIRED — MC-CampaignCommitment.pledgeId
 - `promised_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-CampaignCommitment.promisedAt ; {"rule":"Nonnegative logical instant; owner records occurrence, not wall-clock","source":"DC-04"}
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-CampaignCommitment.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-CampaignCommitment.status ; {"values":["OPEN","FULFILLED","WITHDRAWN"],"rule":"DC-04; narrative pledge not obligation; overdue derived from deadline","qualification":"Candidate internal vocabulary; owner ratification pending"}
 - `due_at` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-CampaignCommitment.dueAt ; {"rule":"Optional explicit promise deadline, not a financial due date","source":"DC-04","representation":"nonnegative exact logical instant"}
 - `candidacy_059_candidacy_id` : ID / REQUIRED — MA-059
 - `campaign_activity_060_activity_id` : ID / OPTIONAL_GROUP — MA-060
@@ -200,7 +200,7 @@ PK: world_id, election_id, option_id
 - `election_id` : ID / REQUIRED — MC-ElectionOption.electionId
 - `option_id` : ID / REQUIRED — MC-ElectionOption.optionId
 - `kind` : DOMAIN_CODE / TO_QUALIFY — MC-ElectionOption.kind
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-ElectionOption.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-ElectionOption.status ; {"values":["ADMISSIBLE","WITHDRAWN"],"rule":"RG-17; frozen snapshot retains historical option","qualification":"Candidate internal vocabulary; owner ratification pending"}
 
 - FK MA-159: (world_id, election_id) → election(world_id, election_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
@@ -224,8 +224,8 @@ PK: world_id, election_id, result_version, allocation_id
 - FK MA-162: (world_id, election_id, election_option_162_option_id) → election_option(world_id, election_id, option_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 - FK MC-ResultAllocation.allocationRuleRef: (world_id, allocation_rule_rule_id, allocation_rule_version) → rule_version(world_id, rule_id, version) optionnelle
-
-
+- Unique (world_id, election_id, result_version, election_option_162_option_id) — always ; RG-17 one aggregate tally per option/result version
+- Contrainte candidate : One aggregate result per option; no duplicate counted votes/seats per option
 
 ## party_statute_version
 PK: world_id, party_id, version

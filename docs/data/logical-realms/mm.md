@@ -1,4 +1,4 @@
-# MM — modèle logique candidat v0.6
+# MM — modèle logique candidat v0.7
 
 ## market
 PK: world_id, market_id
@@ -42,7 +42,7 @@ PK: world_id, clearing_id
 - `clearing_id` : ID / REQUIRED — MC-ClearingResult.clearingId
 - `period` : PERIOD_KEY / REQUIRED_CANDIDATE — MC-ClearingResult.period ; {"rule":"explicit logical period key, start/end owner contract pending","source":"D03 candidate intrinsic logical domain"}
 - `model_version` : VERSION_TOKEN / REQUIRED_CANDIDATE — MC-ClearingResult.modelVersion ; {"rule":"nonempty immutable version token; owner resolution required","source":"D03 candidate intrinsic logical domain"}
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-ClearingResult.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-ClearingResult.status ; {"values":["DRAFT","COMMITTED","REJECTED"],"rule":"AG-MM02; committed version immutable; no automatic settlement","qualification":"Candidate internal vocabulary; owner ratification pending"}
 - `market_099_market_id` : ID / REQUIRED — MA-099
 
 - FK MA-099: (world_id, market_099_market_id) → market(world_id, market_id) requise

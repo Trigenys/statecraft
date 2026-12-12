@@ -1,0 +1,1224 @@
+{
+  "status": "CANDIDATE",
+  "relations": [
+    {
+      "relation": "world_session",
+      "owner": "WT",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "world_country",
+      "owner": "WT",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "scheduled_event",
+      "owner": "WT",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "command_receipt",
+      "owner": "WT",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "domain_fact",
+      "owner": "WT",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "causal_link",
+      "owner": "WT",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [
+        "evidence_ref"
+      ],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "country_pack_manifest",
+      "owner": "GT",
+      "storage": "PINNED_READ_ONLY_CONTENT",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain pinned editions while referenced"
+    },
+    {
+      "relation": "territory",
+      "owner": "GT",
+      "storage": "PINNED_READ_ONLY_CONTENT",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain pinned editions while referenced"
+    },
+    {
+      "relation": "boundary_version",
+      "owner": "GT",
+      "storage": "PINNED_READ_ONLY_CONTENT",
+      "projectionFields": [
+        "source_ref"
+      ],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain pinned editions while referenced"
+    },
+    {
+      "relation": "constituency",
+      "owner": "GT",
+      "storage": "PINNED_READ_ONLY_CONTENT",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain pinned editions while referenced"
+    },
+    {
+      "relation": "reference_dataset",
+      "owner": "GT",
+      "storage": "PINNED_READ_ONLY_CONTENT",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain pinned editions while referenced"
+    },
+    {
+      "relation": "cohort",
+      "owner": "PD",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "household",
+      "owner": "PD",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "demographic_flow",
+      "owner": "PD",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "cohort_membership",
+      "owner": "PD",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "opinion_observation",
+      "owner": "PD",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "character",
+      "owner": "CA",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [
+        "traits"
+      ],
+      "visibility": "ACTOR_KNOWLEDGE_FILTER_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "goal",
+      "owner": "CA",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "ACTOR_KNOWLEDGE_FILTER_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "relationship",
+      "owner": "CA",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "ACTOR_KNOWLEDGE_FILTER_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "memory",
+      "owner": "CA",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "ACTOR_KNOWLEDGE_FILTER_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "agent_intent",
+      "owner": "CA",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "ACTOR_KNOWLEDGE_FILTER_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "relationship_modifier",
+      "owner": "CA",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "ACTOR_KNOWLEDGE_FILTER_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "actor_observation",
+      "owner": "CA",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "ACTOR_KNOWLEDGE_FILTER_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "rule_version",
+      "owner": "CL",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "office_definition",
+      "owner": "CL",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "mandate",
+      "owner": "CL",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "mandate_status_history",
+      "owner": "CL",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [
+        "reason_ref"
+      ],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "jurisdiction",
+      "owner": "CL",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "office_incompatibility",
+      "owner": "CL",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "party",
+      "owner": "EP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "membership",
+      "owner": "EP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "nomination",
+      "owner": "EP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "candidacy",
+      "owner": "EP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "election",
+      "owner": "EP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "ballot",
+      "owner": "EP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "certified_result",
+      "owner": "EP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "campaign_activity",
+      "owner": "EP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "campaign_commitment",
+      "owner": "EP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "party_decision",
+      "owner": "EP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "assembly",
+      "owner": "LG",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "session",
+      "owner": "LG",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [
+        "quorum_ref"
+      ],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "bill",
+      "owner": "LG",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "amendment",
+      "owner": "LG",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "vote",
+      "owner": "LG",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "enacted_act",
+      "owner": "LG",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "government_composition",
+      "owner": "LG",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "agenda",
+      "owner": "PA",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "task",
+      "owner": "PA",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [
+        "authority_ref"
+      ],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "delegation",
+      "owner": "PA",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "case",
+      "owner": "PA",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "execution_plan",
+      "owner": "PA",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "task_outcome",
+      "owner": "PA",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [
+        "proof_ref"
+      ],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "agenda_reservation",
+      "owner": "PA",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "case_file",
+      "owner": "JA",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "audit_finding",
+      "owner": "JA",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "judgment",
+      "owner": "JA",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "remedy",
+      "owner": "JA",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "interest_disclosure",
+      "owner": "JA",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "account",
+      "owner": "PF",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_ACCESS_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "journal_entry",
+      "owner": "PF",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_ACCESS_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "posting",
+      "owner": "PF",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_ACCESS_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "appropriation",
+      "owner": "PF",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_ACCESS_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "commitment",
+      "owner": "PF",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_ACCESS_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "tax_assessment",
+      "owner": "PF",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_ACCESS_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "public_debt",
+      "owner": "PF",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_ACCESS_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "financial_obligation",
+      "owner": "PF",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_ACCESS_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "payment_allocation",
+      "owner": "PF",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_ACCESS_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "procurement_contract",
+      "owner": "PF",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_ACCESS_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "market",
+      "owner": "MM",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "order",
+      "owner": "MM",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "clearing_result",
+      "owner": "MM",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "price_observation",
+      "owner": "MM",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "economic_indicator",
+      "owner": "MM",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "policy_impact",
+      "owner": "MM",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "market_allocation",
+      "owner": "MM",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "enterprise",
+      "owner": "EE",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "inventory",
+      "owner": "EE",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "production_batch",
+      "owner": "EE",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "employment_contract",
+      "owner": "EE",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "wage_obligation",
+      "owner": "EE",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "bank",
+      "owner": "BM",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_ACCESS_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "credit_contract",
+      "owner": "BM",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_ACCESS_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "monetary_policy",
+      "owner": "BM",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_ACCESS_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "settlement_instruction",
+      "owner": "BM",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_ACCESS_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "public_asset",
+      "owner": "IP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "public_service",
+      "owner": "IP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "demand_estimate",
+      "owner": "IP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "infrastructure_project",
+      "owner": "IP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "delivery_milestone",
+      "owner": "IP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "publication",
+      "owner": "MO",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "ACTOR_KNOWLEDGE_FILTER_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "information_claim",
+      "owner": "MO",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "ACTOR_KNOWLEDGE_FILTER_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "access_grant",
+      "owner": "MO",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "ACTOR_KNOWLEDGE_FILTER_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "organization",
+      "owner": "SO",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "collective_demand",
+      "owner": "SO",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "organization_decision",
+      "owner": "SO",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "organization_membership",
+      "owner": "SO",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "state_relation",
+      "owner": "DT",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "treaty",
+      "owner": "DT",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "ratification",
+      "owner": "DT",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "cross_border_contract",
+      "owner": "DT",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "international_organization",
+      "owner": "DT",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "incident",
+      "owner": "EC",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "hazard",
+      "owner": "EC",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "crisis_state",
+      "owner": "EC",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "response_need",
+      "owner": "EC",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "career_goal",
+      "owner": "CN",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "ACTOR_KNOWLEDGE_FILTER_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "storylet_template",
+      "owner": "CN",
+      "storage": "PINNED_READ_ONLY_CONTENT",
+      "projectionFields": [],
+      "visibility": "ACTOR_KNOWLEDGE_FILTER_REQUIRED",
+      "retention": "Retain pinned editions while referenced"
+    },
+    {
+      "relation": "scene_instance",
+      "owner": "CN",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "ACTOR_KNOWLEDGE_FILTER_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "choice_proposal",
+      "owner": "CN",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "ACTOR_KNOWLEDGE_FILTER_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "chronicle_entry",
+      "owner": "CN",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "ACTOR_KNOWLEDGE_FILTER_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "save_envelope",
+      "owner": "SP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "snapshot_component",
+      "owner": "SP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "migration_record",
+      "owner": "SP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "session_ref",
+      "owner": "SP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "replay_manifest",
+      "owner": "SP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "household_cohort_weight",
+      "owner": "PD",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "electorate_snapshot",
+      "owner": "EP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "election_option",
+      "owner": "EP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "result_allocation",
+      "owner": "EP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "party_statute_version",
+      "owner": "EP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "vote_subject",
+      "owner": "LG",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "task_assignment",
+      "owner": "PA",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "account_owner",
+      "owner": "PF",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_ACCESS_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "obligation_source",
+      "owner": "PF",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_ACCESS_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "product_definition",
+      "owner": "EE",
+      "storage": "PINNED_READ_ONLY_CONTENT",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain pinned editions while referenced"
+    },
+    {
+      "relation": "production_movement",
+      "owner": "EE",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "allocation_delivery",
+      "owner": "MM",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "information_recipient",
+      "owner": "MO",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "ACTOR_KNOWLEDGE_FILTER_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "asset_capacity_contribution",
+      "owner": "IP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "asset_incident_impact",
+      "owner": "IP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "treaty_party",
+      "owner": "DT",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "international_membership",
+      "owner": "DT",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "scene_participant",
+      "owner": "CN",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "ACTOR_KNOWLEDGE_FILTER_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "relationship_assessment",
+      "owner": "CA",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [
+        "decision_ref"
+      ],
+      "visibility": "ACTOR_KNOWLEDGE_FILTER_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "territorial_coverage",
+      "owner": "GT",
+      "storage": "PINNED_READ_ONLY_CONTENT",
+      "projectionFields": [
+        "coverage_ref"
+      ],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain pinned editions while referenced"
+    },
+    {
+      "relation": "save_version_binding",
+      "owner": "SP",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "link_ma_008_country_pack_manifest_reference_dataset",
+      "owner": "GT",
+      "storage": "CANONICAL_ASSOCIATION",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain pinned editions while referenced"
+    },
+    {
+      "relation": "link_ma_037_territory_jurisdiction",
+      "owner": "CL",
+      "storage": "CANONICAL_ASSOCIATION",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "link_ma_063_party_decision_party",
+      "owner": "EP",
+      "storage": "CANONICAL_ASSOCIATION",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "link_ma_066_session_bill",
+      "owner": "LG",
+      "storage": "CANONICAL_ASSOCIATION",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "link_ma_072_government_composition_mandate",
+      "owner": "CL",
+      "storage": "CANONICAL_ASSOCIATION",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "link_ma_106_domain_fact_policy_impact",
+      "owner": "MM",
+      "storage": "CANONICAL_ASSOCIATION",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "link_ma_121_infrastructure_project_public_asset",
+      "owner": "IP",
+      "storage": "CANONICAL_ASSOCIATION",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "link_ma_138_incident_crisis_state",
+      "owner": "EC",
+      "storage": "CANONICAL_ASSOCIATION",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "link_ma_154_replay_manifest_save_envelope",
+      "owner": "SP",
+      "storage": "CANONICAL_ASSOCIATION",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "link_ma_163_candidacy_election_option",
+      "owner": "EP",
+      "storage": "CANONICAL_ASSOCIATION",
+      "projectionFields": [],
+      "visibility": "OWNER_POLICY_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "link_ma_193_actor_observation_relationship_assessment",
+      "owner": "CA",
+      "storage": "CANONICAL_ASSOCIATION",
+      "projectionFields": [],
+      "visibility": "ACTOR_KNOWLEDGE_FILTER_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "character_psychology",
+      "owner": "CA",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "ACTOR_KNOWLEDGE_FILTER_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "character_trait_state",
+      "owner": "CA",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "ACTOR_KNOWLEDGE_FILTER_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    },
+    {
+      "relation": "character_appraisal_receipt",
+      "owner": "CA",
+      "storage": "CANONICAL_WORLD_CANDIDATE",
+      "projectionFields": [],
+      "visibility": "ACTOR_KNOWLEDGE_FILTER_REQUIRED",
+      "retention": "Retain authoritative state and required history; deletion/compaction only after D05 retention proof"
+    }
+  ],
+  "rule": "No event-sourcing mandate; owner state authoritative; snapshots reference exact versions; no projection as source"
+}

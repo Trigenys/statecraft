@@ -1,5 +1,5 @@
 {
-  "version": "0.6",
+  "version": "0.7",
   "status": "CANDIDATE_CONSOLIDATION_NOT_ACCEPTED",
   "sourceCommit": "279fc47740af72015465f9c006320df319c281ab",
   "scope": "Logical candidate only; no physical schema; D01/D02 and country rules pending.",
@@ -114,9 +114,17 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-WorldCountry.status",
-          "meaning": "status — Instance nationale dans le monde; un pays actif pilote, plusieurs en extension"
+          "meaning": "status — Instance nationale dans le monde; un pays actif pilote, plusieurs en extension",
+          "domain": {
+            "values": [
+              "ACTIVE",
+              "INACTIVE"
+            ],
+            "rule": "ES-05; activation only with qualified pin, no deletion of history",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "country_pack_manifest_002_pack_id",
@@ -872,9 +880,18 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-CountryPackManifest.status",
-          "meaning": "status — Version de contenu qualifiée, distincte du monde simulé"
+          "meaning": "status — Version de contenu qualifiée, distincte du monde simulé",
+          "domain": {
+            "values": [
+              "DRAFT",
+              "QUALIFIED",
+              "REJECTED"
+            ],
+            "rule": "ES-02; qualified content immutable, qualification changes recorded separately; new edition for corrections",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "manifest_hash",
@@ -1256,9 +1273,13 @@
         {
           "name": "license",
           "type": "TEXT",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ReferenceDataset.license",
-          "meaning": "license — Jeu de données de référence, provenance et licence"
+          "meaning": "license — Jeu de données de référence, provenance et licence",
+          "domain": {
+            "rule": "Explicit nonempty license expression or rights statement with edition provenance; no guessed license; activation blocked when rights unresolved",
+            "source": "ES-02/RG-01"
+          }
         },
         {
           "name": "quality",
@@ -1900,9 +1921,18 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Goal.status",
-          "meaning": "status — Objectif propre d'un acteur"
+          "meaning": "status — Objectif propre d'un acteur",
+          "domain": {
+            "values": [
+              "ACTIVE",
+              "ACHIEVED",
+              "ABANDONED"
+            ],
+            "rule": "AG-CA01; candidate goal lifecycle independent of mandate",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "priority",
@@ -3108,7 +3138,8 @@
         }
       ],
       "checks": [
-        "valid_interval_to absent ou strictement supérieur à valid_interval_from"
+        "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+        "Current status is owner-maintained cache of effective status history at current logical instant; order by effective_at then recorded_at then change_id only after legal precedence qualified; no independent mutation; historical future transitions must not alter current status"
       ]
     },
     {
@@ -4635,9 +4666,18 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-CampaignCommitment.status",
-          "meaning": "status — Engagement narratif, non dette ou loi"
+          "meaning": "status — Engagement narratif, non dette ou loi",
+          "domain": {
+            "values": [
+              "OPEN",
+              "FULFILLED",
+              "WITHDRAWN"
+            ],
+            "rule": "DC-04; narrative pledge not obligation; overdue derived from deadline",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "due_at",
@@ -4928,9 +4968,19 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Session.status",
-          "meaning": "status — Séance, ordre du jour et procédure"
+          "meaning": "status — Séance, ordre du jour et procédure",
+          "domain": {
+            "values": [
+              "SCHEDULED",
+              "OPEN",
+              "CLOSED",
+              "CANCELLED"
+            ],
+            "rule": "AG-LG01/ES-25; no vote outside admissible session",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "quorum_ref",
@@ -5157,9 +5207,19 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Amendment.status",
-          "meaning": "status — Proposition de modification traçable"
+          "meaning": "status — Proposition de modification traçable",
+          "domain": {
+            "values": [
+              "PROPOSED",
+              "ADOPTED",
+              "REJECTED",
+              "WITHDRAWN"
+            ],
+            "rule": "LC-08/SM-05; result owner LG; no automatic law",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "proposed_at",
@@ -6126,7 +6186,18 @@
           "scopeRule": "Root membership; not an additional MCD association"
         }
       ],
-      "unique": [],
+      "unique": [
+        {
+          "columns": [
+            "world_id",
+            "offer_id",
+            "task_076_task_id",
+            "character_077_character_id"
+          ],
+          "when": "always",
+          "source": "RG-21 referenced superkey"
+        }
+      ],
       "checks": [
         "offered_at < expires_at; no acceptance at/after expiry"
       ]
@@ -6165,9 +6236,17 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Case.status",
-          "meaning": "status — Dossier administratif et suivi"
+          "meaning": "status — Dossier administratif et suivi",
+          "domain": {
+            "values": [
+              "OPEN",
+              "CLOSED"
+            ],
+            "rule": "AG-PA02; case closure not successful task",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "opened_at",
@@ -6986,9 +7065,17 @@
         {
           "name": "visibility",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-InterestDisclosure.visibility",
-          "meaning": "visibility — Déclaration d'intérêts et procédure applicable"
+          "meaning": "visibility — Déclaration d'intérêts et procédure applicable",
+          "domain": {
+            "values": [
+              "PUBLIC",
+              "RESTRICTED"
+            ],
+            "rule": "DC-03; disclosure policy and actual rights owner-specific",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "status",
@@ -7076,9 +7163,17 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-Account.status",
-          "meaning": "status — Compte monétaire unique, propriétaire et devise"
+          "meaning": "status — Compte monétaire unique, propriétaire et devise",
+          "domain": {
+            "values": [
+              "OPEN",
+              "CLOSED"
+            ],
+            "rule": "RG-08; no deletion of entries; close only under owner settlement policy",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "account_owner_owner_id",
@@ -7576,9 +7671,13 @@
         {
           "name": "due_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "CONDITIONAL_CANDIDATE",
           "source": "MC-TaxAssessment.dueAt",
-          "meaning": "dueAt — Obligation fiscale et période"
+          "meaning": "dueAt — Obligation fiscale et période",
+          "domain": {
+            "rule": "Exact nonnegative logical instant for payable dated obligation; absence only when explicit owner rule permits open-ended obligation; no inferred date",
+            "source": "DC-06/RG-08/09"
+          }
         },
         {
           "name": "status",
@@ -7732,9 +7831,13 @@
         {
           "name": "due_at",
           "type": "LOGICAL_INSTANT",
-          "presence": "TO_QUALIFY",
+          "presence": "CONDITIONAL_CANDIDATE",
           "source": "MC-FinancialObligation.dueAt",
-          "meaning": "dueAt — Obligation contractuelle, fiscale ou salariale"
+          "meaning": "dueAt — Obligation contractuelle, fiscale ou salariale",
+          "domain": {
+            "rule": "Exact nonnegative logical instant for payable dated obligation; absence only when explicit owner rule permits open-ended obligation; no inferred date",
+            "source": "DC-06/RG-08/09"
+          }
         },
         {
           "name": "status",
@@ -8293,9 +8396,18 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ClearingResult.status",
-          "meaning": "status — Résolution versionnée d'une période"
+          "meaning": "status — Résolution versionnée d'une période",
+          "domain": {
+            "values": [
+              "DRAFT",
+              "COMMITTED",
+              "REJECTED"
+            ],
+            "rule": "AG-MM02; committed version immutable; no automatic settlement",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "market_099_market_id",
@@ -9037,9 +9149,22 @@
           "scopeRule": "Root membership; not an additional MCD association"
         }
       ],
-      "unique": [],
+      "unique": [
+        {
+          "columns": [
+            "world_id",
+            "enterprise_id",
+            "product_definition_176_pack_id",
+            "product_definition_176_version",
+            "product_definition_176_product_id"
+          ],
+          "when": "always",
+          "source": "RG-22 aggregate stock per enterprise/product in local slice; lot/location requires explicit future split"
+        }
+      ],
       "checks": [
-        "RG-01: catalogue product_definition_176_pack_id/product_definition_176_version must equal pin of owner resolved through MA-107 → PACK-PIN-enterprise; no inference by matching pack alone"
+        "RG-01: catalogue product_definition_176_pack_id/product_definition_176_version must equal pin of owner resolved through MA-107 → PACK-PIN-enterprise; no inference by matching pack alone",
+        "Local aggregate stock one per exact product edition; quantity and unit reconciled with production/delivery movements; no duplicate stock per item alias"
       ]
     },
     {
@@ -10358,9 +10483,17 @@
         {
           "name": "kind",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-InformationClaim.kind",
-          "meaning": "kind — Assertion pouvant être incertaine ou fausse"
+          "meaning": "kind — Assertion pouvant être incertaine ou fausse",
+          "domain": {
+            "values": [
+              "REPORT",
+              "ASSERTION"
+            ],
+            "rule": "DC-03; candidate presentation categories, not truth status",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "confidence",
@@ -10672,9 +10805,19 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-CollectiveDemand.status",
-          "meaning": "status — Demande attribuée et échéance"
+          "meaning": "status — Demande attribuée et échéance",
+          "domain": {
+            "values": [
+              "OPEN",
+              "RESOLVED",
+              "WITHDRAWN",
+              "EXPIRED"
+            ],
+            "rule": "ES-37; resolution may be refusal; no automatic effect",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "expires_at",
@@ -11770,9 +11913,18 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-CareerGoal.status",
-          "meaning": "status — Ambition modifiable du personnage joueur"
+          "meaning": "status — Ambition modifiable du personnage joueur",
+          "domain": {
+            "values": [
+              "ACTIVE",
+              "ACHIEVED",
+              "ABANDONED"
+            ],
+            "rule": "AG-CN01/ES-41; voluntary change retains prior goal history",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "kind",
@@ -12620,16 +12772,31 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-SessionRef.status",
-          "meaning": "status — Session de jeu ou synchronisation"
+          "meaning": "status — Session de jeu ou synchronisation",
+          "domain": {
+            "values": [
+              "ACTIVE",
+              "CLOSED"
+            ],
+            "rule": "DC-08; session identity not save generation",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "mode",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-SessionRef.mode",
-          "meaning": "mode — Session de jeu ou synchronisation"
+          "meaning": "mode — Session de jeu ou synchronisation",
+          "domain": {
+            "values": [
+              "LOCAL_OFFLINE"
+            ],
+            "rule": "P07 V06 solo offline; other modes disabled until scope approval",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          }
         }
       ],
       "foreignKeys": [
@@ -13009,9 +13176,17 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ElectionOption.status",
-          "meaning": "status — Option admissible de scrutin: candidat, liste, blanc ou autre selon pack"
+          "meaning": "status — Option admissible de scrutin: candidat, liste, blanc ou autre selon pack",
+          "domain": {
+            "values": [
+              "ADMISSIBLE",
+              "WITHDRAWN"
+            ],
+            "rule": "RG-17; frozen snapshot retains historical option",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          }
         }
       ],
       "foreignKeys": [
@@ -13197,8 +13372,21 @@
           "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
         }
       ],
-      "unique": [],
-      "checks": []
+      "unique": [
+        {
+          "columns": [
+            "world_id",
+            "election_id",
+            "result_version",
+            "election_option_162_option_id"
+          ],
+          "when": "always",
+          "source": "RG-17 one aggregate tally per option/result version"
+        }
+      ],
+      "checks": [
+        "One aggregate result per option; no duplicate counted votes/seats per option"
+      ]
     },
     {
       "name": "party_statute_version",
@@ -13364,9 +13552,17 @@
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-VoteSubject.status",
-          "meaning": "status — Objet de vote versionné: texte, amendement, confiance, nomination ou autre procédure"
+          "meaning": "status — Objet de vote versionné: texte, amendement, confiance, nomination ou autre procédure",
+          "domain": {
+            "values": [
+              "OPEN",
+              "CLOSED"
+            ],
+            "rule": "RG-18; owner decides round eligibility",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "bill_167_bill_id",
@@ -13626,16 +13822,23 @@
           "association": "MA-172",
           "columns": [
             "world_id",
-            "delegation_172_offer_id"
+            "delegation_172_offer_id",
+            "task_170_task_id",
+            "character_171_character_id"
           ],
           "target": "delegation",
           "targetColumns": [
             "world_id",
-            "offer_id"
+            "offer_id",
+            "task_076_task_id",
+            "character_077_character_id"
           ],
           "optional": true,
           "unique": true,
-          "scopeRule": "Same world / exact referenced pack version; optional group excludes shared scope keys."
+          "scopeRule": "If offer id absent, no offer; if present exact task and actor must match.",
+          "optionalGroupColumns": [
+            "delegation_172_offer_id"
+          ]
         },
         {
           "association": "SCOPE-WORLD",
@@ -13659,11 +13862,20 @@
           ],
           "when": "reference present",
           "source": "MA-172"
+        },
+        {
+          "columns": [
+            "world_id",
+            "task_170_task_id"
+          ],
+          "when": "status = ACTIVE",
+          "source": "RG-21 candidate local slice max one active assignment; scope extension must revisit"
         }
       ],
       "checks": [
         "valid_interval_to absent ou strictement supérieur à valid_interval_from",
-        "Active assignment requires valid interval, maximum per task according to RG-21; historical assignment retained"
+        "Active assignment requires valid interval, maximum per task according to RG-21; historical assignment retained",
+        "Optional offer must be ACCEPTED and match same task and actor; active assignment and reservation committed atomically at PA boundary"
       ]
     },
     {
@@ -13693,7 +13905,7 @@
         {
           "name": "owner_kind",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-AccountOwner.ownerKind",
           "meaning": "ownerKind — Identité logique typée du titulaire de compte, référence à propriétaire métier unique",
           "domain": {
@@ -13705,8 +13917,9 @@
               "WORLD_COUNTRY",
               "ORGANIZATION"
             ],
-            "rule": "Current candidate vocabulary only; exhaustiveness/authorization open",
-            "source": "RG-19/23"
+            "rule": "Only existing typed alternatives supported; extension requires explicit owner review; no fallback owner",
+            "source": "RG-19/23",
+            "qualification": "candidate current supported subset"
           }
         },
         {
@@ -13857,8 +14070,59 @@
           "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
         }
       ],
-      "unique": [],
-      "checks": [],
+      "unique": [
+        {
+          "columns": [
+            "world_id",
+            "alt_character_character_id"
+          ],
+          "when": "owner_kind = CHARACTER",
+          "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+        },
+        {
+          "columns": [
+            "world_id",
+            "alt_party_party_id"
+          ],
+          "when": "owner_kind = PARTY",
+          "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+        },
+        {
+          "columns": [
+            "world_id",
+            "alt_enterprise_enterprise_id"
+          ],
+          "when": "owner_kind = ENTERPRISE",
+          "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+        },
+        {
+          "columns": [
+            "world_id",
+            "alt_bank_bank_id"
+          ],
+          "when": "owner_kind = BANK",
+          "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+        },
+        {
+          "columns": [
+            "world_id",
+            "alt_world_country_country_instance_id"
+          ],
+          "when": "owner_kind = WORLD_COUNTRY",
+          "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+        },
+        {
+          "columns": [
+            "world_id",
+            "alt_organization_organization_id"
+          ],
+          "when": "owner_kind = ORGANIZATION",
+          "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+        }
+      ],
+      "checks": [
+        "Exactly one typed alternative; canonical wrapper unique per source"
+      ],
       "unionGroups": [
         {
           "discriminator": "owner_kind",
@@ -13952,7 +14216,7 @@
         {
           "name": "source_kind",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ObligationSource.sourceKind",
           "meaning": "sourceKind — Provenance typée d'obligation, sans multiplier les soldes ou créer obligation fictive",
           "domain": {
@@ -13965,8 +14229,9 @@
               "MARKET_ALLOCATION",
               "SETTLEMENT_INSTRUCTION"
             ],
-            "rule": "Current candidate vocabulary only; exhaustiveness/authorization open",
-            "source": "RG-19/23"
+            "rule": "Only existing typed alternatives supported; extension requires explicit owner review; no fallback owner",
+            "source": "RG-19/23",
+            "qualification": "candidate current supported subset"
           }
         },
         {
@@ -14625,7 +14890,7 @@
         {
           "name": "kind",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-InformationRecipient.kind",
           "meaning": "kind — Sujet d'accès typé acteur, rôle ou groupe; droits applicables à date",
           "domain": {
@@ -14635,8 +14900,9 @@
               "COHORT",
               "OFFICE_DEFINITION"
             ],
-            "rule": "Current candidate vocabulary only; exhaustiveness/authorization open",
-            "source": "RG-19/23"
+            "rule": "Only existing typed alternatives supported; extension requires explicit owner review; no fallback owner",
+            "source": "RG-19/23",
+            "qualification": "candidate current supported subset"
           }
         },
         {
@@ -14752,8 +15018,44 @@
           "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
         }
       ],
-      "unique": [],
-      "checks": [],
+      "unique": [
+        {
+          "columns": [
+            "world_id",
+            "alt_character_character_id"
+          ],
+          "when": "kind = CHARACTER",
+          "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+        },
+        {
+          "columns": [
+            "world_id",
+            "alt_organization_organization_id"
+          ],
+          "when": "kind = ORGANIZATION",
+          "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+        },
+        {
+          "columns": [
+            "world_id",
+            "alt_cohort_cohort_id"
+          ],
+          "when": "kind = COHORT",
+          "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+        },
+        {
+          "columns": [
+            "world_id",
+            "alt_office_definition_office_id",
+            "alt_office_definition_version"
+          ],
+          "when": "kind = OFFICE_DEFINITION",
+          "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+        }
+      ],
+      "checks": [
+        "Exactly one typed alternative; canonical wrapper unique per source; current authorization still checked"
+      ],
       "unionGroups": [
         {
           "discriminator": "kind",
@@ -15312,16 +15614,32 @@
         {
           "name": "role",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-SceneParticipant.role",
-          "meaning": "role — Participation et rôle dans scène; accès et disponibilité"
+          "meaning": "role — Participation et rôle dans scène; accès et disponibilité",
+          "domain": {
+            "values": [
+              "PLAYER",
+              "NPC"
+            ],
+            "rule": "P07 V04/V05; explicit participant role for minimal slice; other role kinds deferred",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          }
         },
         {
           "name": "status",
           "type": "DOMAIN_CODE",
-          "presence": "TO_QUALIFY",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-SceneParticipant.status",
-          "meaning": "status — Participation et rôle dans scène; accès et disponibilité"
+          "meaning": "status — Participation et rôle dans scène; accès et disponibilité",
+          "domain": {
+            "values": [
+              "AVAILABLE",
+              "UNAVAILABLE"
+            ],
+            "rule": "RG-05/CN; current eligibility not access grant",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          }
         }
       ],
       "foreignKeys": [
@@ -20108,7 +20426,9 @@
       "relation": "task_assignment",
       "columns": [
         "world_id",
-        "delegation_172_offer_id"
+        "delegation_172_offer_id",
+        "task_170_task_id",
+        "character_171_character_id"
       ]
     },
     {
@@ -21572,22 +21892,10 @@
   ],
   "openItems": [
     {
-      "relation": "world_country",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-WorldCountry.status"
-    },
-    {
       "relation": "domain_fact",
       "field": "source_ref",
       "kind": "REFERENCE_TARGET",
       "source": "MC-DomainFact.sourceRef"
-    },
-    {
-      "relation": "country_pack_manifest",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-CountryPackManifest.status"
     },
     {
       "relation": "territory",
@@ -21600,12 +21908,6 @@
       "field": "kind",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Constituency.kind"
-    },
-    {
-      "relation": "reference_dataset",
-      "field": "license",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ReferenceDataset.license"
     },
     {
       "relation": "reference_dataset",
@@ -21636,12 +21938,6 @@
       "field": "kind",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Goal.kind"
-    },
-    {
-      "relation": "goal",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Goal.status"
     },
     {
       "relation": "memory",
@@ -21686,12 +21982,6 @@
       "source": "MC-CampaignActivity.resourceRef"
     },
     {
-      "relation": "campaign_commitment",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-CampaignCommitment.status"
-    },
-    {
       "relation": "party_decision",
       "field": "kind",
       "kind": "PRESENCE_OR_DOMAIN",
@@ -21710,18 +22000,6 @@
       "source": "MC-Assembly.kind"
     },
     {
-      "relation": "session",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Session.status"
-    },
-    {
-      "relation": "amendment",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Amendment.status"
-    },
-    {
       "relation": "vote",
       "field": "choice",
       "kind": "PRESENCE_OR_DOMAIN",
@@ -21738,12 +22016,6 @@
       "field": "kind",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Case.kind"
-    },
-    {
-      "relation": "case",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Case.status"
     },
     {
       "relation": "case_file",
@@ -21783,27 +22055,9 @@
     },
     {
       "relation": "interest_disclosure",
-      "field": "visibility",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-InterestDisclosure.visibility"
-    },
-    {
-      "relation": "interest_disclosure",
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-InterestDisclosure.status"
-    },
-    {
-      "relation": "account",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-Account.status"
-    },
-    {
-      "relation": "tax_assessment",
-      "field": "due_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-TaxAssessment.dueAt"
     },
     {
       "relation": "tax_assessment",
@@ -21816,12 +22070,6 @@
       "field": "terms_ref",
       "kind": "REFERENCE_TARGET",
       "source": "MC-PublicDebt.termsRef"
-    },
-    {
-      "relation": "financial_obligation",
-      "field": "due_at",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-FinancialObligation.dueAt"
     },
     {
       "relation": "financial_obligation",
@@ -21846,12 +22094,6 @@
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Market.status"
-    },
-    {
-      "relation": "clearing_result",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ClearingResult.status"
     },
     {
       "relation": "economic_indicator",
@@ -21914,12 +22156,6 @@
       "source": "MC-PublicService.kind"
     },
     {
-      "relation": "information_claim",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-InformationClaim.kind"
-    },
-    {
       "relation": "organization",
       "field": "kind",
       "kind": "PRESENCE_OR_DOMAIN",
@@ -21930,12 +22166,6 @@
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Organization.status"
-    },
-    {
-      "relation": "collective_demand",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-CollectiveDemand.status"
     },
     {
       "relation": "organization_decision",
@@ -22023,27 +22253,9 @@
     },
     {
       "relation": "career_goal",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-CareerGoal.status"
-    },
-    {
-      "relation": "career_goal",
       "field": "kind",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-CareerGoal.kind"
-    },
-    {
-      "relation": "session_ref",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-SessionRef.status"
-    },
-    {
-      "relation": "session_ref",
-      "field": "mode",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-SessionRef.mode"
     },
     {
       "relation": "election_option",
@@ -22052,40 +22264,10 @@
       "source": "MC-ElectionOption.kind"
     },
     {
-      "relation": "election_option",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ElectionOption.status"
-    },
-    {
-      "relation": "vote_subject",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-VoteSubject.status"
-    },
-    {
-      "relation": "account_owner",
-      "field": "owner_kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-AccountOwner.ownerKind"
-    },
-    {
-      "relation": "obligation_source",
-      "field": "source_kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-ObligationSource.sourceKind"
-    },
-    {
       "relation": "product_definition",
       "field": "category",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-ProductDefinition.category"
-    },
-    {
-      "relation": "information_recipient",
-      "field": "kind",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-InformationRecipient.kind"
     },
     {
       "relation": "treaty_party",
@@ -22098,18 +22280,6 @@
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-InternationalMembership.status"
-    },
-    {
-      "relation": "scene_participant",
-      "field": "role",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-SceneParticipant.role"
-    },
-    {
-      "relation": "scene_participant",
-      "field": "status",
-      "kind": "PRESENCE_OR_DOMAIN",
-      "source": "MC-SceneParticipant.status"
     },
     {
       "relation": "relationship_assessment",
@@ -24261,6 +24431,1211 @@
         }
       ],
       "scope": "Candidate contracts, no storage or domain acceptance"
+    },
+    "finalPass": {
+      "sourceCommit": "80d137734b27b6f6081403a6df12231550a9c4b6",
+      "resolved": [
+        {
+          "relation": "world_country",
+          "field": "status",
+          "domain": {
+            "values": [
+              "ACTIVE",
+              "INACTIVE"
+            ],
+            "rule": "ES-05; activation only with qualified pin, no deletion of history",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "country_pack_manifest",
+          "field": "status",
+          "domain": {
+            "values": [
+              "DRAFT",
+              "QUALIFIED",
+              "REJECTED"
+            ],
+            "rule": "ES-02; qualified content immutable, qualification changes recorded separately; new edition for corrections",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "goal",
+          "field": "status",
+          "domain": {
+            "values": [
+              "ACTIVE",
+              "ACHIEVED",
+              "ABANDONED"
+            ],
+            "rule": "AG-CA01; candidate goal lifecycle independent of mandate",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "career_goal",
+          "field": "status",
+          "domain": {
+            "values": [
+              "ACTIVE",
+              "ACHIEVED",
+              "ABANDONED"
+            ],
+            "rule": "AG-CN01/ES-41; voluntary change retains prior goal history",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "campaign_commitment",
+          "field": "status",
+          "domain": {
+            "values": [
+              "OPEN",
+              "FULFILLED",
+              "WITHDRAWN"
+            ],
+            "rule": "DC-04; narrative pledge not obligation; overdue derived from deadline",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "session",
+          "field": "status",
+          "domain": {
+            "values": [
+              "SCHEDULED",
+              "OPEN",
+              "CLOSED",
+              "CANCELLED"
+            ],
+            "rule": "AG-LG01/ES-25; no vote outside admissible session",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "amendment",
+          "field": "status",
+          "domain": {
+            "values": [
+              "PROPOSED",
+              "ADOPTED",
+              "REJECTED",
+              "WITHDRAWN"
+            ],
+            "rule": "LC-08/SM-05; result owner LG; no automatic law",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "case",
+          "field": "status",
+          "domain": {
+            "values": [
+              "OPEN",
+              "CLOSED"
+            ],
+            "rule": "AG-PA02; case closure not successful task",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "account",
+          "field": "status",
+          "domain": {
+            "values": [
+              "OPEN",
+              "CLOSED"
+            ],
+            "rule": "RG-08; no deletion of entries; close only under owner settlement policy",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "clearing_result",
+          "field": "status",
+          "domain": {
+            "values": [
+              "DRAFT",
+              "COMMITTED",
+              "REJECTED"
+            ],
+            "rule": "AG-MM02; committed version immutable; no automatic settlement",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "collective_demand",
+          "field": "status",
+          "domain": {
+            "values": [
+              "OPEN",
+              "RESOLVED",
+              "WITHDRAWN",
+              "EXPIRED"
+            ],
+            "rule": "ES-37; resolution may be refusal; no automatic effect",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "vote_subject",
+          "field": "status",
+          "domain": {
+            "values": [
+              "OPEN",
+              "CLOSED"
+            ],
+            "rule": "RG-18; owner decides round eligibility",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "election_option",
+          "field": "status",
+          "domain": {
+            "values": [
+              "ADMISSIBLE",
+              "WITHDRAWN"
+            ],
+            "rule": "RG-17; frozen snapshot retains historical option",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "scene_participant",
+          "field": "status",
+          "domain": {
+            "values": [
+              "AVAILABLE",
+              "UNAVAILABLE"
+            ],
+            "rule": "RG-05/CN; current eligibility not access grant",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "session_ref",
+          "field": "status",
+          "domain": {
+            "values": [
+              "ACTIVE",
+              "CLOSED"
+            ],
+            "rule": "DC-08; session identity not save generation",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "session_ref",
+          "field": "mode",
+          "domain": {
+            "values": [
+              "LOCAL_OFFLINE"
+            ],
+            "rule": "P07 V06 solo offline; other modes disabled until scope approval",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "interest_disclosure",
+          "field": "visibility",
+          "domain": {
+            "values": [
+              "PUBLIC",
+              "RESTRICTED"
+            ],
+            "rule": "DC-03; disclosure policy and actual rights owner-specific",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "information_claim",
+          "field": "kind",
+          "domain": {
+            "values": [
+              "REPORT",
+              "ASSERTION"
+            ],
+            "rule": "DC-03; candidate presentation categories, not truth status",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "scene_participant",
+          "field": "role",
+          "domain": {
+            "values": [
+              "PLAYER",
+              "NPC"
+            ],
+            "rule": "P07 V04/V05; explicit participant role for minimal slice; other role kinds deferred",
+            "qualification": "Candidate internal vocabulary; owner ratification pending"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "account_owner",
+          "field": "owner_kind",
+          "domain": {
+            "values": [
+              "CHARACTER",
+              "PARTY",
+              "ENTERPRISE",
+              "BANK",
+              "WORLD_COUNTRY",
+              "ORGANIZATION"
+            ],
+            "rule": "Only existing typed alternatives supported; extension requires explicit owner review; no fallback owner",
+            "source": "RG-19/23",
+            "qualification": "candidate current supported subset"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "obligation_source",
+          "field": "source_kind",
+          "domain": {
+            "values": [
+              "TAX_ASSESSMENT",
+              "PUBLIC_DEBT",
+              "PROCUREMENT_CONTRACT",
+              "WAGE_OBLIGATION",
+              "CAMPAIGN_ACTIVITY",
+              "MARKET_ALLOCATION",
+              "SETTLEMENT_INSTRUCTION"
+            ],
+            "rule": "Only existing typed alternatives supported; extension requires explicit owner review; no fallback owner",
+            "source": "RG-19/23",
+            "qualification": "candidate current supported subset"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "information_recipient",
+          "field": "kind",
+          "domain": {
+            "values": [
+              "CHARACTER",
+              "ORGANIZATION",
+              "COHORT",
+              "OFFICE_DEFINITION"
+            ],
+            "rule": "Only existing typed alternatives supported; extension requires explicit owner review; no fallback owner",
+            "source": "RG-19/23",
+            "qualification": "candidate current supported subset"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "DOMAIN_CODE"
+        },
+        {
+          "relation": "tax_assessment",
+          "field": "due_at",
+          "domain": {
+            "rule": "Exact nonnegative logical instant for payable dated obligation; absence only when explicit owner rule permits open-ended obligation; no inferred date",
+            "source": "DC-06/RG-08/09"
+          },
+          "presence": "CONDITIONAL_CANDIDATE",
+          "type": "LOGICAL_INSTANT"
+        },
+        {
+          "relation": "financial_obligation",
+          "field": "due_at",
+          "domain": {
+            "rule": "Exact nonnegative logical instant for payable dated obligation; absence only when explicit owner rule permits open-ended obligation; no inferred date",
+            "source": "DC-06/RG-08/09"
+          },
+          "presence": "CONDITIONAL_CANDIDATE",
+          "type": "LOGICAL_INSTANT"
+        },
+        {
+          "relation": "reference_dataset",
+          "field": "license",
+          "domain": {
+            "rule": "Explicit nonempty license expression or rights statement with edition provenance; no guessed license; activation blocked when rights unresolved",
+            "source": "ES-02/RG-01"
+          },
+          "presence": "REQUIRED_CANDIDATE",
+          "type": "TEXT"
+        }
+      ],
+      "remaining": [
+        {
+          "relation": "domain_fact",
+          "field": "source_ref",
+          "kind": "REFERENCE_TARGET",
+          "source": "MC-DomainFact.sourceRef",
+          "realm": "WT",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Provide owner fact schemas, supported aggregate-to-relation mappings and committed source validation",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "territory",
+          "field": "kind",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Territory.kind",
+          "realm": "GT",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "constituency",
+          "field": "kind",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Constituency.kind",
+          "realm": "GT",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "reference_dataset",
+          "field": "quality",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-ReferenceDataset.quality",
+          "realm": "GT",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-defined unit, bounds, precision and missing-value policy; R03 evidence",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "cohort",
+          "field": "category",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Cohort.category",
+          "realm": "PD",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "opinion_observation",
+          "field": "source_ref",
+          "kind": "REFERENCE_TARGET",
+          "source": "MC-OpinionObservation.sourceRef",
+          "realm": "PD",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Define R03 measurement method/version and privacy-safe aggregation; do not duplicate claim FK",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "character",
+          "field": "origin",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Character.origin",
+          "realm": "CA",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "goal",
+          "field": "kind",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Goal.kind",
+          "realm": "CA",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "memory",
+          "field": "significance",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Memory.significance",
+          "realm": "CA",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-defined unit, bounds, precision and missing-value policy; R03 evidence",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "agent_intent",
+          "field": "action_ref",
+          "kind": "REFERENCE_TARGET",
+          "source": "MC-AgentIntent.actionRef",
+          "realm": "CA",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Qualify command schema/authority, actor bindings, and correlation before selecting command",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "rule_version",
+          "field": "source_ref",
+          "kind": "REFERENCE_TARGET",
+          "source": "MC-RuleVersion.sourceRef",
+          "realm": "CL",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Prove both original legal source and amendment provenance; local pack evidence and authority rules",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "office_definition",
+          "field": "kind",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-OfficeDefinition.kind",
+          "realm": "CL",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "party",
+          "field": "recognition_status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Party.recognitionStatus",
+          "realm": "EP",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "candidacy",
+          "field": "route",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Candidacy.route",
+          "realm": "EP",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "campaign_activity",
+          "field": "resource_ref",
+          "kind": "REFERENCE_TARGET",
+          "source": "MC-CampaignActivity.resourceRef",
+          "realm": "EP",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Ratify time-only vs monetary slice, source role and multiple resource cardinality",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "party_decision",
+          "field": "kind",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-PartyDecision.kind",
+          "realm": "EP",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "party_decision",
+          "field": "status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-PartyDecision.status",
+          "realm": "EP",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "assembly",
+          "field": "kind",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Assembly.kind",
+          "realm": "LG",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "vote",
+          "field": "choice",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Vote.choice",
+          "realm": "LG",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "government_composition",
+          "field": "status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-GovernmentComposition.status",
+          "realm": "LG",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "case",
+          "field": "kind",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Case.kind",
+          "realm": "PA",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "case_file",
+          "field": "kind",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-CaseFile.kind",
+          "realm": "JA",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "case_file",
+          "field": "status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-CaseFile.status",
+          "realm": "JA",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "audit_finding",
+          "field": "status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-AuditFinding.status",
+          "realm": "JA",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "judgment",
+          "field": "status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Judgment.status",
+          "realm": "JA",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "remedy",
+          "field": "kind",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Remedy.kind",
+          "realm": "JA",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "remedy",
+          "field": "status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Remedy.status",
+          "realm": "JA",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "interest_disclosure",
+          "field": "status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-InterestDisclosure.status",
+          "realm": "JA",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "tax_assessment",
+          "field": "status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-TaxAssessment.status",
+          "realm": "PF",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "public_debt",
+          "field": "terms_ref",
+          "kind": "REFERENCE_TARGET",
+          "source": "MC-PublicDebt.termsRef",
+          "realm": "PF",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Specify issuer, creditor, interest conventions, exact dates and schedule identities",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "financial_obligation",
+          "field": "status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-FinancialObligation.status",
+          "realm": "PF",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "procurement_contract",
+          "field": "status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-ProcurementContract.status",
+          "realm": "PF",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "market",
+          "field": "kind",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Market.kind",
+          "realm": "MM",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "market",
+          "field": "status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Market.status",
+          "realm": "MM",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "economic_indicator",
+          "field": "quality",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-EconomicIndicator.quality",
+          "realm": "MM",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-defined unit, bounds, precision and missing-value policy; R03 evidence",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "enterprise",
+          "field": "kind",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Enterprise.kind",
+          "realm": "EE",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "enterprise",
+          "field": "status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Enterprise.status",
+          "realm": "EE",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "employment_contract",
+          "field": "status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-EmploymentContract.status",
+          "realm": "EE",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "bank",
+          "field": "status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Bank.status",
+          "realm": "BM",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "credit_contract",
+          "field": "terms_ref",
+          "kind": "REFERENCE_TARGET",
+          "source": "MC-CreditContract.termsRef",
+          "realm": "BM",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Specify borrower, principal, maturity, repayment and amendment history",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "credit_contract",
+          "field": "status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-CreditContract.status",
+          "realm": "BM",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "public_asset",
+          "field": "kind",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-PublicAsset.kind",
+          "realm": "IP",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "public_asset",
+          "field": "condition",
+          "kind": "VALUE_CONTRACT",
+          "source": "MC-PublicAsset.condition",
+          "realm": "IP",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Define asset-specific units, condition dimensions, inspection facts, repair and degradation; no universal scalar",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "public_service",
+          "field": "kind",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-PublicService.kind",
+          "realm": "IP",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "organization",
+          "field": "kind",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Organization.kind",
+          "realm": "SO",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "organization",
+          "field": "status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Organization.status",
+          "realm": "SO",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "organization_decision",
+          "field": "kind",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-OrganizationDecision.kind",
+          "realm": "SO",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "organization_decision",
+          "field": "status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-OrganizationDecision.status",
+          "realm": "SO",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "organization_membership",
+          "field": "status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-OrganizationMembership.status",
+          "realm": "SO",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "state_relation",
+          "field": "status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-StateRelation.status",
+          "realm": "DT",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "treaty",
+          "field": "status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Treaty.status",
+          "realm": "DT",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "ratification",
+          "field": "status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Ratification.status",
+          "realm": "DT",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "cross_border_contract",
+          "field": "status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-CrossBorderContract.status",
+          "realm": "DT",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "cross_border_contract",
+          "field": "terms_ref",
+          "kind": "REFERENCE_TARGET",
+          "source": "MC-CrossBorderContract.termsRef",
+          "realm": "DT",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Qualify cross-border catalog mapping, parties, payment and delivery terms",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "international_organization",
+          "field": "status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-InternationalOrganization.status",
+          "realm": "DT",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "incident",
+          "field": "kind",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Incident.kind",
+          "realm": "EC",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "incident",
+          "field": "severity",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-Incident.severity",
+          "realm": "EC",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-defined unit, bounds, precision and missing-value policy; R03 evidence",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "hazard",
+          "field": "exposure_ref",
+          "kind": "REFERENCE_TARGET",
+          "source": "MC-Hazard.exposureRef",
+          "realm": "EC",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Qualify hazard-specific exposure dimensions and source data",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "crisis_state",
+          "field": "status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-CrisisState.status",
+          "realm": "EC",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "response_need",
+          "field": "kind",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-ResponseNeed.kind",
+          "realm": "EC",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "career_goal",
+          "field": "kind",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-CareerGoal.kind",
+          "realm": "CN",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "election_option",
+          "field": "kind",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-ElectionOption.kind",
+          "realm": "EP",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "product_definition",
+          "field": "category",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-ProductDefinition.category",
+          "realm": "EE",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "treaty_party",
+          "field": "status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-TreatyParty.status",
+          "realm": "DT",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "international_membership",
+          "field": "status",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "MC-InternationalMembership.status",
+          "realm": "DT",
+          "classification": "EXTENSION_CANDIDATE",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "No feature activation or seed data until qualified; deferral not approved"
+        },
+        {
+          "relation": "relationship_assessment",
+          "field": "context_ref",
+          "kind": "REFERENCE_TARGET",
+          "source": "MC-RelationshipAssessment.contextRef",
+          "realm": "CA",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Qualify retained context and option admissibility, observation access/as-of, reconstruction/retention",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "scheduled_event",
+          "field": "command_kind",
+          "kind": "PRESENCE_OR_DOMAIN",
+          "source": "DC-09",
+          "realm": "WT",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        },
+        {
+          "relation": "scheduled_event",
+          "field": "command_payload",
+          "kind": "VALUE_CONTRACT",
+          "source": "DC-09",
+          "realm": "WT",
+          "classification": "SLICE_OR_FOUNDATION",
+          "evidence": "Qualify canonical schema and fingerprints per command; only three illustrative schemas tested",
+          "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+        }
+      ],
+      "corrections": [
+        {
+          "relation": "inventory",
+          "kind": "UNIQUE",
+          "columns": [
+            "world_id",
+            "enterprise_id",
+            "product_definition_176_pack_id",
+            "product_definition_176_version",
+            "product_definition_176_product_id"
+          ],
+          "when": "always",
+          "source": "RG-22 aggregate stock per enterprise/product in local slice; lot/location requires explicit future split"
+        },
+        {
+          "relation": "result_allocation",
+          "kind": "UNIQUE",
+          "columns": [
+            "world_id",
+            "election_id",
+            "result_version",
+            "election_option_162_option_id"
+          ],
+          "when": "always",
+          "source": "RG-17 one aggregate tally per option/result version"
+        },
+        {
+          "relation": "delegation",
+          "kind": "UNIQUE",
+          "columns": [
+            "world_id",
+            "offer_id",
+            "task_076_task_id",
+            "character_077_character_id"
+          ],
+          "when": "always",
+          "source": "RG-21 referenced superkey"
+        },
+        {
+          "relation": "task_assignment",
+          "kind": "FK",
+          "source": "RG-21 offer must match exact task and actor"
+        },
+        {
+          "relation": "task_assignment",
+          "kind": "UNIQUE",
+          "columns": [
+            "world_id",
+            "task_170_task_id"
+          ],
+          "when": "status = ACTIVE",
+          "source": "RG-21 candidate local slice max one active assignment; scope extension must revisit"
+        },
+        {
+          "relation": "account_owner",
+          "kind": "UNIQUE",
+          "columns": [
+            "world_id",
+            "alt_character_character_id"
+          ],
+          "when": "owner_kind = CHARACTER",
+          "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+        },
+        {
+          "relation": "account_owner",
+          "kind": "UNIQUE",
+          "columns": [
+            "world_id",
+            "alt_party_party_id"
+          ],
+          "when": "owner_kind = PARTY",
+          "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+        },
+        {
+          "relation": "account_owner",
+          "kind": "UNIQUE",
+          "columns": [
+            "world_id",
+            "alt_enterprise_enterprise_id"
+          ],
+          "when": "owner_kind = ENTERPRISE",
+          "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+        },
+        {
+          "relation": "account_owner",
+          "kind": "UNIQUE",
+          "columns": [
+            "world_id",
+            "alt_bank_bank_id"
+          ],
+          "when": "owner_kind = BANK",
+          "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+        },
+        {
+          "relation": "account_owner",
+          "kind": "UNIQUE",
+          "columns": [
+            "world_id",
+            "alt_world_country_country_instance_id"
+          ],
+          "when": "owner_kind = WORLD_COUNTRY",
+          "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+        },
+        {
+          "relation": "account_owner",
+          "kind": "UNIQUE",
+          "columns": [
+            "world_id",
+            "alt_organization_organization_id"
+          ],
+          "when": "owner_kind = ORGANIZATION",
+          "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+        },
+        {
+          "relation": "information_recipient",
+          "kind": "UNIQUE",
+          "columns": [
+            "world_id",
+            "alt_character_character_id"
+          ],
+          "when": "kind = CHARACTER",
+          "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+        },
+        {
+          "relation": "information_recipient",
+          "kind": "UNIQUE",
+          "columns": [
+            "world_id",
+            "alt_organization_organization_id"
+          ],
+          "when": "kind = ORGANIZATION",
+          "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+        },
+        {
+          "relation": "information_recipient",
+          "kind": "UNIQUE",
+          "columns": [
+            "world_id",
+            "alt_cohort_cohort_id"
+          ],
+          "when": "kind = COHORT",
+          "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+        },
+        {
+          "relation": "information_recipient",
+          "kind": "UNIQUE",
+          "columns": [
+            "world_id",
+            "alt_office_definition_office_id",
+            "alt_office_definition_version"
+          ],
+          "when": "kind = OFFICE_DEFINITION",
+          "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+        }
+      ],
+      "normalization": "All 150 relations inspected against declared keys; no proof of full 3NF"
     }
   },
   "crossContracts": [

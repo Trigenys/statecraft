@@ -1,4 +1,4 @@
-# MO — modèle logique candidat v0.6
+# MO — modèle logique candidat v0.7
 
 ## publication
 PK: world_id, publication_id
@@ -17,7 +17,7 @@ PK: world_id, claim_id
 
 - `world_id` : ID / REQUIRED — MC-InformationClaim.worldId
 - `claim_id` : ID / REQUIRED — MC-InformationClaim.claimId
-- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-InformationClaim.kind
+- `kind` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-InformationClaim.kind ; {"values":["REPORT","ASSERTION"],"rule":"DC-03; candidate presentation categories, not truth status","qualification":"Candidate internal vocabulary; owner ratification pending"}
 - `confidence` : EXACT_NUMBER / CONDITIONAL_CANDIDATE — MC-InformationClaim.confidence ; {"rule":"Exact normalized confidence [0,1] if assessed; absent means unknown, not zero or truth","source":"DC-03/RG-05; candidate representation"}
 - `source_ref` : TAGGED_VALUE_CONTRACT / REQUIRED_CANDIDATE — MC-InformationClaim.sourceRef ; {"schema":"CLAIM_PROVENANCE_V1","variants":[{"kind":"FACT","required":["fact_id"]},{"kind":"UNVERIFIED_ASSERTION","required":["source_label"]},{"kind":"UNKNOWN","required":[]}],"rule":"FACT resolves exact world fact with visibility check; provenance never converts assertion into fact; source_label not an actor identity FACT.fact_id is a projection of source_fact_id; do not persist a second copy."}
 - `publication_123_publication_id` : ID / OPTIONAL_GROUP — MA-123
@@ -51,7 +51,7 @@ PK: world_id, recipient_id
 
 - `world_id` : ID / REQUIRED — MC-InformationRecipient.worldId
 - `recipient_id` : ID / REQUIRED — MC-InformationRecipient.recipientId
-- `kind` : DOMAIN_CODE / TO_QUALIFY — MC-InformationRecipient.kind ; {"values":["CHARACTER","ORGANIZATION","COHORT","OFFICE_DEFINITION"],"rule":"Current candidate vocabulary only; exhaustiveness/authorization open","source":"RG-19/23"}
+- `kind` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-InformationRecipient.kind ; {"values":["CHARACTER","ORGANIZATION","COHORT","OFFICE_DEFINITION"],"rule":"Only existing typed alternatives supported; extension requires explicit owner review; no fallback owner","source":"RG-19/23","qualification":"candidate current supported subset"}
 - `alt_character_character_id` : ID / OPTIONAL_GROUP — MC-InformationRecipient.subjectRef:character
 - `alt_organization_organization_id` : ID / OPTIONAL_GROUP — MC-InformationRecipient.subjectRef:organization
 - `alt_cohort_cohort_id` : ID / OPTIONAL_GROUP — MC-InformationRecipient.subjectRef:cohort
@@ -63,5 +63,8 @@ PK: world_id, recipient_id
 - FK MC-InformationRecipient.subjectRef:organization: (world_id, alt_organization_organization_id) → organization(world_id, organization_id) optionnelle
 - FK MC-InformationRecipient.subjectRef:cohort: (world_id, alt_cohort_cohort_id) → cohort(world_id, cohort_id) optionnelle
 - FK MC-InformationRecipient.subjectRef:office_definition: (world_id, alt_office_definition_office_id, alt_office_definition_version) → office_definition(world_id, office_id, version) optionnelle
-
-
+- Unique (world_id, alt_character_character_id) — kind = CHARACTER ; RG-16/19/23 canonical wrapper for exact typed owner/recipient
+- Unique (world_id, alt_organization_organization_id) — kind = ORGANIZATION ; RG-16/19/23 canonical wrapper for exact typed owner/recipient
+- Unique (world_id, alt_cohort_cohort_id) — kind = COHORT ; RG-16/19/23 canonical wrapper for exact typed owner/recipient
+- Unique (world_id, alt_office_definition_office_id, alt_office_definition_version) — kind = OFFICE_DEFINITION ; RG-16/19/23 canonical wrapper for exact typed owner/recipient
+- Contrainte candidate : Exactly one typed alternative; canonical wrapper unique per source; current authorization still checked

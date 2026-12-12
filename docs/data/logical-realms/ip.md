@@ -1,4 +1,4 @@
-# IP — modèle logique candidat v0.6
+# IP — modèle logique candidat v0.7
 
 ## public_asset
 PK: world_id, asset_id
@@ -6,7 +6,7 @@ PK: world_id, asset_id
 - `world_id` : ID / REQUIRED — MC-PublicAsset.worldId
 - `asset_id` : ID / REQUIRED — MC-PublicAsset.assetId
 - `kind` : DOMAIN_CODE / TO_QUALIFY — MC-PublicAsset.kind
-- `condition` : STRUCTURED_VALUE_PENDING / TO_QUALIFY — MC-PublicAsset.condition ; OPEN {"owner":"IP","proposal":"Owner-versioned physical condition and inspection, derived service capacity separate","evidence":"Define asset-specific units, condition dimensions, inspection facts, repair and degradation; no universal scalar"}
+- `condition` : STRUCTURED_VALUE_PENDING / TO_QUALIFY — MC-PublicAsset.condition
 - `territory_pack_id` : ID / REQUIRED — MC-PublicAsset.territoryRef
 - `territory_version` : VERSION_TOKEN / REQUIRED — MC-PublicAsset.territoryRef
 - `territory_territory_id` : ID / REQUIRED — MC-PublicAsset.territoryRef

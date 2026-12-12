@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const read=n=>JSON.parse(fs.readFileSync(new URL(n,import.meta.url),'utf8'));
+function qualifyFinal(m,normal,gate,corrections){
+ const rs=new Map(m.relations.map(r=>[r.name,r])),results=[];const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);const ck=(ok,name)=>{if(!ok)throw Error(name);results.push(name);};const distinct=(rows,cols)=>new Set(rows.map(r=>JSON.stringify(cols.map(k=>r[k])))).size===rows.length;
+ ck(normal.length===m.relations.length&&new Set(normal.map(r=>r.relation)).size===m.relations.length,"all relations reviewed");ck(gate.length===m.openItems.length&&gate.every(g=>m.openItems.some(o=>o.relation===g.relation&&o.field===g.field)),"all remaining gate items tracked");
+ for(const n of normal){const r=rs.get(n.relation);ck(eq(n.pk,r.pk)&&n.projectedFields.every(f=>r.fields.some(x=>x.name===f&&x.presence==="DERIVED_CANDIDATE")),n.relation+" normalization inventory");}
+ for(const x of corrections.filter(c=>c.kind==="UNIQUE")){const u=rs.get(x.relation).unique.find(u=>eq(u.columns,x.columns)&&u.when===x.when);ck(!!u,x.relation+" unique guard exists");const row=Object.fromEntries(x.columns.map(k=>[k,"id"]));ck(!distinct([row,{...row}],x.columns),x.relation+" duplicate guard fixture");}
+ const k=rs.get("task_assignment").foreignKeys.find(k=>k.association==="MA-172");const parent={world_id:"w",offer_id:"o",task_076_task_id:"t",character_077_character_id:"c"},row={world_id:"w",delegation_172_offer_id:"o",task_170_task_id:"t",character_171_character_id:"c"};const valid=x=>x.delegation_172_offer_id==null||eq(k.columns.map(c=>x[c]),k.targetColumns.map(c=>parent[c]));ck(valid(row),"accepted offer identity");ck(!valid({...row,task_170_task_id:"other"}),"offer task mismatch");ck(!valid({...row,character_171_character_id:"other"}),"offer actor mismatch");ck(valid({...row,delegation_172_offer_id:null}),"direct assignment permitted");
+ const active=rows=>distinct(rows.filter(r=>r.status==="ACTIVE"),["world_id","task_170_task_id"]);ck(!active([{...row,status:"ACTIVE"},{...row,status:"ACTIVE"}]),"two active assignments rejected");ck(active([{...row,status:"ACTIVE"},{...row,status:"ENDED"}]),"history allowed");
+ return {passed:results.length,results,scope:"Inventory consistency and synthetic key guards, no formal FD completeness, SQL or transactional proof"};
+}
+const n=read('mld-normalization.json');const report=qualifyFinal(read('mld-model.json'),n.relations,read('mld-d04-gates.json').fields,n.corrections);assert.deepEqual(report,read('mld-final-checks.json'));console.log(report.passed+' checks passed');

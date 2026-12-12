@@ -1,4 +1,4 @@
-# SP — modèle logique candidat v0.6
+# SP — modèle logique candidat v0.7
 
 ## save_envelope
 PK: world_id, save_id
@@ -48,8 +48,8 @@ PK: world_id, session_id
 
 - `world_id` : ID / REQUIRED — MC-SessionRef.worldId
 - `session_id` : ID / REQUIRED — MC-SessionRef.sessionId
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-SessionRef.status
-- `mode` : DOMAIN_CODE / TO_QUALIFY — MC-SessionRef.mode
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-SessionRef.status ; {"values":["ACTIVE","CLOSED"],"rule":"DC-08; session identity not save generation","qualification":"Candidate internal vocabulary; owner ratification pending"}
+- `mode` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-SessionRef.mode ; {"values":["LOCAL_OFFLINE"],"rule":"P07 V06 solo offline; other modes disabled until scope approval","qualification":"Candidate internal vocabulary; owner ratification pending"}
 
 - FK MA-152: (world_id) → world_session(world_id) requise
 

@@ -1,4 +1,4 @@
-# PF — modèle logique candidat v0.6
+# PF — modèle logique candidat v0.7
 
 ## account
 PK: world_id, account_id
@@ -6,7 +6,7 @@ PK: world_id, account_id
 - `world_id` : ID / REQUIRED — MC-Account.worldId
 - `account_id` : ID / REQUIRED — MC-Account.accountId
 - `currency` : CURRENCY_CODE / REQUIRED_CANDIDATE — MC-Account.currency ; {"rule":"versioned currency identifier; same currency unless explicit FX contract","source":"D03 candidate intrinsic logical domain"}
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-Account.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Account.status ; {"values":["OPEN","CLOSED"],"rule":"RG-08; no deletion of entries; close only under owner settlement policy","qualification":"Candidate internal vocabulary; owner ratification pending"}
 - `account_owner_owner_id` : ID / REQUIRED — MA-174
 
 - FK MA-174: (world_id, account_owner_owner_id) → account_owner(world_id, owner_id) requise
@@ -82,7 +82,7 @@ PK: world_id, assessment_id
 - `assessment_id` : ID / REQUIRED — MC-TaxAssessment.assessmentId
 - `amount` : MONEY_EXACT / REQUIRED_CANDIDATE — MC-TaxAssessment.amount ; {"rule":"nonnegative exact amount; currency scale/rounding and compensation rules pending","source":"D03 candidate intrinsic logical domain"}
 - `currency` : CURRENCY_CODE / REQUIRED_CANDIDATE — MC-TaxAssessment.currency ; {"rule":"versioned currency identifier; same currency unless explicit FX contract","source":"D03 candidate intrinsic logical domain"}
-- `due_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-TaxAssessment.dueAt
+- `due_at` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-TaxAssessment.dueAt ; {"rule":"Exact nonnegative logical instant for payable dated obligation; absence only when explicit owner rule permits open-ended obligation; no inferred date","source":"DC-06/RG-08/09"}
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-TaxAssessment.status
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
@@ -96,7 +96,7 @@ PK: world_id, debt_id
 - `debt_id` : ID / REQUIRED — MC-PublicDebt.debtId
 - `principal` : MONEY_EXACT / REQUIRED_CANDIDATE — MC-PublicDebt.principal ; {"rule":"nonnegative exact amount; currency scale/rounding and compensation rules pending","source":"D03 candidate intrinsic logical domain"}
 - `currency` : CURRENCY_CODE / REQUIRED_CANDIDATE — MC-PublicDebt.currency ; {"rule":"versioned currency identifier; same currency unless explicit FX contract","source":"D03 candidate intrinsic logical domain"}
-- `terms_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-PublicDebt.termsRef ; OPEN {"owner":"PF","proposal":"Owner-versioned debt terms and repayment schedule; no duplicate principal/ledger","evidence":"Specify issuer, creditor, interest conventions, exact dates and schedule identities"}
+- `terms_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-PublicDebt.termsRef
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
@@ -109,7 +109,7 @@ PK: world_id, obligation_id
 - `obligation_id` : ID / REQUIRED — MC-FinancialObligation.obligationId
 - `amount` : MONEY_EXACT / REQUIRED_CANDIDATE — MC-FinancialObligation.amount ; {"rule":"nonnegative exact amount; currency scale/rounding and compensation rules pending","source":"D03 candidate intrinsic logical domain"}
 - `currency` : CURRENCY_CODE / REQUIRED_CANDIDATE — MC-FinancialObligation.currency ; {"rule":"versioned currency identifier; same currency unless explicit FX contract","source":"D03 candidate intrinsic logical domain"}
-- `due_at` : LOGICAL_INSTANT / TO_QUALIFY — MC-FinancialObligation.dueAt
+- `due_at` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-FinancialObligation.dueAt ; {"rule":"Exact nonnegative logical instant for payable dated obligation; absence only when explicit owner rule permits open-ended obligation; no inferred date","source":"DC-06/RG-08/09"}
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-FinancialObligation.status
 - `commitment_090_commitment_id` : ID / OPTIONAL_GROUP — MA-090
 
@@ -155,7 +155,7 @@ PK: world_id, owner_id
 
 - `world_id` : ID / REQUIRED — MC-AccountOwner.worldId
 - `owner_id` : ID / REQUIRED — MC-AccountOwner.ownerId
-- `owner_kind` : DOMAIN_CODE / TO_QUALIFY — MC-AccountOwner.ownerKind ; {"values":["CHARACTER","PARTY","ENTERPRISE","BANK","WORLD_COUNTRY","ORGANIZATION"],"rule":"Current candidate vocabulary only; exhaustiveness/authorization open","source":"RG-19/23"}
+- `owner_kind` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-AccountOwner.ownerKind ; {"values":["CHARACTER","PARTY","ENTERPRISE","BANK","WORLD_COUNTRY","ORGANIZATION"],"rule":"Only existing typed alternatives supported; extension requires explicit owner review; no fallback owner","source":"RG-19/23","qualification":"candidate current supported subset"}
 - `alt_character_character_id` : ID / OPTIONAL_GROUP — MC-AccountOwner.sourceRef:character
 - `alt_party_party_id` : ID / OPTIONAL_GROUP — MC-AccountOwner.sourceRef:party
 - `alt_enterprise_enterprise_id` : ID / OPTIONAL_GROUP — MC-AccountOwner.sourceRef:enterprise
@@ -170,8 +170,13 @@ PK: world_id, owner_id
 - FK MC-AccountOwner.sourceRef:bank: (world_id, alt_bank_bank_id) → bank(world_id, bank_id) optionnelle
 - FK MC-AccountOwner.sourceRef:world_country: (world_id, alt_world_country_country_instance_id) → world_country(world_id, country_instance_id) optionnelle
 - FK MC-AccountOwner.sourceRef:organization: (world_id, alt_organization_organization_id) → organization(world_id, organization_id) optionnelle
-
-
+- Unique (world_id, alt_character_character_id) — owner_kind = CHARACTER ; RG-16/19/23 canonical wrapper for exact typed owner/recipient
+- Unique (world_id, alt_party_party_id) — owner_kind = PARTY ; RG-16/19/23 canonical wrapper for exact typed owner/recipient
+- Unique (world_id, alt_enterprise_enterprise_id) — owner_kind = ENTERPRISE ; RG-16/19/23 canonical wrapper for exact typed owner/recipient
+- Unique (world_id, alt_bank_bank_id) — owner_kind = BANK ; RG-16/19/23 canonical wrapper for exact typed owner/recipient
+- Unique (world_id, alt_world_country_country_instance_id) — owner_kind = WORLD_COUNTRY ; RG-16/19/23 canonical wrapper for exact typed owner/recipient
+- Unique (world_id, alt_organization_organization_id) — owner_kind = ORGANIZATION ; RG-16/19/23 canonical wrapper for exact typed owner/recipient
+- Contrainte candidate : Exactly one typed alternative; canonical wrapper unique per source
 
 ## obligation_source
 PK: world_id, obligation_id, source_id
@@ -179,7 +184,7 @@ PK: world_id, obligation_id, source_id
 - `world_id` : ID / REQUIRED — MC-ObligationSource.worldId
 - `obligation_id` : ID / REQUIRED — MC-ObligationSource.obligationId
 - `source_id` : ID / REQUIRED — MC-ObligationSource.sourceId
-- `source_kind` : DOMAIN_CODE / TO_QUALIFY — MC-ObligationSource.sourceKind ; {"values":["TAX_ASSESSMENT","PUBLIC_DEBT","PROCUREMENT_CONTRACT","WAGE_OBLIGATION","CAMPAIGN_ACTIVITY","MARKET_ALLOCATION","SETTLEMENT_INSTRUCTION"],"rule":"Current candidate vocabulary only; exhaustiveness/authorization open","source":"RG-19/23"}
+- `source_kind` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-ObligationSource.sourceKind ; {"values":["TAX_ASSESSMENT","PUBLIC_DEBT","PROCUREMENT_CONTRACT","WAGE_OBLIGATION","CAMPAIGN_ACTIVITY","MARKET_ALLOCATION","SETTLEMENT_INSTRUCTION"],"rule":"Only existing typed alternatives supported; extension requires explicit owner review; no fallback owner","source":"RG-19/23","qualification":"candidate current supported subset"}
 - `source_role` : DOMAIN_CODE / REQUIRED_CANDIDATE — D03-AUDIT ; {"values":["PRIMARY","SUPPORTING"],"rule":"candidate roles"}
 - `alt_tax_assessment_assessment_id` : ID / OPTIONAL_GROUP — MC-ObligationSource.sourceRef:tax_assessment
 - `alt_public_debt_debt_id` : ID / OPTIONAL_GROUP — MC-ObligationSource.sourceRef:public_debt

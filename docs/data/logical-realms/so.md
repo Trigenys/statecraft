@@ -1,4 +1,4 @@
-# SO — modèle logique candidat v0.6
+# SO — modèle logique candidat v0.7
 
 ## organization
 PK: world_id, organization_id
@@ -17,7 +17,7 @@ PK: world_id, demand_id
 
 - `world_id` : ID / REQUIRED — MC-CollectiveDemand.worldId
 - `demand_id` : ID / REQUIRED — MC-CollectiveDemand.demandId
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-CollectiveDemand.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-CollectiveDemand.status ; {"values":["OPEN","RESOLVED","WITHDRAWN","EXPIRED"],"rule":"ES-37; resolution may be refusal; no automatic effect","qualification":"Candidate internal vocabulary; owner ratification pending"}
 - `expires_at` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-CollectiveDemand.expiresAt ; {"rule":"Optional deadline; null means no declared deadline, not immediately expired","source":"MC-CollectiveDemand","representation":"nonnegative exact logical instant"}
 - `organization_129_organization_id` : ID / REQUIRED — MA-129
 

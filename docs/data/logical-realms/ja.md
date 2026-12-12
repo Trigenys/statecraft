@@ -1,4 +1,4 @@
-# JA — modèle logique candidat v0.6
+# JA — modèle logique candidat v0.7
 
 ## case_file
 PK: world_id, review_id
@@ -64,7 +64,7 @@ PK: world_id, disclosure_id
 - `world_id` : ID / REQUIRED — MC-InterestDisclosure.worldId
 - `disclosure_id` : ID / REQUIRED — MC-InterestDisclosure.disclosureId
 - `submitted_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-InterestDisclosure.submittedAt ; {"rule":"Required for persisted disclosure submission; draft separate","source":"MC-InterestDisclosure","representation":"nonnegative exact logical instant"}
-- `visibility` : DOMAIN_CODE / TO_QUALIFY — MC-InterestDisclosure.visibility
+- `visibility` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-InterestDisclosure.visibility ; {"values":["PUBLIC","RESTRICTED"],"rule":"DC-03; disclosure policy and actual rights owner-specific","qualification":"Candidate internal vocabulary; owner ratification pending"}
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-InterestDisclosure.status
 - `character_085_character_id` : ID / REQUIRED — MA-085
 

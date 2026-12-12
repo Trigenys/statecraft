@@ -1,4 +1,4 @@
-# LG — modèle logique candidat v0.6
+# LG — modèle logique candidat v0.7
 
 ## assembly
 PK: world_id, assembly_id
@@ -19,7 +19,7 @@ PK: world_id, session_id
 - `world_id` : ID / REQUIRED — MC-Session.worldId
 - `session_id` : ID / REQUIRED — MC-Session.sessionId
 - `opens_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-Session.opensAt ; {"rule":"Scheduled opening instant; actual opening separate committed fact","source":"ES-25","representation":"nonnegative exact logical instant"}
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-Session.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Session.status ; {"values":["SCHEDULED","OPEN","CLOSED","CANCELLED"],"rule":"AG-LG01/ES-25; no vote outside admissible session","qualification":"Candidate internal vocabulary; owner ratification pending"}
 - `quorum_ref` : REFERENCE_PROJECTION / DERIVED_CANDIDATE — MC-Session.quorumRef ; {"target":"rule_version","columns":["world_id","quorum_rule_rule_id","quorum_rule_version"],"rule":"Versioned procedure applicable to assembly/session; not quorum tally"}
 - `assembly_065_assembly_id` : ID / REQUIRED — MA-065
 - `quorum_rule_rule_id` : ID / REQUIRED — D03-v0.6/session.quorum_ref
@@ -49,7 +49,7 @@ PK: world_id, amendment_id
 
 - `world_id` : ID / REQUIRED — MC-Amendment.worldId
 - `amendment_id` : ID / REQUIRED — MC-Amendment.amendmentId
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-Amendment.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Amendment.status ; {"values":["PROPOSED","ADOPTED","REJECTED","WITHDRAWN"],"rule":"LC-08/SM-05; result owner LG; no automatic law","qualification":"Candidate internal vocabulary; owner ratification pending"}
 - `proposed_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-Amendment.proposedAt ; {"rule":"Required for persisted proposed amendment occurrence","source":"LC-08","representation":"nonnegative exact logical instant"}
 - `bill_067_bill_id` : ID / REQUIRED — MA-067
 - `bill_067_version` : VERSION_TOKEN / REQUIRED — MA-067
@@ -118,7 +118,7 @@ PK: world_id, subject_id, version
 - `subject_id` : ID / REQUIRED — MC-VoteSubject.subjectId
 - `version` : VERSION_TOKEN / REQUIRED — MC-VoteSubject.version
 - `kind` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-VoteSubject.kind ; {"values":["BILL","AMENDMENT","GOVERNMENT_COMPOSITION"],"source":"MA-167/168/169 covered kinds only; additional procedures remain owner extension","qualification":"logical candidate vocabulary; owner ratification pending"}
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-VoteSubject.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-VoteSubject.status ; {"values":["OPEN","CLOSED"],"rule":"RG-18; owner decides round eligibility","qualification":"Candidate internal vocabulary; owner ratification pending"}
 - `bill_167_bill_id` : ID / OPTIONAL_GROUP — MA-167
 - `bill_167_version` : VERSION_TOKEN / OPTIONAL_GROUP — MA-167
 - `amendment_168_amendment_id` : ID / OPTIONAL_GROUP — MA-168

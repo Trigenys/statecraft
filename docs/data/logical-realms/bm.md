@@ -1,4 +1,4 @@
-# BM — modèle logique candidat v0.6
+# BM — modèle logique candidat v0.7
 
 ## bank
 PK: world_id, bank_id
@@ -19,7 +19,7 @@ PK: world_id, credit_id
 
 - `world_id` : ID / REQUIRED — MC-CreditContract.worldId
 - `credit_id` : ID / REQUIRED — MC-CreditContract.creditId
-- `terms_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-CreditContract.termsRef ; OPEN {"owner":"BM/PF","proposal":"Owner-versioned credit terms; currency and bank existing FK, PF settlement distinct","evidence":"Specify borrower, principal, maturity, repayment and amendment history"}
+- `terms_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-CreditContract.termsRef
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-CreditContract.status
 - `currency` : CURRENCY_CODE / REQUIRED_CANDIDATE — MC-CreditContract.currency ; {"rule":"versioned currency identifier; same currency unless explicit FX contract","source":"D03 candidate intrinsic logical domain"}
 - `bank_114_bank_id` : ID / REQUIRED — MA-114

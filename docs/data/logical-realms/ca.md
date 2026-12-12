@@ -1,4 +1,4 @@
-# CA — modèle logique candidat v0.6
+# CA — modèle logique candidat v0.7
 
 ## character
 PK: world_id, character_id
@@ -19,7 +19,7 @@ PK: world_id, goal_id
 - `world_id` : ID / REQUIRED — MC-Goal.worldId
 - `goal_id` : ID / REQUIRED — MC-Goal.goalId
 - `kind` : DOMAIN_CODE / TO_QUALIFY — MC-Goal.kind
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-Goal.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Goal.status ; {"values":["ACTIVE","ACHIEVED","ABANDONED"],"rule":"AG-CA01; candidate goal lifecycle independent of mandate","qualification":"Candidate internal vocabulary; owner ratification pending"}
 - `priority` : SIGNED_INTEGER / REQUIRED_CANDIDATE — MC-Goal.priority ; {"rule":"integer; owner bounds pending","source":"D03 candidate intrinsic logical domain"}
 - `character_022_character_id` : ID / REQUIRED — MA-022
 
@@ -69,7 +69,7 @@ PK: world_id, intent_id
 - `intent_id` : ID / REQUIRED — MC-AgentIntent.intentId
 - `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-AgentIntent.status ; {"values":["PROPOSED","DISPATCHED","EXPIRED","WITHDRAWN","RESOLVED"],"source":"ES-12/DC-09; candidate intent lifecycle, not action result","transitions":[["PROPOSED","DISPATCHED"],["PROPOSED","EXPIRED"],["PROPOSED","WITHDRAWN"],["DISPATCHED","RESOLVED"]],"qualification":"logical candidate vocabulary; owner ratification pending"}
 - `expires_at` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-AgentIntent.expiresAt ; {"rule":"Explicit expiry when time-bounded; absent only if rule permits open-ended intent","source":"DC-09","representation":"nonnegative exact logical instant"}
-- `action_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-AgentIntent.actionRef ; OPEN {"owner":"CA/ALL","proposal":"Versioned command proposal before dispatch, distinct from receipt","evidence":"Qualify command schema/authority, actor bindings, and correlation before selecting command"}
+- `action_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-AgentIntent.actionRef
 - `character_031_character_id` : ID / REQUIRED — MA-031
 
 - FK MA-031: (world_id, character_031_character_id) → character(world_id, character_id) requise
@@ -124,7 +124,7 @@ PK: world_id, assessment_id
 - `world_id` : ID / REQUIRED — MC-RelationshipAssessment.worldId
 - `assessment_id` : ID / REQUIRED — MC-RelationshipAssessment.assessmentId
 - `as_of` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-RelationshipAssessment.asOf ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
-- `context_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-RelationshipAssessment.contextRef ; OPEN {"owner":"CA/MO","proposal":"Use MA-193 observation evidence plus decision-context metadata, not hidden world snapshot","evidence":"Qualify retained context and option admissibility, observation access/as-of, reconstruction/retention"}
+- `context_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-RelationshipAssessment.contextRef
 - `decision_ref` : REFERENCE_PROJECTION / DERIVED_CANDIDATE — MC-RelationshipAssessment.decisionRef ; {"discriminator":"decision_ref_kind","alternatives":[{"kind":"INTENT","target":"agent_intent","columns":["world_id","decision_ref_intent_intent_id"]},{"kind":"RECEIPT","target":"command_receipt","columns":["world_id","decision_ref_receipt_command_id"]}],"optional":true,"rule":"Optional linked actual intent or terminal command receipt; not an invented decision; owner/actor consistency required"}
 - `relationship_observer_id` : ID / REQUIRED — MA-192
 - `relationship_subject_id` : ID / REQUIRED — MA-192

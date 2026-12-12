@@ -1,11 +1,11 @@
-# CN — modèle logique candidat v0.6
+# CN — modèle logique candidat v0.7
 
 ## career_goal
 PK: world_id, goal_id
 
 - `world_id` : ID / REQUIRED — MC-CareerGoal.worldId
 - `goal_id` : ID / REQUIRED — MC-CareerGoal.goalId
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-CareerGoal.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-CareerGoal.status ; {"values":["ACTIVE","ACHIEVED","ABANDONED"],"rule":"AG-CN01/ES-41; voluntary change retains prior goal history","qualification":"Candidate internal vocabulary; owner ratification pending"}
 - `kind` : DOMAIN_CODE / TO_QUALIFY — MC-CareerGoal.kind
 - `character_142_character_id` : ID / REQUIRED — MA-142
 
@@ -82,8 +82,8 @@ PK: world_id, scene_id, character_id
 - `world_id` : ID / REQUIRED — MC-SceneParticipant.worldId
 - `scene_id` : ID / REQUIRED — MC-SceneParticipant.sceneId
 - `character_id` : ID / REQUIRED — MC-SceneParticipant.characterId
-- `role` : DOMAIN_CODE / TO_QUALIFY — MC-SceneParticipant.role
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-SceneParticipant.status
+- `role` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-SceneParticipant.role ; {"values":["PLAYER","NPC"],"rule":"P07 V04/V05; explicit participant role for minimal slice; other role kinds deferred","qualification":"Candidate internal vocabulary; owner ratification pending"}
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-SceneParticipant.status ; {"values":["AVAILABLE","UNAVAILABLE"],"rule":"RG-05/CN; current eligibility not access grant","qualification":"Candidate internal vocabulary; owner ratification pending"}
 
 - FK MA-190: (world_id, scene_id) → scene_instance(world_id, scene_id) requise
 - FK MA-191: (world_id, character_id) → character(world_id, character_id) requise

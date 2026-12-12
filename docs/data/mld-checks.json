@@ -1,7 +1,7 @@
 {
-  "sourceCommit": "fc3d9e03128f016c13e10da5f6679286025f70fb",
-  "checks": 561,
-  "passed": 561,
+  "sourceCommit": "80d137734b27b6f6081403a6df12231550a9c4b6",
+  "checks": 575,
+  "passed": 575,
   "results": [
     {
       "name": "unique relations",
@@ -764,6 +764,10 @@
       "pass": true
     },
     {
+      "name": "delegation unique world_id,offer_id,task_076_task_id,character_077_character_id",
+      "pass": true
+    },
+    {
       "name": "delegation FK MA-076",
       "pass": true
     },
@@ -1121,6 +1125,10 @@
     },
     {
       "name": "inventory PK",
+      "pass": true
+    },
+    {
+      "name": "inventory unique world_id,enterprise_id,product_definition_176_pack_id,product_definition_176_version,product_definition_176_product_id",
       "pass": true
     },
     {
@@ -1648,6 +1656,10 @@
       "pass": true
     },
     {
+      "name": "result_allocation unique world_id,election_id,result_version,election_option_162_option_id",
+      "pass": true
+    },
+    {
       "name": "result_allocation FK MA-161",
       "pass": true
     },
@@ -1712,6 +1724,10 @@
       "pass": true
     },
     {
+      "name": "task_assignment unique world_id,task_170_task_id",
+      "pass": true
+    },
+    {
       "name": "task_assignment FK MA-170",
       "pass": true
     },
@@ -1729,6 +1745,30 @@
     },
     {
       "name": "account_owner PK",
+      "pass": true
+    },
+    {
+      "name": "account_owner unique world_id,alt_character_character_id",
+      "pass": true
+    },
+    {
+      "name": "account_owner unique world_id,alt_party_party_id",
+      "pass": true
+    },
+    {
+      "name": "account_owner unique world_id,alt_enterprise_enterprise_id",
+      "pass": true
+    },
+    {
+      "name": "account_owner unique world_id,alt_bank_bank_id",
+      "pass": true
+    },
+    {
+      "name": "account_owner unique world_id,alt_world_country_country_instance_id",
+      "pass": true
+    },
+    {
+      "name": "account_owner unique world_id,alt_organization_organization_id",
       "pass": true
     },
     {
@@ -1857,6 +1897,22 @@
     },
     {
       "name": "information_recipient PK",
+      "pass": true
+    },
+    {
+      "name": "information_recipient unique world_id,alt_character_character_id",
+      "pass": true
+    },
+    {
+      "name": "information_recipient unique world_id,alt_organization_organization_id",
+      "pass": true
+    },
+    {
+      "name": "information_recipient unique world_id,alt_cohort_cohort_id",
+      "pass": true
+    },
+    {
+      "name": "information_recipient unique world_id,alt_office_definition_office_id,alt_office_definition_version",
       "pass": true
     },
     {

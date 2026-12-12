@@ -1,4 +1,4 @@
-# PD — modèle logique candidat v0.6
+# PD — modèle logique candidat v0.7
 
 ## cohort
 PK: world_id, cohort_id
@@ -68,7 +68,7 @@ PK: world_id, observation_id
 - `world_id` : ID / REQUIRED — MC-OpinionObservation.worldId
 - `observation_id` : ID / REQUIRED — MC-OpinionObservation.observationId
 - `observed_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-OpinionObservation.observedAt ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
-- `source_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-OpinionObservation.sourceRef ; OPEN {"owner":"PD","proposal":"Separate observed claim MA-125 from aggregation method, cohort scope and sample provenance","evidence":"Define R03 measurement method/version and privacy-safe aggregation; do not duplicate claim FK"}
+- `source_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-OpinionObservation.sourceRef
 - `cohort_021_cohort_id` : ID / REQUIRED — MA-021
 - `information_claim_125_claim_id` : ID / REQUIRED — MA-125
 

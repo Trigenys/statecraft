@@ -1,4 +1,4 @@
-# CL — modèle logique candidat v0.6
+# CL — modèle logique candidat v0.7
 
 ## rule_version
 PK: world_id, rule_id, version
@@ -9,7 +9,7 @@ PK: world_id, rule_id, version
 - `valid_interval_from` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-RuleVersion.validInterval
 - `valid_interval_to` : LOGICAL_INSTANT / OPTIONAL — MC-RuleVersion.validInterval
 - `recorded_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-RuleVersion.recordedAt ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
-- `source_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-RuleVersion.sourceRef ; OPEN {"owner":"CL/GT","proposal":"Legal evidence versioned to pack and exact clause or new in-world act","evidence":"Prove both original legal source and amendment provenance; local pack evidence and authority rules"}
+- `source_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-RuleVersion.sourceRef
 - `world_country_034_country_instance_id` : ID / REQUIRED — MA-034
 
 - FK MA-034: (world_id, world_country_034_country_instance_id) → world_country(world_id, country_instance_id) requise
@@ -58,6 +58,7 @@ PK: world_id, mandate_id
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 - Unique (world_id, mandate_id, character_038_character_id) — always ; RG-18 candidate referenced superkey
 - Contrainte candidate : valid_interval_to absent ou strictement supérieur à valid_interval_from
+- Contrainte candidate : Current status is owner-maintained cache of effective status history at current logical instant; order by effective_at then recorded_at then change_id only after legal precedence qualified; no independent mutation; historical future transitions must not alter current status
 
 ## mandate_status_history
 PK: world_id, mandate_id, change_id

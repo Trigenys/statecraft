@@ -1,4 +1,4 @@
-# EE — modèle logique candidat v0.6
+# EE — modèle logique candidat v0.7
 
 ## enterprise
 PK: world_id, enterprise_id
@@ -33,8 +33,9 @@ PK: world_id, enterprise_id, item_id
 - FK MA-107: (world_id, enterprise_id) → enterprise(world_id, enterprise_id) requise
 - FK MA-176: (product_definition_176_pack_id, product_definition_176_version, product_definition_176_product_id) → product_definition(pack_id, version, product_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
-
+- Unique (world_id, enterprise_id, product_definition_176_pack_id, product_definition_176_version, product_definition_176_product_id) — always ; RG-22 aggregate stock per enterprise/product in local slice; lot/location requires explicit future split
 - Contrainte candidate : RG-01: catalogue product_definition_176_pack_id/product_definition_176_version must equal pin of owner resolved through MA-107 → PACK-PIN-enterprise; no inference by matching pack alone
+- Contrainte candidate : Local aggregate stock one per exact product edition; quantity and unit reconciled with production/delivery movements; no duplicate stock per item alias
 
 ## production_batch
 PK: world_id, batch_id

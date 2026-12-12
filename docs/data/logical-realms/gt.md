@@ -1,4 +1,4 @@
-# GT — modèle logique candidat v0.6
+# GT — modèle logique candidat v0.7
 
 ## country_pack_manifest
 PK: pack_id, version
@@ -6,7 +6,7 @@ PK: pack_id, version
 - `pack_id` : ID / REQUIRED — MC-CountryPackManifest.packId
 - `version` : VERSION_TOKEN / REQUIRED — MC-CountryPackManifest.version
 - `scenario_date` : CALENDAR_DATE / REQUIRED_CANDIDATE — MC-CountryPackManifest.scenarioDate ; {"rule":"calendar date separate from logical tick","source":"D03 candidate intrinsic logical domain"}
-- `status` : DOMAIN_CODE / TO_QUALIFY — MC-CountryPackManifest.status
+- `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-CountryPackManifest.status ; {"values":["DRAFT","QUALIFIED","REJECTED"],"rule":"ES-02; qualified content immutable, qualification changes recorded separately; new edition for corrections","qualification":"Candidate internal vocabulary; owner ratification pending"}
 - `manifest_hash` : DIGEST / REQUIRED_CANDIDATE — MC-CountryPackManifest.manifestHash ; {"rule":"digest with explicit algorithm/version; format pending","source":"D03 candidate intrinsic logical domain"}
 
 
@@ -70,7 +70,7 @@ PK: dataset_id, version
 - `version` : VERSION_TOKEN / REQUIRED — MC-ReferenceDataset.version
 - `as_of` : REFERENCE_INSTANT / REQUIRED_CANDIDATE — MC-ReferenceDataset.asOf ; {"rule":"Reference instant, distinct from simulated tick; dataset-specific precision/unknown date policy pending","source":"MC-ReferenceDataset"}
 - `source_ref` : STRUCTURED_CONTRACT / REQUIRED_CANDIDATE — MC-ReferenceDataset.sourceRef ; {"schema":"EXTERNAL_EVIDENCE_V1","fields":{"locator":"nonempty stable source locator","edition":"nonempty edition identifier","sha256":"64 lower-case hex digest"},"rule":"Evidence edition and digest are immutable; license is separate; locator is metadata, never executed"}
-- `license` : TEXT / TO_QUALIFY — MC-ReferenceDataset.license
+- `license` : TEXT / REQUIRED_CANDIDATE — MC-ReferenceDataset.license ; {"rule":"Explicit nonempty license expression or rights statement with edition provenance; no guessed license; activation blocked when rights unresolved","source":"ES-02/RG-01"}
 - `quality` : EXACT_NUMBER / TO_QUALIFY — MC-ReferenceDataset.quality
 
 

@@ -1,4 +1,4 @@
-# DT — modèle logique candidat v0.6
+# DT — modèle logique candidat v0.7
 
 ## state_relation
 PK: world_id, relation_id
@@ -53,7 +53,7 @@ PK: world_id, contract_id
 - `world_id` : ID / REQUIRED — MC-CrossBorderContract.worldId
 - `contract_id` : ID / REQUIRED — MC-CrossBorderContract.contractId
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-CrossBorderContract.status
-- `terms_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-CrossBorderContract.termsRef ; OPEN {"owner":"DT/MM/PF","proposal":"Owner-versioned parties, goods/services, trade quantities and obligations","evidence":"Qualify cross-border catalog mapping, parties, payment and delivery terms"}
+- `terms_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-CrossBorderContract.termsRef
 - `treaty_135_treaty_id` : ID / OPTIONAL_GROUP — MA-135
 - `treaty_135_version` : VERSION_TOKEN / OPTIONAL_GROUP — MA-135
 
