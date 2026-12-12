@@ -78,6 +78,12 @@ function generate(m){
   tables.push({name:r.name,sql:`CREATE TABLE ${qi(r.name)} (\n  ${[...defs,...keys,...checks].join(",\n  ")}\n) STRICT;`});
   if(blocked)for(const op of ["INSERT","UPDATE"])triggers.push({relation:r.name,id:"unqualified_"+r.name+"_"+op.toLowerCase(),sql:`CREATE TRIGGER ${qi("unqualified_"+r.name+"_"+op.toLowerCase())} BEFORE ${op} ON ${qi(r.name)} BEGIN SELECT RAISE(ABORT, 'D04_UNQUALIFIED:${r.name}'); END;`});
   if(["command_receipt","domain_fact"].includes(r.name))for(const op of ["UPDATE","DELETE"])triggers.push({relation:r.name,id:"immutable_"+r.name+"_"+op.toLowerCase(),sql:`CREATE TRIGGER ${qi("immutable_"+r.name+"_"+op.toLowerCase())} BEFORE ${op} ON ${qi(r.name)} BEGIN SELECT RAISE(ABORT, 'IMMUTABLE:${r.name}'); END;`});
+  if(["command_receipt","domain_fact"].includes(r.name)){
+   // REPLACE may bypass DELETE triggers when recursive_triggers=OFF. Reject all conflicting inserts.
+   const conflict=r.name==="command_receipt"?'prior."world_id"=NEW."world_id" AND prior."command_id"=NEW."command_id"':'prior."world_id"=NEW."world_id" AND (prior."fact_id"=NEW."fact_id" OR prior."commit_sequence"=NEW."commit_sequence")';
+   const id="immutable_"+r.name+"_insert";
+   triggers.push({relation:r.name,id,sql:`CREATE TRIGGER ${qi(id)} BEFORE INSERT ON ${qi(r.name)} WHEN EXISTS (SELECT 1 FROM ${qi(r.name)} AS prior WHERE ${conflict}) BEGIN SELECT RAISE(ABORT, 'IMMUTABLE:${r.name}'); END;`});
+  }
   const prefixes=[r.pk,...r.unique.filter(u=>u.when==="always").map(u=>u.columns)];
   for(const k of r.foreignKeys){if(!prefixes.some(p=>k.columns.every((c,i)=>p[i]===c))){ix.push({columns:k.columns,unique:false,source:"FK:"+k.association});prefixes.push(k.columns);}}
   const seen=new Set();for(const i of ix){const key=JSON.stringify([i.columns,i.where,i.unique]);if(seen.has(key))continue;seen.add(key);const id="ix_"+r.name+"_"+seen.size;indexes.push({relation:r.name,id,sql:`CREATE ${i.unique?"UNIQUE ":""}INDEX ${qi(id)} ON ${qi(r.name)} (${cols(i.columns)})${i.where?" WHERE "+i.where:""};`,source:i.source});}

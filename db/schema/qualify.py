@@ -229,6 +229,20 @@ def qualify(root,subset=False):
         reject('invalid receipt',lambda:db.execute("INSERT INTO command_receipt VALUES('w','bad','digest','REJECTED',NULL,0)"))
         reject('receipt immutable update',lambda:db.execute("UPDATE command_receipt SET committed_at=1"))
         reject('receipt immutable delete',lambda:db.execute("DELETE FROM command_receipt"))
+        # Explicit insert guard must work with either recursive-trigger setting.
+        for recursive in (0,1):
+            db.execute(f'PRAGMA recursive_triggers={recursive}')
+            for clause in ('','OR REPLACE','OR IGNORE','OR FAIL','OR ROLLBACK'):
+                reject(f'receipt conflicting insert {recursive} {clause or "plain"}',
+                       lambda c=clause:db.execute(f"INSERT {c} INTO command_receipt VALUES('w','r','changed','APPLIED',NULL,1)"),
+                       message='IMMUTABLE:command_receipt')
+            reject(f'receipt conflicting upsert {recursive}',
+                   lambda:db.execute("INSERT INTO command_receipt VALUES('w','r','changed','APPLIED',NULL,1) ON CONFLICT(world_id,command_id) DO UPDATE SET committed_at=1"),
+                   message='IMMUTABLE:command_receipt')
+            ck(f'receipt unchanged {recursive}',db.execute("SELECT payload_fingerprint,committed_at FROM command_receipt WHERE world_id='w' AND command_id='r'").fetchone()==('fixture-digest',0))
+        db.execute('PRAGMA recursive_triggers=ON')
+        db.execute("INSERT INTO command_receipt VALUES('other','r','other-digest','APPLIED',NULL,0)")
+        ck('receipt same id in different world allowed',db.execute("SELECT count(*) FROM command_receipt WHERE command_id='r'").fetchone()==(2,))
         reject('causal missing endpoints',lambda:db.execute("INSERT INTO causal_link VALUES('w','a','b','CAUSE',NULL,NULL,NULL)"))
         for (name,) in db.execute("SELECT name FROM sqlite_schema WHERE type='trigger' AND name LIKE 'unqualified_%_insert' ORDER BY name"):
             table=name.removeprefix('unqualified_').removesuffix('_insert')

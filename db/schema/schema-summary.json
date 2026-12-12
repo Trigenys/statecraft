@@ -7,7 +7,7 @@
   "foreignKeys": 380,
   "checks": 1090,
   "indexes": 223,
-  "triggers": 68,
+  "triggers": 70,
   "blockedTables": 32,
   "openFields": 39,
   "ownerContracts": 86,

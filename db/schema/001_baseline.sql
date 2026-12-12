@@ -3078,10 +3078,12 @@ CREATE TRIGGER "unqualified_scheduled_event_insert" BEFORE INSERT ON "scheduled_
 CREATE TRIGGER "unqualified_scheduled_event_update" BEFORE UPDATE ON "scheduled_event" BEGIN SELECT RAISE(ABORT, 'D04_UNQUALIFIED:scheduled_event'); END;
 CREATE TRIGGER "immutable_command_receipt_update" BEFORE UPDATE ON "command_receipt" BEGIN SELECT RAISE(ABORT, 'IMMUTABLE:command_receipt'); END;
 CREATE TRIGGER "immutable_command_receipt_delete" BEFORE DELETE ON "command_receipt" BEGIN SELECT RAISE(ABORT, 'IMMUTABLE:command_receipt'); END;
+CREATE TRIGGER "immutable_command_receipt_insert" BEFORE INSERT ON "command_receipt" WHEN EXISTS (SELECT 1 FROM "command_receipt" AS prior WHERE prior."world_id"=NEW."world_id" AND prior."command_id"=NEW."command_id") BEGIN SELECT RAISE(ABORT, 'IMMUTABLE:command_receipt'); END;
 CREATE TRIGGER "unqualified_domain_fact_insert" BEFORE INSERT ON "domain_fact" BEGIN SELECT RAISE(ABORT, 'D04_UNQUALIFIED:domain_fact'); END;
 CREATE TRIGGER "unqualified_domain_fact_update" BEFORE UPDATE ON "domain_fact" BEGIN SELECT RAISE(ABORT, 'D04_UNQUALIFIED:domain_fact'); END;
 CREATE TRIGGER "immutable_domain_fact_update" BEFORE UPDATE ON "domain_fact" BEGIN SELECT RAISE(ABORT, 'IMMUTABLE:domain_fact'); END;
 CREATE TRIGGER "immutable_domain_fact_delete" BEFORE DELETE ON "domain_fact" BEGIN SELECT RAISE(ABORT, 'IMMUTABLE:domain_fact'); END;
+CREATE TRIGGER "immutable_domain_fact_insert" BEFORE INSERT ON "domain_fact" WHEN EXISTS (SELECT 1 FROM "domain_fact" AS prior WHERE prior."world_id"=NEW."world_id" AND (prior."fact_id"=NEW."fact_id" OR prior."commit_sequence"=NEW."commit_sequence")) BEGIN SELECT RAISE(ABORT, 'IMMUTABLE:domain_fact'); END;
 CREATE TRIGGER "unqualified_reference_dataset_insert" BEFORE INSERT ON "reference_dataset" BEGIN SELECT RAISE(ABORT, 'D04_UNQUALIFIED:reference_dataset'); END;
 CREATE TRIGGER "unqualified_reference_dataset_update" BEFORE UPDATE ON "reference_dataset" BEGIN SELECT RAISE(ABORT, 'D04_UNQUALIFIED:reference_dataset'); END;
 CREATE TRIGGER "unqualified_opinion_observation_insert" BEFORE INSERT ON "opinion_observation" BEGIN SELECT RAISE(ABORT, 'D04_UNQUALIFIED:opinion_observation'); END;
