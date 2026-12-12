@@ -1,4 +1,4 @@
-# WT — modèle logique candidat v0.5
+# WT — modèle logique candidat v0.6
 
 ## world_session
 PK: world_id
@@ -43,7 +43,7 @@ PK: world_id, schedule_id
 - `owner_realm` : DOMAIN_CODE / REQUIRED_CANDIDATE — DC-09 ; {"values":["WT","GT","PD","CA","CL","EP","LG","PA","JA","PF","MM","EE","BM","IP","MO","SO","DT","EC","CN","SP"]}
 - `command_kind` : DOMAIN_CODE / TO_QUALIFY — DC-09 ; {}
 - `command_version` : VERSION_TOKEN / REQUIRED_CANDIDATE — DC-09 ; {}
-- `command_payload` : STRUCTURED_VALUE_PENDING / TO_QUALIFY — DC-09 ; {}
+- `command_payload` : STRUCTURED_VALUE_PENDING / TO_QUALIFY — DC-09 ; {} ; OPEN {"owner":"WT/ALL","proposal":"Versioned owner-validated command payload; no arbitrary JSON or executable code","evidence":"Qualify canonical schema and fingerprints per command; only three illustrative schemas tested"}
 
 - FK MA-009: (world_id) → world_session(world_id) requise
 - FK MC-ScheduledEvent.causationRef: (world_id, causation_fact_id) → domain_fact(world_id, fact_id) optionnelle
@@ -72,7 +72,7 @@ PK: world_id, fact_id
 - `world_id` : ID / REQUIRED — MC-DomainFact.worldId
 - `fact_id` : ID / REQUIRED — MC-DomainFact.factId
 - `source_realm` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-DomainFact.sourceRealm ; {"values":["WT","GT","PD","CA","CL","EP","LG","PA","JA","PF","MM","EE","BM","IP","MO","SO","DT","EC","CN","SP"],"source":"MCD realm list","rule":"one of 20 realm codes"}
-- `source_ref` : DISCRIMINATED_REFERENCE_PENDING / TO_QUALIFY — MC-DomainFact.sourceRef
+- `source_ref` : DISCRIMINATED_REFERENCE_PENDING / TO_QUALIFY — MC-DomainFact.sourceRef ; OPEN {"owner":"WT/ALL","proposal":"Fact-event registry keyed by owner aggregate + event code/version; exact canonical identity; 62 D01 commands not equivalent to exhaustive fact registry","evidence":"Provide owner fact schemas, supported aggregate-to-relation mappings and committed source validation"}
 - `occurred_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-DomainFact.occurredAt ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
 - `recorded_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-DomainFact.recordedAt ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
 - `rule_version_rule_id` : ID / OPTIONAL_GROUP — MC-DomainFact.ruleVersion
@@ -91,13 +91,16 @@ PK: world_id, cause_ref, effect_ref, relation_kind
 - `cause_ref` : ID / REQUIRED — MC-CausalLink.causeRef
 - `effect_ref` : ID / REQUIRED — MC-CausalLink.effectRef
 - `relation_kind` : DOMAIN_CODE / REQUIRED — MC-CausalLink.relationKind
-- `evidence_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-CausalLink.evidenceRef
+- `evidence_ref` : REFERENCE_PROJECTION / DERIVED_CANDIDATE — MC-CausalLink.evidenceRef ; {"target":"domain_fact","columns":["world_id","evidence_fact_fact_id"],"rule":"Committed supporting evidence, optional when no separate evidence exists; not a claim of causation proof; evidence at or before effect commit"}
 - `rule_version_rule_id` : ID / OPTIONAL_GROUP — MC-CausalLink.ruleVersion
 - `rule_version_version` : VERSION_TOKEN / OPTIONAL_GROUP — MC-CausalLink.ruleVersion
+- `evidence_fact_fact_id` : ID / OPTIONAL_GROUP — D03-v0.6/causal_link.evidence_ref
 
 - FK MA-012: (world_id, cause_ref) → domain_fact(world_id, fact_id) requise
 - FK MA-013: (world_id, effect_ref) → domain_fact(world_id, fact_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 - FK MC-CausalLink.ruleVersion: (world_id, rule_version_rule_id, rule_version_version) → rule_version(world_id, rule_id, version) optionnelle
+- FK D03-REF-causal_link-evidence_ref: (world_id, evidence_fact_fact_id) → domain_fact(world_id, fact_id) optionnelle
 
 - Contrainte candidate : cause_ref != effect_ref; strict causal order of committed events, not wall-clock
+- Contrainte candidate : Evidence fact, when present, belongs to same world and has commit_sequence <= effect commit_sequence; causal order is separate

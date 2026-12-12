@@ -249,5 +249,131 @@
     "MA-113",
     "MA-116"
   ],
-  "ratification": "D02 source remains unchanged; amendments must be accepted before final D03 or D04."
+  "ratification": "D02 source remains unchanged; amendments must be accepted before final D03 or D04.",
+  "referenceContractExtensions": [
+    {
+      "relation": "causal_link",
+      "field": "evidence_ref",
+      "target": "domain_fact",
+      "identity": [
+        "world_id",
+        "evidence_fact_fact_id"
+      ],
+      "optional": true
+    },
+    {
+      "relation": "boundary_version",
+      "field": "source_ref",
+      "target": "reference_dataset",
+      "identity": [
+        "source_dataset_dataset_id",
+        "source_dataset_version"
+      ],
+      "optional": false
+    },
+    {
+      "relation": "mandate_status_history",
+      "field": "reason_ref",
+      "target": "domain_fact",
+      "identity": [
+        "world_id",
+        "reason_fact_fact_id"
+      ],
+      "optional": false
+    },
+    {
+      "relation": "session",
+      "field": "quorum_ref",
+      "target": "rule_version",
+      "identity": [
+        "world_id",
+        "quorum_rule_rule_id",
+        "quorum_rule_version"
+      ],
+      "optional": false
+    },
+    {
+      "relation": "task_outcome",
+      "field": "proof_ref",
+      "target": "domain_fact",
+      "identity": [
+        "world_id",
+        "proof_fact_fact_id"
+      ],
+      "optional": false
+    },
+    {
+      "relation": "territorial_coverage",
+      "field": "coverage_ref",
+      "target": "reference_dataset",
+      "identity": [
+        "coverage_dataset_dataset_id",
+        "coverage_dataset_version"
+      ],
+      "optional": false
+    },
+    {
+      "relation": "task",
+      "field": "authority_ref",
+      "alternatives": [
+        {
+          "kind": "MANDATE",
+          "target": "mandate",
+          "columns": [
+            "world_id",
+            "authority_ref_mandate_mandate_id"
+          ]
+        },
+        {
+          "kind": "ACT",
+          "target": "enacted_act",
+          "columns": [
+            "world_id",
+            "authority_ref_act_act_id",
+            "authority_ref_act_version"
+          ]
+        },
+        {
+          "kind": "JUDGMENT",
+          "target": "judgment",
+          "columns": [
+            "world_id",
+            "authority_ref_judgment_judgment_id",
+            "authority_ref_judgment_version"
+          ]
+        }
+      ],
+      "optional": false
+    },
+    {
+      "relation": "relationship_assessment",
+      "field": "decision_ref",
+      "alternatives": [
+        {
+          "kind": "INTENT",
+          "target": "agent_intent",
+          "columns": [
+            "world_id",
+            "decision_ref_intent_intent_id"
+          ]
+        },
+        {
+          "kind": "RECEIPT",
+          "target": "command_receipt",
+          "columns": [
+            "world_id",
+            "decision_ref_receipt_command_id"
+          ]
+        }
+      ],
+      "optional": true
+    },
+    {
+      "relation": "information_claim",
+      "field": "source_ref",
+      "target": "domain_fact",
+      "optional": true
+    }
+  ],
+  "note": "Reference extensions v0.6 require reconciliation; no D02 rewrite."
 }

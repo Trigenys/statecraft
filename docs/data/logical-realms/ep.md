@@ -1,4 +1,4 @@
-# EP — modèle logique candidat v0.5
+# EP — modèle logique candidat v0.6
 
 ## party
 PK: world_id, party_id
@@ -133,7 +133,7 @@ PK: world_id, activity_id
 - `window_from` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-CampaignActivity.window
 - `window_to` : LOGICAL_INSTANT / OPTIONAL — MC-CampaignActivity.window
 - `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-CampaignActivity.status ; {"values":["PLANNED","COMPLETED","CANCELLED"],"source":"DC-04/LC-03; candidate activity within authorized time","transitions":[["PLANNED","COMPLETED"],["PLANNED","CANCELLED"]],"qualification":"logical candidate vocabulary; owner ratification pending"}
-- `resource_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-CampaignActivity.resourceRef
+- `resource_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-CampaignActivity.resourceRef ; OPEN {"owner":"EP/PF/PA","proposal":"Reuse MA-061 reservation and derived MA-097 financial obligation; no generic resource balance","evidence":"Ratify time-only vs monetary slice, source role and multiple resource cardinality"}
 - `candidacy_058_candidacy_id` : ID / REQUIRED — MA-058
 - `agenda_reservation_061_reservation_id` : ID / OPTIONAL_GROUP — MA-061
 

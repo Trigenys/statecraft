@@ -1,5 +1,5 @@
 {
-  "version": "0.5",
+  "version": "0.6",
   "status": "CANDIDATE_CONSOLIDATION_NOT_ACCEPTED",
   "sourceCommit": "279fc47740af72015465f9c006320df319c281ab",
   "scope": "Logical candidate only; no physical schema; D01/D02 and country rules pending.",
@@ -356,7 +356,12 @@
           "presence": "TO_QUALIFY",
           "source": "DC-09",
           "meaning": "Canonical typed command body",
-          "domain": {}
+          "domain": {},
+          "candidateContract": {
+            "owner": "WT/ALL",
+            "proposal": "Versioned owner-validated command payload; no arbitrary JSON or executable code",
+            "evidence": "Qualify canonical schema and fingerprints per command; only three illustrative schemas tested"
+          }
         }
       ],
       "foreignKeys": [
@@ -569,7 +574,12 @@
           "type": "DISCRIMINATED_REFERENCE_PENDING",
           "presence": "TO_QUALIFY",
           "source": "MC-DomainFact.sourceRef",
-          "meaning": "owner realm and versioned fact contract; owner aggregate catalog pending"
+          "meaning": "owner realm and versioned fact contract; owner aggregate catalog pending",
+          "candidateContract": {
+            "owner": "WT/ALL",
+            "proposal": "Fact-event registry keyed by owner aggregate + event code/version; exact canonical identity; 62 D01 commands not equivalent to exhaustive fact registry",
+            "evidence": "Provide owner fact schemas, supported aggregate-to-relation mappings and committed source validation"
+          }
         },
         {
           "name": "occurred_at",
@@ -706,10 +716,18 @@
         },
         {
           "name": "evidence_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
+          "type": "REFERENCE_PROJECTION",
+          "presence": "DERIVED_CANDIDATE",
           "source": "MC-CausalLink.evidenceRef",
-          "meaning": "evidenceRef — Association causale entre faits; causes multiples"
+          "meaning": "evidenceRef — Association causale entre faits; causes multiples",
+          "domain": {
+            "target": "domain_fact",
+            "columns": [
+              "world_id",
+              "evidence_fact_fact_id"
+            ],
+            "rule": "Committed supporting evidence, optional when no separate evidence exists; not a claim of causation proof; evidence at or before effect commit"
+          }
         },
         {
           "name": "rule_version_rule_id",
@@ -724,6 +742,13 @@
           "presence": "OPTIONAL_GROUP",
           "source": "MC-CausalLink.ruleVersion",
           "meaning": "rule_version.version"
+        },
+        {
+          "name": "evidence_fact_fact_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "D03-v0.6/causal_link.evidence_ref",
+          "meaning": "Exact referenced identity"
         }
       ],
       "foreignKeys": [
@@ -786,11 +811,27 @@
           "optional": true,
           "unique": false,
           "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
+        },
+        {
+          "association": "D03-REF-causal_link-evidence_ref",
+          "columns": [
+            "world_id",
+            "evidence_fact_fact_id"
+          ],
+          "target": "domain_fact",
+          "targetColumns": [
+            "world_id",
+            "fact_id"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Exact typed key; same world where applicable"
         }
       ],
       "unique": [],
       "checks": [
-        "cause_ref != effect_ref; strict causal order of committed events, not wall-clock"
+        "cause_ref != effect_ref; strict causal order of committed events, not wall-clock",
+        "Evidence fact, when present, belongs to same world and has commit_sequence <= effect commit_sequence; causal order is separate"
       ]
     },
     {
@@ -1010,10 +1051,18 @@
         },
         {
           "name": "source_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
+          "type": "REFERENCE_PROJECTION",
+          "presence": "DERIVED_CANDIDATE",
           "source": "MC-BoundaryVersion.sourceRef",
-          "meaning": "sourceRef — Limites et validité du découpage"
+          "meaning": "sourceRef — Limites et validité du découpage",
+          "domain": {
+            "target": "reference_dataset",
+            "columns": [
+              "source_dataset_dataset_id",
+              "source_dataset_version"
+            ],
+            "rule": "Dataset edition must be in same pack's MA-008 manifest; exact source edition"
+          }
         },
         {
           "name": "territory_005_territory_id",
@@ -1021,6 +1070,20 @@
           "presence": "REQUIRED",
           "source": "MA-005",
           "meaning": "délimite: Territory.territoryId"
+        },
+        {
+          "name": "source_dataset_dataset_id",
+          "type": "ID",
+          "presence": "REQUIRED",
+          "source": "D03-v0.6/boundary_version.source_ref",
+          "meaning": "Exact referenced identity"
+        },
+        {
+          "name": "source_dataset_version",
+          "type": "VERSION_TOKEN",
+          "presence": "REQUIRED",
+          "source": "D03-v0.6/boundary_version.source_ref",
+          "meaning": "Exact referenced identity"
         }
       ],
       "foreignKeys": [
@@ -1040,11 +1103,27 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Same world / exact referenced pack version; optional group excludes shared scope keys."
+        },
+        {
+          "association": "D03-REF-boundary_version-source_ref",
+          "columns": [
+            "source_dataset_dataset_id",
+            "source_dataset_version"
+          ],
+          "target": "reference_dataset",
+          "targetColumns": [
+            "dataset_id",
+            "version"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Exact typed key; same world where applicable"
         }
       ],
       "unique": [],
       "checks": [
-        "valid_interval_to absent ou strictement supérieur à valid_interval_from"
+        "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+        "RG-01 source dataset must be listed under same pack/version in MA-008"
       ]
     },
     {
@@ -1160,10 +1239,19 @@
         },
         {
           "name": "source_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
+          "type": "STRUCTURED_CONTRACT",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-ReferenceDataset.sourceRef",
-          "meaning": "sourceRef — Jeu de données de référence, provenance et licence"
+          "meaning": "sourceRef — Jeu de données de référence, provenance et licence",
+          "domain": {
+            "schema": "EXTERNAL_EVIDENCE_V1",
+            "fields": {
+              "locator": "nonempty stable source locator",
+              "edition": "nonempty edition identifier",
+              "sha256": "64 lower-case hex digest"
+            },
+            "rule": "Evidence edition and digest are immutable; license is separate; locator is metadata, never executed"
+          }
         },
         {
           "name": "license",
@@ -1634,7 +1722,12 @@
           "type": "TYPED_REFERENCE_PENDING",
           "presence": "TO_QUALIFY",
           "source": "MC-OpinionObservation.sourceRef",
-          "meaning": "sourceRef — Observation d'une information par un groupe synthétique"
+          "meaning": "sourceRef — Observation d'une information par un groupe synthétique",
+          "candidateContract": {
+            "owner": "PD",
+            "proposal": "Separate observed claim MA-125 from aggregation method, cohort scope and sample provenance",
+            "evidence": "Define R03 measurement method/version and privacy-safe aggregation; do not duplicate claim FK"
+          }
         },
         {
           "name": "cohort_021_cohort_id",
@@ -2171,7 +2264,12 @@
           "type": "TYPED_REFERENCE_PENDING",
           "presence": "TO_QUALIFY",
           "source": "MC-AgentIntent.actionRef",
-          "meaning": "actionRef — Intention autonome non équivalente à une action réussie"
+          "meaning": "actionRef — Intention autonome non équivalente à une action réussie",
+          "candidateContract": {
+            "owner": "CA/ALL",
+            "proposal": "Versioned command proposal before dispatch, distinct from receipt",
+            "evidence": "Qualify command schema/authority, actor bindings, and correlation before selecting command"
+          }
         },
         {
           "name": "character_031_character_id",
@@ -2645,7 +2743,12 @@
           "type": "TYPED_REFERENCE_PENDING",
           "presence": "TO_QUALIFY",
           "source": "MC-RuleVersion.sourceRef",
-          "meaning": "sourceRef — Règle applicable versionnée et sourcée"
+          "meaning": "sourceRef — Règle applicable versionnée et sourcée",
+          "candidateContract": {
+            "owner": "CL/GT",
+            "proposal": "Legal evidence versioned to pack and exact clause or new in-world act",
+            "evidence": "Prove both original legal source and amendment provenance; local pack evidence and authority rules"
+          }
         },
         {
           "name": "world_country_034_country_instance_id",
@@ -3064,10 +3167,18 @@
         },
         {
           "name": "reason_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
+          "type": "REFERENCE_PROJECTION",
+          "presence": "DERIVED_CANDIDATE",
           "source": "MC-MandateStatusHistory.reasonRef",
-          "meaning": "reasonRef — Évolution de statut, suspension, cessation"
+          "meaning": "reasonRef — Évolution de statut, suspension, cessation",
+          "domain": {
+            "target": "domain_fact",
+            "columns": [
+              "world_id",
+              "reason_fact_fact_id"
+            ],
+            "rule": "Committed legal transition fact explaining this mandate, not arbitrary event; owner validates mandate identity and authority"
+          }
         },
         {
           "name": "resulting_status",
@@ -3084,6 +3195,13 @@
             ],
             "source": "SM-04"
           }
+        },
+        {
+          "name": "reason_fact_fact_id",
+          "type": "ID",
+          "presence": "REQUIRED",
+          "source": "D03-v0.6/mandate_status_history.reason_ref",
+          "meaning": "Exact referenced identity"
         }
       ],
       "foreignKeys": [
@@ -3114,6 +3232,21 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Root membership; not an additional MCD association"
+        },
+        {
+          "association": "D03-REF-mandate_status_history-reason_ref",
+          "columns": [
+            "world_id",
+            "reason_fact_fact_id"
+          ],
+          "target": "domain_fact",
+          "targetColumns": [
+            "world_id",
+            "fact_id"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Exact typed key; same world where applicable"
         }
       ],
       "unique": [],
@@ -3242,10 +3375,17 @@
         },
         {
           "name": "condition_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
+          "type": "STRUCTURED_CONTRACT",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-OfficeIncompatibility.conditionRef",
-          "meaning": "conditionRef — Contrainte d'incompatibilité entre offices"
+          "meaning": "conditionRef — Contrainte d'incompatibilité entre offices",
+          "domain": {
+            "schema": "RULE_CLAUSE_V1",
+            "fields": {
+              "clause_id": "stable clause in existing MA-044 rule version"
+            },
+            "rule": "Existing rule FK pins version; clause lookup must be declarative and owner-validated; no executable source supplied"
+          }
         },
         {
           "name": "rule_version_ref_rule_id",
@@ -4376,7 +4516,12 @@
           "type": "TYPED_REFERENCE_PENDING",
           "presence": "TO_QUALIFY",
           "source": "MC-CampaignActivity.resourceRef",
-          "meaning": "resourceRef — Activité fictive bornée par candidature et agenda"
+          "meaning": "resourceRef — Activité fictive bornée par candidature et agenda",
+          "candidateContract": {
+            "owner": "EP/PF/PA",
+            "proposal": "Reuse MA-061 reservation and derived MA-097 financial obligation; no generic resource balance",
+            "evidence": "Ratify time-only vs monetary slice, source role and multiple resource cardinality"
+          }
         },
         {
           "name": "candidacy_058_candidacy_id",
@@ -4789,10 +4934,19 @@
         },
         {
           "name": "quorum_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
+          "type": "REFERENCE_PROJECTION",
+          "presence": "DERIVED_CANDIDATE",
           "source": "MC-Session.quorumRef",
-          "meaning": "quorumRef — Séance, ordre du jour et procédure"
+          "meaning": "quorumRef — Séance, ordre du jour et procédure",
+          "domain": {
+            "target": "rule_version",
+            "columns": [
+              "world_id",
+              "quorum_rule_rule_id",
+              "quorum_rule_version"
+            ],
+            "rule": "Versioned procedure applicable to assembly/session; not quorum tally"
+          }
         },
         {
           "name": "assembly_065_assembly_id",
@@ -4800,6 +4954,20 @@
           "presence": "REQUIRED",
           "source": "MA-065",
           "meaning": "convoque: Assembly.assemblyId"
+        },
+        {
+          "name": "quorum_rule_rule_id",
+          "type": "ID",
+          "presence": "REQUIRED",
+          "source": "D03-v0.6/session.quorum_ref",
+          "meaning": "Exact referenced identity"
+        },
+        {
+          "name": "quorum_rule_version",
+          "type": "VERSION_TOKEN",
+          "presence": "REQUIRED",
+          "source": "D03-v0.6/session.quorum_ref",
+          "meaning": "Exact referenced identity"
         }
       ],
       "foreignKeys": [
@@ -4830,6 +4998,23 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Root membership; not an additional MCD association"
+        },
+        {
+          "association": "D03-REF-session-quorum_ref",
+          "columns": [
+            "world_id",
+            "quorum_rule_rule_id",
+            "quorum_rule_version"
+          ],
+          "target": "rule_version",
+          "targetColumns": [
+            "world_id",
+            "rule_id",
+            "version"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Exact typed key; same world where applicable"
         }
       ],
       "unique": [],
@@ -5552,10 +5737,43 @@
         },
         {
           "name": "authority_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
+          "type": "REFERENCE_PROJECTION",
+          "presence": "DERIVED_CANDIDATE",
           "source": "MC-Task.authorityRef",
-          "meaning": "authorityRef — Mission ou dossier exécutable"
+          "meaning": "authorityRef — Mission ou dossier exécutable",
+          "domain": {
+            "discriminator": "authority_ref_kind",
+            "alternatives": [
+              {
+                "kind": "MANDATE",
+                "target": "mandate",
+                "columns": [
+                  "world_id",
+                  "authority_ref_mandate_mandate_id"
+                ]
+              },
+              {
+                "kind": "ACT",
+                "target": "enacted_act",
+                "columns": [
+                  "world_id",
+                  "authority_ref_act_act_id",
+                  "authority_ref_act_version"
+                ]
+              },
+              {
+                "kind": "JUDGMENT",
+                "target": "judgment",
+                "columns": [
+                  "world_id",
+                  "authority_ref_judgment_judgment_id",
+                  "authority_ref_judgment_version"
+                ]
+              }
+            ],
+            "optional": false,
+            "rule": "Local slice candidate authority types; owner validates validity, competence and jurisdiction at command time; autonomous does not mean unauthorized"
+          }
         },
         {
           "name": "case_078_case_id",
@@ -5578,6 +5796,55 @@
           "source": "MA-080",
           "meaning": "Exact plan revision",
           "domain": {}
+        },
+        {
+          "name": "authority_ref_kind",
+          "type": "DOMAIN_CODE",
+          "presence": "REQUIRED",
+          "source": "D03-v0.6",
+          "meaning": "Reference discriminator",
+          "domain": {
+            "values": [
+              "MANDATE",
+              "ACT",
+              "JUDGMENT"
+            ]
+          }
+        },
+        {
+          "name": "authority_ref_mandate_mandate_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "D03-v0.6",
+          "meaning": "Typed alternative"
+        },
+        {
+          "name": "authority_ref_act_act_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "D03-v0.6",
+          "meaning": "Typed alternative"
+        },
+        {
+          "name": "authority_ref_act_version",
+          "type": "VERSION_TOKEN",
+          "presence": "OPTIONAL_GROUP",
+          "source": "D03-v0.6",
+          "meaning": "Typed alternative"
+        },
+        {
+          "name": "authority_ref_judgment_judgment_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "D03-v0.6",
+          "meaning": "Typed alternative"
+        },
+        {
+          "name": "authority_ref_judgment_version",
+          "type": "VERSION_TOKEN",
+          "presence": "OPTIONAL_GROUP",
+          "source": "D03-v0.6",
+          "meaning": "Typed alternative"
         }
       ],
       "foreignKeys": [
@@ -5625,11 +5892,96 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Root membership; not an additional MCD association"
+        },
+        {
+          "association": "D03-REF-task-authority_ref:MANDATE",
+          "columns": [
+            "world_id",
+            "authority_ref_mandate_mandate_id"
+          ],
+          "target": "mandate",
+          "targetColumns": [
+            "world_id",
+            "mandate_id"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world and exact typed identity"
+        },
+        {
+          "association": "D03-REF-task-authority_ref:ACT",
+          "columns": [
+            "world_id",
+            "authority_ref_act_act_id",
+            "authority_ref_act_version"
+          ],
+          "target": "enacted_act",
+          "targetColumns": [
+            "world_id",
+            "act_id",
+            "version"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world and exact typed identity"
+        },
+        {
+          "association": "D03-REF-task-authority_ref:JUDGMENT",
+          "columns": [
+            "world_id",
+            "authority_ref_judgment_judgment_id",
+            "authority_ref_judgment_version"
+          ],
+          "target": "judgment",
+          "targetColumns": [
+            "world_id",
+            "judgment_id",
+            "version"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world and exact typed identity"
         }
       ],
       "unique": [],
       "checks": [
         "MA-080 optional plan id/version both present or absent"
+      ],
+      "unionGroups": [
+        {
+          "discriminator": "authority_ref_kind",
+          "alternatives": [
+            {
+              "kind": "MANDATE",
+              "target": "mandate",
+              "columns": [
+                "world_id",
+                "authority_ref_mandate_mandate_id"
+              ]
+            },
+            {
+              "kind": "ACT",
+              "target": "enacted_act",
+              "columns": [
+                "world_id",
+                "authority_ref_act_act_id",
+                "authority_ref_act_version"
+              ]
+            },
+            {
+              "kind": "JUDGMENT",
+              "target": "judgment",
+              "columns": [
+                "world_id",
+                "authority_ref_judgment_judgment_id",
+                "authority_ref_judgment_version"
+              ]
+            }
+          ],
+          "exclusive": true,
+          "optional": false,
+          "qualification": "Local slice candidate authority types; owner validates validity, competence and jurisdiction at command time; autonomous does not mean unauthorized"
+        }
       ]
     },
     {
@@ -6022,10 +6374,18 @@
         },
         {
           "name": "proof_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
+          "type": "REFERENCE_PROJECTION",
+          "presence": "DERIVED_CANDIDATE",
           "source": "MC-TaskOutcome.proofRef",
-          "meaning": "proofRef — Résultat vérifié et preuve"
+          "meaning": "proofRef — Résultat vérifié et preuve",
+          "domain": {
+            "target": "domain_fact",
+            "columns": [
+              "world_id",
+              "proof_fact_fact_id"
+            ],
+            "rule": "Owner-issued verified or rejected outcome fact for exact task; payment does not establish completion"
+          }
         },
         {
           "name": "task_081_task_id",
@@ -6033,6 +6393,13 @@
           "presence": "REQUIRED",
           "source": "MA-081",
           "meaning": "constate: Task.taskId"
+        },
+        {
+          "name": "proof_fact_fact_id",
+          "type": "ID",
+          "presence": "REQUIRED",
+          "source": "D03-v0.6/task_outcome.proof_ref",
+          "meaning": "Exact referenced identity"
         }
       ],
       "foreignKeys": [
@@ -6063,10 +6430,27 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Root membership; not an additional MCD association"
+        },
+        {
+          "association": "D03-REF-task_outcome-proof_ref",
+          "columns": [
+            "world_id",
+            "proof_fact_fact_id"
+          ],
+          "target": "domain_fact",
+          "targetColumns": [
+            "world_id",
+            "fact_id"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Exact typed key; same world where applicable"
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "Evidence fact must be issued by task outcome owner for exact task; PF payment receipt insufficient"
+      ]
     },
     {
       "name": "agenda_reservation",
@@ -7273,7 +7657,12 @@
           "type": "TYPED_REFERENCE_PENDING",
           "presence": "TO_QUALIFY",
           "source": "MC-PublicDebt.termsRef",
-          "meaning": "termsRef — Contrat de dette et échéances"
+          "meaning": "termsRef — Contrat de dette et échéances",
+          "candidateContract": {
+            "owner": "PF",
+            "proposal": "Owner-versioned debt terms and repayment schedule; no duplicate principal/ledger",
+            "evidence": "Specify issuer, creditor, interest conventions, exact dates and schedule identities"
+          }
         }
       ],
       "foreignKeys": [
@@ -9107,7 +9496,12 @@
           "type": "TYPED_REFERENCE_PENDING",
           "presence": "TO_QUALIFY",
           "source": "MC-CreditContract.termsRef",
-          "meaning": "termsRef — Contrat financier et passif/actif rapproché"
+          "meaning": "termsRef — Contrat financier et passif/actif rapproché",
+          "candidateContract": {
+            "owner": "BM/PF",
+            "proposal": "Owner-versioned credit terms; currency and bank existing FK, PF settlement distinct",
+            "evidence": "Specify borrower, principal, maturity, repayment and amendment history"
+          }
         },
         {
           "name": "status",
@@ -9415,7 +9809,12 @@
           "type": "STRUCTURED_VALUE_PENDING",
           "presence": "TO_QUALIFY",
           "source": "MC-PublicAsset.condition",
-          "meaning": "condition — Équipement public physique"
+          "meaning": "condition — Équipement public physique",
+          "candidateContract": {
+            "owner": "IP",
+            "proposal": "Owner-versioned physical condition and inspection, derived service capacity separate",
+            "evidence": "Define asset-specific units, condition dimensions, inspection facts, repair and degradation; no universal scalar"
+          }
         },
         {
           "name": "territory_pack_id",
@@ -9976,10 +10375,32 @@
         },
         {
           "name": "source_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
+          "type": "TAGGED_VALUE_CONTRACT",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-InformationClaim.sourceRef",
-          "meaning": "sourceRef — Assertion pouvant être incertaine ou fausse"
+          "meaning": "sourceRef — Assertion pouvant être incertaine ou fausse",
+          "domain": {
+            "schema": "CLAIM_PROVENANCE_V1",
+            "variants": [
+              {
+                "kind": "FACT",
+                "required": [
+                  "fact_id"
+                ]
+              },
+              {
+                "kind": "UNVERIFIED_ASSERTION",
+                "required": [
+                  "source_label"
+                ]
+              },
+              {
+                "kind": "UNKNOWN",
+                "required": []
+              }
+            ],
+            "rule": "FACT resolves exact world fact with visibility check; provenance never converts assertion into fact; source_label not an actor identity FACT.fact_id is a projection of source_fact_id; do not persist a second copy."
+          }
         },
         {
           "name": "publication_123_publication_id",
@@ -9987,6 +10408,13 @@
           "presence": "OPTIONAL_GROUP",
           "source": "MA-123",
           "meaning": "contient: Publication.publicationId"
+        },
+        {
+          "name": "source_fact_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "DC-03",
+          "meaning": "Exact canonical fact only for FACT provenance"
         }
       ],
       "foreignKeys": [
@@ -10017,10 +10445,27 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Root membership; not an additional MCD association"
+        },
+        {
+          "association": "D03-REF-claim-fact",
+          "columns": [
+            "world_id",
+            "source_fact_id"
+          ],
+          "target": "domain_fact",
+          "targetColumns": [
+            "world_id",
+            "fact_id"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world"
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "FACT provenance iff source_fact_id present; UNKNOWN and UNVERIFIED_ASSERTION do not point to canonical fact; no hidden fact disclosure"
+      ]
     },
     {
       "name": "access_grant",
@@ -10818,7 +11263,12 @@
           "type": "TYPED_REFERENCE_PENDING",
           "presence": "TO_QUALIFY",
           "source": "MC-CrossBorderContract.termsRef",
-          "meaning": "termsRef — Obligations de flux externes"
+          "meaning": "termsRef — Obligations de flux externes",
+          "candidateContract": {
+            "owner": "DT/MM/PF",
+            "proposal": "Owner-versioned parties, goods/services, trade quantities and obligations",
+            "evidence": "Qualify cross-border catalog mapping, parties, payment and delivery terms"
+          }
         },
         {
           "name": "treaty_135_treaty_id",
@@ -11078,7 +11528,12 @@
           "type": "TYPED_REFERENCE_PENDING",
           "presence": "TO_QUALIFY",
           "source": "MC-Hazard.exposureRef",
-          "meaning": "exposureRef — Danger et modèle de survenance"
+          "meaning": "exposureRef — Danger et modèle de survenance",
+          "candidateContract": {
+            "owner": "EC/GT/IP",
+            "proposal": "Versioned territorial exposure and model inputs; actual asset damage remains IP",
+            "evidence": "Qualify hazard-specific exposure dimensions and source data"
+          }
         }
       ],
       "foreignKeys": [
@@ -11401,10 +11856,24 @@
         },
         {
           "name": "preconditions",
-          "type": "STRUCTURED_VALUE_PENDING",
-          "presence": "TO_QUALIFY",
+          "type": "STRUCTURED_CONTRACT",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-StoryletTemplate.preconditions",
-          "meaning": "preconditions — Scène déclarative versionnée"
+          "meaning": "preconditions — Scène déclarative versionnée",
+          "domain": {
+            "schema": "STORYLET_PREDICATE_V1",
+            "ops": [
+              "ALL",
+              "ANY",
+              "KNOWN_FACT_KIND",
+              "ADMISSIBLE_COMMAND"
+            ],
+            "limits": {
+              "depth": 6,
+              "nodes": 64
+            },
+            "rule": "Read-only predicates evaluated against actor-known projection and owner eligibility; no NOT over hidden facts, no eval, no mutation; unknown predicate rejects template"
+          }
         },
         {
           "name": "visibility",
@@ -11423,10 +11892,20 @@
         },
         {
           "name": "options",
-          "type": "STRUCTURED_VALUE_PENDING",
-          "presence": "TO_QUALIFY",
+          "type": "STRUCTURED_CONTRACT",
+          "presence": "REQUIRED_CANDIDATE",
           "source": "MC-StoryletTemplate.options",
-          "meaning": "options — Scène déclarative versionnée"
+          "meaning": "options — Scène déclarative versionnée",
+          "domain": {
+            "schema": "STORYLET_OPTIONS_V1",
+            "fields": {
+              "option_id": "stable unique within template version",
+              "label_key": "localized presentation key",
+              "command": "owner realm, command kind and version",
+              "bindings": "declared context slot names"
+            },
+            "rule": "Ordered list of 1..16 options; optional no-op via explicit WAIT variant; owner validates typed payload and authority before mutation"
+          }
         }
       ],
       "foreignKeys": [],
@@ -14933,14 +15412,42 @@
           "type": "TYPED_REFERENCE_PENDING",
           "presence": "TO_QUALIFY",
           "source": "MC-RelationshipAssessment.contextRef",
-          "meaning": "contextRef — Évaluation décisionnelle significative d'une relation en contexte; non nécessaire pour chaque tick"
+          "meaning": "contextRef — Évaluation décisionnelle significative d'une relation en contexte; non nécessaire pour chaque tick",
+          "candidateContract": {
+            "owner": "CA/MO",
+            "proposal": "Use MA-193 observation evidence plus decision-context metadata, not hidden world snapshot",
+            "evidence": "Qualify retained context and option admissibility, observation access/as-of, reconstruction/retention"
+          }
         },
         {
           "name": "decision_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
+          "type": "REFERENCE_PROJECTION",
+          "presence": "DERIVED_CANDIDATE",
           "source": "MC-RelationshipAssessment.decisionRef",
-          "meaning": "decisionRef — Évaluation décisionnelle significative d'une relation en contexte; non nécessaire pour chaque tick"
+          "meaning": "decisionRef — Évaluation décisionnelle significative d'une relation en contexte; non nécessaire pour chaque tick",
+          "domain": {
+            "discriminator": "decision_ref_kind",
+            "alternatives": [
+              {
+                "kind": "INTENT",
+                "target": "agent_intent",
+                "columns": [
+                  "world_id",
+                  "decision_ref_intent_intent_id"
+                ]
+              },
+              {
+                "kind": "RECEIPT",
+                "target": "command_receipt",
+                "columns": [
+                  "world_id",
+                  "decision_ref_receipt_command_id"
+                ]
+              }
+            ],
+            "optional": true,
+            "rule": "Optional linked actual intent or terminal command receipt; not an invented decision; owner/actor consistency required"
+          }
         },
         {
           "name": "relationship_observer_id",
@@ -14976,6 +15483,33 @@
           "presence": "REQUIRED_CANDIDATE",
           "source": "D03-AUDIT",
           "meaning": "Significant contextual assessment, not current gauge"
+        },
+        {
+          "name": "decision_ref_kind",
+          "type": "DOMAIN_CODE",
+          "presence": "OPTIONAL",
+          "source": "D03-v0.6",
+          "meaning": "Reference discriminator",
+          "domain": {
+            "values": [
+              "INTENT",
+              "RECEIPT"
+            ]
+          }
+        },
+        {
+          "name": "decision_ref_intent_intent_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "D03-v0.6",
+          "meaning": "Typed alternative"
+        },
+        {
+          "name": "decision_ref_receipt_command_id",
+          "type": "ID",
+          "presence": "OPTIONAL_GROUP",
+          "source": "D03-v0.6",
+          "meaning": "Typed alternative"
         }
       ],
       "foreignKeys": [
@@ -15025,10 +15559,68 @@
           "optional": true,
           "unique": false,
           "scopeRule": "Same world / exact pack; optional group excludes shared scope keys"
+        },
+        {
+          "association": "D03-REF-relationship_assessment-decision_ref:INTENT",
+          "columns": [
+            "world_id",
+            "decision_ref_intent_intent_id"
+          ],
+          "target": "agent_intent",
+          "targetColumns": [
+            "world_id",
+            "intent_id"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world and exact typed identity"
+        },
+        {
+          "association": "D03-REF-relationship_assessment-decision_ref:RECEIPT",
+          "columns": [
+            "world_id",
+            "decision_ref_receipt_command_id"
+          ],
+          "target": "command_receipt",
+          "targetColumns": [
+            "world_id",
+            "command_id"
+          ],
+          "optional": true,
+          "unique": false,
+          "scopeRule": "Same world and exact typed identity"
         }
       ],
       "unique": [],
-      "checks": []
+      "checks": [
+        "Decision reference is optional and exactly one typed alternative when present; cannot infer permission"
+      ],
+      "unionGroups": [
+        {
+          "discriminator": "decision_ref_kind",
+          "alternatives": [
+            {
+              "kind": "INTENT",
+              "target": "agent_intent",
+              "columns": [
+                "world_id",
+                "decision_ref_intent_intent_id"
+              ]
+            },
+            {
+              "kind": "RECEIPT",
+              "target": "command_receipt",
+              "columns": [
+                "world_id",
+                "decision_ref_receipt_command_id"
+              ]
+            }
+          ],
+          "exclusive": true,
+          "optional": true,
+          "qualification": "Optional linked actual intent or terminal command receipt; not an invented decision; owner/actor consistency required"
+        }
+      ]
     },
     {
       "name": "territorial_coverage",
@@ -15078,10 +15670,18 @@
         },
         {
           "name": "coverage_ref",
-          "type": "TYPED_REFERENCE_PENDING",
-          "presence": "TO_QUALIFY",
+          "type": "REFERENCE_PROJECTION",
+          "presence": "DERIVED_CANDIDATE",
           "source": "MC-TerritorialCoverage.coverageRef",
-          "meaning": "coverageRef — Association versionnée territoire-circonscription, potentiellement partielle"
+          "meaning": "coverageRef — Association versionnée territoire-circonscription, potentiellement partielle",
+          "domain": {
+            "target": "reference_dataset",
+            "columns": [
+              "coverage_dataset_dataset_id",
+              "coverage_dataset_version"
+            ],
+            "rule": "Exact dataset for coverage geometry/definition; must be listed in same pack MA-008; territorial identities remain MA-194/195"
+          }
         },
         {
           "name": "territory_194_territory_id",
@@ -15096,6 +15696,20 @@
           "presence": "REQUIRED",
           "source": "MA-195",
           "meaning": "délimite: Constituency.constituencyId"
+        },
+        {
+          "name": "coverage_dataset_dataset_id",
+          "type": "ID",
+          "presence": "REQUIRED",
+          "source": "D03-v0.6/territorial_coverage.coverage_ref",
+          "meaning": "Exact referenced identity"
+        },
+        {
+          "name": "coverage_dataset_version",
+          "type": "VERSION_TOKEN",
+          "presence": "REQUIRED",
+          "source": "D03-v0.6/territorial_coverage.coverage_ref",
+          "meaning": "Exact referenced identity"
         }
       ],
       "foreignKeys": [
@@ -15132,11 +15746,27 @@
           "optional": false,
           "unique": false,
           "scopeRule": "Same world / exact referenced pack version; optional group excludes shared scope keys."
+        },
+        {
+          "association": "D03-REF-territorial_coverage-coverage_ref",
+          "columns": [
+            "coverage_dataset_dataset_id",
+            "coverage_dataset_version"
+          ],
+          "target": "reference_dataset",
+          "targetColumns": [
+            "dataset_id",
+            "version"
+          ],
+          "optional": false,
+          "unique": false,
+          "scopeRule": "Exact typed key; same world where applicable"
         }
       ],
       "unique": [],
       "checks": [
-        "valid_interval_to absent ou strictement supérieur à valid_interval_from"
+        "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+        "RG-25 coverage dataset must be listed in same pack/version in MA-008"
       ]
     },
     {
@@ -19966,6 +20596,29 @@
         "cohort"
       ],
       "rule": "MA-019/020 origin/destination conditional on flow kind; conservation RG-03"
+    },
+    {
+      "relation": "task",
+      "field": "authority_ref",
+      "discriminator": "authority_ref_kind",
+      "alternatives": [
+        "mandate",
+        "enacted_act",
+        "judgment"
+      ],
+      "representation": "TYPED_GROUP",
+      "rule": "Local slice candidate authority types; owner validates validity, competence and jurisdiction at command time; autonomous does not mean unauthorized"
+    },
+    {
+      "relation": "relationship_assessment",
+      "field": "decision_ref",
+      "discriminator": "decision_ref_kind",
+      "alternatives": [
+        "agent_intent",
+        "command_receipt"
+      ],
+      "representation": "TYPED_GROUP",
+      "rule": "Optional linked actual intent or terminal command receipt; not an invented decision; owner/actor consistency required"
     }
   ],
   "sourceConceptDispositions": [
@@ -20931,12 +21584,6 @@
       "source": "MC-DomainFact.sourceRef"
     },
     {
-      "relation": "causal_link",
-      "field": "evidence_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-CausalLink.evidenceRef"
-    },
-    {
       "relation": "country_pack_manifest",
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
@@ -20949,22 +21596,10 @@
       "source": "MC-Territory.kind"
     },
     {
-      "relation": "boundary_version",
-      "field": "source_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-BoundaryVersion.sourceRef"
-    },
-    {
       "relation": "constituency",
       "field": "kind",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Constituency.kind"
-    },
-    {
-      "relation": "reference_dataset",
-      "field": "source_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-ReferenceDataset.sourceRef"
     },
     {
       "relation": "reference_dataset",
@@ -21033,18 +21668,6 @@
       "source": "MC-OfficeDefinition.kind"
     },
     {
-      "relation": "mandate_status_history",
-      "field": "reason_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-MandateStatusHistory.reasonRef"
-    },
-    {
-      "relation": "office_incompatibility",
-      "field": "condition_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-OfficeIncompatibility.conditionRef"
-    },
-    {
       "relation": "party",
       "field": "recognition_status",
       "kind": "PRESENCE_OR_DOMAIN",
@@ -21093,12 +21716,6 @@
       "source": "MC-Session.status"
     },
     {
-      "relation": "session",
-      "field": "quorum_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-Session.quorumRef"
-    },
-    {
       "relation": "amendment",
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
@@ -21117,12 +21734,6 @@
       "source": "MC-GovernmentComposition.status"
     },
     {
-      "relation": "task",
-      "field": "authority_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-Task.authorityRef"
-    },
-    {
       "relation": "case",
       "field": "kind",
       "kind": "PRESENCE_OR_DOMAIN",
@@ -21133,12 +21744,6 @@
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
       "source": "MC-Case.status"
-    },
-    {
-      "relation": "task_outcome",
-      "field": "proof_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-TaskOutcome.proofRef"
     },
     {
       "relation": "case_file",
@@ -21315,12 +21920,6 @@
       "source": "MC-InformationClaim.kind"
     },
     {
-      "relation": "information_claim",
-      "field": "source_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-InformationClaim.sourceRef"
-    },
-    {
       "relation": "organization",
       "field": "kind",
       "kind": "PRESENCE_OR_DOMAIN",
@@ -21435,18 +22034,6 @@
       "source": "MC-CareerGoal.kind"
     },
     {
-      "relation": "storylet_template",
-      "field": "preconditions",
-      "kind": "VALUE_CONTRACT",
-      "source": "MC-StoryletTemplate.preconditions"
-    },
-    {
-      "relation": "storylet_template",
-      "field": "options",
-      "kind": "VALUE_CONTRACT",
-      "source": "MC-StoryletTemplate.options"
-    },
-    {
       "relation": "session_ref",
       "field": "status",
       "kind": "PRESENCE_OR_DOMAIN",
@@ -21529,18 +22116,6 @@
       "field": "context_ref",
       "kind": "REFERENCE_TARGET",
       "source": "MC-RelationshipAssessment.contextRef"
-    },
-    {
-      "relation": "relationship_assessment",
-      "field": "decision_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-RelationshipAssessment.decisionRef"
-    },
-    {
-      "relation": "territorial_coverage",
-      "field": "coverage_ref",
-      "kind": "REFERENCE_TARGET",
-      "source": "MC-TerritorialCoverage.coverageRef"
     },
     {
       "relation": "scheduled_event",
@@ -23300,6 +23875,392 @@
       "remaining": 106,
       "commandCatalog": 62,
       "scope": "Candidate logical decisions only; new symbolic vocabularies are not legal facts"
+    },
+    "referenceContracts": {
+      "sourceCommit": "fc3d9e03128f016c13e10da5f6679286025f70fb",
+      "resolved": [
+        {
+          "relation": "causal_link",
+          "field": "evidence_ref",
+          "type": "REFERENCE_PROJECTION",
+          "presence": "DERIVED_CANDIDATE",
+          "domain": {
+            "target": "domain_fact",
+            "columns": [
+              "world_id",
+              "evidence_fact_fact_id"
+            ],
+            "rule": "Committed supporting evidence, optional when no separate evidence exists; not a claim of causation proof; evidence at or before effect commit"
+          },
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "boundary_version",
+          "field": "source_ref",
+          "type": "REFERENCE_PROJECTION",
+          "presence": "DERIVED_CANDIDATE",
+          "domain": {
+            "target": "reference_dataset",
+            "columns": [
+              "source_dataset_dataset_id",
+              "source_dataset_version"
+            ],
+            "rule": "Dataset edition must be in same pack's MA-008 manifest; exact source edition"
+          },
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "mandate_status_history",
+          "field": "reason_ref",
+          "type": "REFERENCE_PROJECTION",
+          "presence": "DERIVED_CANDIDATE",
+          "domain": {
+            "target": "domain_fact",
+            "columns": [
+              "world_id",
+              "reason_fact_fact_id"
+            ],
+            "rule": "Committed legal transition fact explaining this mandate, not arbitrary event; owner validates mandate identity and authority"
+          },
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "session",
+          "field": "quorum_ref",
+          "type": "REFERENCE_PROJECTION",
+          "presence": "DERIVED_CANDIDATE",
+          "domain": {
+            "target": "rule_version",
+            "columns": [
+              "world_id",
+              "quorum_rule_rule_id",
+              "quorum_rule_version"
+            ],
+            "rule": "Versioned procedure applicable to assembly/session; not quorum tally"
+          },
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "task_outcome",
+          "field": "proof_ref",
+          "type": "REFERENCE_PROJECTION",
+          "presence": "DERIVED_CANDIDATE",
+          "domain": {
+            "target": "domain_fact",
+            "columns": [
+              "world_id",
+              "proof_fact_fact_id"
+            ],
+            "rule": "Owner-issued verified or rejected outcome fact for exact task; payment does not establish completion"
+          },
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "task",
+          "field": "authority_ref",
+          "type": "REFERENCE_PROJECTION",
+          "presence": "DERIVED_CANDIDATE",
+          "domain": {
+            "discriminator": "authority_ref_kind",
+            "alternatives": [
+              {
+                "kind": "MANDATE",
+                "target": "mandate",
+                "columns": [
+                  "world_id",
+                  "authority_ref_mandate_mandate_id"
+                ]
+              },
+              {
+                "kind": "ACT",
+                "target": "enacted_act",
+                "columns": [
+                  "world_id",
+                  "authority_ref_act_act_id",
+                  "authority_ref_act_version"
+                ]
+              },
+              {
+                "kind": "JUDGMENT",
+                "target": "judgment",
+                "columns": [
+                  "world_id",
+                  "authority_ref_judgment_judgment_id",
+                  "authority_ref_judgment_version"
+                ]
+              }
+            ],
+            "optional": false,
+            "rule": "Local slice candidate authority types; owner validates validity, competence and jurisdiction at command time; autonomous does not mean unauthorized"
+          },
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "relationship_assessment",
+          "field": "decision_ref",
+          "type": "REFERENCE_PROJECTION",
+          "presence": "DERIVED_CANDIDATE",
+          "domain": {
+            "discriminator": "decision_ref_kind",
+            "alternatives": [
+              {
+                "kind": "INTENT",
+                "target": "agent_intent",
+                "columns": [
+                  "world_id",
+                  "decision_ref_intent_intent_id"
+                ]
+              },
+              {
+                "kind": "RECEIPT",
+                "target": "command_receipt",
+                "columns": [
+                  "world_id",
+                  "decision_ref_receipt_command_id"
+                ]
+              }
+            ],
+            "optional": true,
+            "rule": "Optional linked actual intent or terminal command receipt; not an invented decision; owner/actor consistency required"
+          },
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "territorial_coverage",
+          "field": "coverage_ref",
+          "type": "REFERENCE_PROJECTION",
+          "presence": "DERIVED_CANDIDATE",
+          "domain": {
+            "target": "reference_dataset",
+            "columns": [
+              "coverage_dataset_dataset_id",
+              "coverage_dataset_version"
+            ],
+            "rule": "Exact dataset for coverage geometry/definition; must be listed in same pack MA-008; territorial identities remain MA-194/195"
+          },
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "reference_dataset",
+          "field": "source_ref",
+          "type": "STRUCTURED_CONTRACT",
+          "presence": "REQUIRED_CANDIDATE",
+          "domain": {
+            "schema": "EXTERNAL_EVIDENCE_V1",
+            "fields": {
+              "locator": "nonempty stable source locator",
+              "edition": "nonempty edition identifier",
+              "sha256": "64 lower-case hex digest"
+            },
+            "rule": "Evidence edition and digest are immutable; license is separate; locator is metadata, never executed"
+          },
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "office_incompatibility",
+          "field": "condition_ref",
+          "type": "STRUCTURED_CONTRACT",
+          "presence": "REQUIRED_CANDIDATE",
+          "domain": {
+            "schema": "RULE_CLAUSE_V1",
+            "fields": {
+              "clause_id": "stable clause in existing MA-044 rule version"
+            },
+            "rule": "Existing rule FK pins version; clause lookup must be declarative and owner-validated; no executable source supplied"
+          },
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "information_claim",
+          "field": "source_ref",
+          "type": "TAGGED_VALUE_CONTRACT",
+          "presence": "REQUIRED_CANDIDATE",
+          "domain": {
+            "schema": "CLAIM_PROVENANCE_V1",
+            "variants": [
+              {
+                "kind": "FACT",
+                "required": [
+                  "fact_id"
+                ]
+              },
+              {
+                "kind": "UNVERIFIED_ASSERTION",
+                "required": [
+                  "source_label"
+                ]
+              },
+              {
+                "kind": "UNKNOWN",
+                "required": []
+              }
+            ],
+            "rule": "FACT resolves exact world fact with visibility check; provenance never converts assertion into fact; source_label not an actor identity FACT.fact_id is a projection of source_fact_id; do not persist a second copy."
+          },
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "storylet_template",
+          "field": "preconditions",
+          "type": "STRUCTURED_CONTRACT",
+          "presence": "REQUIRED_CANDIDATE",
+          "domain": {
+            "schema": "STORYLET_PREDICATE_V1",
+            "ops": [
+              "ALL",
+              "ANY",
+              "KNOWN_FACT_KIND",
+              "ADMISSIBLE_COMMAND"
+            ],
+            "limits": {
+              "depth": 6,
+              "nodes": 64
+            },
+            "rule": "Read-only predicates evaluated against actor-known projection and owner eligibility; no NOT over hidden facts, no eval, no mutation; unknown predicate rejects template"
+          },
+          "disposition": "CANDIDATE_CONTRACT"
+        },
+        {
+          "relation": "storylet_template",
+          "field": "options",
+          "type": "STRUCTURED_CONTRACT",
+          "presence": "REQUIRED_CANDIDATE",
+          "domain": {
+            "schema": "STORYLET_OPTIONS_V1",
+            "fields": {
+              "option_id": "stable unique within template version",
+              "label_key": "localized presentation key",
+              "command": "owner realm, command kind and version",
+              "bindings": "declared context slot names"
+            },
+            "rule": "Ordered list of 1..16 options; optional no-op via explicit WAIT variant; owner validates typed payload and authority before mutation"
+          },
+          "disposition": "CANDIDATE_CONTRACT"
+        }
+      ],
+      "blocked": [
+        {
+          "relation": "domain_fact",
+          "field": "source_ref",
+          "kind": "REFERENCE_TARGET",
+          "source": "MC-DomainFact.sourceRef",
+          "owner": "WT/ALL",
+          "proposal": "Fact-event registry keyed by owner aggregate + event code/version; exact canonical identity; 62 D01 commands not equivalent to exhaustive fact registry",
+          "evidence": "Provide owner fact schemas, supported aggregate-to-relation mappings and committed source validation",
+          "disposition": "OPEN_OWNER_PROOF"
+        },
+        {
+          "relation": "opinion_observation",
+          "field": "source_ref",
+          "kind": "REFERENCE_TARGET",
+          "source": "MC-OpinionObservation.sourceRef",
+          "owner": "PD",
+          "proposal": "Separate observed claim MA-125 from aggregation method, cohort scope and sample provenance",
+          "evidence": "Define R03 measurement method/version and privacy-safe aggregation; do not duplicate claim FK",
+          "disposition": "OPEN_OWNER_PROOF"
+        },
+        {
+          "relation": "agent_intent",
+          "field": "action_ref",
+          "kind": "REFERENCE_TARGET",
+          "source": "MC-AgentIntent.actionRef",
+          "owner": "CA/ALL",
+          "proposal": "Versioned command proposal before dispatch, distinct from receipt",
+          "evidence": "Qualify command schema/authority, actor bindings, and correlation before selecting command",
+          "disposition": "OPEN_OWNER_PROOF"
+        },
+        {
+          "relation": "rule_version",
+          "field": "source_ref",
+          "kind": "REFERENCE_TARGET",
+          "source": "MC-RuleVersion.sourceRef",
+          "owner": "CL/GT",
+          "proposal": "Legal evidence versioned to pack and exact clause or new in-world act",
+          "evidence": "Prove both original legal source and amendment provenance; local pack evidence and authority rules",
+          "disposition": "OPEN_OWNER_PROOF"
+        },
+        {
+          "relation": "campaign_activity",
+          "field": "resource_ref",
+          "kind": "REFERENCE_TARGET",
+          "source": "MC-CampaignActivity.resourceRef",
+          "owner": "EP/PF/PA",
+          "proposal": "Reuse MA-061 reservation and derived MA-097 financial obligation; no generic resource balance",
+          "evidence": "Ratify time-only vs monetary slice, source role and multiple resource cardinality",
+          "disposition": "OPEN_OWNER_PROOF"
+        },
+        {
+          "relation": "public_debt",
+          "field": "terms_ref",
+          "kind": "REFERENCE_TARGET",
+          "source": "MC-PublicDebt.termsRef",
+          "owner": "PF",
+          "proposal": "Owner-versioned debt terms and repayment schedule; no duplicate principal/ledger",
+          "evidence": "Specify issuer, creditor, interest conventions, exact dates and schedule identities",
+          "disposition": "OPEN_OWNER_PROOF"
+        },
+        {
+          "relation": "credit_contract",
+          "field": "terms_ref",
+          "kind": "REFERENCE_TARGET",
+          "source": "MC-CreditContract.termsRef",
+          "owner": "BM/PF",
+          "proposal": "Owner-versioned credit terms; currency and bank existing FK, PF settlement distinct",
+          "evidence": "Specify borrower, principal, maturity, repayment and amendment history",
+          "disposition": "OPEN_OWNER_PROOF"
+        },
+        {
+          "relation": "public_asset",
+          "field": "condition",
+          "kind": "VALUE_CONTRACT",
+          "source": "MC-PublicAsset.condition",
+          "owner": "IP",
+          "proposal": "Owner-versioned physical condition and inspection, derived service capacity separate",
+          "evidence": "Define asset-specific units, condition dimensions, inspection facts, repair and degradation; no universal scalar",
+          "disposition": "OPEN_OWNER_PROOF"
+        },
+        {
+          "relation": "cross_border_contract",
+          "field": "terms_ref",
+          "kind": "REFERENCE_TARGET",
+          "source": "MC-CrossBorderContract.termsRef",
+          "owner": "DT/MM/PF",
+          "proposal": "Owner-versioned parties, goods/services, trade quantities and obligations",
+          "evidence": "Qualify cross-border catalog mapping, parties, payment and delivery terms",
+          "disposition": "OPEN_OWNER_PROOF"
+        },
+        {
+          "relation": "hazard",
+          "field": "exposure_ref",
+          "kind": "REFERENCE_TARGET",
+          "source": "MC-Hazard.exposureRef",
+          "owner": "EC/GT/IP",
+          "proposal": "Versioned territorial exposure and model inputs; actual asset damage remains IP",
+          "evidence": "Qualify hazard-specific exposure dimensions and source data",
+          "disposition": "OPEN_OWNER_PROOF"
+        },
+        {
+          "relation": "relationship_assessment",
+          "field": "context_ref",
+          "kind": "REFERENCE_TARGET",
+          "source": "MC-RelationshipAssessment.contextRef",
+          "owner": "CA/MO",
+          "proposal": "Use MA-193 observation evidence plus decision-context metadata, not hidden world snapshot",
+          "evidence": "Qualify retained context and option admissibility, observation access/as-of, reconstruction/retention",
+          "disposition": "OPEN_OWNER_PROOF"
+        },
+        {
+          "relation": "scheduled_event",
+          "field": "command_payload",
+          "kind": "VALUE_CONTRACT",
+          "source": "DC-09",
+          "owner": "WT/ALL",
+          "proposal": "Versioned owner-validated command payload; no arbitrary JSON or executable code",
+          "evidence": "Qualify canonical schema and fingerprints per command; only three illustrative schemas tested",
+          "disposition": "OPEN_OWNER_PROOF"
+        }
+      ],
+      "scope": "Candidate contracts, no storage or domain acceptance"
     }
   },
   "crossContracts": [

@@ -1,4 +1,4 @@
-# SO — modèle logique candidat v0.5
+# SO — modèle logique candidat v0.6
 
 ## organization
 PK: world_id, organization_id

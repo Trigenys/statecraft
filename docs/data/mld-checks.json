@@ -1,7 +1,7 @@
 {
-  "sourceCommit": "adac08f8f763b391bf4197754826c36077251602",
-  "checks": 547,
-  "passed": 547,
+  "sourceCommit": "fc3d9e03128f016c13e10da5f6679286025f70fb",
+  "checks": 561,
+  "passed": 561,
   "results": [
     {
       "name": "unique relations",
@@ -120,6 +120,10 @@
       "pass": true
     },
     {
+      "name": "causal_link FK D03-REF-causal_link-evidence_ref",
+      "pass": true
+    },
+    {
       "name": "country_pack_manifest PK",
       "pass": true
     },
@@ -141,6 +145,10 @@
     },
     {
       "name": "boundary_version FK MA-005",
+      "pass": true
+    },
+    {
+      "name": "boundary_version FK D03-REF-boundary_version-source_ref",
       "pass": true
     },
     {
@@ -408,6 +416,10 @@
       "pass": true
     },
     {
+      "name": "mandate_status_history FK D03-REF-mandate_status_history-reason_ref",
+      "pass": true
+    },
+    {
       "name": "jurisdiction PK",
       "pass": true
     },
@@ -636,6 +648,10 @@
       "pass": true
     },
     {
+      "name": "session FK D03-REF-session-quorum_ref",
+      "pass": true
+    },
+    {
       "name": "bill PK",
       "pass": true
     },
@@ -728,6 +744,22 @@
       "pass": true
     },
     {
+      "name": "task FK D03-REF-task-authority_ref:MANDATE",
+      "pass": true
+    },
+    {
+      "name": "task FK D03-REF-task-authority_ref:ACT",
+      "pass": true
+    },
+    {
+      "name": "task FK D03-REF-task-authority_ref:JUDGMENT",
+      "pass": true
+    },
+    {
+      "name": "task typed union",
+      "pass": true
+    },
+    {
       "name": "delegation PK",
       "pass": true
     },
@@ -773,6 +805,10 @@
     },
     {
       "name": "task_outcome FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "task_outcome FK D03-REF-task_outcome-proof_ref",
       "pass": true
     },
     {
@@ -1273,6 +1309,10 @@
     },
     {
       "name": "information_claim FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "information_claim FK D03-REF-claim-fact",
       "pass": true
     },
     {
@@ -1940,6 +1980,18 @@
       "pass": true
     },
     {
+      "name": "relationship_assessment FK D03-REF-relationship_assessment-decision_ref:INTENT",
+      "pass": true
+    },
+    {
+      "name": "relationship_assessment FK D03-REF-relationship_assessment-decision_ref:RECEIPT",
+      "pass": true
+    },
+    {
+      "name": "relationship_assessment typed union",
+      "pass": true
+    },
+    {
       "name": "territorial_coverage PK",
       "pass": true
     },
@@ -1949,6 +2001,10 @@
     },
     {
       "name": "territorial_coverage FK MA-195",
+      "pass": true
+    },
+    {
+      "name": "territorial_coverage FK D03-REF-territorial_coverage-coverage_ref",
       "pass": true
     },
     {

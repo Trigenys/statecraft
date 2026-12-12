@@ -1,4 +1,4 @@
-# CN — modèle logique candidat v0.5
+# CN — modèle logique candidat v0.6
 
 ## career_goal
 PK: world_id, goal_id
@@ -20,9 +20,9 @@ PK: pack_id, version, storylet_id
 - `pack_id` : ID / REQUIRED — MC-StoryletTemplate.packId
 - `version` : VERSION_TOKEN / REQUIRED — MC-StoryletTemplate.version
 - `storylet_id` : ID / REQUIRED — MC-StoryletTemplate.storyletId
-- `preconditions` : STRUCTURED_VALUE_PENDING / TO_QUALIFY — MC-StoryletTemplate.preconditions
+- `preconditions` : STRUCTURED_CONTRACT / REQUIRED_CANDIDATE — MC-StoryletTemplate.preconditions ; {"schema":"STORYLET_PREDICATE_V1","ops":["ALL","ANY","KNOWN_FACT_KIND","ADMISSIBLE_COMMAND"],"limits":{"depth":6,"nodes":64},"rule":"Read-only predicates evaluated against actor-known projection and owner eligibility; no NOT over hidden facts, no eval, no mutation; unknown predicate rejects template"}
 - `visibility` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-StoryletTemplate.visibility ; {"values":["PUBLIC","RESTRICTED"],"source":"DC-03/RG-05; template classification does not grant access","qualification":"logical candidate vocabulary; owner ratification pending"}
-- `options` : STRUCTURED_VALUE_PENDING / TO_QUALIFY — MC-StoryletTemplate.options
+- `options` : STRUCTURED_CONTRACT / REQUIRED_CANDIDATE — MC-StoryletTemplate.options ; {"schema":"STORYLET_OPTIONS_V1","fields":{"option_id":"stable unique within template version","label_key":"localized presentation key","command":"owner realm, command kind and version","bindings":"declared context slot names"},"rule":"Ordered list of 1..16 options; optional no-op via explicit WAIT variant; owner validates typed payload and authority before mutation"}
 
 
 

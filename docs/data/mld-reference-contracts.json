@@ -1,0 +1,497 @@
+{
+  "resolved": [
+    {
+      "relation": "causal_link",
+      "field": "evidence_ref",
+      "type": "REFERENCE_PROJECTION",
+      "presence": "DERIVED_CANDIDATE",
+      "domain": {
+        "target": "domain_fact",
+        "columns": [
+          "world_id",
+          "evidence_fact_fact_id"
+        ],
+        "rule": "Committed supporting evidence, optional when no separate evidence exists; not a claim of causation proof; evidence at or before effect commit"
+      },
+      "disposition": "CANDIDATE_CONTRACT"
+    },
+    {
+      "relation": "boundary_version",
+      "field": "source_ref",
+      "type": "REFERENCE_PROJECTION",
+      "presence": "DERIVED_CANDIDATE",
+      "domain": {
+        "target": "reference_dataset",
+        "columns": [
+          "source_dataset_dataset_id",
+          "source_dataset_version"
+        ],
+        "rule": "Dataset edition must be in same pack's MA-008 manifest; exact source edition"
+      },
+      "disposition": "CANDIDATE_CONTRACT"
+    },
+    {
+      "relation": "mandate_status_history",
+      "field": "reason_ref",
+      "type": "REFERENCE_PROJECTION",
+      "presence": "DERIVED_CANDIDATE",
+      "domain": {
+        "target": "domain_fact",
+        "columns": [
+          "world_id",
+          "reason_fact_fact_id"
+        ],
+        "rule": "Committed legal transition fact explaining this mandate, not arbitrary event; owner validates mandate identity and authority"
+      },
+      "disposition": "CANDIDATE_CONTRACT"
+    },
+    {
+      "relation": "session",
+      "field": "quorum_ref",
+      "type": "REFERENCE_PROJECTION",
+      "presence": "DERIVED_CANDIDATE",
+      "domain": {
+        "target": "rule_version",
+        "columns": [
+          "world_id",
+          "quorum_rule_rule_id",
+          "quorum_rule_version"
+        ],
+        "rule": "Versioned procedure applicable to assembly/session; not quorum tally"
+      },
+      "disposition": "CANDIDATE_CONTRACT"
+    },
+    {
+      "relation": "task_outcome",
+      "field": "proof_ref",
+      "type": "REFERENCE_PROJECTION",
+      "presence": "DERIVED_CANDIDATE",
+      "domain": {
+        "target": "domain_fact",
+        "columns": [
+          "world_id",
+          "proof_fact_fact_id"
+        ],
+        "rule": "Owner-issued verified or rejected outcome fact for exact task; payment does not establish completion"
+      },
+      "disposition": "CANDIDATE_CONTRACT"
+    },
+    {
+      "relation": "task",
+      "field": "authority_ref",
+      "type": "REFERENCE_PROJECTION",
+      "presence": "DERIVED_CANDIDATE",
+      "domain": {
+        "discriminator": "authority_ref_kind",
+        "alternatives": [
+          {
+            "kind": "MANDATE",
+            "target": "mandate",
+            "columns": [
+              "world_id",
+              "authority_ref_mandate_mandate_id"
+            ]
+          },
+          {
+            "kind": "ACT",
+            "target": "enacted_act",
+            "columns": [
+              "world_id",
+              "authority_ref_act_act_id",
+              "authority_ref_act_version"
+            ]
+          },
+          {
+            "kind": "JUDGMENT",
+            "target": "judgment",
+            "columns": [
+              "world_id",
+              "authority_ref_judgment_judgment_id",
+              "authority_ref_judgment_version"
+            ]
+          }
+        ],
+        "optional": false,
+        "rule": "Local slice candidate authority types; owner validates validity, competence and jurisdiction at command time; autonomous does not mean unauthorized"
+      },
+      "disposition": "CANDIDATE_CONTRACT"
+    },
+    {
+      "relation": "relationship_assessment",
+      "field": "decision_ref",
+      "type": "REFERENCE_PROJECTION",
+      "presence": "DERIVED_CANDIDATE",
+      "domain": {
+        "discriminator": "decision_ref_kind",
+        "alternatives": [
+          {
+            "kind": "INTENT",
+            "target": "agent_intent",
+            "columns": [
+              "world_id",
+              "decision_ref_intent_intent_id"
+            ]
+          },
+          {
+            "kind": "RECEIPT",
+            "target": "command_receipt",
+            "columns": [
+              "world_id",
+              "decision_ref_receipt_command_id"
+            ]
+          }
+        ],
+        "optional": true,
+        "rule": "Optional linked actual intent or terminal command receipt; not an invented decision; owner/actor consistency required"
+      },
+      "disposition": "CANDIDATE_CONTRACT"
+    },
+    {
+      "relation": "territorial_coverage",
+      "field": "coverage_ref",
+      "type": "REFERENCE_PROJECTION",
+      "presence": "DERIVED_CANDIDATE",
+      "domain": {
+        "target": "reference_dataset",
+        "columns": [
+          "coverage_dataset_dataset_id",
+          "coverage_dataset_version"
+        ],
+        "rule": "Exact dataset for coverage geometry/definition; must be listed in same pack MA-008; territorial identities remain MA-194/195"
+      },
+      "disposition": "CANDIDATE_CONTRACT"
+    },
+    {
+      "relation": "reference_dataset",
+      "field": "source_ref",
+      "type": "STRUCTURED_CONTRACT",
+      "presence": "REQUIRED_CANDIDATE",
+      "domain": {
+        "schema": "EXTERNAL_EVIDENCE_V1",
+        "fields": {
+          "locator": "nonempty stable source locator",
+          "edition": "nonempty edition identifier",
+          "sha256": "64 lower-case hex digest"
+        },
+        "rule": "Evidence edition and digest are immutable; license is separate; locator is metadata, never executed"
+      },
+      "disposition": "CANDIDATE_CONTRACT"
+    },
+    {
+      "relation": "office_incompatibility",
+      "field": "condition_ref",
+      "type": "STRUCTURED_CONTRACT",
+      "presence": "REQUIRED_CANDIDATE",
+      "domain": {
+        "schema": "RULE_CLAUSE_V1",
+        "fields": {
+          "clause_id": "stable clause in existing MA-044 rule version"
+        },
+        "rule": "Existing rule FK pins version; clause lookup must be declarative and owner-validated; no executable source supplied"
+      },
+      "disposition": "CANDIDATE_CONTRACT"
+    },
+    {
+      "relation": "information_claim",
+      "field": "source_ref",
+      "type": "TAGGED_VALUE_CONTRACT",
+      "presence": "REQUIRED_CANDIDATE",
+      "domain": {
+        "schema": "CLAIM_PROVENANCE_V1",
+        "variants": [
+          {
+            "kind": "FACT",
+            "required": [
+              "fact_id"
+            ]
+          },
+          {
+            "kind": "UNVERIFIED_ASSERTION",
+            "required": [
+              "source_label"
+            ]
+          },
+          {
+            "kind": "UNKNOWN",
+            "required": []
+          }
+        ],
+        "rule": "FACT resolves exact world fact with visibility check; provenance never converts assertion into fact; source_label not an actor identity FACT.fact_id is a projection of source_fact_id; do not persist a second copy."
+      },
+      "disposition": "CANDIDATE_CONTRACT"
+    },
+    {
+      "relation": "storylet_template",
+      "field": "preconditions",
+      "type": "STRUCTURED_CONTRACT",
+      "presence": "REQUIRED_CANDIDATE",
+      "domain": {
+        "schema": "STORYLET_PREDICATE_V1",
+        "ops": [
+          "ALL",
+          "ANY",
+          "KNOWN_FACT_KIND",
+          "ADMISSIBLE_COMMAND"
+        ],
+        "limits": {
+          "depth": 6,
+          "nodes": 64
+        },
+        "rule": "Read-only predicates evaluated against actor-known projection and owner eligibility; no NOT over hidden facts, no eval, no mutation; unknown predicate rejects template"
+      },
+      "disposition": "CANDIDATE_CONTRACT"
+    },
+    {
+      "relation": "storylet_template",
+      "field": "options",
+      "type": "STRUCTURED_CONTRACT",
+      "presence": "REQUIRED_CANDIDATE",
+      "domain": {
+        "schema": "STORYLET_OPTIONS_V1",
+        "fields": {
+          "option_id": "stable unique within template version",
+          "label_key": "localized presentation key",
+          "command": "owner realm, command kind and version",
+          "bindings": "declared context slot names"
+        },
+        "rule": "Ordered list of 1..16 options; optional no-op via explicit WAIT variant; owner validates typed payload and authority before mutation"
+      },
+      "disposition": "CANDIDATE_CONTRACT"
+    }
+  ],
+  "blocked": [
+    {
+      "relation": "domain_fact",
+      "field": "source_ref",
+      "kind": "REFERENCE_TARGET",
+      "source": "MC-DomainFact.sourceRef",
+      "owner": "WT/ALL",
+      "proposal": "Fact-event registry keyed by owner aggregate + event code/version; exact canonical identity; 62 D01 commands not equivalent to exhaustive fact registry",
+      "evidence": "Provide owner fact schemas, supported aggregate-to-relation mappings and committed source validation",
+      "disposition": "OPEN_OWNER_PROOF"
+    },
+    {
+      "relation": "opinion_observation",
+      "field": "source_ref",
+      "kind": "REFERENCE_TARGET",
+      "source": "MC-OpinionObservation.sourceRef",
+      "owner": "PD",
+      "proposal": "Separate observed claim MA-125 from aggregation method, cohort scope and sample provenance",
+      "evidence": "Define R03 measurement method/version and privacy-safe aggregation; do not duplicate claim FK",
+      "disposition": "OPEN_OWNER_PROOF"
+    },
+    {
+      "relation": "agent_intent",
+      "field": "action_ref",
+      "kind": "REFERENCE_TARGET",
+      "source": "MC-AgentIntent.actionRef",
+      "owner": "CA/ALL",
+      "proposal": "Versioned command proposal before dispatch, distinct from receipt",
+      "evidence": "Qualify command schema/authority, actor bindings, and correlation before selecting command",
+      "disposition": "OPEN_OWNER_PROOF"
+    },
+    {
+      "relation": "rule_version",
+      "field": "source_ref",
+      "kind": "REFERENCE_TARGET",
+      "source": "MC-RuleVersion.sourceRef",
+      "owner": "CL/GT",
+      "proposal": "Legal evidence versioned to pack and exact clause or new in-world act",
+      "evidence": "Prove both original legal source and amendment provenance; local pack evidence and authority rules",
+      "disposition": "OPEN_OWNER_PROOF"
+    },
+    {
+      "relation": "campaign_activity",
+      "field": "resource_ref",
+      "kind": "REFERENCE_TARGET",
+      "source": "MC-CampaignActivity.resourceRef",
+      "owner": "EP/PF/PA",
+      "proposal": "Reuse MA-061 reservation and derived MA-097 financial obligation; no generic resource balance",
+      "evidence": "Ratify time-only vs monetary slice, source role and multiple resource cardinality",
+      "disposition": "OPEN_OWNER_PROOF"
+    },
+    {
+      "relation": "public_debt",
+      "field": "terms_ref",
+      "kind": "REFERENCE_TARGET",
+      "source": "MC-PublicDebt.termsRef",
+      "owner": "PF",
+      "proposal": "Owner-versioned debt terms and repayment schedule; no duplicate principal/ledger",
+      "evidence": "Specify issuer, creditor, interest conventions, exact dates and schedule identities",
+      "disposition": "OPEN_OWNER_PROOF"
+    },
+    {
+      "relation": "credit_contract",
+      "field": "terms_ref",
+      "kind": "REFERENCE_TARGET",
+      "source": "MC-CreditContract.termsRef",
+      "owner": "BM/PF",
+      "proposal": "Owner-versioned credit terms; currency and bank existing FK, PF settlement distinct",
+      "evidence": "Specify borrower, principal, maturity, repayment and amendment history",
+      "disposition": "OPEN_OWNER_PROOF"
+    },
+    {
+      "relation": "public_asset",
+      "field": "condition",
+      "kind": "VALUE_CONTRACT",
+      "source": "MC-PublicAsset.condition",
+      "owner": "IP",
+      "proposal": "Owner-versioned physical condition and inspection, derived service capacity separate",
+      "evidence": "Define asset-specific units, condition dimensions, inspection facts, repair and degradation; no universal scalar",
+      "disposition": "OPEN_OWNER_PROOF"
+    },
+    {
+      "relation": "cross_border_contract",
+      "field": "terms_ref",
+      "kind": "REFERENCE_TARGET",
+      "source": "MC-CrossBorderContract.termsRef",
+      "owner": "DT/MM/PF",
+      "proposal": "Owner-versioned parties, goods/services, trade quantities and obligations",
+      "evidence": "Qualify cross-border catalog mapping, parties, payment and delivery terms",
+      "disposition": "OPEN_OWNER_PROOF"
+    },
+    {
+      "relation": "hazard",
+      "field": "exposure_ref",
+      "kind": "REFERENCE_TARGET",
+      "source": "MC-Hazard.exposureRef",
+      "owner": "EC/GT/IP",
+      "proposal": "Versioned territorial exposure and model inputs; actual asset damage remains IP",
+      "evidence": "Qualify hazard-specific exposure dimensions and source data",
+      "disposition": "OPEN_OWNER_PROOF"
+    },
+    {
+      "relation": "relationship_assessment",
+      "field": "context_ref",
+      "kind": "REFERENCE_TARGET",
+      "source": "MC-RelationshipAssessment.contextRef",
+      "owner": "CA/MO",
+      "proposal": "Use MA-193 observation evidence plus decision-context metadata, not hidden world snapshot",
+      "evidence": "Qualify retained context and option admissibility, observation access/as-of, reconstruction/retention",
+      "disposition": "OPEN_OWNER_PROOF"
+    },
+    {
+      "relation": "scheduled_event",
+      "field": "command_payload",
+      "kind": "VALUE_CONTRACT",
+      "source": "DC-09",
+      "owner": "WT/ALL",
+      "proposal": "Versioned owner-validated command payload; no arbitrary JSON or executable code",
+      "evidence": "Qualify canonical schema and fingerprints per command; only three illustrative schemas tested",
+      "disposition": "OPEN_OWNER_PROOF"
+    }
+  ],
+  "links": [
+    {
+      "relation": "causal_link",
+      "field": "evidence_ref",
+      "id": "D03-REF-causal_link-evidence_ref",
+      "target": "domain_fact",
+      "columns": [
+        "world_id",
+        "evidence_fact_fact_id"
+      ],
+      "optional": true,
+      "rule": "Committed supporting evidence, optional when no separate evidence exists; not a claim of causation proof; evidence at or before effect commit"
+    },
+    {
+      "relation": "boundary_version",
+      "field": "source_ref",
+      "id": "D03-REF-boundary_version-source_ref",
+      "target": "reference_dataset",
+      "columns": [
+        "source_dataset_dataset_id",
+        "source_dataset_version"
+      ],
+      "optional": false,
+      "rule": "Dataset edition must be in same pack's MA-008 manifest; exact source edition"
+    },
+    {
+      "relation": "mandate_status_history",
+      "field": "reason_ref",
+      "id": "D03-REF-mandate_status_history-reason_ref",
+      "target": "domain_fact",
+      "columns": [
+        "world_id",
+        "reason_fact_fact_id"
+      ],
+      "optional": false,
+      "rule": "Committed legal transition fact explaining this mandate, not arbitrary event; owner validates mandate identity and authority"
+    },
+    {
+      "relation": "session",
+      "field": "quorum_ref",
+      "id": "D03-REF-session-quorum_ref",
+      "target": "rule_version",
+      "columns": [
+        "world_id",
+        "quorum_rule_rule_id",
+        "quorum_rule_version"
+      ],
+      "optional": false,
+      "rule": "Versioned procedure applicable to assembly/session; not quorum tally"
+    },
+    {
+      "relation": "task_outcome",
+      "field": "proof_ref",
+      "id": "D03-REF-task_outcome-proof_ref",
+      "target": "domain_fact",
+      "columns": [
+        "world_id",
+        "proof_fact_fact_id"
+      ],
+      "optional": false,
+      "rule": "Owner-issued verified or rejected outcome fact for exact task; payment does not establish completion"
+    },
+    {
+      "relation": "territorial_coverage",
+      "field": "coverage_ref",
+      "id": "D03-REF-territorial_coverage-coverage_ref",
+      "target": "reference_dataset",
+      "columns": [
+        "coverage_dataset_dataset_id",
+        "coverage_dataset_version"
+      ],
+      "optional": false,
+      "rule": "Exact dataset for coverage geometry/definition; must be listed in same pack MA-008; territorial identities remain MA-194/195"
+    }
+  ],
+  "payloadCatalog": {
+    "status": "PARTIAL_FIXTURE_ONLY",
+    "schemaVersion": "1",
+    "commands": [
+      {
+        "realm": "PA",
+        "kind": "ExpireTask",
+        "target": "task",
+        "fields": [
+          "task_id"
+        ],
+        "source": "LC-15"
+      },
+      {
+        "realm": "CN",
+        "kind": "ExpireScene",
+        "target": "scene_instance",
+        "fields": [
+          "scene_id"
+        ],
+        "source": "LC-20"
+      },
+      {
+        "realm": "EP",
+        "kind": "CloseElection",
+        "target": "election",
+        "fields": [
+          "election_id"
+        ],
+        "source": "LC-05"
+      }
+    ],
+    "rules": [
+      "Exact payload keys; world scope external to payload",
+      "Owner guard mandatory; schema validity not authority",
+      "Unsupported command/version rejected; canonical fingerprint policy not finalized"
+    ]
+  }
+}

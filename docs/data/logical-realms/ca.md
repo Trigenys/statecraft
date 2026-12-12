@@ -1,4 +1,4 @@
-# CA — modèle logique candidat v0.5
+# CA — modèle logique candidat v0.6
 
 ## character
 PK: world_id, character_id
@@ -69,7 +69,7 @@ PK: world_id, intent_id
 - `intent_id` : ID / REQUIRED — MC-AgentIntent.intentId
 - `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-AgentIntent.status ; {"values":["PROPOSED","DISPATCHED","EXPIRED","WITHDRAWN","RESOLVED"],"source":"ES-12/DC-09; candidate intent lifecycle, not action result","transitions":[["PROPOSED","DISPATCHED"],["PROPOSED","EXPIRED"],["PROPOSED","WITHDRAWN"],["DISPATCHED","RESOLVED"]],"qualification":"logical candidate vocabulary; owner ratification pending"}
 - `expires_at` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-AgentIntent.expiresAt ; {"rule":"Explicit expiry when time-bounded; absent only if rule permits open-ended intent","source":"DC-09","representation":"nonnegative exact logical instant"}
-- `action_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-AgentIntent.actionRef
+- `action_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-AgentIntent.actionRef ; OPEN {"owner":"CA/ALL","proposal":"Versioned command proposal before dispatch, distinct from receipt","evidence":"Qualify command schema/authority, actor bindings, and correlation before selecting command"}
 - `character_031_character_id` : ID / REQUIRED — MA-031
 
 - FK MA-031: (world_id, character_031_character_id) → character(world_id, character_id) requise
@@ -124,19 +124,24 @@ PK: world_id, assessment_id
 - `world_id` : ID / REQUIRED — MC-RelationshipAssessment.worldId
 - `assessment_id` : ID / REQUIRED — MC-RelationshipAssessment.assessmentId
 - `as_of` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-RelationshipAssessment.asOf ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
-- `context_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-RelationshipAssessment.contextRef
-- `decision_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-RelationshipAssessment.decisionRef
+- `context_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-RelationshipAssessment.contextRef ; OPEN {"owner":"CA/MO","proposal":"Use MA-193 observation evidence plus decision-context metadata, not hidden world snapshot","evidence":"Qualify retained context and option admissibility, observation access/as-of, reconstruction/retention"}
+- `decision_ref` : REFERENCE_PROJECTION / DERIVED_CANDIDATE — MC-RelationshipAssessment.decisionRef ; {"discriminator":"decision_ref_kind","alternatives":[{"kind":"INTENT","target":"agent_intent","columns":["world_id","decision_ref_intent_intent_id"]},{"kind":"RECEIPT","target":"command_receipt","columns":["world_id","decision_ref_receipt_command_id"]}],"optional":true,"rule":"Optional linked actual intent or terminal command receipt; not an invented decision; owner/actor consistency required"}
 - `relationship_observer_id` : ID / REQUIRED — MA-192
 - `relationship_subject_id` : ID / REQUIRED — MA-192
 - `rule_version_rule_id` : ID / OPTIONAL_GROUP — MC-RelationshipAssessment.ruleVersion
 - `rule_version_version` : VERSION_TOKEN / OPTIONAL_GROUP — MC-RelationshipAssessment.ruleVersion
 - `assessment_kind` : DOMAIN_CODE / REQUIRED_CANDIDATE — D03-AUDIT
+- `decision_ref_kind` : DOMAIN_CODE / OPTIONAL — D03-v0.6 ; {"values":["INTENT","RECEIPT"]}
+- `decision_ref_intent_intent_id` : ID / OPTIONAL_GROUP — D03-v0.6
+- `decision_ref_receipt_command_id` : ID / OPTIONAL_GROUP — D03-v0.6
 
 - FK MA-192: (world_id, relationship_observer_id, relationship_subject_id) → relationship(world_id, observer_id, subject_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 - FK MC-RelationshipAssessment.ruleVersion: (world_id, rule_version_rule_id, rule_version_version) → rule_version(world_id, rule_id, version) optionnelle
+- FK D03-REF-relationship_assessment-decision_ref:INTENT: (world_id, decision_ref_intent_intent_id) → agent_intent(world_id, intent_id) optionnelle
+- FK D03-REF-relationship_assessment-decision_ref:RECEIPT: (world_id, decision_ref_receipt_command_id) → command_receipt(world_id, command_id) optionnelle
 
-
+- Contrainte candidate : Decision reference is optional and exactly one typed alternative when present; cannot infer permission
 
 ## link_ma_193_actor_observation_relationship_assessment
 PK: world_id, left_observation_id, right_assessment_id

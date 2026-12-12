@@ -146,11 +146,18 @@
       "relation": "causal_link",
       "field": "evidence_ref",
       "family": "REFERENCE_TARGET",
-      "type": "TYPED_REFERENCE_PENDING",
-      "disposition": "OPEN_OWNER_PROOF",
+      "type": "REFERENCE_PROJECTION",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-CausalLink.evidenceRef",
-      "contract": "Optional committed fact or qualified provenance evidence; distinguish causal inference and observed correlation.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "target": "domain_fact",
+        "columns": [
+          "world_id",
+          "evidence_fact_fact_id"
+        ],
+        "rule": "Committed supporting evidence, optional when no separate evidence exists; not a claim of causation proof; evidence at or before effect commit"
+      },
+      "proof": "v0.6 candidate reference/structured contract"
     },
     {
       "realm": "GT",
@@ -179,11 +186,18 @@
       "relation": "boundary_version",
       "field": "source_ref",
       "family": "REFERENCE_TARGET",
-      "type": "TYPED_REFERENCE_PENDING",
-      "disposition": "OPEN_OWNER_PROOF",
+      "type": "REFERENCE_PROJECTION",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-BoundaryVersion.sourceRef",
-      "contract": "Versioned dataset evidence; exact source edition and license; external locator belongs to evidence metadata.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "target": "reference_dataset",
+        "columns": [
+          "source_dataset_dataset_id",
+          "source_dataset_version"
+        ],
+        "rule": "Dataset edition must be in same pack's MA-008 manifest; exact source edition"
+      },
+      "proof": "v0.6 candidate reference/structured contract"
     },
     {
       "realm": "GT",
@@ -201,11 +215,19 @@
       "relation": "reference_dataset",
       "field": "source_ref",
       "family": "REFERENCE_TARGET",
-      "type": "TYPED_REFERENCE_PENDING",
-      "disposition": "OPEN_OWNER_PROOF",
+      "type": "STRUCTURED_CONTRACT",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-ReferenceDataset.sourceRef",
-      "contract": "External evidence locator and immutable edition/digest; not an internal polymorphic FK.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "schema": "EXTERNAL_EVIDENCE_V1",
+        "fields": {
+          "locator": "nonempty stable source locator",
+          "edition": "nonempty edition identifier",
+          "sha256": "64 lower-case hex digest"
+        },
+        "rule": "Evidence edition and digest are immutable; license is separate; locator is metadata, never executed"
+      },
+      "proof": "v0.6 candidate reference/structured contract"
     },
     {
       "realm": "GT",
@@ -493,22 +515,35 @@
       "relation": "mandate_status_history",
       "field": "reason_ref",
       "family": "REFERENCE_TARGET",
-      "type": "TYPED_REFERENCE_PENDING",
-      "disposition": "OPEN_OWNER_PROOF",
+      "type": "REFERENCE_PROJECTION",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-MandateStatusHistory.reasonRef",
-      "contract": "Typed legal decision or committed fact explaining transition; preserve history even if current status changes.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "target": "domain_fact",
+        "columns": [
+          "world_id",
+          "reason_fact_fact_id"
+        ],
+        "rule": "Committed legal transition fact explaining this mandate, not arbitrary event; owner validates mandate identity and authority"
+      },
+      "proof": "v0.6 candidate reference/structured contract"
     },
     {
       "realm": "CL",
       "relation": "office_incompatibility",
       "field": "condition_ref",
       "family": "REFERENCE_TARGET",
-      "type": "TYPED_REFERENCE_PENDING",
-      "disposition": "OPEN_OWNER_PROOF",
+      "type": "STRUCTURED_CONTRACT",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-OfficeIncompatibility.conditionRef",
-      "contract": "Versioned predicate in rule owner; no executable code supplied by content.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "schema": "RULE_CLAUSE_V1",
+        "fields": {
+          "clause_id": "stable clause in existing MA-044 rule version"
+        },
+        "rule": "Existing rule FK pins version; clause lookup must be declarative and owner-validated; no executable source supplied"
+      },
+      "proof": "v0.6 candidate reference/structured contract"
     },
     {
       "realm": "EP",
@@ -802,11 +837,19 @@
       "relation": "session",
       "field": "quorum_ref",
       "family": "REFERENCE_TARGET",
-      "type": "TYPED_REFERENCE_PENDING",
-      "disposition": "OPEN_OWNER_PROOF",
+      "type": "REFERENCE_PROJECTION",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-Session.quorumRef",
-      "contract": "Versioned applicable quorum procedure, not a stored current quorum result.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "target": "rule_version",
+        "columns": [
+          "world_id",
+          "quorum_rule_rule_id",
+          "quorum_rule_version"
+        ],
+        "rule": "Versioned procedure applicable to assembly/session; not quorum tally"
+      },
+      "proof": "v0.6 candidate reference/structured contract"
     },
     {
       "realm": "LG",
@@ -993,11 +1036,43 @@
       "relation": "task",
       "field": "authority_ref",
       "family": "REFERENCE_TARGET",
-      "type": "TYPED_REFERENCE_PENDING",
-      "disposition": "OPEN_OWNER_PROOF",
+      "type": "REFERENCE_PROJECTION",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-Task.authorityRef",
-      "contract": "Mandate or authorized institutional decision, valid at action time.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "discriminator": "authority_ref_kind",
+        "alternatives": [
+          {
+            "kind": "MANDATE",
+            "target": "mandate",
+            "columns": [
+              "world_id",
+              "authority_ref_mandate_mandate_id"
+            ]
+          },
+          {
+            "kind": "ACT",
+            "target": "enacted_act",
+            "columns": [
+              "world_id",
+              "authority_ref_act_act_id",
+              "authority_ref_act_version"
+            ]
+          },
+          {
+            "kind": "JUDGMENT",
+            "target": "judgment",
+            "columns": [
+              "world_id",
+              "authority_ref_judgment_judgment_id",
+              "authority_ref_judgment_version"
+            ]
+          }
+        ],
+        "optional": false,
+        "rule": "Local slice candidate authority types; owner validates validity, competence and jurisdiction at command time; autonomous does not mean unauthorized"
+      },
+      "proof": "v0.6 candidate reference/structured contract"
     },
     {
       "realm": "PA",
@@ -1137,11 +1212,18 @@
       "relation": "task_outcome",
       "field": "proof_ref",
       "family": "REFERENCE_TARGET",
-      "type": "TYPED_REFERENCE_PENDING",
-      "disposition": "OPEN_OWNER_PROOF",
+      "type": "REFERENCE_PROJECTION",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-TaskOutcome.proofRef",
-      "contract": "Owner-issued committed outcome evidence, not proof inferred from payment.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "target": "domain_fact",
+        "columns": [
+          "world_id",
+          "proof_fact_fact_id"
+        ],
+        "rule": "Owner-issued verified or rejected outcome fact for exact task; payment does not establish completion"
+      },
+      "proof": "v0.6 candidate reference/structured contract"
     },
     {
       "realm": "PA",
@@ -1750,11 +1832,32 @@
       "relation": "information_claim",
       "field": "source_ref",
       "family": "REFERENCE_TARGET",
-      "type": "TYPED_REFERENCE_PENDING",
-      "disposition": "OPEN_OWNER_PROOF",
+      "type": "TAGGED_VALUE_CONTRACT",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-InformationClaim.sourceRef",
-      "contract": "Typed fact or provenance of assertion; unverified claims must not become canonical facts.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "schema": "CLAIM_PROVENANCE_V1",
+        "variants": [
+          {
+            "kind": "FACT",
+            "required": [
+              "fact_id"
+            ]
+          },
+          {
+            "kind": "UNVERIFIED_ASSERTION",
+            "required": [
+              "source_label"
+            ]
+          },
+          {
+            "kind": "UNKNOWN",
+            "required": []
+          }
+        ],
+        "rule": "FACT resolves exact world fact with visibility check; provenance never converts assertion into fact; source_label not an actor identity FACT.fact_id is a projection of source_fact_id; do not persist a second copy."
+      },
+      "proof": "v0.6 candidate reference/structured contract"
     },
     {
       "realm": "MO",
@@ -2066,11 +2169,24 @@
       "relation": "storylet_template",
       "field": "preconditions",
       "family": "VALUE_CONTRACT",
-      "type": "STRUCTURED_VALUE_PENDING",
-      "disposition": "OPEN_OWNER_PROOF",
+      "type": "STRUCTURED_CONTRACT",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-StoryletTemplate.preconditions",
-      "contract": "Versioned declarative predicate over known facts and admissible state; no arbitrary mutation.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "schema": "STORYLET_PREDICATE_V1",
+        "ops": [
+          "ALL",
+          "ANY",
+          "KNOWN_FACT_KIND",
+          "ADMISSIBLE_COMMAND"
+        ],
+        "limits": {
+          "depth": 6,
+          "nodes": 64
+        },
+        "rule": "Read-only predicates evaluated against actor-known projection and owner eligibility; no NOT over hidden facts, no eval, no mutation; unknown predicate rejects template"
+      },
+      "proof": "v0.6 candidate reference/structured contract"
     },
     {
       "realm": "CN",
@@ -2095,11 +2211,20 @@
       "relation": "storylet_template",
       "field": "options",
       "family": "VALUE_CONTRACT",
-      "type": "STRUCTURED_VALUE_PENDING",
-      "disposition": "OPEN_OWNER_PROOF",
+      "type": "STRUCTURED_CONTRACT",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-StoryletTemplate.options",
-      "contract": "Ordered, stable option IDs with declarative command proposal and visibility predicates; result owned by target realm.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "schema": "STORYLET_OPTIONS_V1",
+        "fields": {
+          "option_id": "stable unique within template version",
+          "label_key": "localized presentation key",
+          "command": "owner realm, command kind and version",
+          "bindings": "declared context slot names"
+        },
+        "rule": "Ordered list of 1..16 options; optional no-op via explicit WAIT variant; owner validates typed payload and authority before mutation"
+      },
+      "proof": "v0.6 candidate reference/structured contract"
     },
     {
       "realm": "CN",
@@ -2447,22 +2572,51 @@
       "relation": "relationship_assessment",
       "field": "decision_ref",
       "family": "REFERENCE_TARGET",
-      "type": "TYPED_REFERENCE_PENDING",
-      "disposition": "OPEN_OWNER_PROOF",
+      "type": "REFERENCE_PROJECTION",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-RelationshipAssessment.decisionRef",
-      "contract": "Optional actual decision/intent/receipt, with explicit kind and owner.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "discriminator": "decision_ref_kind",
+        "alternatives": [
+          {
+            "kind": "INTENT",
+            "target": "agent_intent",
+            "columns": [
+              "world_id",
+              "decision_ref_intent_intent_id"
+            ]
+          },
+          {
+            "kind": "RECEIPT",
+            "target": "command_receipt",
+            "columns": [
+              "world_id",
+              "decision_ref_receipt_command_id"
+            ]
+          }
+        ],
+        "optional": true,
+        "rule": "Optional linked actual intent or terminal command receipt; not an invented decision; owner/actor consistency required"
+      },
+      "proof": "v0.6 candidate reference/structured contract"
     },
     {
       "realm": "GT",
       "relation": "territorial_coverage",
       "field": "coverage_ref",
       "family": "REFERENCE_TARGET",
-      "type": "TYPED_REFERENCE_PENDING",
-      "disposition": "OPEN_OWNER_PROOF",
+      "type": "REFERENCE_PROJECTION",
+      "disposition": "CANDIDATE_CONTRACT",
       "source": "MC-TerritorialCoverage.coverageRef",
-      "contract": "Versioned spatial coverage definition, units/method and source; no duplicate territory link.",
-      "proof": "owner contract + positive/negative fixture before acceptance"
+      "contract": {
+        "target": "reference_dataset",
+        "columns": [
+          "coverage_dataset_dataset_id",
+          "coverage_dataset_version"
+        ],
+        "rule": "Exact dataset for coverage geometry/definition; must be listed in same pack MA-008; territorial identities remain MA-194/195"
+      },
+      "proof": "v0.6 candidate reference/structured contract"
     },
     {
       "realm": "SP",

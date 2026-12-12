@@ -1,4 +1,4 @@
-# PA — modèle logique candidat v0.5
+# PA — modèle logique candidat v0.6
 
 ## agenda
 PK: world_id, agenda_id
@@ -22,14 +22,23 @@ PK: world_id, task_id
 - `task_id` : ID / REQUIRED — MC-Task.taskId
 - `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-Task.status ; {"values":["OPEN","OFFERED","ASSIGNED","RUNNING","BLOCKED","DONE","EXPIRED","CANCELLED"],"source":"docs/domain/state-machines.md"}
 - `due_at` : LOGICAL_INSTANT / CONDITIONAL_CANDIDATE — MC-Task.dueAt ; {"rule":"Optional explicit deadline only when task type permits open-ended work","source":"LC-15/AG-PA02","representation":"nonnegative exact logical instant"}
-- `authority_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-Task.authorityRef
+- `authority_ref` : REFERENCE_PROJECTION / DERIVED_CANDIDATE — MC-Task.authorityRef ; {"discriminator":"authority_ref_kind","alternatives":[{"kind":"MANDATE","target":"mandate","columns":["world_id","authority_ref_mandate_mandate_id"]},{"kind":"ACT","target":"enacted_act","columns":["world_id","authority_ref_act_act_id","authority_ref_act_version"]},{"kind":"JUDGMENT","target":"judgment","columns":["world_id","authority_ref_judgment_judgment_id","authority_ref_judgment_version"]}],"optional":false,"rule":"Local slice candidate authority types; owner validates validity, competence and jurisdiction at command time; autonomous does not mean unauthorized"}
 - `case_078_case_id` : ID / OPTIONAL_GROUP — MA-078
 - `execution_plan_080_plan_id` : ID / OPTIONAL_GROUP — MA-080
 - `execution_plan_080_version` : VERSION_TOKEN / OPTIONAL_GROUP — MA-080 ; {}
+- `authority_ref_kind` : DOMAIN_CODE / REQUIRED — D03-v0.6 ; {"values":["MANDATE","ACT","JUDGMENT"]}
+- `authority_ref_mandate_mandate_id` : ID / OPTIONAL_GROUP — D03-v0.6
+- `authority_ref_act_act_id` : ID / OPTIONAL_GROUP — D03-v0.6
+- `authority_ref_act_version` : VERSION_TOKEN / OPTIONAL_GROUP — D03-v0.6
+- `authority_ref_judgment_judgment_id` : ID / OPTIONAL_GROUP — D03-v0.6
+- `authority_ref_judgment_version` : VERSION_TOKEN / OPTIONAL_GROUP — D03-v0.6
 
 - FK MA-078: (world_id, case_078_case_id) → case(world_id, case_id) optionnelle
 - FK MA-080: (world_id, execution_plan_080_plan_id, execution_plan_080_version) → execution_plan(world_id, plan_id, version) optionnelle
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- FK D03-REF-task-authority_ref:MANDATE: (world_id, authority_ref_mandate_mandate_id) → mandate(world_id, mandate_id) optionnelle
+- FK D03-REF-task-authority_ref:ACT: (world_id, authority_ref_act_act_id, authority_ref_act_version) → enacted_act(world_id, act_id, version) optionnelle
+- FK D03-REF-task-authority_ref:JUDGMENT: (world_id, authority_ref_judgment_judgment_id, authority_ref_judgment_version) → judgment(world_id, judgment_id, version) optionnelle
 
 - Contrainte candidate : MA-080 optional plan id/version both present or absent
 
@@ -85,13 +94,15 @@ PK: world_id, outcome_id
 - `outcome_id` : ID / REQUIRED — MC-TaskOutcome.outcomeId
 - `status` : DOMAIN_CODE / REQUIRED_CANDIDATE — MC-TaskOutcome.status ; {"values":["VERIFIED","REJECTED"],"source":"SM-07/ES-30; immutable outcome attempt; correction new outcome","transitions":[],"qualification":"logical candidate vocabulary; owner ratification pending"}
 - `completed_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-TaskOutcome.completedAt ; {"rule":"Required for verified or rejected outcome occurrence; distinct from task deadline","source":"ES-30/SM-07","representation":"nonnegative exact logical instant"}
-- `proof_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-TaskOutcome.proofRef
+- `proof_ref` : REFERENCE_PROJECTION / DERIVED_CANDIDATE — MC-TaskOutcome.proofRef ; {"target":"domain_fact","columns":["world_id","proof_fact_fact_id"],"rule":"Owner-issued verified or rejected outcome fact for exact task; payment does not establish completion"}
 - `task_081_task_id` : ID / REQUIRED — MA-081
+- `proof_fact_fact_id` : ID / REQUIRED — D03-v0.6/task_outcome.proof_ref
 
 - FK MA-081: (world_id, task_081_task_id) → task(world_id, task_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- FK D03-REF-task_outcome-proof_ref: (world_id, proof_fact_fact_id) → domain_fact(world_id, fact_id) requise
 
-
+- Contrainte candidate : Evidence fact must be issued by task outcome owner for exact task; PF payment receipt insufficient
 
 ## agenda_reservation
 PK: world_id, reservation_id

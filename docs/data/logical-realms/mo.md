@@ -1,4 +1,4 @@
-# MO — modèle logique candidat v0.5
+# MO — modèle logique candidat v0.6
 
 ## publication
 PK: world_id, publication_id
@@ -19,13 +19,15 @@ PK: world_id, claim_id
 - `claim_id` : ID / REQUIRED — MC-InformationClaim.claimId
 - `kind` : DOMAIN_CODE / TO_QUALIFY — MC-InformationClaim.kind
 - `confidence` : EXACT_NUMBER / CONDITIONAL_CANDIDATE — MC-InformationClaim.confidence ; {"rule":"Exact normalized confidence [0,1] if assessed; absent means unknown, not zero or truth","source":"DC-03/RG-05; candidate representation"}
-- `source_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-InformationClaim.sourceRef
+- `source_ref` : TAGGED_VALUE_CONTRACT / REQUIRED_CANDIDATE — MC-InformationClaim.sourceRef ; {"schema":"CLAIM_PROVENANCE_V1","variants":[{"kind":"FACT","required":["fact_id"]},{"kind":"UNVERIFIED_ASSERTION","required":["source_label"]},{"kind":"UNKNOWN","required":[]}],"rule":"FACT resolves exact world fact with visibility check; provenance never converts assertion into fact; source_label not an actor identity FACT.fact_id is a projection of source_fact_id; do not persist a second copy."}
 - `publication_123_publication_id` : ID / OPTIONAL_GROUP — MA-123
+- `source_fact_id` : ID / OPTIONAL_GROUP — DC-03
 
 - FK MA-123: (world_id, publication_123_publication_id) → publication(world_id, publication_id) optionnelle
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- FK D03-REF-claim-fact: (world_id, source_fact_id) → domain_fact(world_id, fact_id) optionnelle
 
-
+- Contrainte candidate : FACT provenance iff source_fact_id present; UNKNOWN and UNVERIFIED_ASSERTION do not point to canonical fact; no hidden fact disclosure
 
 ## access_grant
 PK: world_id, grant_id

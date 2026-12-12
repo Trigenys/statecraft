@@ -1,6 +1,6 @@
-# D03 — MLD global v0.5
+# D03 — MLD global v0.6
 
-Statut candidat non accepté. D02 source 279fc47740af72015465f9c006320df319c281ab. 150 relations : 136 entités D02, 11 relations d'association et trois extensions CA candidates. 981 champs logiques, 196 associations, 25 règles, 20 realms, 106 champs ouverts. Aucun SQL ni choix moteur.
+Statut candidat non accepté. D02 source 279fc47740af72015465f9c006320df319c281ab. 150 relations : 136 entités D02, 11 relations d'association et trois extensions CA candidates. 1000 champs logiques, 196 associations, 25 règles, 20 realms, 93 champs ouverts. Aucun SQL ni choix moteur.
 
 ## Conventions
 Clés de monde et références typées à version exacte. Minima et exclusion temporelle contrôlés à la frontière propriétaire. Les valeurs exactes nécessitent précision et unités explicites. Projection traits reconstruite, pas de duplication du score ou registre financier. Les extensions CA et changements d'identité requièrent ratification D02. Les fiches de realms, registre et modèle JSON sont synchronisés.
@@ -202,3 +202,6 @@ Voir mld-cross-contracts.json et mld-consolidation.md pour les blocages non lev�
 
 ## Contrats v0.5
 169 champs examinés; 63 reclassés candidats, 106 restent en registre. 21 machines/états candidats, 62 commandes D01 recensées, payloads non qualifiés. 549 assertions de familles, 547 structurelles; 39 + 76 preuves précédentes reproduites. Les codes nouveaux ne sont pas des faits juridiques ni des paramètres calibrés.
+
+## Contrats v0.6
+25 références/valeurs examinées, 13 reclassées candidates, 12 preuves propriétaires restantes dans ce lot. Registre global 93 ouverts. 87 nouvelles assertions. Trois payloads seulement illustrés; pas de registre complet ni d'autorisation d'exécution. Les projections de références ne sont pas des colonnes physiques supplémentaires.

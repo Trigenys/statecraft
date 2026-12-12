@@ -1,4 +1,4 @@
-# CL — modèle logique candidat v0.5
+# CL — modèle logique candidat v0.6
 
 ## rule_version
 PK: world_id, rule_id, version
@@ -9,7 +9,7 @@ PK: world_id, rule_id, version
 - `valid_interval_from` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-RuleVersion.validInterval
 - `valid_interval_to` : LOGICAL_INSTANT / OPTIONAL — MC-RuleVersion.validInterval
 - `recorded_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-RuleVersion.recordedAt ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
-- `source_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-RuleVersion.sourceRef
+- `source_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-RuleVersion.sourceRef ; OPEN {"owner":"CL/GT","proposal":"Legal evidence versioned to pack and exact clause or new in-world act","evidence":"Prove both original legal source and amendment provenance; local pack evidence and authority rules"}
 - `world_country_034_country_instance_id` : ID / REQUIRED — MA-034
 
 - FK MA-034: (world_id, world_country_034_country_instance_id) → world_country(world_id, country_instance_id) requise
@@ -67,11 +67,13 @@ PK: world_id, mandate_id, change_id
 - `change_id` : ID / REQUIRED — MC-MandateStatusHistory.changeId
 - `effective_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-MandateStatusHistory.effectiveAt ; {"rule":"Nonnegative logical instant; owner records occurrence, not wall-clock","source":"DC-02/RG-07"}
 - `recorded_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-MandateStatusHistory.recordedAt ; {"rule":"nonnegative logical instant in same world; ordering check where applicable","source":"D03 candidate intrinsic logical domain"}
-- `reason_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-MandateStatusHistory.reasonRef
+- `reason_ref` : REFERENCE_PROJECTION / DERIVED_CANDIDATE — MC-MandateStatusHistory.reasonRef ; {"target":"domain_fact","columns":["world_id","reason_fact_fact_id"],"rule":"Committed legal transition fact explaining this mandate, not arbitrary event; owner validates mandate identity and authority"}
 - `resulting_status` : DOMAIN_CODE / REQUIRED_CANDIDATE — D03-AUDIT ; {"values":["PENDING","ACTIVE","SUSPENDED","ENDED"],"source":"SM-04"}
+- `reason_fact_fact_id` : ID / REQUIRED — D03-v0.6/mandate_status_history.reason_ref
 
 - FK MA-041: (world_id, mandate_id) → mandate(world_id, mandate_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- FK D03-REF-mandate_status_history-reason_ref: (world_id, reason_fact_fact_id) → domain_fact(world_id, fact_id) requise
 
 
 
@@ -96,7 +98,7 @@ PK: world_id, rule_version_ref_rule_id, rule_version_ref_version, office_pair_id
 - `office_pair_id` : ID / REQUIRED — MC-OfficeIncompatibility.officePairId
 - `valid_interval_from` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-OfficeIncompatibility.validInterval
 - `valid_interval_to` : LOGICAL_INSTANT / OPTIONAL — MC-OfficeIncompatibility.validInterval
-- `condition_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-OfficeIncompatibility.conditionRef
+- `condition_ref` : STRUCTURED_CONTRACT / REQUIRED_CANDIDATE — MC-OfficeIncompatibility.conditionRef ; {"schema":"RULE_CLAUSE_V1","fields":{"clause_id":"stable clause in existing MA-044 rule version"},"rule":"Existing rule FK pins version; clause lookup must be declarative and owner-validated; no executable source supplied"}
 - `rule_version_ref_rule_id` : ID / REQUIRED — MC-OfficeIncompatibility.ruleVersionRef
 - `rule_version_ref_version` : VERSION_TOKEN / REQUIRED — MC-OfficeIncompatibility.ruleVersionRef
 - `office_a_office_id` : ID / REQUIRED — MA-042

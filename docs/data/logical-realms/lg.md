@@ -1,4 +1,4 @@
-# LG — modèle logique candidat v0.5
+# LG — modèle logique candidat v0.6
 
 ## assembly
 PK: world_id, assembly_id
@@ -20,11 +20,14 @@ PK: world_id, session_id
 - `session_id` : ID / REQUIRED — MC-Session.sessionId
 - `opens_at` : LOGICAL_INSTANT / REQUIRED_CANDIDATE — MC-Session.opensAt ; {"rule":"Scheduled opening instant; actual opening separate committed fact","source":"ES-25","representation":"nonnegative exact logical instant"}
 - `status` : DOMAIN_CODE / TO_QUALIFY — MC-Session.status
-- `quorum_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-Session.quorumRef
+- `quorum_ref` : REFERENCE_PROJECTION / DERIVED_CANDIDATE — MC-Session.quorumRef ; {"target":"rule_version","columns":["world_id","quorum_rule_rule_id","quorum_rule_version"],"rule":"Versioned procedure applicable to assembly/session; not quorum tally"}
 - `assembly_065_assembly_id` : ID / REQUIRED — MA-065
+- `quorum_rule_rule_id` : ID / REQUIRED — D03-v0.6/session.quorum_ref
+- `quorum_rule_version` : VERSION_TOKEN / REQUIRED — D03-v0.6/session.quorum_ref
 
 - FK MA-065: (world_id, assembly_065_assembly_id) → assembly(world_id, assembly_id) requise
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
+- FK D03-REF-session-quorum_ref: (world_id, quorum_rule_rule_id, quorum_rule_version) → rule_version(world_id, rule_id, version) requise
 
 
 

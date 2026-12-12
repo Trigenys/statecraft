@@ -1,4 +1,4 @@
-# PF — modèle logique candidat v0.5
+# PF — modèle logique candidat v0.6
 
 ## account
 PK: world_id, account_id
@@ -96,7 +96,7 @@ PK: world_id, debt_id
 - `debt_id` : ID / REQUIRED — MC-PublicDebt.debtId
 - `principal` : MONEY_EXACT / REQUIRED_CANDIDATE — MC-PublicDebt.principal ; {"rule":"nonnegative exact amount; currency scale/rounding and compensation rules pending","source":"D03 candidate intrinsic logical domain"}
 - `currency` : CURRENCY_CODE / REQUIRED_CANDIDATE — MC-PublicDebt.currency ; {"rule":"versioned currency identifier; same currency unless explicit FX contract","source":"D03 candidate intrinsic logical domain"}
-- `terms_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-PublicDebt.termsRef
+- `terms_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-PublicDebt.termsRef ; OPEN {"owner":"PF","proposal":"Owner-versioned debt terms and repayment schedule; no duplicate principal/ledger","evidence":"Specify issuer, creditor, interest conventions, exact dates and schedule identities"}
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 

@@ -1,4 +1,4 @@
-# EC — modèle logique candidat v0.5
+# EC — modèle logique candidat v0.6
 
 ## incident
 PK: world_id, incident_id
@@ -23,7 +23,7 @@ PK: world_id, hazard_id, version
 - `hazard_id` : ID / REQUIRED — MC-Hazard.hazardId
 - `version` : VERSION_TOKEN / REQUIRED — MC-Hazard.version
 - `model_version` : VERSION_TOKEN / REQUIRED_CANDIDATE — MC-Hazard.modelVersion ; {"rule":"nonempty immutable version token; owner resolution required","source":"D03 candidate intrinsic logical domain"}
-- `exposure_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-Hazard.exposureRef
+- `exposure_ref` : TYPED_REFERENCE_PENDING / TO_QUALIFY — MC-Hazard.exposureRef ; OPEN {"owner":"EC/GT/IP","proposal":"Versioned territorial exposure and model inputs; actual asset damage remains IP","evidence":"Qualify hazard-specific exposure dimensions and source data"}
 
 - FK SCOPE-WORLD: (world_id) → world_session(world_id) requise
 
