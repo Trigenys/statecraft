@@ -1,0 +1,25 @@
+name: D04 candidate SQLite
+on:
+  pull_request:
+    paths:
+      - 'db/schema/**'
+      - 'docs/data/mld-model.json'
+      - '.github/workflows/d04-sqlite.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: node db/schema/generate.mjs --check
+      - run: python db/schema/qualify.py --subset
+      - run: python db/schema/qualify.py
