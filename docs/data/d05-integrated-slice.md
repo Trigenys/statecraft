@@ -9,3 +9,7 @@ Two independent CI lanes:
 - Concurrency: two independent WAL connections race the same command; one applied, one replay, one impact and one follow-on.
 
 Limits: fixed single-world schedule and exact payloads, not generic registry or dispatcher; no real authority or finance payment, no automatic general event propagation, no load benchmark, no production activation. Appraisal is deliberately bounded stress not personality calibration. All 86 owner contracts remain OPEN. Next: extract reusable runtime boundary and consolidate evidence mapping; no new parallel isolated lab required for this slice.
+
+## Economic expansion
+
+See [Economic feedback contract](../domain/economic-feedback-contract.md) for the candidate R03/B03/B04 closed-loop macro/micro economy, public finance, trade and bank funding. The existing crisis slice remains a bounded test, not the economic runtime.
