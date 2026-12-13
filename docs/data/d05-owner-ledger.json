@@ -8,42 +8,48 @@
       "relation": "scheduled_event",
       "contract": "Strict future (tick,phase) relative to trigger; stable (due_time,phase,priority,sequence,schedule_id); committed receipt lookup by command_id; payload fingerprint match",
       "plannedLane": "unassigned",
-      "status": "OPEN"
+      "status": "OPEN",
+      "integrationPlannedLane": "crisis-vertical-slice"
     },
     {
       "id": "OC-002",
       "relation": "scheduled_event",
       "contract": "Phase codes ordered by DC-09 list, not alphabetical; retry preserves command identity and cannot repeat successful receipt",
       "plannedLane": "unassigned",
-      "status": "OPEN"
+      "status": "OPEN",
+      "integrationPlannedLane": "crisis-vertical-slice"
     },
     {
       "id": "OC-003",
       "relation": "command_receipt",
       "contract": "Terminal receipt immutable; replay with same fingerprint returns receipt; conflicting fingerprint rejected",
       "plannedLane": "root-contracts",
-      "status": "OPEN"
+      "status": "OPEN",
+      "integrationPlannedLane": "crisis-vertical-slice"
     },
     {
       "id": "OC-004",
       "relation": "domain_fact",
       "contract": "occurred_at <= recorded_at; source_ref owner contract still open; commit_sequence never reused",
       "plannedLane": "root-contracts",
-      "status": "OPEN"
+      "status": "OPEN",
+      "integrationPlannedLane": "crisis-vertical-slice"
     },
     {
       "id": "OC-005",
       "relation": "causal_link",
       "contract": "cause_ref != effect_ref; strict causal order of committed events, not wall-clock",
       "plannedLane": "root-contracts",
-      "status": "OPEN"
+      "status": "OPEN",
+      "integrationPlannedLane": "crisis-vertical-slice"
     },
     {
       "id": "OC-006",
       "relation": "causal_link",
       "contract": "Evidence fact, when present, belongs to same world and has commit_sequence <= effect commit_sequence; causal order is separate",
       "plannedLane": "root-contracts",
-      "status": "OPEN"
+      "status": "OPEN",
+      "integrationPlannedLane": "crisis-vertical-slice"
     },
     {
       "id": "OC-007",
@@ -116,7 +122,8 @@
       "relation": "memory",
       "contract": "Memory character matches observation actor; observed_at derives from exposure if same occurrence",
       "plannedLane": "information",
-      "status": "OPEN"
+      "status": "OPEN",
+      "integrationPlannedLane": "crisis-vertical-slice"
     },
     {
       "id": "OC-017",
@@ -130,7 +137,8 @@
       "relation": "actor_observation",
       "contract": "Exactly one primary object (claim or fact) per observed occurrence; permission at observation and projection",
       "plannedLane": "information",
-      "status": "OPEN"
+      "status": "OPEN",
+      "integrationPlannedLane": "crisis-vertical-slice"
     },
     {
       "id": "OC-019",
@@ -295,7 +303,8 @@
       "relation": "task_outcome",
       "contract": "Evidence fact must be issued by task outcome owner for exact task; PF payment receipt insufficient",
       "plannedLane": "unassigned",
-      "status": "OPEN"
+      "status": "OPEN",
+      "integrationPlannedLane": "crisis-vertical-slice"
     },
     {
       "id": "OC-041",
@@ -316,7 +325,8 @@
       "relation": "appropriation",
       "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
       "plannedLane": "unassigned",
-      "status": "OPEN"
+      "status": "OPEN",
+      "integrationPlannedLane": "crisis-vertical-slice"
     },
     {
       "id": "OC-044",
@@ -565,7 +575,8 @@
       "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
       "plannedLane": "unassigned",
       "status": "OPEN",
-      "worldPlannedLane": "infrastructure"
+      "worldPlannedLane": "infrastructure",
+      "integrationPlannedLane": "crisis-vertical-slice"
     },
     {
       "id": "OC-077",
@@ -625,7 +636,8 @@
       "relation": "character_psychology",
       "contract": "Named activated characters only; archetype provenance; player priorities explicit command; NPC changes observed evidence; atomic with traits and receipts",
       "plannedLane": "psychology",
-      "status": "OPEN"
+      "status": "OPEN",
+      "integrationPlannedLane": "crisis-vertical-slice"
     },
     {
       "id": "OC-085",
@@ -639,7 +651,8 @@
       "relation": "character_appraisal_receipt",
       "contract": "Idempotent by observation/rule version; owner commits profile revision and receipt atomically; accessible observation only; event-level dedup across exposures remains open",
       "plannedLane": "unassigned",
-      "status": "OPEN"
+      "status": "OPEN",
+      "integrationPlannedLane": "crisis-vertical-slice"
     }
   ]
 }
