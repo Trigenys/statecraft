@@ -31,7 +31,7 @@ def main():
             change(db,'ma','a0','ACTIVE',0,0)
             change(db,'mb','b0','ACTIVE',0,0)
         manifest=db.execute("SELECT manifest_hash FROM country_pack_manifest WHERE pack_id='fiction' AND version='1'").fetchone()[0]
-        a=Authority([Competence('fiction','1',manifest,'authority-law','1',office,'1',action,limit,currency)
+        a=Authority([Competence('fiction','1',manifest,'authority-law','1',RULE_SOURCE,office,'1',action,limit,currency)
                      for office,action,limit,currency in [('o','PROPOSE',None,None),('x','APPROVE',5000,'TEST')]])
         q=Request('a','ma','c','j','local','PROPOSE','authority-law','1')
         qb=Request('b','mb','c','j','local','APPROVE','authority-law','1',4000,'TEST')
