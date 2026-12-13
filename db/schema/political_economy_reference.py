@@ -25,9 +25,10 @@ CREATE TABLE r03_subsidy_decision(
 def deny(ok,reason):
     if not ok: raise Rejected(reason)
 
-def install(authority,minister,executive,startups,vacancies,preferences,policies,demand):
+def install(authority,minister,executive,startups,vacancies,preferences,policies,demand,social=None):
     k=Kernel(Registry()); events=EventRegistry(); routes=PolicyRegistry(events)
     rate=30; max_imports=40; ceiling=rate*max_imports
+    social_hook=None if social is None else social(k)
     def verify(db,e,s):
         row=db.execute("SELECT evidence FROM r03_unified_period WHERE world_id=? AND tick=? AND command_id=?",(e.world,e.tick,e.command)).fetchone()
         return bool(row and s=={'period':e.tick,'severity':max(0,100-json.loads(row[0])['upstream_output']['firm'])})
@@ -47,6 +48,7 @@ def install(authority,minister,executive,startups,vacancies,preferences,policies
             f=events.emit(db,k,e,'energy-'+str(e.tick),'EnergyOutputObserved','1',
                            {'period':e.tick,'severity':max(0,100-evidence['upstream_output']['firm'])})
             routes.route(db,k,f)
+        if social_hook is not None: social_hook(db,e,k,evidence)
     def policy(db,e,p):
         row=db.execute("SELECT rate,ceiling,actual FROM r03_subsidy_decision WHERE world_id=? AND target_tick=?",(e.world,e.tick)).fetchone()
         require(p.subsidy_per_import==0,'scenario has preexisting subsidy')

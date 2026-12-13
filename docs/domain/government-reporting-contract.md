@@ -17,3 +17,7 @@ Bounded agent reference: [D05 government reference](../data/d05-government-refer
 ## Economic-to-government research reference
 
 See [observed economic shock and scoped response](../../research/models/r03-political-economy-reference.md). One bounded reporting and subsidy cycle, no production activation.
+
+## Public outcomes and civic appraisal
+
+See [civic appraisal reference](../../research/models/r03-civic-economy-reference.md): public outcome exposure, stable Big Five, short-term stress and distinct opinion. Research only.

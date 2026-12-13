@@ -13,7 +13,7 @@ from multisector_reference import Policy
 from authority_reference import Authority,Competence,Request
 from political_economy_reference import DDL,install
 
-def run(shock,budget,fault=False):
+def run(shock,budget,fault=False,social=False):
     db=seed(); c=Checks()
     try:
         lift(db,'employment_contract','rule_version','domain_fact','agent_intent')
@@ -36,13 +36,22 @@ def run(shock,budget,fault=False):
             db.execute("INSERT INTO bill VALUES('w','response-bill','1','ADOPTED',1)")
             db.execute("INSERT INTO enacted_act VALUES('w','response-act','1',2,3,'EFFECTIVE','response-bill','1')")
             db.execute("INSERT INTO appropriation VALUES('w','fuel-response',?,'TEST',0,NULL,'response-act','1')",(budget,))
+        if social:
+            from civic_economy_reference import DDL as CIVIC,RULE,RULE_SOURCE,install as civic
+            from qualify_transactions import activate,DIMENSIONS
+            db.executescript(CIVIC)
+            for actor,n in [('a',80),('b',20),('outsider',50)]:
+                activate(db,'w',actor,'profile-'+actor,{d:n if d=='neuroticism' else 50 for d in DIMENSIONS})
+            with tx(db):
+                db.execute("INSERT INTO rule_version VALUES('w',?,'1',0,50,0,?,'c')",(RULE,RULE_SOURCE))
+                db.executemany("INSERT INTO r03_civic_opinion VALUES('w',?,50)",[(x,) for x in ('a','b','outsider')])
         a=Authority([Competence('p','1','fixture','authority-law','1',source,'o','1','PROPOSE'),
             Competence('p','1','fixture','authority-law','1',source,'x','1','SUBSIDIZE',1200,'TEST')])
         minister=Request('minister','ma','c','j','t','PROPOSE','authority-law','1')
         executive=Request('executive','mb','c','j','t','SUBSIDIZE','authority-law','1')
         p=Policy(fuel_loss=90,import_limit=40) if shock else Policy()
         k=install(a,minister,executive,[Startup('cheap',10,10,5,3000),Startup('expensive',10,20,20,3000)],
-            [Vacancy('cheap',50,1),Vacancy('expensive',70,1)],{'a':('cheap',),'b':('expensive',)},[p]*3,10)
+            [Vacancy('cheap',50,1),Vacancy('expensive',70,1)],{'a':('cheap',),'b':('expensive',)},[p]*3,10,social=(lambda kernel:civic(kernel,('a','b'))) if social else None)
         with tx(db):
             for id in ('cheap','expensive'):
                 k.enqueue(db,Envelope('w','register-'+id,'register-'+id,'EE','RegisterStartup','1',20,'OWNER_EXECUTION',0,None,{'firm':id}))
@@ -56,7 +65,13 @@ def run(shock,budget,fault=False):
             if e.kind=='DecideFuelSubsidy' and fault:
                 c.reject('interrupted decision',lambda:k.dispatch(db,'w',sid,True),(RuntimeError,))
                 c.ok('decision rollback no reservation',db.execute("SELECT count(*) FROM r03_subsidy_decision").fetchone()==(0,) and db.execute("SELECT count(*) FROM commitment").fetchone()==(0,))
+            if social and e.kind=='AppraiseEconomicBulletin' and fault and tick==22 and e.payload['actor']=='a':
+                before=db.execute("SELECT stress FROM character_psychology WHERE character_id='a'").fetchone()
+                c.reject('interrupted citizen appraisal',lambda:k.dispatch(db,'w',sid,True),(RuntimeError,))
+                c.ok('appraisal rollback',db.execute("SELECT stress FROM character_psychology WHERE character_id='a'").fetchone()==before and db.execute("SELECT count(*) FROM r03_civic_appraisal").fetchone()==(0,))
             outcomes[e.kind]=k.dispatch(db,'w',sid)
+            if social and e.kind=='AppraiseEconomicBulletin':
+                c.ok('appraisal replay '+sid,k.dispatch(db,'w',sid)=='REPLAY')
             if e.kind=='PublishEnergyReport':
                 c.ok('publication not knowledge',knowledge(db,'w','minister',tick)==[] and knowledge(db,'w','executive',tick)==[])
             if e.kind=='TransmitReport':
@@ -78,6 +93,16 @@ def run(shock,budget,fault=False):
             c.ok('insufficient budget rejects decision',outcomes.get('DecideFuelSubsidy')=='REJECTED' and periods[2]['subsidy']==0)
         else:
             c.ok('normal evidence no escalation', 'TransmitReport' not in outcomes and 'DecideFuelSubsidy' not in outcomes and periods[2]['subsidy']==0)
+        if social:
+            rows=db.execute("SELECT actor,source_fact,stress_after,trust_after FROM r03_civic_appraisal ORDER BY source_fact,actor").fetchall()
+            c.ok('two readers each appraise three public outcomes',len(rows)==6)
+            c.ok('unexposed profile unchanged',db.execute("SELECT stress FROM character_psychology WHERE character_id='outsider'").fetchone()==(50,) and db.execute("SELECT trust FROM r03_civic_opinion WHERE actor='outsider'").fetchone()==(50,))
+            c.ok('five stable traits retained per profile',db.execute("SELECT count(*) FROM character_trait_state").fetchone()==(15,) and db.execute("SELECT character_id,value FROM character_trait_state WHERE dimension='neuroticism' ORDER BY character_id").fetchall()==[('a',80),('b',20),('outsider',50)])
+            c.ok('all other traits unchanged',not db.execute("SELECT 1 FROM character_trait_state WHERE dimension!='neuroticism' AND value!=50").fetchone())
+            c.ok('no confidential report in citizen memory',all(x[0].startswith('bulletin-') for actor in ('a','b') for x in knowledge(db,'w',actor,24)))
+            c.ok('appraisal receipts reconcile',db.execute("SELECT count(*) FROM character_appraisal_receipt").fetchone()==(6,))
+            if shock:c.ok('same outcome heterogeneous short-term stress',rows[0][2]>rows[1][2])
+            return periods,c.items,rows
         return periods,c.items
     finally: db.close()
 def main():
