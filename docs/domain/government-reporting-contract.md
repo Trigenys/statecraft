@@ -11,3 +11,5 @@ User-approved product direction: sectoral problems are detected and escalated by
 - R03 calibrates detection delays/agent behaviors, B01/B02 kernel and authority, B03/B04 economic decisions; MVP depth remains at gates. No implementation claim.
 
 Reference implementation: [D05 authority reference](../data/d05-authority-reference.md). Synthetic scope checks only; ministry routing remains to implement.
+
+Bounded agent reference: [D05 government reference](../data/d05-government-reference.md). No production activation.

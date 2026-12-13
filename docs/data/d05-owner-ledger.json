@@ -146,7 +146,8 @@
       "contract": "Exactly one primary object (claim or fact) per observed occurrence; permission at observation and projection",
       "plannedLane": "information",
       "status": "OPEN",
-      "integrationPlannedLane": "crisis-vertical-slice"
+      "integrationPlannedLane": "crisis-vertical-slice",
+      "governmentReferenceEvidence": "government_reference.py + qualify_government_reference.py (CI pending)"
     },
     {
       "id": "OC-019",
@@ -439,7 +440,8 @@
       "relation": "access_grant",
       "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
       "plannedLane": "information",
-      "status": "OPEN"
+      "status": "OPEN",
+      "governmentReferenceEvidence": "government_reference.py + qualify_government_reference.py (CI pending)"
     },
     {
       "id": "OC-057",
@@ -582,7 +584,8 @@
       "relation": "information_recipient",
       "contract": "Exactly one typed alternative; canonical wrapper unique per source; current authorization still checked",
       "plannedLane": "information",
-      "status": "OPEN"
+      "status": "OPEN",
+      "governmentReferenceEvidence": "government_reference.py + qualify_government_reference.py (CI pending)"
     },
     {
       "id": "OC-076",
