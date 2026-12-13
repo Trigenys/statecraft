@@ -1,0 +1,609 @@
+{
+  "sourceCommit": "0efbd7b305947e2d994fab2b2da6fdbbff90e5f6",
+  "policy": "Every source contract retained verbatim; mapping to a lane is planning, not acceptance. Partial fixtures never close the entire contract.",
+  "count": 86,
+  "contracts": [
+    {
+      "id": "OC-001",
+      "relation": "scheduled_event",
+      "contract": "Strict future (tick,phase) relative to trigger; stable (due_time,phase,priority,sequence,schedule_id); committed receipt lookup by command_id; payload fingerprint match",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-002",
+      "relation": "scheduled_event",
+      "contract": "Phase codes ordered by DC-09 list, not alphabetical; retry preserves command identity and cannot repeat successful receipt",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-003",
+      "relation": "command_receipt",
+      "contract": "Terminal receipt immutable; replay with same fingerprint returns receipt; conflicting fingerprint rejected",
+      "plannedLane": "root-contracts",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-004",
+      "relation": "domain_fact",
+      "contract": "occurred_at <= recorded_at; source_ref owner contract still open; commit_sequence never reused",
+      "plannedLane": "root-contracts",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-005",
+      "relation": "causal_link",
+      "contract": "cause_ref != effect_ref; strict causal order of committed events, not wall-clock",
+      "plannedLane": "root-contracts",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-006",
+      "relation": "causal_link",
+      "contract": "Evidence fact, when present, belongs to same world and has commit_sequence <= effect commit_sequence; causal order is separate",
+      "plannedLane": "root-contracts",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-007",
+      "relation": "territory",
+      "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-008",
+      "relation": "boundary_version",
+      "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-009",
+      "relation": "boundary_version",
+      "contract": "RG-01 source dataset must be listed under same pack/version in MA-008",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-010",
+      "relation": "constituency",
+      "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-011",
+      "relation": "cohort",
+      "contract": "RG-01: catalogue territory_pack_id/territory_version must equal pin of owner resolved through MA-014; no inference by matching pack alone",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-012",
+      "relation": "demographic_flow",
+      "contract": "BIRTH destination only; DEATH origin only; INTERNAL_MOVE both distinct in same world; IMMIGRATION destination only; EMIGRATION origin only; count >0; external vs internal conservation explicit",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-013",
+      "relation": "cohort_membership",
+      "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-014",
+      "relation": "character",
+      "contract": "Profile absent until detailed simulation activated; exactly five trait rows when activated",
+      "plannedLane": "psychology",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-015",
+      "relation": "relationship",
+      "contract": "observer_id != subject_id; all four baseline axes 0..100; gauge is projection",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-016",
+      "relation": "memory",
+      "contract": "Memory character matches observation actor; observed_at derives from exposure if same occurrence",
+      "plannedLane": "information",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-017",
+      "relation": "relationship_modifier",
+      "contract": "Observer must match exposure actor; private knowledge not transferred by modifier",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-018",
+      "relation": "actor_observation",
+      "contract": "Exactly one primary object (claim or fact) per observed occurrence; permission at observation and projection",
+      "plannedLane": "information",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-019",
+      "relation": "rule_version",
+      "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+      "plannedLane": "root-contracts",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-020",
+      "relation": "office_definition",
+      "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-021",
+      "relation": "mandate",
+      "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-022",
+      "relation": "mandate",
+      "contract": "Current status is owner-maintained cache of effective status history at current logical instant; order by effective_at then recorded_at then change_id only after legal precedence qualified; no independent mutation; historical future transitions must not alter current status",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-023",
+      "relation": "jurisdiction",
+      "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-024",
+      "relation": "office_incompatibility",
+      "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-025",
+      "relation": "membership",
+      "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-026",
+      "relation": "nomination",
+      "contract": "decided_at present iff ACCEPTED/REFUSED",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-027",
+      "relation": "candidacy",
+      "contract": "registered_at required for REGISTERED/WITHDRAWN/CLOSED",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-028",
+      "relation": "candidacy",
+      "contract": "Route permitted by exact election rule; PARTY_NOMINATION requires accepted nomination of same character; INDEPENDENT requires no nomination and explicit permission.",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-029",
+      "relation": "election",
+      "contract": "open_at < close_at when schedule exists; no casting outside authorized window",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-030",
+      "relation": "election",
+      "contract": "RG-01: catalogue constituency_054_pack_id/constituency_054_version must equal pin of owner resolved through MA-053 → MA-035; no inference by matching pack alone",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-031",
+      "relation": "ballot",
+      "contract": "Choice option same election; missing only for invalid ballot as defined by pack",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-032",
+      "relation": "campaign_activity",
+      "contract": "window_to absent ou strictement supérieur à window_from",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-033",
+      "relation": "campaign_activity",
+      "contract": "Resource projection never creates payment, booking or balance.",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-034",
+      "relation": "bill",
+      "contract": "submitted_at required after DRAFT",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-035",
+      "relation": "vote",
+      "contract": "RG-18 unique voter character / subject version / round (derive from mandate, not mandate id alone); validate owner at cast_at",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-036",
+      "relation": "vote",
+      "contract": "Mandate validity and authority at cast_at; round scoped to subject version",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-037",
+      "relation": "agenda",
+      "contract": "window_to absent ou strictement supérieur à window_from",
+      "plannedLane": "agenda",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-038",
+      "relation": "task",
+      "contract": "MA-080 optional plan id/version both present or absent",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-039",
+      "relation": "delegation",
+      "contract": "offered_at < expires_at; no acceptance at/after expiry",
+      "plannedLane": "agenda",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-040",
+      "relation": "task_outcome",
+      "contract": "Evidence fact must be issued by task outcome owner for exact task; PF payment receipt insufficient",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-041",
+      "relation": "agenda_reservation",
+      "contract": "interval_to absent ou strictement supérieur à interval_from",
+      "plannedLane": "agenda",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-042",
+      "relation": "agenda_reservation",
+      "contract": "Reservation interval has finite positive duration for booked slot; active non-overlap checked at PA boundary",
+      "plannedLane": "agenda",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-043",
+      "relation": "appropriation",
+      "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-044",
+      "relation": "financial_obligation",
+      "contract": "RG-19 exactly one primary provenance; sum effective allocations <= due; no balance duplication",
+      "plannedLane": "finance",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-045",
+      "relation": "financial_obligation",
+      "contract": "SETTLED requires effective allocation total equal due; OPEN may include partial; CANCELLED cannot erase paid history; remaining cancellation/compensation owner PF.",
+      "plannedLane": "finance",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-046",
+      "relation": "market",
+      "contract": "RG-01: catalogue product_definition_179_pack_id/product_definition_179_version must equal pin of owner resolved through PACK-PIN-market; no inference by matching pack alone",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-047",
+      "relation": "enterprise",
+      "contract": "RG-01: catalogue territory_pack_id/territory_version must equal pin of owner resolved through PACK-PIN-enterprise; no inference by matching pack alone",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-048",
+      "relation": "inventory",
+      "contract": "RG-01: catalogue product_definition_176_pack_id/product_definition_176_version must equal pin of owner resolved through MA-107 → PACK-PIN-enterprise; no inference by matching pack alone",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-049",
+      "relation": "inventory",
+      "contract": "Local aggregate stock one per exact product edition; quantity and unit reconciled with production/delivery movements; no duplicate stock per item alias",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-050",
+      "relation": "employment_contract",
+      "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-051",
+      "relation": "employment_contract",
+      "contract": "Exactly one named or represented worker; validate weight and cohort coverage",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-052",
+      "relation": "monetary_policy",
+      "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-053",
+      "relation": "public_asset",
+      "contract": "RG-01: catalogue territory_pack_id/territory_version must equal pin of owner resolved through PACK-PIN-public_asset; no inference by matching pack alone",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-054",
+      "relation": "delivery_milestone",
+      "contract": "verified_at iff VERIFIED",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-055",
+      "relation": "information_claim",
+      "contract": "FACT provenance iff source_fact_id present; UNKNOWN and UNVERIFIED_ASSERTION do not point to canonical fact; no hidden fact disclosure",
+      "plannedLane": "information",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-056",
+      "relation": "access_grant",
+      "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+      "plannedLane": "information",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-057",
+      "relation": "organization_membership",
+      "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-058",
+      "relation": "state_relation",
+      "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-059",
+      "relation": "scene_instance",
+      "contract": "RG-01: catalogue template_pack_id/template_version must equal pin of owner resolved through PACK-PIN-scene_instance; no inference by matching pack alone",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-060",
+      "relation": "choice_proposal",
+      "contract": "RESOLVED requires matching committed receipt; receipt rejection resolves choice but creates no success fact",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-061",
+      "relation": "household_cohort_weight",
+      "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-062",
+      "relation": "household_cohort_weight",
+      "contract": "RG-02: no overlapping intervals for same household/cohort; adjacency allowed",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-063",
+      "relation": "electorate_snapshot",
+      "contract": "Frozen snapshot cannot mutate; new version required",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-064",
+      "relation": "election_option",
+      "contract": "CANDIDATE exactly one associated candidacy in same election; LIST membership/ordering pack-qualified; BLANK no linked candidacy.",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-065",
+      "relation": "result_allocation",
+      "contract": "One aggregate result per option; no duplicate counted votes/seats per option",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-066",
+      "relation": "party_statute_version",
+      "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+      "plannedLane": "root-contracts",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-067",
+      "relation": "vote_subject",
+      "contract": "Covered subject kinds require exactly one applicable source; unknown procedure remains qualification blocker",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-068",
+      "relation": "vote_subject",
+      "contract": "One complete typed target matching covered kind; unsupported kinds cannot instantiate until owner extension",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-069",
+      "relation": "task_assignment",
+      "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+      "plannedLane": "agenda",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-070",
+      "relation": "task_assignment",
+      "contract": "Active assignment requires valid interval, maximum per task according to RG-21; historical assignment retained",
+      "plannedLane": "agenda",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-071",
+      "relation": "task_assignment",
+      "contract": "Optional offer must be ACCEPTED and match same task and actor; active assignment and reservation committed atomically at PA boundary",
+      "plannedLane": "agenda",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-072",
+      "relation": "account_owner",
+      "contract": "Exactly one typed alternative; canonical wrapper unique per source",
+      "plannedLane": "finance",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-073",
+      "relation": "obligation_source",
+      "contract": "exactly one typed alternative; discriminator matches; committed obligation exactly one PRIMARY source; source category compatible; supporting provenance cannot bypass maxima",
+      "plannedLane": "finance",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-074",
+      "relation": "production_movement",
+      "contract": "RG-01: catalogue product_definition_178_pack_id/product_definition_178_version must equal pin of owner resolved through MA-177 → MA-108 → PACK-PIN-enterprise; no inference by matching pack alone",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-075",
+      "relation": "information_recipient",
+      "contract": "Exactly one typed alternative; canonical wrapper unique per source; current authorization still checked",
+      "plannedLane": "information",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-076",
+      "relation": "asset_capacity_contribution",
+      "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-077",
+      "relation": "treaty_party",
+      "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-078",
+      "relation": "international_membership",
+      "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-079",
+      "relation": "relationship_assessment",
+      "contract": "Decision reference is optional and exactly one typed alternative when present; cannot infer permission",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-080",
+      "relation": "relationship_assessment",
+      "contract": "All MA-193 observations belong to assessment observer and occurred no later than as_of; observation access valid at exposure; no privileged view.",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-081",
+      "relation": "territorial_coverage",
+      "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-082",
+      "relation": "territorial_coverage",
+      "contract": "RG-25 coverage dataset must be listed in same pack/version in MA-008",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-083",
+      "relation": "link_ma_037_territory_jurisdiction",
+      "contract": "RG-01: catalogue left_pack_id/left_version must equal pin of owner resolved through MA-037:jurisdiction → MA-036; no inference by matching pack alone",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-084",
+      "relation": "character_psychology",
+      "contract": "Named activated characters only; archetype provenance; player priorities explicit command; NPC changes observed evidence; atomic with traits and receipts",
+      "plannedLane": "psychology",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-085",
+      "relation": "character_trait_state",
+      "contract": "Exactly one row per five dimensions at activation; no redundant four-trait or current MBTI type",
+      "plannedLane": "psychology",
+      "status": "OPEN"
+    },
+    {
+      "id": "OC-086",
+      "relation": "character_appraisal_receipt",
+      "contract": "Idempotent by observation/rule version; owner commits profile revision and receipt atomically; accessible observation only; event-level dedup across exposures remains open",
+      "plannedLane": "unassigned",
+      "status": "OPEN"
+    }
+  ]
+}
