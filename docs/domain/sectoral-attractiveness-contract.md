@@ -46,3 +46,7 @@ B03 minimal: one sector, two locations, one competitive instrument, one tax inst
 ## Institutional reporting
 
 See [Government reporting and ministerial autonomy](government-reporting-contract.md) for diagnostic reporting, escalation and authority before sectoral interventions.
+
+## Executable research reference
+
+See [competitive grants and targeted tax relief](../../research/models/r03-attractiveness-reference.md). Partial SAT-02/03/04 only, research extension distinct from production DDL.

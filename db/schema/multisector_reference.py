@@ -42,7 +42,7 @@ def ordered(recipes):
         done.extend(ready)
     return [specs[s] for s in done]
 
-def step(recipes,policy,cash,stock):
+def step(recipes,policy,cash,stock,tax_rates=None):
     rs=ordered(recipes); sectors=tuple(r.sector for r in rs); fuel=next(r for r in rs if r.sector=='firm')
     require(set(stock)==set(sectors) and set(cash)==set(sectors)|{'household','treasury','bank','external'},'scope mismatch')
     require(all(type(v) is int and 0<=v<=10**12 for v in (*cash.values(),*stock.values())),'invalid opening stock/cash')
@@ -85,7 +85,9 @@ def step(recipes,policy,cash,stock):
     for r in sorted(rs,key=lambda r:(r.sector!='agriculture',r.sector)):
         s=r.sector; qty=min(r.household_demand,stock[s],cash['household']//prices[s])
         purchase('household',s,qty,'FINAL_SALE'); final[s]=qty
-    assessed={s:turnover[s]*policy.tax_bps//10000 for s in sorted(sectors)}
+    tax_rates={} if tax_rates is None else dict(tax_rates)
+    require(set(tax_rates)<=set(sectors) and all(type(v) is int and 0<=v<=policy.tax_bps for v in tax_rates.values()),'invalid targeted tax rate')
+    assessed={s:turnover[s]*tax_rates.get(s,policy.tax_bps)//10000 for s in sorted(sectors)}
     collected={}
     for s,value in assessed.items():
         collected[s]=min(value,cash[s]); pay(s,'treasury',collected[s],'TAX')
