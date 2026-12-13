@@ -19,7 +19,8 @@ class Portfolio:
 
 
 class Government:
-    def __init__(self,authority,portfolios):
+    def __init__(self,authority,portfolios,kernel=None,on_transmit=None):
+        self.on_transmit=on_transmit
         self.authority=authority
         self.portfolios={p.request.actor:p for p in portfolios}
         require(len(self.portfolios)==len(portfolios),'duplicate portfolio')
@@ -30,11 +31,11 @@ class Government:
         self.policies=PolicyRegistry(self.events)
         self.policies.register('local-review','1',('CA','AdministrativeAssessment','1'),self.local_plan)
         self.policies.register('escalate-report','1',('CA','AdministrativeAssessment','1'),self.report_plan)
-        commands=Registry()
+        commands=Registry() if kernel is None else kernel.registry
         commands.register('CA','Assess','1',self.valid_input,self.assess)
         commands.register('PA','OpenReview','1',self.valid_followup,self.open_review)
         commands.register('MO','TransmitReport','1',self.valid_followup,self.transmit)
-        self.kernel=Kernel(commands)
+        self.kernel=Kernel(commands) if kernel is None else kernel
 
     @staticmethod
     def valid_input(p):
@@ -125,3 +126,4 @@ class Government:
         db.execute("INSERT INTO access_grant VALUES(?,?,?,NULL,?,?,?)",
                    (e.world,'grant-'+pid,e.tick,canonical({'kind':'CLAIM_READ'}),pid,rid))
         db.execute("UPDATE agent_intent SET status='RESOLVED' WHERE world_id=? AND intent_id=?",(e.world,data['intent']))
+        if self.on_transmit is not None: self.on_transmit(db,e,k,pid,p.recipient)

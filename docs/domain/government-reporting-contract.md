@@ -13,3 +13,7 @@ User-approved product direction: sectoral problems are detected and escalated by
 Reference implementation: [D05 authority reference](../data/d05-authority-reference.md). Synthetic scope checks only; ministry routing remains to implement.
 
 Bounded agent reference: [D05 government reference](../data/d05-government-reference.md). No production activation.
+
+## Economic-to-government research reference
+
+See [observed economic shock and scoped response](../../research/models/r03-political-economy-reference.md). One bounded reporting and subsidy cycle, no production activation.

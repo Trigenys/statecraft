@@ -28,11 +28,11 @@ def cash_total(db):
     require(min(balances,default=0)>=0,'negative cash')
     return sum(balances)
 
-def install(startups,vacancies,preferences,policies,demand):
+def install(startups,vacancies,preferences,policies,demand,kernel=None,policy_provider=None,period_hook=None):
     # External shock scenario pinned in trusted configuration; not autonomous policy choice.
     require(policies and all(isinstance(p,Policy) for p in policies),'missing policies')
     require(type(demand) is int and 0<=demand<=10**6,'bad food demand')
-    k=Kernel(Registry())
+    k=Kernel(Registry()) if kernel is None else kernel
     market=enterprises(k,startups,allocations,payroll,register_market=False)
     labor(k,vacancies,preferences)
     def validate(p): return set(p)=={'index'} and type(p['index']) is int and 0<=p['index']<len(policies)
@@ -47,6 +47,7 @@ def install(startups,vacancies,preferences,policies,demand):
         upstream_cash={s:balance(db,s) for s in ('firm','transport','household','treasury','bank','external')}
         upstream_stock={s:int(db.execute("SELECT quantity FROM inventory WHERE world_id='w' AND enterprise_id=? AND item_id=?",(owner,s)).fetchone()[0]) for s,owner in OWNERS.items()}
         p=policies[index]
+        if policy_provider is not None: p=policy_provider(db,e,p)
         # Upstream sells some transport to households. The remaining trips feed the competitive market.
         result=step(UPSTREAM,p,upstream_cash,upstream_stock)
         persist_result(db,replace(e,command=e.command+'-up'),result,OWNERS)
@@ -55,8 +56,9 @@ def install(startups,vacancies,preferences,policies,demand):
         require(result['closing_stock']['transport']-down['input_stock']==sum(down['output'].values()),'cross-sector physical mismatch')
         evidence=dict(upstream_price=result['prices'],upstream_output=result['outputs'],transport_available=result['closing_stock']['transport'],
           transport_remaining=down['input_stock'],food_price=down['prices'],food_output=down['output'],food_sold=down['sold'],unmet=down['unmet'],
-          labor=indicators(db,e.tick),cash_total=opening)
+          labor=indicators(db,e.tick),cash_total=opening,subsidy=result['subsidy'],fuel_imports=result['imports']['firm'])
         db.execute("INSERT INTO r03_unified_period VALUES('w',?,?,?)",(e.tick,e.command,canonical(evidence)))
+        if period_hook is not None: period_hook(db,e,k,evidence)
         if index+1<len(policies):
             id='unified-'+str(index+1)
             k.enqueue(db,Envelope('w',id,id,'MM','SettleUnifiedPeriod','1',e.tick+1,'OWNER_EXECUTION',0,None,{'index':index+1}))

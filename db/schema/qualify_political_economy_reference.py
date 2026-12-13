@@ -1,0 +1,90 @@
+"""Actual shock, restricted observations, authorized fiscal response and matched no-response path."""
+import json
+from qualify_roots import Checks
+from qualify_multisector_reference import seed
+from qualify_simulation import lift
+from qualify_authority_reference import change
+from qualify_transactions import knowledge
+from runtime_reference import Envelope,tx,canonical
+from enterprise_lifecycle_reference import DDL as FIRMS,Startup
+from labor_reference import DDL as LABOR,Vacancy
+from unified_reference import DDL as PERIOD,cash_total
+from multisector_reference import Policy
+from authority_reference import Authority,Competence,Request
+from political_economy_reference import DDL,install
+
+def run(shock,budget,fault=False):
+    db=seed(); c=Checks()
+    try:
+        lift(db,'employment_contract','rule_version','domain_fact','agent_intent')
+        db.executescript(FIRMS+LABOR+PERIOD+DDL)
+        source=canonical({'kind':'TEST_COMPETENCE','pack':'p','version':'1'})
+        with tx(db):
+            db.execute("UPDATE enterprise SET status='TEST_DORMANT' WHERE world_id='w' AND enterprise_id='agriculture'")
+            db.execute("INSERT INTO account_owner VALUES('w','owner-b','CHARACTER','b',NULL,NULL,NULL,NULL,NULL)")
+            db.execute("INSERT INTO account VALUES('w','worker-b','TEST','OPEN','owner-b')")
+            db.executemany("INSERT INTO r03_worker VALUES('w',?,?,?,?,?,?)",[('a','household',90,'t',10,5),('b','worker-b',80,'t',10,5)])
+            for actor in ('minister','executive','outsider'): db.execute("INSERT INTO character VALUES('w',?,'CITIZEN','ALIVE')",(actor,))
+            db.execute("INSERT INTO rule_version VALUES('w','authority-law','1',0,50,0,?,'c')",(source,))
+            for office,kind in [('o','LOCAL_COUNCILLOR'),('x','LOCAL_EXECUTIVE')]:
+                db.execute("INSERT INTO office_definition VALUES('w',?,'1',?,0,NULL,'c',NULL,NULL)",(office,kind))
+            db.execute("INSERT INTO jurisdiction VALUES('w','j',0,NULL,'c')")
+            db.execute("INSERT INTO link_ma_037_territory_jurisdiction VALUES('p','1','t','w','j')")
+            for mid,actor,office in [('ma','minister','o'),('mb','executive','x')]:
+                db.execute("INSERT INTO mandate VALUES('w',?,0,50,'ACTIVE',?,?,'1','j',NULL,NULL)",(mid,actor,office))
+                change(db,mid,mid+'0','ACTIVE',0,0)
+            db.execute("INSERT INTO bill VALUES('w','response-bill','1','ADOPTED',1)")
+            db.execute("INSERT INTO enacted_act VALUES('w','response-act','1',2,3,'EFFECTIVE','response-bill','1')")
+            db.execute("INSERT INTO appropriation VALUES('w','fuel-response',?,'TEST',0,NULL,'response-act','1')",(budget,))
+        a=Authority([Competence('p','1','fixture','authority-law','1',source,'o','1','PROPOSE'),
+            Competence('p','1','fixture','authority-law','1',source,'x','1','SUBSIDIZE',1200,'TEST')])
+        minister=Request('minister','ma','c','j','t','PROPOSE','authority-law','1')
+        executive=Request('executive','mb','c','j','t','SUBSIDIZE','authority-law','1')
+        p=Policy(fuel_loss=90,import_limit=40) if shock else Policy()
+        k=install(a,minister,executive,[Startup('cheap',10,10,5,3000),Startup('expensive',10,20,20,3000)],
+            [Vacancy('cheap',50,1),Vacancy('expensive',70,1)],{'a':('cheap',),'b':('expensive',)},[p]*3,10)
+        with tx(db):
+            for id in ('cheap','expensive'):
+                k.enqueue(db,Envelope('w','register-'+id,'register-'+id,'EE','RegisterStartup','1',20,'OWNER_EXECUTION',0,None,{'firm':id}))
+            k.enqueue(db,Envelope('w','match','match','EE','MatchLabor','1',21,'OWNER_EXECUTION',-1,None,{}))
+            k.enqueue(db,Envelope('w','unified-0','unified-0','MM','SettleUnifiedPeriod','1',21,'OWNER_EXECUTION',0,None,{'index':0}))
+        opening=cash_total(db); outcomes={}
+        while k.pending(db,'w'):
+            sid,tick,phase,*_=k.pending(db,'w')[0]
+            k.advance(db,'w',tick,phase)
+            e,_=k.read(db,'w',sid)
+            if e.kind=='DecideFuelSubsidy' and fault:
+                c.reject('interrupted decision',lambda:k.dispatch(db,'w',sid,True),(RuntimeError,))
+                c.ok('decision rollback no reservation',db.execute("SELECT count(*) FROM r03_subsidy_decision").fetchone()==(0,) and db.execute("SELECT count(*) FROM commitment").fetchone()==(0,))
+            outcomes[e.kind]=k.dispatch(db,'w',sid)
+            if e.kind=='PublishEnergyReport':
+                c.ok('publication not knowledge',knowledge(db,'w','minister',tick)==[] and knowledge(db,'w','executive',tick)==[])
+            if e.kind=='TransmitReport':
+                c.ok('transmission not executive observation',knowledge(db,'w','executive',tick)==[])
+            if e.kind=='DecideFuelSubsidy' and outcomes[e.kind]=='APPLIED':
+                c.ok('decision reserves but has not spent',db.execute("SELECT status FROM commitment").fetchone()==('RESERVED',) and db.execute("SELECT actual FROM r03_subsidy_decision").fetchone()==(None,))
+                c.ok('decision replay',k.dispatch(db,'w',sid)=='REPLAY')
+            c.ok('cash conserved '+sid,cash_total(db)==opening)
+        periods=[json.loads(s) for s, in db.execute("SELECT evidence FROM r03_unified_period ORDER BY tick")]
+        c.ok('three committed periods',len(periods)==3)
+        c.ok('outsider not exposed',knowledge(db,'w','outsider',23)==[])
+        c.ok('no direct executive diagnostic',not any(x[0].startswith('diagnostic-') for x in knowledge(db,'w','executive',23)))
+        c.ok('no premature subsidy',periods[0]['subsidy']==periods[1]['subsidy']==0)
+        c.ok('FK integrity',not db.execute('PRAGMA foreign_key_check').fetchall())
+        if shock and budget=='12.00':
+            c.ok('actual authorized subsidy only on third period',periods[2]['subsidy']==1200 and db.execute("SELECT actual FROM r03_subsidy_decision").fetchone()==(1200,))
+            c.ok('actual cost settles reserved commitment',db.execute("SELECT amount,status FROM commitment").fetchone()==('12.00','SETTLED'))
+        elif shock:
+            c.ok('insufficient budget rejects decision',outcomes.get('DecideFuelSubsidy')=='REJECTED' and periods[2]['subsidy']==0)
+        else:
+            c.ok('normal evidence no escalation', 'TransmitReport' not in outcomes and 'DecideFuelSubsidy' not in outcomes and periods[2]['subsidy']==0)
+        return periods,c.items
+    finally: db.close()
+def main():
+    aided,a=run(True,'12.00',True); unaided,b=run(True,'1.00'); normal,c=run(False,'12.00')
+    checks=Checks()
+    checks.ok('same shock until decision',aided[:2]==unaided[:2])
+    checks.ok('subsidy lowers actual downstream offer',aided[2]['food_price']['cheap']<unaided[2]['food_price']['cheap'])
+    print(json.dumps({'status':'R03_POLITICAL_ECONOMY_REFERENCE_ONLY','checks':len(a)+len(b)+len(c)+len(checks.items),
+        'results':a+b+c+checks.items,'aided':aided,'unaided':unaided,'normal':normal},indent=2))
+if __name__=='__main__':main()
