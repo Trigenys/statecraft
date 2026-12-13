@@ -49,3 +49,16 @@ jobs:
         with:
           python-version: '3.13'
       - run: python db/schema/qualify_transactions.py --lot ${{ matrix.lot }}
+  simulation-transactions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        lot: [population, elections, institutions, obligations, stocks]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python db/schema/qualify_simulation.py --lot ${{ matrix.lot }}
