@@ -10,7 +10,8 @@
       "plannedLane": "unassigned",
       "status": "OPEN",
       "integrationPlannedLane": "crisis-vertical-slice",
-      "referenceKernelEvidence": "runtime_reference.py + qualify_runtime_reference.py (candidate, CI pending)"
+      "referenceKernelEvidence": "runtime_reference.py + qualify_runtime_reference.py (candidate, CI pending)",
+      "causalReferenceEvidence": "causal_reference.py + qualify_causal_reference.py + integrated slice (CI pending)"
     },
     {
       "id": "OC-002",
@@ -19,7 +20,8 @@
       "plannedLane": "unassigned",
       "status": "OPEN",
       "integrationPlannedLane": "crisis-vertical-slice",
-      "referenceKernelEvidence": "runtime_reference.py + qualify_runtime_reference.py (candidate, CI pending)"
+      "referenceKernelEvidence": "runtime_reference.py + qualify_runtime_reference.py (candidate, CI pending)",
+      "causalReferenceEvidence": "causal_reference.py + qualify_causal_reference.py + integrated slice (CI pending)"
     },
     {
       "id": "OC-003",
@@ -36,7 +38,8 @@
       "contract": "occurred_at <= recorded_at; source_ref owner contract still open; commit_sequence never reused",
       "plannedLane": "root-contracts",
       "status": "OPEN",
-      "integrationPlannedLane": "crisis-vertical-slice"
+      "integrationPlannedLane": "crisis-vertical-slice",
+      "causalReferenceEvidence": "causal_reference.py + qualify_causal_reference.py + integrated slice (CI pending)"
     },
     {
       "id": "OC-005",
@@ -44,7 +47,8 @@
       "contract": "cause_ref != effect_ref; strict causal order of committed events, not wall-clock",
       "plannedLane": "root-contracts",
       "status": "OPEN",
-      "integrationPlannedLane": "crisis-vertical-slice"
+      "integrationPlannedLane": "crisis-vertical-slice",
+      "causalReferenceEvidence": "causal_reference.py + qualify_causal_reference.py + integrated slice (CI pending)"
     },
     {
       "id": "OC-006",
@@ -52,7 +56,8 @@
       "contract": "Evidence fact, when present, belongs to same world and has commit_sequence <= effect commit_sequence; causal order is separate",
       "plannedLane": "root-contracts",
       "status": "OPEN",
-      "integrationPlannedLane": "crisis-vertical-slice"
+      "integrationPlannedLane": "crisis-vertical-slice",
+      "causalReferenceEvidence": "causal_reference.py + qualify_causal_reference.py + integrated slice (CI pending)"
     },
     {
       "id": "OC-007",

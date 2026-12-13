@@ -16,6 +16,7 @@ from qualify_transactions import activate, DIMENSIONS, cents
 from qualify_simulation import lift
 
 from runtime_reference import PHASES, Registry, Kernel, Envelope
+from causal_reference import EventRegistry, PolicyRegistry, Plan
 # Fixed synthetic scenario and versioned owner contracts; NOT a generic scheduler or authority engine.
 STAGES={
     'Disrupt':('EC',20,'OWNER_EXECUTION',{'loss':30},None),
@@ -23,7 +24,6 @@ STAGES={
     'Reserve':('PF',21,'OWNER_EXECUTION',{'amount':'40.00'},'Report'),
     'Repair':('IP',22,'OWNER_EXECUTION',{'restored':30},'Reserve'),
 }
-NEXT={'Disrupt':'Report','Report':'Reserve','Reserve':'Repair'}
 
 
 def connect(path):
@@ -86,16 +86,36 @@ def revise_capacity(db,kind,tick,delta):
                ('cap-'+kind,str(int(row[1])+delta),tick))
 
 
-def emit(db,kind,tick,source):
-    realm,_,_,_,cause=STAGES[kind]
-    require(db.execute("SELECT 1 FROM command_receipt WHERE world_id='w' AND command_id=? AND status='APPLIED' AND committed_at=?",('c-'+kind,tick)).fetchone(),'receipt missing')
-    seq=db.execute("SELECT coalesce(max(commit_sequence),0)+1 FROM domain_fact WHERE world_id='w'").fetchone()[0]
-    db.execute("INSERT INTO domain_fact VALUES('w',?,?,?,?,?,NULL,NULL,?)",
-               ('f-'+kind,realm,canonical(dict(event=kind,version='1',command='c-'+kind,source=source)),tick,tick,seq))
-    if cause:
-        old=db.execute("SELECT commit_sequence FROM domain_fact WHERE world_id='w' AND fact_id=?",('f-'+cause,)).fetchone()
-        require(old and old[0]<seq,'bad cause order')
-        db.execute("INSERT INTO causal_link VALUES('w',?,?,'SCENARIO_TRIGGER',NULL,NULL,NULL)",('f-'+cause,'f-'+kind))
+def verify_source(db,e,source):
+    # Exact persisted source for each synthetic owner, not a general legal or provenance registry.
+    w=e.world
+    if e.kind=='Disrupt':
+        return source=={'incident':'incident','capacity':cap(db,e.tick)} and db.execute("SELECT 1 FROM incident WHERE world_id=? AND incident_id='incident' AND occurred_at=?",(w,e.tick)).fetchone()==(1,)
+    if e.kind=='Report':
+        return source=={'publication':'report','observation':'obs'} and db.execute("""SELECT 1 FROM publication p JOIN information_claim c
+          ON c.world_id=p.world_id AND c.publication_123_publication_id=p.publication_id
+          JOIN actor_observation o ON o.world_id=c.world_id AND o.claim_claim_id=c.claim_id
+          WHERE p.world_id=? AND p.publication_id='report' AND o.observation_id='obs' AND c.source_fact_id=?""",(w,e.cause)).fetchone()==(1,)
+    if e.kind=='Reserve':
+        return source=={'commitment':'repair-budget','task':'repair'} and db.execute("SELECT 1 FROM commitment WHERE world_id=? AND commitment_id='repair-budget' AND status='RESERVED' AND task_096_task_id='repair'",(w,)).fetchone()==(1,)
+    if e.kind=='Repair':
+        return source=={'task':'repair','capacity':cap(db,e.tick)} and db.execute("SELECT 1 FROM task WHERE world_id=? AND task_id='repair' AND status='DONE'",(w,)).fetchone()==(1,)
+    return False
+
+
+def causal():
+    events=EventRegistry()
+    for kind,(realm,_,_,_,_) in STAGES.items():
+        events.register(realm,kind,'1',kind,verify_source)
+    policies=PolicyRegistry(events)
+    # These are scenario rules, separate from the generic router and owner adapters.
+    policies.register('report-loss','1',('EC','Disrupt','1'),lambda f:
+        [Plan('report','MO','Report','1',{},0,'PUBLICATION_OBSERVATION')] if f.source['capacity']<100 else [])
+    policies.register('reserve-repair','1',('MO','Report','1'),lambda f:
+        [Plan('reserve','PF','Reserve','1',{'amount':'40.00'},1,'OWNER_EXECUTION')])
+    policies.register('repair-after-reserve','1',('PF','Reserve','1'),lambda f:
+        [Plan('repair','IP','Repair','1',{'restored':30},1,'OWNER_EXECUTION')])
+    return events,policies
 
 
 def mutate(db,kind,payload,tick):
@@ -144,20 +164,22 @@ def kernel():
         def validate(candidate,expected=payload):
             return canonical(candidate)==canonical(expected)
         def handle(db,e,runtime,expected_kind=kind):
-            require(e.world=='w' and e.kind==expected_kind and e.command=='c-'+expected_kind,'wrong scenario identity')
+            require(e.world=='w' and e.kind==expected_kind and e.tick==STAGES[e.kind][1] and e.phase==STAGES[e.kind][2] and e.cause==('f-'+STAGES[e.kind][4] if STAGES[e.kind][4] else None),'wrong scenario identity')
             source=mutate(db,e.kind,e.payload,e.tick)
-            emit(db,e.kind,e.tick,source)
+            events,policies=causal()
+            event=events.emit(db,runtime,e,'f-'+e.kind,e.kind,'1',source)
             if e.kind=='Repair':
                 db.execute("INSERT INTO task_outcome VALUES('w','repair-outcome','VERIFIED',?,'repair','f-Repair')",(e.tick,))
-            if e.kind in NEXT:
-                schedule(db,NEXT[e.kind])
+            policies.route(db,runtime,event)
         registry.register(realm,kind,'1',validate,handle)
     return Kernel(registry)
 
 
 def dispatch(db,kind,fault=False):
     require(kind in STAGES,'unknown command')
-    return kernel().dispatch(db,'w','s-'+kind,fault=fault)
+    rows=db.execute("SELECT schedule_id FROM scheduled_event WHERE world_id='w' AND command_kind=?",(kind,)).fetchall()
+    require(len(rows)==1,'missing or ambiguous scheduled command')
+    return kernel().dispatch(db,'w',rows[0][0],fault=fault)
 
 
 def appraisal(db,actor,observation,fault=False):
