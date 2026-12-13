@@ -153,14 +153,16 @@
       "relation": "rule_version",
       "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
       "plannedLane": "root-contracts",
-      "status": "OPEN"
+      "status": "OPEN",
+      "authorityReferenceEvidence": "authority_reference.py + qualify_authority_reference.py (candidate, CI pending)"
     },
     {
       "id": "OC-020",
       "relation": "office_definition",
       "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
       "plannedLane": "unassigned",
-      "status": "OPEN"
+      "status": "OPEN",
+      "authorityReferenceEvidence": "authority_reference.py + qualify_authority_reference.py (candidate, CI pending)"
     },
     {
       "id": "OC-021",
@@ -168,7 +170,8 @@
       "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
       "plannedLane": "unassigned",
       "status": "OPEN",
-      "additionalPlannedLane": "institutions"
+      "additionalPlannedLane": "institutions",
+      "authorityReferenceEvidence": "authority_reference.py + qualify_authority_reference.py (candidate, CI pending)"
     },
     {
       "id": "OC-022",
@@ -176,14 +179,16 @@
       "contract": "Current status is owner-maintained cache of effective status history at current logical instant; order by effective_at then recorded_at then change_id only after legal precedence qualified; no independent mutation; historical future transitions must not alter current status",
       "plannedLane": "unassigned",
       "status": "OPEN",
-      "additionalPlannedLane": "institutions"
+      "additionalPlannedLane": "institutions",
+      "authorityReferenceEvidence": "authority_reference.py + qualify_authority_reference.py (candidate, CI pending)"
     },
     {
       "id": "OC-023",
       "relation": "jurisdiction",
       "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
       "plannedLane": "unassigned",
-      "status": "OPEN"
+      "status": "OPEN",
+      "authorityReferenceEvidence": "authority_reference.py + qualify_authority_reference.py (candidate, CI pending)"
     },
     {
       "id": "OC-024",
@@ -275,7 +280,8 @@
       "contract": "RG-18 unique voter character / subject version / round (derive from mandate, not mandate id alone); validate owner at cast_at",
       "plannedLane": "unassigned",
       "status": "OPEN",
-      "additionalPlannedLane": "institutions"
+      "additionalPlannedLane": "institutions",
+      "authorityReferenceEvidence": "authority_reference.py + qualify_authority_reference.py (candidate, CI pending)"
     },
     {
       "id": "OC-036",
@@ -283,7 +289,8 @@
       "contract": "Mandate validity and authority at cast_at; round scoped to subject version",
       "plannedLane": "unassigned",
       "status": "OPEN",
-      "additionalPlannedLane": "institutions"
+      "additionalPlannedLane": "institutions",
+      "authorityReferenceEvidence": "authority_reference.py + qualify_authority_reference.py (candidate, CI pending)"
     },
     {
       "id": "OC-037",
@@ -637,7 +644,8 @@
       "relation": "link_ma_037_territory_jurisdiction",
       "contract": "RG-01: catalogue left_pack_id/left_version must equal pin of owner resolved through MA-037:jurisdiction → MA-036; no inference by matching pack alone",
       "plannedLane": "unassigned",
-      "status": "OPEN"
+      "status": "OPEN",
+      "authorityReferenceEvidence": "authority_reference.py + qualify_authority_reference.py (candidate, CI pending)"
     },
     {
       "id": "OC-084",
