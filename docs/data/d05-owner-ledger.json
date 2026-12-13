@@ -391,14 +391,16 @@
       "relation": "public_asset",
       "contract": "RG-01: catalogue territory_pack_id/territory_version must equal pin of owner resolved through PACK-PIN-public_asset; no inference by matching pack alone",
       "plannedLane": "unassigned",
-      "status": "OPEN"
+      "status": "OPEN",
+      "worldPlannedLane": "infrastructure"
     },
     {
       "id": "OC-054",
       "relation": "delivery_milestone",
       "contract": "verified_at iff VERIFIED",
       "plannedLane": "unassigned",
-      "status": "OPEN"
+      "status": "OPEN",
+      "worldPlannedLane": "infrastructure"
     },
     {
       "id": "OC-055",
@@ -426,7 +428,8 @@
       "relation": "state_relation",
       "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
       "plannedLane": "unassigned",
-      "status": "OPEN"
+      "status": "OPEN",
+      "worldPlannedLane": "diplomacy"
     },
     {
       "id": "OC-059",
@@ -561,21 +564,24 @@
       "relation": "asset_capacity_contribution",
       "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
       "plannedLane": "unassigned",
-      "status": "OPEN"
+      "status": "OPEN",
+      "worldPlannedLane": "infrastructure"
     },
     {
       "id": "OC-077",
       "relation": "treaty_party",
       "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
       "plannedLane": "unassigned",
-      "status": "OPEN"
+      "status": "OPEN",
+      "worldPlannedLane": "diplomacy"
     },
     {
       "id": "OC-078",
       "relation": "international_membership",
       "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
       "plannedLane": "unassigned",
-      "status": "OPEN"
+      "status": "OPEN",
+      "worldPlannedLane": "diplomacy"
     },
     {
       "id": "OC-079",
@@ -596,14 +602,16 @@
       "relation": "territorial_coverage",
       "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
       "plannedLane": "unassigned",
-      "status": "OPEN"
+      "status": "OPEN",
+      "worldPlannedLane": "diplomacy"
     },
     {
       "id": "OC-082",
       "relation": "territorial_coverage",
       "contract": "RG-25 coverage dataset must be listed in same pack/version in MA-008",
       "plannedLane": "unassigned",
-      "status": "OPEN"
+      "status": "OPEN",
+      "worldPlannedLane": "diplomacy"
     },
     {
       "id": "OC-083",
