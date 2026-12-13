@@ -45,7 +45,7 @@ def response(stress,trust,neuroticism,resilience,data,previous):
     if improvement: recovery+=5
     return clamp(stress+gain-recovery),clamp(trust-pressure//20+(5 if improvement and data['subsidy']>0 else 0))
 
-def install(k,readers):
+def install(k,readers,on_appraisal=None):
     readers=tuple(sorted(readers))
     require(len(readers)==len(set(readers)) and all(type(a) is str and a for a in readers),'invalid audience')
     events=EventRegistry(); routes=PolicyRegistry(events)
@@ -116,6 +116,7 @@ def install(k,readers):
         db.execute("UPDATE r03_civic_opinion SET trust=? WHERE world_id=? AND actor=?",(next_trust,e.world,actor))
         db.execute("INSERT INTO character_appraisal_receipt VALUES(?,?,?,?, '1',?)",(e.world,actor,oid,RULE,fid))
         db.execute("INSERT INTO r03_civic_appraisal VALUES(?,?,?,?,?,?,?,?,?)",(e.world,actor,e.cause,oid,fid,stress,next_stress,trust,next_trust))
+        if on_appraisal is not None: on_appraisal(db,e,k,fid)
     def fields(p,keys):return set(p)==set(keys) and all(type(v) is str and bool(v) for v in p.values())
     for realm,kind,valid,handler in [
         ('MO','PublishEconomicBulletin',lambda p:set(p)=={'period'} and type(p['period']) is int,publish),

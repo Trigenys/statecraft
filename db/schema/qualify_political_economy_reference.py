@@ -13,7 +13,7 @@ from multisector_reference import Policy
 from authority_reference import Authority,Competence,Request
 from political_economy_reference import DDL,install
 
-def run(shock,budget,fault=False,social=False):
+def run(shock,budget,fault=False,social=False,collective=None):
     db=seed(); c=Checks()
     try:
         lift(db,'employment_contract','rule_version','domain_fact','agent_intent')
@@ -45,13 +45,27 @@ def run(shock,budget,fault=False,social=False):
             with tx(db):
                 db.execute("INSERT INTO rule_version VALUES('w',?,'1',0,50,0,?,'c')",(RULE,RULE_SOURCE))
                 db.executemany("INSERT INTO r03_civic_opinion VALUES('w',?,50)",[(x,) for x in ('a','b','outsider')])
+        if collective is not None:
+            require_social= social
+            assert require_social
+            from collective_reference import DDL as COLLECTIVE,Association,install as collective_install
+            db.executescript(COLLECTIVE)
+            with tx(db):
+                db.execute("INSERT INTO organization VALUES('w','association','COMMUNITY_ASSOCIATION','ACTIVE')")
+                db.executemany("INSERT INTO organization_membership VALUES('w','association',?,'initial',0,NULL,'ACTIVE')",[(x,) for x in ('a','b')])
+            def social_factory(kernel):
+                after=collective_install(kernel,[Association('association',2,collective['capacity'],3)],
+                    {('association','a'):True,('association','b'):collective['consent']})
+                return civic(kernel,('a','b'),on_appraisal=after)
+        else:
+            social_factory=(lambda kernel:civic(kernel,('a','b'))) if social else None
         a=Authority([Competence('p','1','fixture','authority-law','1',source,'o','1','PROPOSE'),
             Competence('p','1','fixture','authority-law','1',source,'x','1','SUBSIDIZE',1200,'TEST')])
         minister=Request('minister','ma','c','j','t','PROPOSE','authority-law','1')
         executive=Request('executive','mb','c','j','t','SUBSIDIZE','authority-law','1')
         p=Policy(fuel_loss=90,import_limit=40) if shock else Policy()
         k=install(a,minister,executive,[Startup('cheap',10,10,5,3000),Startup('expensive',10,20,20,3000)],
-            [Vacancy('cheap',50,1),Vacancy('expensive',70,1)],{'a':('cheap',),'b':('expensive',)},[p]*3,10,social=(lambda kernel:civic(kernel,('a','b'))) if social else None)
+            [Vacancy('cheap',50,1),Vacancy('expensive',70,1)],{'a':('cheap',),'b':('expensive',)},[p]*3,10,social=social_factory)
         with tx(db):
             for id in ('cheap','expensive'):
                 k.enqueue(db,Envelope('w','register-'+id,'register-'+id,'EE','RegisterStartup','1',20,'OWNER_EXECUTION',0,None,{'firm':id}))
@@ -69,7 +83,12 @@ def run(shock,budget,fault=False,social=False):
                 before=db.execute("SELECT stress FROM character_psychology WHERE character_id='a'").fetchone()
                 c.reject('interrupted citizen appraisal',lambda:k.dispatch(db,'w',sid,True),(RuntimeError,))
                 c.ok('appraisal rollback',db.execute("SELECT stress FROM character_psychology WHERE character_id='a'").fetchone()==before and db.execute("SELECT count(*) FROM r03_civic_appraisal").fetchone()==(0,))
+            if collective is not None and e.kind=='ReviewPetition' and fault and tick==22:
+                c.reject('interrupted collective decision',lambda:k.dispatch(db,'w',sid,True),(RuntimeError,))
+                c.ok('no petition or review after rollback',db.execute("SELECT count(*) FROM r03_collective_review").fetchone()==(0,) and db.execute("SELECT count(*) FROM collective_demand").fetchone()==(0,))
             outcomes[e.kind]=k.dispatch(db,'w',sid)
+            if collective is not None and e.kind in ('ReviewPetition','ReceivePetition'):
+                c.ok('collective replay '+sid,k.dispatch(db,'w',sid)=='REPLAY')
             if social and e.kind=='AppraiseEconomicBulletin':
                 c.ok('appraisal replay '+sid,k.dispatch(db,'w',sid)=='REPLAY')
             if e.kind=='PublishEnergyReport':
@@ -102,6 +121,15 @@ def run(shock,budget,fault=False,social=False):
             c.ok('no confidential report in citizen memory',all(x[0].startswith('bulletin-') for actor in ('a','b') for x in knowledge(db,'w',actor,24)))
             c.ok('appraisal receipts reconcile',db.execute("SELECT count(*) FROM character_appraisal_receipt").fetchone()==(6,))
             if shock:c.ok('same outcome heterogeneous short-term stress',rows[0][2]>rows[1][2])
+            if collective is not None:
+                reviews=db.execute("SELECT period,eligible,supporters,reason FROM r03_collective_review ORDER BY period").fetchall()
+                petitions=db.execute("SELECT status FROM collective_demand ORDER BY demand_id").fetchall()
+                deliveries=db.execute("SELECT count(*) FROM r03_petition_delivery").fetchone()[0]
+                c.ok('three association reviews',len(reviews)==3)
+                c.ok('no outsider ballot',not db.execute("SELECT 1 FROM r03_civic_ballot WHERE actor='outsider'").fetchone())
+                c.ok('each member votes at most once per period',db.execute("SELECT count(*) FROM r03_civic_ballot").fetchone()==(6,))
+                c.ok('post-collective FK integrity',not db.execute('PRAGMA foreign_key_check').fetchall())
+                return periods,c.items,rows,dict(reviews=reviews,petitions=petitions,deliveries=deliveries)
             return periods,c.items,rows
         return periods,c.items
     finally: db.close()

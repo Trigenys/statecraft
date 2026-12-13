@@ -21,3 +21,7 @@ See [observed economic shock and scoped response](../../research/models/r03-poli
 ## Public outcomes and civic appraisal
 
 See [civic appraisal reference](../../research/models/r03-civic-economy-reference.md): public outcome exposure, stable Big Five, short-term stress and distinct opinion. Research only.
+
+## Collective civic demand reference
+
+See [collective participation and petition](../../research/models/r03-collective-reference.md) for expressed voluntary support, membership, association decision and administrative receipt. Research only.
