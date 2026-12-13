@@ -15,10 +15,10 @@ def amount(v):
     require(type(v) is int and v>0,'nonpositive money')
     return f'{v//100}.{v%100:02d}'
 
-def entry(db,id,lines):
+def entry(db,id,lines,tick=20):
     require(db.in_transaction,'owner transaction required')
     require(sum(v for _,side,v in lines if side=='DEBIT')==sum(v for _,side,v in lines if side=='CREDIT'),'unbalanced')
-    db.execute("INSERT INTO journal_entry VALUES('w',?,'TEST',20)",(id,))
+    db.execute("INSERT INTO journal_entry VALUES('w',?,'TEST',?)",(id,tick))
     for i,(account,side,value) in enumerate(lines):
         require(side in ('DEBIT','CREDIT') and db.execute("SELECT 1 FROM account WHERE world_id='w' AND account_id=? AND currency='TEST' AND status='OPEN'",(account,)).fetchone(),'bad account')
         db.execute("INSERT INTO posting VALUES('w',?,?,?,?,?)",(id,str(i),side,amount(value),account))

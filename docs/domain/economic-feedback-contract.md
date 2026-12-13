@@ -52,3 +52,7 @@ User-approved product direction: autonomous government interventions when sector
 ## 7. First executable R03 reference
 
 See [fuel-sector reference](../../research/models/r03-fuel-reference.md) for exact integer equations, synthetic counterfactuals and candidate journal reconciliation. This is not a calibrated economic engine.
+
+## 8. Multisector reference
+
+See [recipe network reference](../../research/models/r03-multisector-reference.md) for conditional physical constraints, input price transmission, multi-period carry and candidate journal/inventory/tax settlement.
