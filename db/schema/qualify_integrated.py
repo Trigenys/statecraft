@@ -11,7 +11,7 @@ import tempfile
 from threading import Barrier
 
 from qualify import scripts
-from qualify_roots import ROOT, Checks, require, tx, canonical, receipt, digest, seed_rule, fixture
+from qualify_roots import ROOT, Checks, require, tx, canonical, receipt, seed_rule, fixture
 from qualify_transactions import activate, DIMENSIONS, cents
 from qualify_simulation import lift
 
@@ -47,8 +47,8 @@ def seed(path):
             db.execute("INSERT INTO public_asset VALUES('w','pump','SERVICE_EQUIPMENT','TEST_READY','fiction','1','t','c')")
             db.execute("INSERT INTO asset_capacity_contribution VALUES('w','initial','100','litre_per_tick',0,NULL,'water','pump')")
             db.execute("INSERT INTO appropriation VALUES('w','emergency','100.00','TEST',0,NULL,'act','1')")
-            db.execute("UPDATE world_session SET logical_time=19,phase='NARRATIVE_SELECTION' WHERE world_id='w'")
-        # Activation helper's receipt tick is 20. It is a fixture bootstrap, before commands.
+            db.execute("UPDATE world_session SET logical_time=20,phase='DUE_AUTHORITY' WHERE world_id='w'")
+        # Activation is fixture bootstrap at the same tick, before the owner phase.
         activate(db,'w','a','activate-a',{d:50 for d in DIMENSIONS})
         activate(db,'w','b','activate-b',{d:50 for d in DIMENSIONS})
         with tx(db): schedule(db,'Disrupt')
