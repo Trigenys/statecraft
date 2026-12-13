@@ -15,6 +15,11 @@ CREATE TABLE r03_worker(
  FOREIGN KEY(world_id,account) REFERENCES account(world_id,account_id),
  CHECK(skill BETWEEN 0 AND 100), CHECK(minimum_wage>0)
 ) STRICT;
+CREATE TABLE r03_retirement(
+ world_id TEXT NOT NULL, actor TEXT NOT NULL, retired_at INTEGER NOT NULL CHECK(retired_at>=0),
+ PRIMARY KEY(world_id,actor),
+ FOREIGN KEY(world_id,actor) REFERENCES r03_worker(world_id,actor)
+) STRICT;
 CREATE TABLE r03_job_terms(
  world_id TEXT NOT NULL, employment_id TEXT NOT NULL, wage INTEGER NOT NULL CHECK(wage>0),
  units INTEGER NOT NULL CHECK(units>0),
@@ -55,7 +60,7 @@ def install(kernel,vacancies,preferences):
          JOIN account a ON a.world_id=w.world_id AND a.account_id=w.account AND a.status='OPEN' AND a.currency='TEST'
          JOIN account_owner o ON o.world_id=a.world_id AND o.owner_id=a.account_owner_owner_id
          AND o.owner_kind='CHARACTER' AND o.alt_character_character_id=w.actor
-         WHERE w.world_id='w' ORDER BY w.skill DESC,w.actor""").fetchall()
+         WHERE w.world_id='w' AND NOT EXISTS (SELECT 1 FROM r03_retirement r WHERE r.world_id=w.world_id AND r.actor=w.actor AND r.retired_at<=?) ORDER BY w.skill DESC,w.actor""",(e.tick,)).fetchall()
         for actor,account,skill,territory,minimum,units in workers:
             if actor in employed: continue
             suitable=[(firm,wage) for firm,wage,place,v in offers if used[firm]<v.slots and skill>=v.skill
@@ -85,7 +90,7 @@ def allocations(db,tick,firms):
        JOIN account_owner o ON o.world_id=a.world_id AND o.owner_id=a.account_owner_owner_id
        AND o.owner_kind='CHARACTER' AND o.alt_character_character_id=w.actor
        WHERE e.world_id='w' AND e.status='TEST_ACTIVE' AND e.valid_interval_from<=?
-       AND (e.valid_interval_to IS NULL OR e.valid_interval_to>?) ORDER BY e.employment_id""",(tick,tick)).fetchall()
+       AND (e.valid_interval_to IS NULL OR e.valid_interval_to>?) AND NOT EXISTS (SELECT 1 FROM r03_retirement r WHERE r.world_id=w.world_id AND r.actor=w.actor AND r.retired_at<=?) ORDER BY e.employment_id""",(tick,tick,tick)).fetchall()
     for firm,account,units,wage,actor in rows:
         require(actor not in seen,'double employment')
         seen.add(actor)
@@ -117,12 +122,12 @@ def payroll(db,e,result):
 def indicators(db,tick):
     # Named jobseekers only; a dormant employer's contract is not counted as active work.
     workforce=db.execute("""SELECT count(*) FROM r03_worker w JOIN character c ON c.world_id=w.world_id
-      AND c.character_id=w.actor WHERE w.world_id='w' AND c.life_status='ALIVE'""").fetchone()[0]
+      AND c.character_id=w.actor WHERE w.world_id='w' AND c.life_status='ALIVE' AND NOT EXISTS (SELECT 1 FROM r03_retirement r WHERE r.world_id=w.world_id AND r.actor=w.actor AND r.retired_at<=?)""",(tick,)).fetchone()[0]
     employed=db.execute("""SELECT count(DISTINCT e.character_111_character_id) FROM employment_contract e
       JOIN enterprise f ON f.world_id=e.world_id AND f.enterprise_id=e.enterprise_109_enterprise_id
       JOIN r03_worker w ON w.world_id=e.world_id AND w.actor=e.character_111_character_id
       JOIN character c ON c.world_id=w.world_id AND c.character_id=w.actor AND c.life_status='ALIVE'
       WHERE e.world_id='w' AND e.status='TEST_ACTIVE' AND f.status='TEST_ACTIVE'
-      AND e.valid_interval_from<=? AND (e.valid_interval_to IS NULL OR e.valid_interval_to>?)""",(tick,tick)).fetchone()[0]
+      AND e.valid_interval_from<=? AND (e.valid_interval_to IS NULL OR e.valid_interval_to>?) AND NOT EXISTS (SELECT 1 FROM r03_retirement r WHERE r.world_id=w.world_id AND r.actor=w.actor AND r.retired_at<=?)""",(tick,tick,tick)).fetchone()[0]
     require(employed<=workforce,'employment overflow')
     return {'workforce':workforce,'employed':employed,'unemployed':workforce-employed}

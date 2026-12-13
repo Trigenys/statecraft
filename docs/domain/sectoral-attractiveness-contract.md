@@ -58,3 +58,7 @@ See [enterprise lifecycle experiment](../../research/models/r03-enterprise-refer
 ## Labor reference
 
 See [named labor market and paid work](../../research/models/r03-labor-reference.md) for recruitment, work-constrained production, wage settlement and unemployment within the registered test workforce.
+
+## Human capital and mobility reference
+
+See [human capital experiment](../../research/models/r03-human-capital-reference.md) for course completion, named internal migration, retirement and actual work. Research only.
