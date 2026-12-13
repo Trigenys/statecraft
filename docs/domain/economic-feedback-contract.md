@@ -48,3 +48,7 @@ Status: proposed domain contract, not implemented model; no thresholds or numeri
 ## 6. Sectoral attractiveness and territorial development
 
 User-approved product direction: autonomous government interventions when sectors or territories lack attractiveness, competitive entrepreneur funding calls, targeted tax relief, local projects and investment incentives. See [Sectoral attractiveness and territorial development](sectoral-attractiveness-contract.md) for instrument distinctions, ownership, lifecycle, model gaps and acceptance scenarios. Parameters, legal applicability and MVP depth remain to qualify.
+
+## 7. First executable R03 reference
+
+See [fuel-sector reference](../../research/models/r03-fuel-reference.md) for exact integer equations, synthetic counterfactuals and candidate journal reconciliation. This is not a calibrated economic engine.
