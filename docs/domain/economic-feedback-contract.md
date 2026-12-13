@@ -44,3 +44,7 @@ Required extensions to qualify under R03/B03/B04: unit/scales and price-regime r
 - Gates: stock conservation; no negative inventory unless explicit modeled backorder; balanced money entries per currency; tax base/collection reconciles; loans create paired claims/liabilities with actual funding; public funds cannot be spent twice; aid and import not guaranteed; budget reservation vs settlement separated; exact scopes and no double population counting; deterministic replay; no omniscient NPC; scenario consequences explainable.
 
 Status: proposed domain contract, not implemented model; no thresholds or numeric policy parameters ratified. Preserve D04 blockers and D05 open contracts pending evidence.
+
+## 6. Sectoral attractiveness and territorial development
+
+User-approved product direction: autonomous government interventions when sectors or territories lack attractiveness, competitive entrepreneur funding calls, targeted tax relief, local projects and investment incentives. See [Sectoral attractiveness and territorial development](sectoral-attractiveness-contract.md) for instrument distinctions, ownership, lifecycle, model gaps and acceptance scenarios. Parameters, legal applicability and MVP depth remain to qualify.
