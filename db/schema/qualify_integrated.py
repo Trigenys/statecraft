@@ -15,7 +15,7 @@ from qualify_roots import ROOT, Checks, require, tx, canonical, receipt, seed_ru
 from qualify_transactions import activate, DIMENSIONS, cents
 from qualify_simulation import lift
 
-PHASES=('DUE_AUTHORITY','AUTONOMOUS_INTENT','OWNER_EXECUTION','PUBLICATION_OBSERVATION','NARRATIVE_SELECTION')
+from runtime_reference import PHASES, Registry, Kernel, Envelope
 # Fixed synthetic scenario and versioned owner contracts; NOT a generic scheduler or authority engine.
 STAGES={
     'Disrupt':('EC',20,'OWNER_EXECUTION',{'loss':30},None),
@@ -59,31 +59,16 @@ def seed(path):
 
 
 def clock(db):
-    tick,phase=db.execute("SELECT logical_time,phase FROM world_session WHERE world_id='w'").fetchone()
-    return tick,PHASES.index(phase)
+    return kernel().clock(db,'w')
 
 
 def schedule(db,kind):
-    require(db.in_transaction,'scheduler owner transaction')
     realm,tick,phase,payload,cause=STAGES[kind]
-    require((tick,PHASES.index(phase))>clock(db),'schedule not strictly future')
-    fid='f-'+cause if cause else None
-    if fid:
-        require(db.execute("SELECT 1 FROM domain_fact WHERE world_id='w' AND fact_id=?",(fid,)).fetchone(),'cause not committed in transaction')
-    seq=db.execute("SELECT coalesce(max(sequence),0)+1 FROM scheduled_event WHERE world_id='w'").fetchone()[0]
-    db.execute("INSERT INTO scheduled_event VALUES('w',?,?,?,0,'PENDING',?,?,?, ?,?,'1',?)",
-               ('s-'+kind,tick,phase,fid,seq,'c-'+kind,realm,kind,canonical(payload)))
+    kernel().enqueue(db,Envelope('w','s-'+kind,'c-'+kind,realm,kind,'1',tick,phase,0,'f-'+cause if cause else None,payload))
 
 
 def advance(db,tick,phase):
-    require(type(tick) is int and phase in PHASES,'bad clock')
-    with tx(db):
-        target=(tick,PHASES.index(phase))
-        require(target>=clock(db),'clock regression')
-        # Never skip a due pending stage.
-        for due,p in db.execute("SELECT due_time,phase FROM scheduled_event WHERE world_id='w' AND status='PENDING'"):
-            require(target<=(due,PHASES.index(p)),'would skip pending command')
-        db.execute("UPDATE world_session SET logical_time=?,phase=? WHERE world_id='w'",(tick,phase))
+    kernel().advance(db,'w',tick,phase)
 
 
 def cap(db,tick):
@@ -153,27 +138,26 @@ def mutate(db,kind,payload,tick):
     raise ValueError('unknown command')
 
 
+def kernel():
+    registry=Registry()
+    for kind,(realm,tick,phase,payload,cause) in STAGES.items():
+        def validate(candidate,expected=payload):
+            return canonical(candidate)==canonical(expected)
+        def handle(db,e,runtime,expected_kind=kind):
+            require(e.world=='w' and e.kind==expected_kind and e.command=='c-'+expected_kind,'wrong scenario identity')
+            source=mutate(db,e.kind,e.payload,e.tick)
+            emit(db,e.kind,e.tick,source)
+            if e.kind=='Repair':
+                db.execute("INSERT INTO task_outcome VALUES('w','repair-outcome','VERIFIED',?,'repair','f-Repair')",(e.tick,))
+            if e.kind in NEXT:
+                schedule(db,NEXT[e.kind])
+        registry.register(realm,kind,'1',validate,handle)
+    return Kernel(registry)
+
+
 def dispatch(db,kind,fault=False):
     require(kind in STAGES,'unknown command')
-    realm,tick,phase,payload,cause=STAGES[kind]
-    body=dict(world='w',realm=realm,kind=kind,version='1',payload=payload)
-    with tx(db):
-        row=db.execute("""SELECT status,owner_realm,command_kind,command_version,command_payload,due_time,phase,causation_fact_id,command_id
-          FROM scheduled_event WHERE world_id='w' AND schedule_id=?""",('s-'+kind,)).fetchone()
-        require(row and row[1:]==(realm,kind,'1',canonical(payload),tick,phase,'f-'+cause if cause else None,'c-'+kind),'invalid schedule envelope')
-        if row[0]=='COMPLETED':
-            require(not receipt(db,'w','c-'+kind,body,tick),'missing terminal receipt')
-            return 'REPLAY'
-        require(row[0]=='PENDING' and clock(db)==(tick,PHASES.index(phase)),'not due')
-        require(receipt(db,'w','c-'+kind,body,tick),'unexpected receipt')
-        source=mutate(db,kind,payload,tick)
-        emit(db,kind,tick,source)
-        if kind=='Repair':
-            db.execute("INSERT INTO task_outcome VALUES('w','repair-outcome','VERIFIED',?,'repair','f-Repair')",(tick,))
-        if kind in NEXT: schedule(db,NEXT[kind])
-        if fault: raise RuntimeError('injected')
-        db.execute("UPDATE scheduled_event SET status='COMPLETED' WHERE world_id='w' AND schedule_id=?",('s-'+kind,))
-    return 'APPLIED'
+    return kernel().dispatch(db,'w','s-'+kind,fault=fault)
 
 
 def appraisal(db,actor,observation,fault=False):

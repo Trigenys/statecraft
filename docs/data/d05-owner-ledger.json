@@ -9,7 +9,8 @@
       "contract": "Strict future (tick,phase) relative to trigger; stable (due_time,phase,priority,sequence,schedule_id); committed receipt lookup by command_id; payload fingerprint match",
       "plannedLane": "unassigned",
       "status": "OPEN",
-      "integrationPlannedLane": "crisis-vertical-slice"
+      "integrationPlannedLane": "crisis-vertical-slice",
+      "referenceKernelEvidence": "runtime_reference.py + qualify_runtime_reference.py (candidate, CI pending)"
     },
     {
       "id": "OC-002",
@@ -17,7 +18,8 @@
       "contract": "Phase codes ordered by DC-09 list, not alphabetical; retry preserves command identity and cannot repeat successful receipt",
       "plannedLane": "unassigned",
       "status": "OPEN",
-      "integrationPlannedLane": "crisis-vertical-slice"
+      "integrationPlannedLane": "crisis-vertical-slice",
+      "referenceKernelEvidence": "runtime_reference.py + qualify_runtime_reference.py (candidate, CI pending)"
     },
     {
       "id": "OC-003",
@@ -25,7 +27,8 @@
       "contract": "Terminal receipt immutable; replay with same fingerprint returns receipt; conflicting fingerprint rejected",
       "plannedLane": "root-contracts",
       "status": "OPEN",
-      "integrationPlannedLane": "crisis-vertical-slice"
+      "integrationPlannedLane": "crisis-vertical-slice",
+      "referenceKernelEvidence": "runtime_reference.py + qualify_runtime_reference.py (candidate, CI pending)"
     },
     {
       "id": "OC-004",

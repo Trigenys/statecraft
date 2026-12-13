@@ -42,3 +42,7 @@ SAT-08: subsidy, incentive and project policies interact with an infrastructure 
 SAT-09: failed or captured program can trigger complaint/audit subject to available evidence and proper authority; corrective action is versioned and settlement tracked.
 
 B03 minimal: one sector, two locations, one competitive instrument, one tax instrument and one local funding route subject to scope gate; B04 deepen sectoral agents, multilevel finance, bank/FDI/guarantee instruments and longer horizon after R03 calibration. Proposed slice selection, not an accepted MVP expansion. Parallelize diagnostic/calibration, legal/fiscal contract audit and workflow implementation when dependencies permit. No physical guards removed.
+
+## Institutional reporting
+
+See [Government reporting and ministerial autonomy](government-reporting-contract.md) for diagnostic reporting, escalation and authority before sectoral interventions.
