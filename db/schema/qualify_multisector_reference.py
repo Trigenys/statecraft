@@ -61,6 +61,25 @@ def snapshot(db):
     return {t:sorted(db.execute(f'SELECT * FROM "{t}"').fetchall(),key=repr) for t in
       ('journal_entry','posting','inventory','tax_assessment','financial_obligation','obligation_source','payment_allocation','command_receipt','scheduled_event')}
 
+def persist_result(db,e,result,owners):
+    for f in result['flows']:
+        entry(db,e.command+'-'+f['id'],[(f['payee'],'DEBIT',f['amount']),(f['payer'],'CREDIT',f['amount'])],tick=e.tick)
+    for s,v in result['closing_stock'].items():
+        require(db.execute("UPDATE inventory SET quantity=? WHERE world_id='w' AND enterprise_id=? AND item_id=?",(str(v),owners[s],s)).rowcount==1,'missing inventory owner')
+    for s,v in result['tax_assessed'].items():
+        if not v: continue
+        oid=e.command+'-tax-'+s; collected=result['tax_collected'][s]
+        db.execute("INSERT INTO tax_assessment VALUES('w',?,?,'TEST',?,'TEST_ISSUED')",(oid,amount(v),e.tick))
+        db.execute("INSERT INTO financial_obligation VALUES('w',?,?,'TEST',?,?,NULL)",(oid,amount(v),e.tick,'SETTLED' if collected==v else 'OPEN'))
+        db.execute("INSERT INTO obligation_source VALUES('w',?,'primary','TAX_ASSESSMENT','PRIMARY',?,NULL,NULL,NULL,NULL,NULL,NULL)",(oid,oid))
+        if collected:
+            taxflow=next(f for f in result['flows'] if f['kind']=='TAX' and f['payer']==s)
+            db.execute("INSERT INTO payment_allocation VALUES('w',?,?,'TEST',?,?)",
+                       ('allocation-'+oid,amount(collected),oid,e.command+'-'+taxflow['id']))
+    require({s:balance(db,s) for s in result['closing_cash']}==result['closing_cash'],'cash reconciliation failed')
+    require({s:int(db.execute("SELECT quantity FROM inventory WHERE world_id='w' AND enterprise_id=? AND item_id=?",(owners[s],s)).fetchone()[0]) for s in owners}==result['closing_stock'],'stock reconciliation failed')
+
+
 def runtime(recipe_provider=lambda db,tick: RECIPES,tax_provider=lambda db,tick,p: {}):
     reg=Registry()
     def valid(p):
@@ -69,21 +88,7 @@ def runtime(recipe_provider=lambda db,tick: RECIPES,tax_provider=lambda db,tick,
         require(e.world=='w','fixture world only')
         policy=Policy(**e.payload)
         result=step(recipe_provider(db,e.tick),policy,cash(db),stocks(db),tax_rates=tax_provider(db,e.tick,policy))
-        for f in result['flows']:
-            entry(db,e.command+'-'+f['id'],[(f['payee'],'DEBIT',f['amount']),(f['payer'],'CREDIT',f['amount'])],tick=e.tick)
-        for s,v in result['closing_stock'].items():
-            db.execute("UPDATE inventory SET quantity=? WHERE world_id='w' AND item_id=?",(str(v),s))
-        for s,v in result['tax_assessed'].items():
-            if not v: continue
-            oid=e.command+'-tax-'+s; collected=result['tax_collected'][s]
-            db.execute("INSERT INTO tax_assessment VALUES('w',?,?,'TEST',?,'TEST_ISSUED')",(oid,amount(v),e.tick))
-            db.execute("INSERT INTO financial_obligation VALUES('w',?,?,'TEST',?,?,NULL)",(oid,amount(v),e.tick,'SETTLED' if collected==v else 'OPEN'))
-            db.execute("INSERT INTO obligation_source VALUES('w',?,'primary','TAX_ASSESSMENT','PRIMARY',?,NULL,NULL,NULL,NULL,NULL,NULL)",(oid,oid))
-            if collected:
-                taxflow=next(f for f in result['flows'] if f['kind']=='TAX' and f['payer']==s)
-                db.execute("INSERT INTO payment_allocation VALUES('w',?,?,'TEST',?,?)",
-                           ('allocation-'+oid,amount(collected),oid,e.command+'-'+taxflow['id']))
-        require(cash(db)==result['closing_cash'] and stocks(db)==result['closing_stock'],'owner reconciliation failed')
+        persist_result(db,e,result,{'firm':'fuel-firm','transport':'transport','agriculture':'agriculture'})
     reg.register('MM','SettleNetworkPeriod','1',valid,handle)
     return Kernel(reg)
 

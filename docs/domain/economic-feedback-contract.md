@@ -64,3 +64,7 @@ See [investment reference](../../research/models/r03-investment-reference.md) fo
 ## 10. Funded sovereign debt reference
 
 See [debt reference](../../research/models/r03-debt-reference.md) for request, approval, draw, scheduled debt service, arrears and actual project funding. Guarantees and external financing remain separate contracts.
+
+## 11. Consolidated economic period
+
+See [single period reference](../../research/models/r03-consolidated-reference.md) for the actual upstream-to-competitive market connection, deterministic recurrence and rollback. Other research slices are not yet all integrated.

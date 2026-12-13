@@ -28,7 +28,7 @@ class Startup:
 def deny(ok,reason):
     if not ok: raise Rejected(reason)
 
-def install(kernel,startups,labor_provider=None,payroll_hook=None):
+def install(kernel,startups,labor_provider=None,payroll_hook=None,register_market=True):
     specs={x.id:x for x in startups}
     require(len(specs)==len(startups) and all(type(x.id) is str and x.id and x.id not in ('household','transport','treasury','external','firm','agriculture','bank')
       and all(type(v) is int and 0<=v<=10**6 for v in (x.capacity,x.wage,x.markup,x.capital)) and x.capacity>0 and x.capital>0 for x in startups),'invalid startup')
@@ -95,5 +95,8 @@ def install(kernel,startups,labor_provider=None,payroll_hook=None):
                 db.execute("INSERT INTO payment_allocation VALUES('w',?,?,'TEST',?,?)",('alloc-'+oid,amount(tax),oid,e.command+'-'+flow['id']))
         if payroll_hook is not None: payroll_hook(db,e,result)
         require(all(balance(db,id)==v for id,v in result['cash'].items()),'journal mismatch')
+        return result
     for realm,kind,validator,handler in [('EE','RegisterStartup',valid,register),('EE','ExpandStartup',grow_valid,expand),('MM','ClearStartupMarket',valid_period,period)]:
-        kernel.registry.register(realm,kind,'1',validator,handler)
+        if kind!='ClearStartupMarket' or register_market:
+            kernel.registry.register(realm,kind,'1',validator,handler)
+    return period
