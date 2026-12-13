@@ -60,3 +60,7 @@ See [recipe network reference](../../research/models/r03-multisector-reference.m
 ## 9. Productive investment reference
 
 See [investment reference](../../research/models/r03-investment-reference.md) for commitment, verified delivery, payment and commissioned capacity in the recipe network. Synthetic, gate not accepted.
+
+## 10. Funded sovereign debt reference
+
+See [debt reference](../../research/models/r03-debt-reference.md) for request, approval, draw, scheduled debt service, arrears and actual project funding. Guarantees and external financing remain separate contracts.
