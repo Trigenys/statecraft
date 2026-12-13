@@ -54,3 +54,7 @@ See [competitive grants and targeted tax relief](../../research/models/r03-attra
 ## Enterprise competition reference
 
 See [enterprise lifecycle experiment](../../research/models/r03-enterprise-reference.md) for funded entry, price competition, paid expansion and dormancy. SAT-07 partial research only.
+
+## Labor reference
+
+See [named labor market and paid work](../../research/models/r03-labor-reference.md) for recruitment, work-constrained production, wage settlement and unemployment within the registered test workforce.

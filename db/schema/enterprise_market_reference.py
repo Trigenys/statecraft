@@ -11,11 +11,17 @@ class Firm:
     idle:int=0
     active:bool=True
 
-def clear(firms,cash,stocks,input_stock,demand,input_price,tax_bps=1000):
+def clear(firms,cash,stocks,input_stock,demand,input_price,tax_bps=1000,labor=None):
     fs=sorted(firms,key=lambda f:f.id)
     ids={f.id for f in fs}
     require(len(ids)==len(fs) and not ids&{'household','transport','treasury','external'},'invalid firm identities')
-    require(set(stocks)==ids and set(cash)==ids|{'household','transport','treasury','external'},'scope mismatch')
+    labor_accounts=set()
+    if labor is not None:
+        require(set(labor)==ids,'labor scope mismatch')
+        assignments=[(account,units) for jobs in labor.values() for account,units in jobs]
+        require(len({account for account,_ in assignments})==len(assignments) and all(type(account) is str and account and account not in ids|{'transport','treasury','external'} and type(units) is int and units>0 for account,units in assignments),'invalid or duplicate worker')
+        labor_accounts={account for account,_ in assignments}
+    require(set(stocks)==ids and set(cash)==ids|{'household','transport','treasury','external'}|labor_accounts,'scope mismatch')
     require(all(type(v) is int and 0<=v<=10**12 for v in (*cash.values(),*stocks.values(),input_stock,demand,input_price,tax_bps))
             and input_price>0 and tax_bps<=10000,'invalid inputs')
     for f in fs:
@@ -35,8 +41,17 @@ def clear(firms,cash,stocks,input_stock,demand,input_price,tax_bps=1000):
         # Planned demand is not a guaranteed sale. Avoid producing more than market demand.
         target=max(0,planned_demand-stocks[f.id])
         q=min(f.capacity,target,input_stock,cash[f.id]//(input_price+f.wage))
+        if labor is not None: q=min(q,sum(units for _,units in labor[f.id]))
         pay(f.id,'transport',q*input_price,'INPUT')
-        pay(f.id,'household',q*f.wage,'WAGE')
+        if labor is None:
+            pay(f.id,'household',q*f.wage,'WAGE')
+        else:
+            remaining=q
+            for account,units in labor[f.id]:
+                worked=min(remaining,units)
+                pay(f.id,account,worked*f.wage,'WAGE')
+                remaining-=worked
+            require(remaining==0,'work allocation mismatch')
         input_stock-=q; stocks[f.id]+=q; output[f.id]=q
         planned_demand=max(0,planned_demand-stocks[f.id])
     remaining=demand

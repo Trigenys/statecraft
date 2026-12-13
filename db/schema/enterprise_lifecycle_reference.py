@@ -28,7 +28,7 @@ class Startup:
 def deny(ok,reason):
     if not ok: raise Rejected(reason)
 
-def install(kernel,startups):
+def install(kernel,startups,labor_provider=None,payroll_hook=None):
     specs={x.id:x for x in startups}
     require(len(specs)==len(startups) and all(type(x.id) is str and x.id and x.id not in ('household','transport','treasury','external','firm','agriculture','bank')
       and all(type(v) is int and 0<=v<=10**6 for v in (x.capacity,x.wage,x.markup,x.capital)) and x.capacity>0 and x.capital>0 for x in startups),'invalid startup')
@@ -65,10 +65,12 @@ def install(kernel,startups):
            FROM r03_firm_plan f JOIN enterprise e ON e.world_id=f.world_id AND e.enterprise_id=f.enterprise_id
            WHERE f.world_id='w' AND f.effective_at<=? ORDER BY f.enterprise_id""",(e.tick,)).fetchall()
         fs=[Firm(id,cap,w,m,idle,status=='TEST_ACTIVE') for id,cap,w,m,idle,status in rows]
-        cash={id:balance(db,id) for id in ('household','transport','treasury','external',*(f.id for f in fs))}
+        labor=None if labor_provider is None else labor_provider(db,e.tick,fs)
+        worker_accounts=() if labor is None else tuple(account for jobs in labor.values() for account,_ in jobs)
+        cash={id:balance(db,id) for id in ('household','transport','treasury','external',*(f.id for f in fs),*worker_accounts)}
         stocks={f.id:int(db.execute("SELECT quantity FROM inventory WHERE world_id='w' AND enterprise_id=? AND item_id='food'",(f.id,)).fetchone()[0]) for f in fs}
         upstream=int(db.execute("SELECT quantity FROM inventory WHERE world_id='w' AND enterprise_id='transport' AND item_id='transport'").fetchone()[0])
-        result=clear(fs,cash,stocks,upstream,**e.payload)
+        result=clear(fs,cash,stocks,upstream,**e.payload,labor=labor)
         for f in result['flows']:
             entry(db,e.command+'-'+f['id'],[(f['payer'],'CREDIT',f['amount']),(f['payee'],'DEBIT',f['amount'])],tick=e.tick)
         db.execute("UPDATE inventory SET quantity=? WHERE world_id='w' AND enterprise_id='transport' AND item_id='transport'",(str(result['input_stock']),))
@@ -91,6 +93,7 @@ def install(kernel,startups):
                 db.execute("INSERT INTO obligation_source VALUES('w',?,'primary','TAX_ASSESSMENT','PRIMARY',?,NULL,NULL,NULL,NULL,NULL,NULL)",(oid,oid))
                 flow=next(x for x in result['flows'] if x['kind']=='TAX' and x['payer']==id)
                 db.execute("INSERT INTO payment_allocation VALUES('w',?,?,'TEST',?,?)",('alloc-'+oid,amount(tax),oid,e.command+'-'+flow['id']))
+        if payroll_hook is not None: payroll_hook(db,e,result)
         require(all(balance(db,id)==v for id,v in result['cash'].items()),'journal mismatch')
     for realm,kind,validator,handler in [('EE','RegisterStartup',valid,register),('EE','ExpandStartup',grow_valid,expand),('MM','ClearStartupMarket',valid_period,period)]:
         kernel.registry.register(realm,kind,'1',validator,handler)
