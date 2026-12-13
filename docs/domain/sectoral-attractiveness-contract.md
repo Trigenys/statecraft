@@ -50,3 +50,7 @@ See [Government reporting and ministerial autonomy](government-reporting-contrac
 ## Executable research reference
 
 See [competitive grants and targeted tax relief](../../research/models/r03-attractiveness-reference.md). Partial SAT-02/03/04 only, research extension distinct from production DDL.
+
+## Enterprise competition reference
+
+See [enterprise lifecycle experiment](../../research/models/r03-enterprise-reference.md) for funded entry, price competition, paid expansion and dormancy. SAT-07 partial research only.
