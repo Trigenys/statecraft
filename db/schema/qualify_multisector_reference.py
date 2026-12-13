@@ -61,13 +61,13 @@ def snapshot(db):
     return {t:sorted(db.execute(f'SELECT * FROM "{t}"').fetchall(),key=repr) for t in
       ('journal_entry','posting','inventory','tax_assessment','financial_obligation','obligation_source','payment_allocation','command_receipt','scheduled_event')}
 
-def runtime():
+def runtime(recipe_provider=lambda db,tick: RECIPES):
     reg=Registry()
     def valid(p):
         return set(p)==set(asdict(Policy())) and all(type(v) is (bool if k=='controlled_fuel' else int) for k,v in p.items())
     def handle(db,e,k):
         require(e.world=='w','fixture world only')
-        result=step(RECIPES,Policy(**e.payload),cash(db),stocks(db))
+        result=step(recipe_provider(db,e.tick),Policy(**e.payload),cash(db),stocks(db))
         for f in result['flows']:
             entry(db,e.command+'-'+f['id'],[(f['payee'],'DEBIT',f['amount']),(f['payer'],'CREDIT',f['amount'])],tick=e.tick)
         for s,v in result['closing_stock'].items():

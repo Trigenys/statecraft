@@ -56,3 +56,7 @@ See [fuel-sector reference](../../research/models/r03-fuel-reference.md) for exa
 ## 8. Multisector reference
 
 See [recipe network reference](../../research/models/r03-multisector-reference.md) for conditional physical constraints, input price transmission, multi-period carry and candidate journal/inventory/tax settlement.
+
+## 9. Productive investment reference
+
+See [investment reference](../../research/models/r03-investment-reference.md) for commitment, verified delivery, payment and commissioned capacity in the recipe network. Synthetic, gate not accepted.

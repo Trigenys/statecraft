@@ -150,3 +150,12 @@ jobs:
         with:
           python-version: '3.13'
       - run: python db/schema/qualify_multisector_reference.py --lot ${{ matrix.lot }}
+  investment-reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python db/schema/qualify_investment_reference.py
