@@ -2,6 +2,7 @@
 Policies return command proposals only. Trusted pure policy callbacks, not a sandbox.
 No production guards are removed here.
 """
+import json
 from dataclasses import dataclass
 from runtime_reference import Envelope, require, canonical, fingerprint, instant, PHASES, REALMS
 
