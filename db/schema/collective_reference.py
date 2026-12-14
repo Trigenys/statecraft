@@ -43,7 +43,7 @@ class Association:
 def deny(ok,reason):
     if not ok: raise Rejected(reason)
 
-def install(k,organizations,consent):
+def install(k,organizations,consent,on_receive=None):
     specs={x.id:x for x in organizations}
     require(len(specs)==len(organizations) and all(type(x.id) is str and x.id and type(x.quorum) is int and x.quorum>0 and type(x.capacity) is int and x.capacity>=0 and type(x.lifetime) is int and x.lifetime>0 for x in organizations),'invalid association')
     require(all(type(v) is bool and org in specs for (org,actor),v in consent.items()),'invalid consent')
@@ -114,6 +114,7 @@ def install(k,organizations,consent):
         cid='case-'+demand
         db.execute("INSERT INTO \"case\" VALUES(?,?,'SERVICE_REQUEST','OPEN',?)",(e.world,cid,e.tick))
         db.execute("INSERT INTO r03_petition_delivery VALUES(?,?,?,?)",(e.world,demand,cid,e.cause))
+        if on_receive is not None: on_receive(db,e,k,demand)
     def expire(db,e,k):
         demand,row=verify_demand(db,e)
         deny(row[0]=='OPEN' and row[1]==e.tick,'NOT_DUE')

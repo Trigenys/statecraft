@@ -25,3 +25,7 @@ See [civic appraisal reference](../../research/models/r03-civic-economy-referenc
 ## Collective civic demand reference
 
 See [collective participation and petition](../../research/models/r03-collective-reference.md) for expressed voluntary support, membership, association decision and administrative receipt. Research only.
+
+## Dialogue reference
+
+See [negotiated reporting commitments](../../research/models/r03-dialogue-reference.md) for scoped offers, acceptance, verified delivery and breach. Research only.

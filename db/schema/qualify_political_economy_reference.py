@@ -13,7 +13,7 @@ from multisector_reference import Policy
 from authority_reference import Authority,Competence,Request
 from political_economy_reference import DDL,install
 
-def run(shock,budget,fault=False,social=False,collective=None):
+def run(shock,budget,fault=False,social=False,collective=None,dialogue=None):
     db=seed(); c=Checks()
     try:
         lift(db,'employment_contract','rule_version','domain_fact','agent_intent')
@@ -53,14 +53,22 @@ def run(shock,budget,fault=False,social=False,collective=None):
             with tx(db):
                 db.execute("INSERT INTO organization VALUES('w','association','COMMUNITY_ASSOCIATION','ACTIVE')")
                 db.executemany("INSERT INTO organization_membership VALUES('w','association',?,'initial',0,NULL,'ACTIVE')",[(x,) for x in ('a','b')])
+            if dialogue is not None:
+                from dialogue_reference import DDL as DIALOGUE,install as dialogue_install
+                db.executescript(DIALOGUE)
             def social_factory(kernel):
-                after=collective_install(kernel,[Association('association',2,collective['capacity'],3)],
-                    {('association','a'):True,('association','b'):collective['consent']})
+                receive=None
+                if dialogue is not None:
+                    receive=dialogue_install(kernel,a,Request('executive','mb','c','j','t','DIALOGUE','authority-law','1'),
+                        dialogue['kind'],{'a':True,'b':dialogue['accept']},dialogue['deliver'])
+                after=collective_install(kernel,[Association('association',2,collective['capacity'],8 if dialogue is not None else 3)],
+                    {('association','a'):True,('association','b'):collective['consent']},on_receive=receive)
                 return civic(kernel,('a','b'),on_appraisal=after)
         else:
             social_factory=(lambda kernel:civic(kernel,('a','b'))) if social else None
         a=Authority([Competence('p','1','fixture','authority-law','1',source,'o','1','PROPOSE'),
-            Competence('p','1','fixture','authority-law','1',source,'x','1','SUBSIDIZE',1200,'TEST')])
+            Competence('p','1','fixture','authority-law','1',source,'x','1','SUBSIDIZE',1200,'TEST'),
+            Competence('p','1','fixture','authority-law','1',source,'x','1','DIALOGUE')])
         minister=Request('minister','ma','c','j','t','PROPOSE','authority-law','1')
         executive=Request('executive','mb','c','j','t','SUBSIDIZE','authority-law','1')
         p=Policy(fuel_loss=90,import_limit=40) if shock else Policy()
@@ -86,7 +94,12 @@ def run(shock,budget,fault=False,social=False,collective=None):
             if collective is not None and e.kind=='ReviewPetition' and fault and tick==22:
                 c.reject('interrupted collective decision',lambda:k.dispatch(db,'w',sid,True),(RuntimeError,))
                 c.ok('no petition or review after rollback',db.execute("SELECT count(*) FROM r03_collective_review").fetchone()==(0,) and db.execute("SELECT count(*) FROM collective_demand").fetchone()==(0,))
+            if dialogue is not None and e.kind=='DeliverDialogueReport' and fault:
+                c.reject('interrupted report delivery',lambda:k.dispatch(db,'w',sid,True),(RuntimeError,))
+                c.ok('delivery rollback no proof',db.execute("SELECT proof_fact FROM r03_dialogue").fetchone()==(None,))
             outcomes[e.kind]=k.dispatch(db,'w',sid)
+            if dialogue is not None and e.kind in ('OfferDialogue','AnswerDialogue','DeliverDialogueReport','VerifyDialogue'):
+                c.ok('dialogue replay '+sid,k.dispatch(db,'w',sid)=='REPLAY')
             if collective is not None and e.kind in ('ReviewPetition','ReceivePetition'):
                 c.ok('collective replay '+sid,k.dispatch(db,'w',sid)=='REPLAY')
             if social and e.kind=='AppraiseEconomicBulletin':
@@ -129,7 +142,14 @@ def run(shock,budget,fault=False,social=False,collective=None):
                 c.ok('no outsider ballot',not db.execute("SELECT 1 FROM r03_civic_ballot WHERE actor='outsider'").fetchone())
                 c.ok('each member votes at most once per period',db.execute("SELECT count(*) FROM r03_civic_ballot").fetchone()==(6,))
                 c.ok('post-collective FK integrity',not db.execute('PRAGMA foreign_key_check').fetchall())
-                return periods,c.items,rows,dict(reviews=reviews,petitions=petitions,deliveries=deliveries)
+                result=dict(reviews=reviews,petitions=petitions,deliveries=deliveries)
+                if dialogue is not None:
+                    result['dialogue']=db.execute("SELECT offer_kind,status FROM r03_dialogue").fetchall()
+                    result['tasks']=db.execute("SELECT status FROM task").fetchall()
+                    result['outcomes']=db.execute("SELECT status FROM task_outcome").fetchall()
+                    result['cases']=db.execute('SELECT status FROM "case"').fetchall()
+                    result['reports']=[json.loads(x) for x, in db.execute("SELECT source_ref FROM information_claim WHERE claim_id LIKE 'dialogue-report-%'")]
+                return periods,c.items,rows,result
             return periods,c.items,rows
         return periods,c.items
     finally: db.close()
