@@ -34,16 +34,21 @@ class Plan:
 class EventRegistry:
     def __init__(self):
         self.specs={}
-    def register(self,realm,kind,version,command_kind,validate):
+        self.producer_versions={}
+    def register(self,realm,kind,version,command_kind,validate,command_version=None):
         key=(realm,kind,version)
         require(realm in REALMS and all(type(x) is str and x for x in (kind,version,command_kind)),'invalid event identity')
         require(key not in self.specs and callable(validate),'duplicate or invalid event registration')
+        require(command_version is None or (type(command_version) is str and bool(command_version)),'invalid producer version')
         self.specs[key]=(command_kind,validate)
+        self.producer_versions[key]=command_version
     def emit(self,db,kernel,e,fact,kind,version,source):
         require(db.in_transaction,'event outside owner transaction')
         require(type(fact) is str and fact and type(source) is dict,'invalid event data')
         spec=self.specs.get((e.realm,kind,version))
         require(spec and spec[0]==e.kind,'unregistered event or producer')
+        expected=self.producer_versions[(e.realm,kind,version)]
+        require(expected is None or e.version==expected,'event producer version mismatch')
         require(kernel.clock(db,e.world)==instant(e.tick,e.phase),'event at wrong instant')
         require(kernel.read(db,e.world,e.schedule)==(e,'PENDING'),'event outside current command')
         require(db.execute("""SELECT payload_fingerprint,status,committed_at FROM command_receipt

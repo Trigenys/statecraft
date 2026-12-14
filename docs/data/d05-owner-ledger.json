@@ -11,7 +11,8 @@
       "status": "OPEN",
       "integrationPlannedLane": "crisis-vertical-slice",
       "referenceKernelEvidence": "runtime_reference.py + qualify_runtime_reference.py (candidate, CI pending)",
-      "causalReferenceEvidence": "causal_reference.py + qualify_causal_reference.py + integrated slice (CI pending)"
+      "causalReferenceEvidence": "causal_reference.py + qualify_causal_reference.py + integrated slice (CI pending)",
+      "foundationSealEvidence": "sealed_command_reference.py + qualify_sealed_command_reference.py (candidate subset; CI pending; no contract closure)"
     },
     {
       "id": "OC-002",
@@ -21,7 +22,8 @@
       "status": "OPEN",
       "integrationPlannedLane": "crisis-vertical-slice",
       "referenceKernelEvidence": "runtime_reference.py + qualify_runtime_reference.py (candidate, CI pending)",
-      "causalReferenceEvidence": "causal_reference.py + qualify_causal_reference.py + integrated slice (CI pending)"
+      "causalReferenceEvidence": "causal_reference.py + qualify_causal_reference.py + integrated slice (CI pending)",
+      "foundationSealEvidence": "sealed_command_reference.py + qualify_sealed_command_reference.py (candidate subset; CI pending; no contract closure)"
     },
     {
       "id": "OC-003",
@@ -30,7 +32,8 @@
       "plannedLane": "root-contracts",
       "status": "OPEN",
       "integrationPlannedLane": "crisis-vertical-slice",
-      "referenceKernelEvidence": "runtime_reference.py + qualify_runtime_reference.py (candidate, CI pending)"
+      "referenceKernelEvidence": "runtime_reference.py + qualify_runtime_reference.py (candidate, CI pending)",
+      "foundationSealEvidence": "sealed_command_reference.py + qualify_sealed_command_reference.py (candidate subset; CI pending; no contract closure)"
     },
     {
       "id": "OC-004",
@@ -39,7 +42,8 @@
       "plannedLane": "root-contracts",
       "status": "OPEN",
       "integrationPlannedLane": "crisis-vertical-slice",
-      "causalReferenceEvidence": "causal_reference.py + qualify_causal_reference.py + integrated slice (CI pending)"
+      "causalReferenceEvidence": "causal_reference.py + qualify_causal_reference.py + integrated slice (CI pending)",
+      "foundationSealEvidence": "sealed_command_reference.py + qualify_sealed_command_reference.py (candidate subset; CI pending; no contract closure)"
     },
     {
       "id": "OC-005",

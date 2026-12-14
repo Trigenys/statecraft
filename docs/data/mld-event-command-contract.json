@@ -47,5 +47,13 @@
     "scheduled_event.command_kind",
     "scheduled_event.command_payload"
   ],
-  "decision": "Keep all four MLD fields open: native evidence advances subset, not complete registry qualification. Other seven foundational fields and 28 candidate extensions unchanged."
+  "decision": "Keep all four MLD fields open: native evidence advances subset, not complete registry qualification. Other seven foundational fields and 28 candidate extensions unchanged.",
+  "foundationEvidence": {
+    "status": "CANDIDATE_SUBSET_NOT_ACCEPTED",
+    "profile": "statecraft-ascii-int64-v1",
+    "schedule": "Persist enqueue digest over versioned wire envelope and assigned sequence; verify every scheduled row before selecting pending order. Research only; privileged coherent tampering remains out of scope.",
+    "producer": "Optional explicit command version binding in EventRegistry; fixture source checks exact publication primary key, same world, visibility and published time.",
+    "tests": "qualify_sealed_command_reference.py",
+    "remaining": "Full owner schemas, intent actor/mandate authorization, legal source and access, Unicode cross-language canonicalization, durable cancellation and recovery policy, production migration and native parity."
+  }
 }

@@ -431,6 +431,21 @@
         "WT"
       ],
       "status": "PROPOSED_NOT_RATIFIED"
+    },
+    {
+      "table": "r03_command_seal",
+      "source": "db/schema/sealed_command_reference.py",
+      "owner": "WT",
+      "disposition": "EXTEND_EXISTING",
+      "reuse": [
+        "scheduled_event",
+        "command_receipt"
+      ],
+      "reason": "Versioned enqueue digest including stable sequence; reconcile persisted schedule identity and receipt, not a second production queue.",
+      "review": [
+        "WT"
+      ],
+      "status": "PROPOSED_NOT_RATIFIED"
     }
   ],
   "exitCriteria": [
