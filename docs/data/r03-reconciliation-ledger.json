@@ -1,0 +1,474 @@
+{
+  "status": "R03_EXIT_BLOCKED",
+  "baseline": {
+    "commit": "db2b43fe9679d01ce70308ba456dad0caade5dd5",
+    "sqliteRun": 49191020625,
+    "labRun": 49191020652,
+    "canonicalRelations": 150,
+    "fieldGates": 39,
+    "foundationGates": 11,
+    "extensionGates": 28,
+    "blockedTables": 32,
+    "openOwnerContracts": 86
+  },
+  "scope": "Proposals only. Never migrate r03_* directly or mark D02/D03/D05/R03/G2 accepted from this ledger.",
+  "extensions": [
+    {
+      "table": "r03_call",
+      "source": "db/schema/attractiveness_reference.py",
+      "owner": "PF",
+      "disposition": "PROPOSE_CONCEPT",
+      "reuse": [
+        "enacted_act",
+        "appropriation"
+      ],
+      "reason": "Programme versionné, critères et fenêtre; distinguer enveloppe et crédits.",
+      "review": [
+        "PF",
+        "CL",
+        "PA",
+        "EE"
+      ],
+      "status": "PROPOSED_NOT_RATIFIED"
+    },
+    {
+      "table": "r03_application",
+      "source": "db/schema/attractiveness_reference.py",
+      "owner": "EE",
+      "disposition": "PROPOSE_CONCEPT",
+      "reuse": [
+        "enterprise"
+      ],
+      "reason": "Candidature, preuve d'éligibilité, évaluation et recours; score non autoritatif.",
+      "review": [
+        "EE",
+        "PA",
+        "PF"
+      ],
+      "status": "PROPOSED_NOT_RATIFIED"
+    },
+    {
+      "table": "r03_award",
+      "source": "db/schema/attractiveness_reference.py",
+      "owner": "PF",
+      "disposition": "PROPOSE_CONCEPT",
+      "reuse": [
+        "commitment",
+        "journal_entry",
+        "financial_obligation",
+        "obligation_source"
+      ],
+      "reason": "Attribution, bénéficiaire, obligation de subvention, tranche et récupération; ne pas assimiler à commande publique.",
+      "review": [
+        "PF",
+        "PA"
+      ],
+      "status": "PROPOSED_NOT_RATIFIED"
+    },
+    {
+      "table": "r03_tax_relief",
+      "source": "db/schema/attractiveness_reference.py",
+      "owner": "PF",
+      "disposition": "PROPOSE_CONCEPT",
+      "reuse": [
+        "rule_version",
+        "enacted_act",
+        "tax_assessment",
+        "enterprise"
+      ],
+      "reason": "Barème fiscal versionné, base, secteur, territoire, période et chevauchement.",
+      "review": [
+        "PF",
+        "CL",
+        "EE",
+        "GT"
+      ],
+      "status": "PROPOSED_NOT_RATIFIED"
+    },
+    {
+      "table": "r03_firm_plan",
+      "source": "db/schema/enterprise_lifecycle_reference.py",
+      "owner": "EE",
+      "disposition": "SPLIT_RECONCILE",
+      "reuse": [
+        "enterprise",
+        "production_batch",
+        "production_movement",
+        "account_owner"
+      ],
+      "reason": "Séparer propriété économique, capacité, projet d'investissement privé, état d'activité et historique; capital réel non équité fictive.",
+      "review": [
+        "EE",
+        "PF",
+        "IP"
+      ],
+      "status": "PROPOSED_NOT_RATIFIED"
+    },
+    {
+      "table": "r03_worker",
+      "source": "db/schema/labor_reference.py",
+      "owner": "PD",
+      "disposition": "SPLIT_RECONCILE",
+      "reuse": [
+        "character",
+        "cohort_membership",
+        "account_owner"
+      ],
+      "reason": "Profil professionnel, compétences, recherche d'emploi et résidence distincts; ne pas dupliquer domicile ou compte.",
+      "review": [
+        "PD",
+        "CA",
+        "EE",
+        "PF"
+      ],
+      "status": "PROPOSED_NOT_RATIFIED"
+    },
+    {
+      "table": "r03_retirement",
+      "source": "db/schema/labor_reference.py",
+      "owner": "PD",
+      "disposition": "SPLIT_RECONCILE",
+      "reuse": [
+        "character",
+        "cohort_membership",
+        "employment_contract",
+        "rule_version"
+      ],
+      "reason": "État de participation à la population active versionné; retraite non décès.",
+      "review": [
+        "PD",
+        "EE",
+        "CL"
+      ],
+      "status": "PROPOSED_NOT_RATIFIED"
+    },
+    {
+      "table": "r03_job_terms",
+      "source": "db/schema/labor_reference.py",
+      "owner": "EE",
+      "disposition": "EXTEND_EXISTING",
+      "reuse": [
+        "employment_contract",
+        "wage_obligation"
+      ],
+      "reason": "Termes de rémunération, temps de travail, devise, version et obligation de salaire fixe ou variable.",
+      "review": [
+        "EE",
+        "PF",
+        "CL"
+      ],
+      "status": "PROPOSED_NOT_RATIFIED"
+    },
+    {
+      "table": "r03_age_profile",
+      "source": "db/schema/human_capital_reference.py",
+      "owner": "PD",
+      "disposition": "SPLIT_RECONCILE",
+      "reuse": [
+        "character",
+        "cohort_membership"
+      ],
+      "reason": "Date de naissance et calendrier du monde; âge dérivé, pas d'âge stocké divergent.",
+      "review": [
+        "PD",
+        "CA",
+        "WT"
+      ],
+      "status": "PROPOSED_NOT_RATIFIED"
+    },
+    {
+      "table": "r03_training",
+      "source": "db/schema/human_capital_reference.py",
+      "owner": "PD",
+      "disposition": "PROPOSE_CONCEPT",
+      "reuse": [
+        "character",
+        "task",
+        "financial_obligation"
+      ],
+      "reason": "Inscription, formation versionnée, fournisseur, achèvement probant et qualification.",
+      "review": [
+        "PD",
+        "EE",
+        "PA",
+        "PF"
+      ],
+      "status": "PROPOSED_NOT_RATIFIED"
+    },
+    {
+      "table": "r03_named_move",
+      "source": "db/schema/human_capital_reference.py",
+      "owner": "PD",
+      "disposition": "EXTEND_EXISTING",
+      "reuse": [
+        "demographic_flow",
+        "cohort_membership"
+      ],
+      "reason": "Provenance du déplacement nommé et intervalle de résidence, sans recompter les personnes représentées.",
+      "review": [
+        "PD",
+        "GT"
+      ],
+      "status": "PROPOSED_NOT_RATIFIED"
+    },
+    {
+      "table": "r03_unified_period",
+      "source": "db/schema/unified_reference.py",
+      "owner": "MM",
+      "disposition": "SPLIT_RECONCILE",
+      "reuse": [
+        "command_receipt",
+        "domain_fact",
+        "economic_indicator",
+        "price_observation",
+        "clearing_result"
+      ],
+      "reason": "Identité de période par marché et pays; résultat dérivé, preuve typée, éviter JSON d'état concurrent.",
+      "review": [
+        "MM",
+        "WT",
+        "EE",
+        "PF"
+      ],
+      "status": "PROPOSED_NOT_RATIFIED"
+    },
+    {
+      "table": "r03_subsidy_decision",
+      "source": "db/schema/political_economy_reference.py",
+      "owner": "PF",
+      "disposition": "PROPOSE_CONCEPT",
+      "reuse": [
+        "commitment",
+        "actor_observation",
+        "appropriation",
+        "financial_obligation",
+        "obligation_source"
+      ],
+      "reason": "Décision, compétence, engagement, obligation et liquidation; exposition par période et autorité à l'exécution.",
+      "review": [
+        "PF",
+        "CL",
+        "PA",
+        "MM"
+      ],
+      "status": "PROPOSED_NOT_RATIFIED"
+    },
+    {
+      "table": "r03_civic_opinion",
+      "source": "db/schema/civic_economy_reference.py",
+      "owner": "CA",
+      "disposition": "PROPOSE_CONCEPT",
+      "reuse": [
+        "character_psychology",
+        "opinion_observation"
+      ],
+      "reason": "Opinion individuelle envers un sujet institutionnel explicite; ne pas assimiler à observation agrégée.",
+      "review": [
+        "CA",
+        "PD",
+        "MO"
+      ],
+      "status": "PROPOSED_NOT_RATIFIED"
+    },
+    {
+      "table": "r03_civic_appraisal",
+      "source": "db/schema/civic_economy_reference.py",
+      "owner": "CA",
+      "disposition": "EXTEND_EXISTING",
+      "reuse": [
+        "character_appraisal_receipt",
+        "domain_fact",
+        "causal_link",
+        "actor_observation"
+      ],
+      "reason": "Déduplication par événement et acteur, version de règle; révision et preuve atomiques.",
+      "review": [
+        "CA",
+        "WT",
+        "MO"
+      ],
+      "status": "PROPOSED_NOT_RATIFIED"
+    },
+    {
+      "table": "r03_civic_ballot",
+      "source": "db/schema/collective_reference.py",
+      "owner": "SO",
+      "disposition": "PROPOSE_CONCEPT",
+      "reuse": [
+        "organization_membership",
+        "organization_decision"
+      ],
+      "reason": "Expression interne volontaire, confidentialité et droit de participation; différent du bulletin électoral.",
+      "review": [
+        "SO",
+        "CA",
+        "MO"
+      ],
+      "status": "PROPOSED_NOT_RATIFIED"
+    },
+    {
+      "table": "r03_collective_review",
+      "source": "db/schema/collective_reference.py",
+      "owner": "SO",
+      "disposition": "EXTEND_EXISTING",
+      "reuse": [
+        "organization_decision",
+        "collective_demand"
+      ],
+      "reason": "Édition des règles de quorum, population éligible, décision et motif.",
+      "review": [
+        "SO",
+        "CL"
+      ],
+      "status": "PROPOSED_NOT_RATIFIED"
+    },
+    {
+      "table": "r03_petition_delivery",
+      "source": "db/schema/collective_reference.py",
+      "owner": "PA",
+      "disposition": "EXTEND_EXISTING",
+      "reuse": [
+        "collective_demand",
+        "case",
+        "domain_fact"
+      ],
+      "reason": "Lien typé revendication-dossier-réception; ne pas confondre réception et résolution.",
+      "review": [
+        "PA",
+        "SO",
+        "WT"
+      ],
+      "status": "PROPOSED_NOT_RATIFIED"
+    },
+    {
+      "table": "r03_dialogue",
+      "source": "db/schema/dialogue_reference.py",
+      "owner": "SO",
+      "disposition": "PROPOSE_CONCEPT",
+      "reuse": [
+        "collective_demand",
+        "organization_decision",
+        "task",
+        "task_outcome",
+        "mandate"
+      ],
+      "reason": "Offres versionnées, parties, consentement, obligations et vérification indépendante; plusieurs tours.",
+      "review": [
+        "SO",
+        "PA",
+        "CL",
+        "PF"
+      ],
+      "status": "PROPOSED_NOT_RATIFIED"
+    },
+    {
+      "table": "r03_credibility",
+      "source": "db/schema/electoral_memory_reference.py",
+      "owner": "CA",
+      "disposition": "PROPOSE_CONCEPT",
+      "reuse": [
+        "character",
+        "character_psychology"
+      ],
+      "reason": "Opinion relationnelle acteur-sujet, périmètre et temporalité; distinct de confiance générale.",
+      "review": [
+        "CA",
+        "MO"
+      ],
+      "status": "PROPOSED_NOT_RATIFIED"
+    },
+    {
+      "table": "r03_credibility_revision",
+      "source": "db/schema/electoral_memory_reference.py",
+      "owner": "CA",
+      "disposition": "EXTEND_EXISTING",
+      "reuse": [
+        "actor_observation",
+        "domain_fact",
+        "character_appraisal_receipt"
+      ],
+      "reason": "Révision attribuée, événement et règle versionnée, historique sans double application.",
+      "review": [
+        "CA",
+        "MO",
+        "WT"
+      ],
+      "status": "PROPOSED_NOT_RATIFIED"
+    },
+    {
+      "table": "r03_frozen_voter",
+      "source": "db/schema/electoral_memory_reference.py",
+      "owner": "EP",
+      "disposition": "SPLIT_RECONCILE",
+      "reuse": [
+        "electorate_snapshot",
+        "character",
+        "election"
+      ],
+      "reason": "Éligibilité figée selon règles et territoire; préférences privées séparées du registre électoral.",
+      "review": [
+        "EP",
+        "PD",
+        "CL",
+        "CA"
+      ],
+      "status": "PROPOSED_NOT_RATIFIED"
+    },
+    {
+      "table": "r03_poll_run",
+      "source": "db/schema/electoral_memory_reference.py",
+      "owner": "EP",
+      "disposition": "EXTEND_EXISTING",
+      "reuse": [
+        "election",
+        "command_receipt",
+        "ballot",
+        "certified_result"
+      ],
+      "reason": "Idempotence du vote, participation et dépouillement séparés; aucun lien persistant électeur-choix.",
+      "review": [
+        "EP",
+        "WT"
+      ],
+      "status": "PROPOSED_NOT_RATIFIED"
+    }
+  ],
+  "exitCriteria": [
+    {
+      "id": "EXIT-01",
+      "owner": "D02/D03",
+      "state": "OPEN",
+      "proof": "Review each disposition; reconcile conceptual identity, temporal scope, owner, FK, typed rule references and approve before regeneration."
+    },
+    {
+      "id": "EXIT-02",
+      "owner": "D04/D05",
+      "state": "OPEN",
+      "proof": "Resolve foundation field gates and affected owner contracts; qualify typed command/fact registries and atomic ownership boundaries."
+    },
+    {
+      "id": "EXIT-03",
+      "owner": "R03",
+      "state": "OPEN",
+      "proof": "ODD population/economic/institution models, equations units and data sources/licences, seeded sensitivity and external calibration or explicitly uncalibrated assumptions."
+    },
+    {
+      "id": "EXIT-04",
+      "owner": "A01/A02/A03",
+      "state": "OPEN",
+      "proof": "Native Rust/Godot benchmark on target platforms; versioned persistence/replay and adapter decision."
+    },
+    {
+      "id": "EXIT-05",
+      "owner": "Country pilot",
+      "state": "OPEN",
+      "proof": "Select and qualify actual jurisdiction and legal rules, distinguish fixture codes."
+    },
+    {
+      "id": "EXIT-06",
+      "owner": "R03/D05",
+      "state": "OPEN",
+      "proof": "Continuous scenario across actual institution/household/firm dynamics, no overlapping markets, deterministic replay, recovery and legal/budget checks."
+    }
+  ]
+}

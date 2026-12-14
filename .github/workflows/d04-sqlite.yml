@@ -4,6 +4,9 @@ on:
     paths:
       - 'db/schema/**'
       - 'docs/data/mld-model.json'
+      - 'docs/data/r03-reconciliation-ledger.json'
+      - 'docs/data/mld-d04-gates.json'
+      - 'docs/data/d05-owner-ledger.json'
       - '.github/workflows/d04-sqlite.yml'
   workflow_dispatch:
 permissions:
@@ -262,3 +265,12 @@ jobs:
         with:
           python-version: '3.13'
       - run: python db/schema/qualify_electoral_memory_reference.py
+  r03-exit-inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python db/schema/verify_r03_exit.py
