@@ -1,0 +1,56 @@
+name: A01 native contract qualification
+on:
+  pull_request:
+    paths:
+      - 'research/native/**'
+      - 'db/schema/runtime_reference.py'
+      - 'db/schema/sealed_command_reference.py'
+      - '.github/workflows/a01-native.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-parity:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: research/native/a01-contract
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: rustup toolchain install 1.85.1 --profile minimal
+      - run: rustc +1.85.1 --version --verbose && cargo +1.85.1 --version
+      - run: cargo +1.85.1 test --locked
+      - run: cargo +1.85.1 build --release --locked
+      - run: |
+          binary=target/release/statecraft-native-lab
+          if [[ "$RUNNER_OS" == "Windows" ]]; then binary="$binary.exe"; fi
+          python parity.py --binary "$binary" --output parity.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-parity-${{ matrix.os }}
+          path: research/native/a01-contract/parity.json
+  compare-platforms:
+    needs: native-parity
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: native-parity-*
+          path: reports
+      - run: |
+          python - <<'PY'
+          import json,pathlib
+          reports=[json.loads(p.read_text()) for p in pathlib.Path('reports').glob('*/parity.json')]
+          assert len(reports)==2
+          assert len({(r['profile'],r['seed'],r['cases'],r['sha256_of_matching_outputs_python_harness']) for r in reports})==1
+          print('Cross-platform output identity verified', reports[0]['sha256_of_matching_outputs_python_harness'])
+          PY

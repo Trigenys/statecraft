@@ -16,3 +16,7 @@ Modular monolith, ports/adapters, commands → institutional validation → dete
 
 ## Reuse
 Inspect AppFactory, Engineering OS, Project Registry and Virtual Learn for qualified reusable contracts; do not make connected shared services mandatory for offline play.
+
+## A01 native contract evidence (candidate)
+
+See [native wire and scheduling lab](../../research/native/a01-contract/README.md). Linux/Windows parity matrix configured; Godot/Android and remaining measurements open. No stack ratification.
