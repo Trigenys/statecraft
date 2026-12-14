@@ -20,7 +20,13 @@
       "realm": "GT",
       "classification": "SLICE_OR_FOUNDATION",
       "evidence": "Owner-defined unit, bounds, precision and missing-value policy; R03 evidence",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard",
+      "candidateEvidence": {
+        "status": "SUBSET_CI_PENDING",
+        "lane": "data",
+        "path": "db/schema/qualify_foundation_data.py",
+        "acceptance": "OPEN; no production activation"
+      }
     },
     {
       "relation": "opinion_observation",
@@ -30,7 +36,13 @@
       "realm": "PD",
       "classification": "SLICE_OR_FOUNDATION",
       "evidence": "Define R03 measurement method/version and privacy-safe aggregation; do not duplicate claim FK",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard",
+      "candidateEvidence": {
+        "status": "SUBSET_CI_PENDING",
+        "lane": "data",
+        "path": "db/schema/qualify_foundation_data.py",
+        "acceptance": "OPEN; no production activation"
+      }
     },
     {
       "relation": "agent_intent",
@@ -40,7 +52,13 @@
       "realm": "CA",
       "classification": "SLICE_OR_FOUNDATION",
       "evidence": "Qualify command schema/authority, actor bindings, and correlation before selecting command",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard",
+      "candidateEvidence": {
+        "status": "SUBSET_CI_PENDING",
+        "lane": "authority",
+        "path": "db/schema/qualify_foundation_authority.py",
+        "acceptance": "OPEN; no production activation"
+      }
     },
     {
       "relation": "rule_version",
@@ -50,7 +68,13 @@
       "realm": "CL",
       "classification": "SLICE_OR_FOUNDATION",
       "evidence": "Prove both original legal source and amendment provenance; local pack evidence and authority rules",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard",
+      "candidateEvidence": {
+        "status": "SUBSET_CI_PENDING",
+        "lane": "authority",
+        "path": "db/schema/qualify_foundation_authority.py",
+        "acceptance": "OPEN; no production activation"
+      }
     },
     {
       "relation": "party",
@@ -60,7 +84,13 @@
       "realm": "EP",
       "classification": "SLICE_OR_FOUNDATION",
       "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard",
+      "candidateEvidence": {
+        "status": "SUBSET_CI_PENDING",
+        "lane": "authority",
+        "path": "db/schema/qualify_foundation_authority.py",
+        "acceptance": "OPEN; no production activation"
+      }
     },
     {
       "relation": "case_file",
@@ -190,7 +220,13 @@
       "realm": "MM",
       "classification": "SLICE_OR_FOUNDATION",
       "evidence": "Owner-defined unit, bounds, precision and missing-value policy; R03 evidence",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard",
+      "candidateEvidence": {
+        "status": "SUBSET_CI_PENDING",
+        "lane": "data",
+        "path": "db/schema/qualify_foundation_data.py",
+        "acceptance": "OPEN; no production activation"
+      }
     },
     {
       "relation": "enterprise",
@@ -260,7 +296,13 @@
       "realm": "IP",
       "classification": "SLICE_OR_FOUNDATION",
       "evidence": "Define asset-specific units, condition dimensions, inspection facts, repair and degradation; no universal scalar",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard",
+      "candidateEvidence": {
+        "status": "SUBSET_CI_PENDING",
+        "lane": "physical",
+        "path": "db/schema/qualify_foundation_physical.py",
+        "acceptance": "OPEN; no production activation"
+      }
     },
     {
       "relation": "state_relation",
@@ -330,7 +372,13 @@
       "realm": "EC",
       "classification": "SLICE_OR_FOUNDATION",
       "evidence": "Owner-defined unit, bounds, precision and missing-value policy; R03 evidence",
-      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard",
+      "candidateEvidence": {
+        "status": "SUBSET_CI_PENDING",
+        "lane": "physical",
+        "path": "db/schema/qualify_foundation_physical.py",
+        "acceptance": "OPEN; no production activation"
+      }
     },
     {
       "relation": "hazard",

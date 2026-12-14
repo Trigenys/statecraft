@@ -159,7 +159,8 @@
       "contract": "valid_interval_to absent ou strictement supérieur à valid_interval_from",
       "plannedLane": "root-contracts",
       "status": "OPEN",
-      "authorityReferenceEvidence": "authority_reference.py + qualify_authority_reference.py (candidate, CI pending)"
+      "authorityReferenceEvidence": "authority_reference.py + qualify_authority_reference.py (candidate, CI pending)",
+      "foundationParallelEvidence": "qualify_foundation_authority.py (bounded candidate; CI pending, remains OPEN)"
     },
     {
       "id": "OC-020",
@@ -422,7 +423,8 @@
       "contract": "RG-01: catalogue territory_pack_id/territory_version must equal pin of owner resolved through PACK-PIN-public_asset; no inference by matching pack alone",
       "plannedLane": "unassigned",
       "status": "OPEN",
-      "worldPlannedLane": "infrastructure"
+      "worldPlannedLane": "infrastructure",
+      "foundationParallelEvidence": "qualify_foundation_physical.py (bounded candidate; CI pending, remains OPEN)"
     },
     {
       "id": "OC-054",
