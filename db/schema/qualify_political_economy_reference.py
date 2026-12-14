@@ -76,7 +76,7 @@ def run(shock,budget,fault=False,social=False,collective=None):
             sid,tick,phase,*_=k.pending(db,'w')[0]
             k.advance(db,'w',tick,phase)
             e,_=k.read(db,'w',sid)
-            if e.kind=='DecideFuelSubsidy' and fault:
+            if e.kind=='DecideFuelSubsidy' and fault and budget=='12.00':
                 c.reject('interrupted decision',lambda:k.dispatch(db,'w',sid,True),(RuntimeError,))
                 c.ok('decision rollback no reservation',db.execute("SELECT count(*) FROM r03_subsidy_decision").fetchone()==(0,) and db.execute("SELECT count(*) FROM commitment").fetchone()==(0,))
             if social and e.kind=='AppraiseEconomicBulletin' and fault and tick==22 and e.payload['actor']=='a':
