@@ -29,3 +29,7 @@ See [collective participation and petition](../../research/models/r03-collective
 ## Dialogue reference
 
 See [negotiated reporting commitments](../../research/models/r03-dialogue-reference.md) for scoped offers, acceptance, verified delivery and breach. Research only.
+
+## Accountability and electoral memory reference
+
+See [personal credibility and fictional election](../../research/models/r03-electoral-memory-reference.md) for observed verified commitments and bounded electoral consequences. Research only.

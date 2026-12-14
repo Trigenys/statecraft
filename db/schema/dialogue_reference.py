@@ -20,7 +20,7 @@ CREATE TABLE r03_dialogue(
 def deny(ok,reason):
     if not ok: raise Rejected(reason)
 
-def install(k,authority,request,offer_kind,acceptance,deliver):
+def install(k,authority,request,offer_kind,acceptance,deliver,on_verified=None):
     require(offer_kind in ('FULL','COUNTER','REFUSE') and type(deliver) is bool
             and all(type(v) is bool for v in acceptance.values()),'invalid dialogue configuration')
     def queue(db,e,k,id,realm,kind,tick,phase,demand,cause):
@@ -116,6 +116,7 @@ def install(k,authority,request,offer_kind,acceptance,deliver):
             db.execute("INSERT INTO task_outcome VALUES(?,?,'REJECTED',?,?,?)",(e.world,'outcome-'+task,e.tick,task,fid))
             db.execute("UPDATE task SET status='EXPIRED' WHERE world_id=? AND task_id=?",(e.world,task))
         db.execute("UPDATE r03_dialogue SET status=? WHERE world_id=? AND demand_id=?",('FULFILLED' if verified else 'BREACHED',e.world,demand))
+        if on_verified is not None: on_verified(db,e,k,fid,request.actor)
     def valid(p):return set(p)=={'demand'} and type(p['demand']) is str and bool(p['demand'])
     for realm,kind,fn in [('PA','OfferDialogue',offer),('SO','AnswerDialogue',answer),('PA','DeliverDialogueReport',delivery),('PA','VerifyDialogue',verify)]:
         k.registry.register(realm,kind,'1',valid,fn)

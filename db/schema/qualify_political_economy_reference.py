@@ -13,7 +13,7 @@ from multisector_reference import Policy
 from authority_reference import Authority,Competence,Request
 from political_economy_reference import DDL,install
 
-def run(shock,budget,fault=False,social=False,collective=None,dialogue=None):
+def run(shock,budget,fault=False,social=False,collective=None,dialogue=None,electoral=False):
     db=seed(); c=Checks()
     try:
         lift(db,'employment_contract','rule_version','domain_fact','agent_intent')
@@ -56,11 +56,29 @@ def run(shock,budget,fault=False,social=False,collective=None,dialogue=None):
             if dialogue is not None:
                 from dialogue_reference import DDL as DIALOGUE,install as dialogue_install
                 db.executescript(DIALOGUE)
+            if electoral:
+                assert dialogue is not None
+                from electoral_memory_reference import DDL as ELECTORAL,RULE as ELECTION_RULE,install as electoral_install
+                db.executescript(ELECTORAL)
+                with tx(db):
+                    db.execute("INSERT INTO character VALUES('w','challenger','CITIZEN','ALIVE')")
+                    db.execute("INSERT INTO rule_version VALUES('w',?,'1',0,50,0,?,'c')",(ELECTION_RULE,canonical({'kind':'TEST_PLURALITY'})))
+                    db.execute("INSERT INTO constituency VALUES('p','1','seat','LOCAL_ELECTORAL','2020-01-01',NULL)")
+                    db.execute("INSERT INTO election VALUES('w','local-election',28,29,'SCHEDULED','x','1','p','1','seat',?,'1')",(ELECTION_RULE,))
+                    db.execute("INSERT INTO electorate_snapshot VALUES('w','local-election','s1',20,'FROZEN',?,'1')",(ELECTION_RULE,))
+                    for option,actor in [('incumbent','executive'),('challenger','challenger')]:
+                        db.execute("INSERT INTO candidacy VALUES('w',?,'INDEPENDENT','REGISTERED',20,?,NULL,'local-election')",(option,actor))
+                        db.execute("INSERT INTO election_option VALUES('w','local-election',?,'CANDIDATE','ADMISSIBLE')",(option,))
+                        db.execute("INSERT INTO link_ma_163_candidacy_election_option VALUES('w',?,'local-election',?)",(option,option))
+                    for actor,participates in [('a',1),('b',1),('outsider',0)]:
+                        db.execute("INSERT INTO r03_credibility VALUES('w',?,'executive',50)",(actor,))
+                        db.execute("INSERT INTO r03_frozen_voter VALUES('w','local-election',?,49,50,?)",(actor,participates))
             def social_factory(kernel):
                 receive=None
                 if dialogue is not None:
+                    accountability=electoral_install(kernel,('a','b'),'executive') if electoral else None
                     receive=dialogue_install(kernel,a,Request('executive','mb','c','j','t','DIALOGUE','authority-law','1'),
-                        dialogue['kind'],{'a':True,'b':dialogue['accept']},dialogue['deliver'])
+                        dialogue['kind'],{'a':True,'b':dialogue['accept']},dialogue['deliver'],on_verified=accountability)
                 after=collective_install(kernel,[Association('association',2,collective['capacity'],8 if dialogue is not None else 3)],
                     {('association','a'):True,('association','b'):collective['consent']},on_receive=receive)
                 return civic(kernel,('a','b'),on_appraisal=after)
@@ -79,6 +97,8 @@ def run(shock,budget,fault=False,social=False,collective=None,dialogue=None):
                 k.enqueue(db,Envelope('w','register-'+id,'register-'+id,'EE','RegisterStartup','1',20,'OWNER_EXECUTION',0,None,{'firm':id}))
             k.enqueue(db,Envelope('w','match','match','EE','MatchLabor','1',21,'OWNER_EXECUTION',-1,None,{}))
             k.enqueue(db,Envelope('w','unified-0','unified-0','MM','SettleUnifiedPeriod','1',21,'OWNER_EXECUTION',0,None,{'index':0}))
+            if electoral:
+                k.enqueue(db,Envelope('w','open-election','open-election','EP','OpenFictionalElection','1',28,'AUTONOMOUS_INTENT',0,None,{'election':'local-election'}))
         opening=cash_total(db); outcomes={}
         while k.pending(db,'w'):
             sid,tick,phase,*_=k.pending(db,'w')[0]
@@ -97,7 +117,12 @@ def run(shock,budget,fault=False,social=False,collective=None,dialogue=None):
             if dialogue is not None and e.kind=='DeliverDialogueReport' and fault:
                 c.reject('interrupted report delivery',lambda:k.dispatch(db,'w',sid,True),(RuntimeError,))
                 c.ok('delivery rollback no proof',db.execute("SELECT proof_fact FROM r03_dialogue").fetchone()==(None,))
+            if electoral and e.kind=='PollFictionalElectorate' and fault:
+                c.reject('interrupted poll',lambda:k.dispatch(db,'w',sid,True),(RuntimeError,))
+                c.ok('no ballot after rollback',db.execute("SELECT count(*) FROM ballot").fetchone()==(0,))
             outcomes[e.kind]=k.dispatch(db,'w',sid)
+            if electoral and e.kind in ('ReadCommitmentResult','PollFictionalElectorate','CertifyFictionalElection'):
+                c.ok('electoral replay '+sid,k.dispatch(db,'w',sid)=='REPLAY')
             if dialogue is not None and e.kind in ('OfferDialogue','AnswerDialogue','DeliverDialogueReport','VerifyDialogue'):
                 c.ok('dialogue replay '+sid,k.dispatch(db,'w',sid)=='REPLAY')
             if collective is not None and e.kind in ('ReviewPetition','ReceivePetition'):
@@ -149,6 +174,15 @@ def run(shock,budget,fault=False,social=False,collective=None,dialogue=None):
                     result['outcomes']=db.execute("SELECT status FROM task_outcome").fetchall()
                     result['cases']=db.execute('SELECT status FROM "case"').fetchall()
                     result['reports']=[json.loads(x) for x, in db.execute("SELECT source_ref FROM information_claim WHERE claim_id LIKE 'dialogue-report-%'")]
+                if electoral:
+                    result['credibility']=db.execute("SELECT observer,score FROM r03_credibility ORDER BY observer").fetchall()
+                    result['revisions']=db.execute("SELECT count(*) FROM r03_credibility_revision").fetchone()[0]
+                    result['election']=db.execute("SELECT status FROM election WHERE election_id='local-election'").fetchone()[0]
+                    result['votes']=db.execute("SELECT election_option_162_option_id,votes,seats FROM result_allocation ORDER BY election_option_162_option_id").fetchall()
+                    result['turnout']=db.execute("SELECT turnout FROM r03_poll_run").fetchone()[0]
+                    c.ok('unexposed voter has no political memory',knowledge(db,'w','outsider',29)==[])
+                    c.ok('no automatic new mandate',db.execute("SELECT count(*) FROM mandate").fetchone()==(2,))
+                    c.ok('electoral FK integrity',not db.execute('PRAGMA foreign_key_check').fetchall())
                 return periods,c.items,rows,result
             return periods,c.items,rows
         return periods,c.items
