@@ -1,8 +1,8 @@
 {
-  "version": "0.14.1",
+  "version": "0.15.0",
   "date": "2026-12-15",
   "baseline": "48ffcd43ad797825efccf09c50c6b31363ba3c30",
-  "status": "INFRASTRUCTURE_CORRECTIVE_REQUALIFICATION_PENDING",
+  "status": "INSTITUTION_REFERENCE_CANDIDATE",
   "counting": {
     "engines": 16,
     "existing_reuse_engines": 3,
@@ -136,12 +136,12 @@
       "license": "Apache-2.0",
       "status": "CANDIDATE",
       "scope": "Rust authorization policies; not institutional or legal rule semantics.",
-      "compatibility": "MODERN_REQUALIFICATION_REQUIRED",
+      "compatibility": "CI_DIRECT_AUTHORIZATION_CANDIDATE",
       "head_requirement": "Rust 1.89",
       "candidate": {
-        "revision": "207437a0c3fe2a75901945f424846831ebc54bff",
-        "version": "4.16.0",
-        "evidence": "Previously reviewed pinned manifest; now fits target platform by declared minimum, actual tests pending; stable release provenance check before adoption."
+        "revision": "5f9f92e9af79bb0314ca290a832348c30879cd86",
+        "version": "4.15.0",
+        "evidence": "latest stable core release in GitHub releases listing; 4.16 manifest is unreleased"
       },
       "previous_candidate": {
         "revision": "cab0229d993e844d4364143b876752de22bc30a9",
@@ -538,7 +538,8 @@
     "v0.12 direct Petgraph stable dependency, multimodal routed procurement and corridor-wide outage pause. Eleven candidate workstreams only after green CI; ten previously qualified. No per-leg transport or energy flow solver.",
     "v0.13 per-segment shipment progress and rerouting, Petgraph power max flow, funded public road milestones and acceptance candidate. 11 of 16 workstreams have partial qualified reuse; new tests pending.",
     "v0.14 energy derating/production coupling, actual freight surcharge, legacy ETA migration, timed projects and condition maintenance candidate. PyPSA v1.4.0 reference metadata only. New CI pending; 11 partial reuse-qualified workstreams unchanged.",
-    "v0.14.1 fixes edition-2024 gen keyword regression (49569870627); adds explicit legacy project migration and wear/capacity rollback tests. No invented dates or production acceptance."
+    "v0.14.1 fixes edition-2024 gen keyword regression (49569870627); adds explicit legacy project migration and wear/capacity rollback tests. No invented dates or production acceptance.",
+    "v0.15 D05 institutional decision and appropriation reference, Cedar isolated policy candidate. 11 previously qualified workstreams; institution pending."
   ],
   "review_baseline": "97590ef6048f2079bf86e0fe53ccb80531b1b5be",
   "realm_coverage": [
@@ -713,6 +714,11 @@
       "revision": "1190e362d40d403ec001560dc05fd65da6cf112c",
       "run": 49567301950,
       "scope": "nine workflows green including segment routing, power flow and project acceptance"
+    },
+    "infrastructure_corrective_proof": {
+      "revision": "b6bfba281d5cad40191eb323ffd2f54f86c11a76",
+      "run": 49571665635,
+      "scope": "all nine workflows green including Android and corrective tests"
     }
   },
   "platform": {

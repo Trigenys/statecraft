@@ -1,0 +1,8 @@
+[package]
+name = "statecraft-institution-lab"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+[dependencies]
+cedar-policy = { git = "https://github.com/cedar-policy/cedar", rev = "5f9f92e9af79bb0314ca290a832348c30879cd86", default-features = false }

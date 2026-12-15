@@ -123,3 +123,18 @@ jobs:
           path: |
             research/reuse/settlement/Cargo.lock
             /tmp/settlement-metadata.json
+  institution:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python db/schema/qualify_institution_reference.py
+          rustup toolchain install 1.100.1 --profile minimal
+          cargo +1.100.1 test --manifest-path research/reuse/institution/Cargo.toml
+          cargo +1.100.1 test --manifest-path research/reuse/institution/Cargo.toml --locked --offline
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: institution-lock-candidate
+          path: research/reuse/institution/Cargo.lock

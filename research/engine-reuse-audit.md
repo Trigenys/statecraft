@@ -180,3 +180,6 @@ IP-01 green domain and reuse CI; 11 partial reuse-qualified workstreams. New IP-
 
 ## v0.14.1 — Corrective pass
 Domain run 49569870627 failed compilation on Rust 2024 reserved gen keyword; corrected and regression scope extended to legacy project schedule and wear rollback. New CI pending. RAIDER failure memory recorded in infrastructure.md.
+
+## v0.15 — Institution
+Infrastructure corrective revision b6bfba2 all nine workflows green. Reuse D05 authority for proposal and approval/appropriation reference; isolated stable Cedar 4.15.0 candidate, see reuse/institution.md. CI pending.
