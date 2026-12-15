@@ -13,7 +13,7 @@ from multisector_reference import Policy
 from authority_reference import Authority,Competence,Request
 from political_economy_reference import DDL,install
 
-def run(shock,budget,fault=False,social=False,collective=None,dialogue=None,electoral=False):
+def run(shock,budget,fault=False,social=False,collective=None,dialogue=None,electoral=False,crises=False):
     db=seed(); c=Checks()
     try:
         lift(db,'employment_contract','rule_version','domain_fact','agent_intent')
@@ -90,8 +90,12 @@ def run(shock,budget,fault=False,social=False,collective=None,dialogue=None,elec
         minister=Request('minister','ma','c','j','t','PROPOSE','authority-law','1')
         executive=Request('executive','mb','c','j','t','SUBSIDIZE','authority-law','1')
         p=Policy(fuel_loss=90,import_limit=40) if shock else Policy()
+        crisis_factory=None
+        if crises:
+            from govsim_endogenous_reference import install as crisis_install,Rule
+            crisis_factory=lambda kernel,events:crisis_install(kernel,events,[Rule('energy-short',80,2),Rule('energy-long',80,4)])
         k=install(a,minister,executive,[Startup('cheap',10,10,5,3000),Startup('expensive',10,20,20,3000)],
-            [Vacancy('cheap',50,1),Vacancy('expensive',70,1)],{'a':('cheap',),'b':('expensive',)},[p]*3,10,social=social_factory)
+            [Vacancy('cheap',50,1),Vacancy('expensive',70,1)],{'a':('cheap',),'b':('expensive',)},[p]*3,10,social=social_factory,crisis=crisis_factory)
         with tx(db):
             for id in ('cheap','expensive'):
                 k.enqueue(db,Envelope('w','register-'+id,'register-'+id,'EE','RegisterStartup','1',20,'OWNER_EXECUTION',0,None,{'firm':id}))
@@ -120,7 +124,13 @@ def run(shock,budget,fault=False,social=False,collective=None,dialogue=None,elec
             if electoral and e.kind=='PollFictionalElectorate' and fault:
                 c.reject('interrupted poll',lambda:k.dispatch(db,'w',sid,True),(RuntimeError,))
                 c.ok('no ballot after rollback',db.execute("SELECT count(*) FROM ballot").fetchone()==(0,))
+            if crises and e.kind=='OpenEnergyCrisis' and fault:
+                before=db.execute("SELECT count(*) FROM domain_fact").fetchone()
+                c.reject('interrupted crisis opening',lambda:k.dispatch(db,'w',sid,True),(RuntimeError,))
+                c.ok('crisis rollback',db.execute("SELECT count(*) FROM domain_fact").fetchone()==before)
             outcomes[e.kind]=k.dispatch(db,'w',sid)
+            if crises and e.kind in ('OpenEnergyCrisis','AssessEnergyCrisis'):
+                c.ok('crisis replay '+sid,k.dispatch(db,'w',sid)=='REPLAY')
             if electoral and e.kind in ('ReadCommitmentResult','PollFictionalElectorate','CertifyFictionalElection'):
                 c.ok('electoral replay '+sid,k.dispatch(db,'w',sid)=='REPLAY')
             if dialogue is not None and e.kind in ('OfferDialogue','AnswerDialogue','DeliverDialogueReport','VerifyDialogue'):
@@ -150,6 +160,16 @@ def run(shock,budget,fault=False,social=False,collective=None,dialogue=None,elec
             c.ok('insufficient budget rejects decision',outcomes.get('DecideFuelSubsidy')=='REJECTED' and periods[2]['subsidy']==0)
         else:
             c.ok('normal evidence no escalation', 'TransmitReport' not in outcomes and 'DecideFuelSubsidy' not in outcomes and periods[2]['subsidy']==0)
+        if crises:
+            facts=[json.loads(raw) for raw, in db.execute("SELECT source_ref FROM domain_fact WHERE source_realm='MO' AND json_valid(source_ref) AND json_extract(source_ref,'$.event') IN ('CrisisOpened','CrisisAssessed') ORDER BY commit_sequence")]
+            opened=[f['source'] for f in facts if f['event']=='CrisisOpened']
+            assessed=[f['source'] for f in facts if f['event']=='CrisisAssessed']
+            c.ok('two independent crisis deadlines only for shock',len(opened)==len(assessed)==(2 if shock else 0))
+            if shock:
+                actual={f['rule']:f['severity'] for f in assessed}
+                c.ok('deadline assessed from actual third period',actual['energy-short']==max(0,100-periods[2]['upstream_output']['firm']))
+                c.ok('missing fresh evidence stays unconfirmed',actual['energy-long']==50)
+            c.ok('crisis does not add financial effects',len(db.execute("SELECT * FROM r03_subsidy_decision").fetchall())==(1 if shock and budget=='12.00' else 0))
         if social:
             rows=db.execute("SELECT actor,source_fact,stress_after,trust_after FROM r03_civic_appraisal ORDER BY source_fact,actor").fetchall()
             c.ok('two readers each appraise three public outcomes',len(rows)==6)
