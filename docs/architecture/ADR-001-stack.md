@@ -20,3 +20,7 @@ Inspect AppFactory, Engineering OS, Project Registry and Virtual Learn for quali
 ## A01 native contract evidence (candidate)
 
 See [native wire and scheduling lab](../../research/native/a01-contract/README.md). Linux/Windows parity matrix configured; Godot/Android and remaining measurements open. No stack ratification.
+
+## Headless Godot integration candidate
+
+See [A01 GDExtension bridge](../../research/native/a01-godot/README.md). Actual loading and snapshot parity configured on Windows/Linux; Android and platform acceptance remain open.

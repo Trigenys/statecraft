@@ -1,0 +1,8 @@
+config_version=5
+
+[application]
+config/name="Statecraft A01 Bridge Lab"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
