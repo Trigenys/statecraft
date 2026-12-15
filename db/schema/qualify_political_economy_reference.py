@@ -168,7 +168,7 @@ def run(shock,budget,fault=False,social=False,collective=None,dialogue=None,elec
             if shock:
                 actual={f['rule']:f['severity'] for f in assessed}
                 c.ok('deadline assessed from actual third period',actual['energy-short']==max(0,100-periods[2]['upstream_output']['firm']))
-                c.ok('missing fresh evidence stays unconfirmed',actual['energy-long']==50)
+                c.ok('missing fresh evidence stays unconfirmed',actual['energy-long'] is None and next(x for x in assessed if x['rule']=='energy-long')['state']=='active.unconfirmed' and not next(x for x in assessed if x['rule']=='energy-long')['fresh'])
             c.ok('crisis does not add financial effects',len(db.execute("SELECT * FROM r03_subsidy_decision").fetchall())==(1 if shock and budget=='12.00' else 0))
         if social:
             rows=db.execute("SELECT actor,source_fact,stress_after,trust_after FROM r03_civic_appraisal ORDER BY source_fact,actor").fetchall()
