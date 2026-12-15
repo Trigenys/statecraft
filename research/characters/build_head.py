@@ -1,10 +1,87 @@
 """MPFB2 CC0 data-only head preview. No GPL program code shipped."""
-import argparse,hashlib,json,urllib.request
+import argparse,gzip,hashlib,json,urllib.request
 from pathlib import Path
 import numpy as np
 REV='232321450cb8f1090efb30dd70465c6749dc94d6'
 ROOT=f'https://raw.githubusercontent.com/makehumancommunity/mpfb2/{REV}/'
 SOURCES=['src/mpfb/data/3dobjs/base.obj','src/mpfb/data/mesh_metadata/basemesh_vertex_groups.json']
+CONTROLS=[
+  {
+    "id": "face_width",
+    "label": "Largeur du visage",
+    "stems": [
+      "head/head-scale-horiz"
+    ]
+  },
+  {
+    "id": "face_height",
+    "label": "Hauteur du visage",
+    "stems": [
+      "head/head-scale-vert"
+    ]
+  },
+  {
+    "id": "nose_width",
+    "label": "Largeur du nez",
+    "stems": [
+      "nose/nose-scale-horiz"
+    ]
+  },
+  {
+    "id": "mouth_width",
+    "label": "Largeur de la bouche",
+    "stems": [
+      "mouth/mouth-scale-horiz"
+    ]
+  },
+  {
+    "id": "lip_volume",
+    "label": "Volume des lèvres",
+    "stems": [
+      "mouth/mouth-lowerlip-volume",
+      "mouth/mouth-upperlip-volume"
+    ]
+  },
+  {
+    "id": "eye_size",
+    "label": "Taille des yeux",
+    "stems": [
+      "eyes/l-eye-scale",
+      "eyes/r-eye-scale"
+    ]
+  },
+  {
+    "id": "chin_width",
+    "label": "Largeur du menton",
+    "stems": [
+      "chin/chin-width"
+    ]
+  },
+  {
+    "id": "cheekbones",
+    "label": "Pommettes",
+    "stems": [
+      "cheek/l-cheek-bones",
+      "cheek/r-cheek-bones"
+    ]
+  }
+]
+TARGET_ROOT='src/mpfb/data/targets/'
+def target_delta(path,count):
+    # Raw MakeHuman target triples use the native Y-up OBJ coordinate frame.
+    delta=np.zeros((count,3),dtype=np.float64)
+    seen=set()
+    with gzip.open(path,'rt',encoding='utf-8') as stream:
+        for line in stream:
+            line=line.strip()
+            if not line or line.startswith(('#','"')):continue
+            fields=line.split()
+            if len(fields)!=4:raise ValueError(f'Invalid target row: {path.name}')
+            i=int(fields[0]);values=np.asarray([float(x) for x in fields[1:]],dtype=np.float64)
+            if not 0<=i<count or i in seen or not np.isfinite(values).all():raise ValueError(f'Invalid target vertex: {path.name}:{i}')
+            seen.add(i);delta[i]=values
+    if not seen:raise ValueError(f'Empty target: {path.name}')
+    return delta
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def get(cache,source):
     out=cache/Path(source).name
@@ -43,14 +120,35 @@ def main():
     used=sorted(set(i for t in ts for i in t));assert 500<len(used)<len(body)
     remap={x:i for i,x in enumerate(used)}
     tri=np.asarray([[remap[i] for i in t] for t in ts],dtype=np.int32)
-    v=v[used];lo=v.min(0);hi=v.max(0);center=(lo+hi)/2
-    v=(v-center)/(hi[1]-lo[1])
-    # Statecraft lab morph: a gentle width variation of the actual MPFB head;
-    # not a claim that the upstream MPFB morph library has been integrated.
-    wide=v.copy();wide[:,0]*=1.16
-    narrow=v.copy();narrow[:,0]*=.86
-    result={'status':'CC0_HEAD_GEOMETRY_LAB','revision':REV,'sources':{s:sha(p) for s,p in zip(SOURCES,(obj,groups))},'license':'CC0-1.0','vertices':v.round(6).tolist(),'normals':normal(v,tri).round(6).tolist(),'wide':wide.round(6).tolist(),'wide_normals':normal(wide,tri).round(6).tolist(),'narrow':narrow.round(6).tolist(),'narrow_normals':normal(narrow,tri).round(6).tolist(),'indices':tri[:,[0,2,1]].ravel().tolist(),'vertex_count':len(v),'triangle_count':len(tri)}
+    original=v
+    head_vertices=original[used];lo=head_vertices.min(0);hi=head_vertices.max(0);center=(lo+hi)/2
+    scale=hi[1]-lo[1]
+    assert scale>0
+    v=(head_vertices-center)/scale
+    sources={s:sha(p) for s,p in zip(SOURCES,(obj,groups))}
+    shapes={};control_list=[]
+    for control in CONTROLS:
+        entry={'id':control['id'],'label':control['label']}
+        for side,suffix in [('negative','decr'),('positive','incr')]:
+            delta=np.zeros_like(original);target_sources=[]
+            for stem in control['stems']:
+                source=TARGET_ROOT+stem+'-'+suffix+'.target.gz'
+                path=get(a.cache,source)
+                sources[source]=sha(path);target_sources.append(source)
+                part=target_delta(path,len(original))
+                assert np.any(part[used]),f'Target has no retained head displacement: {source}'
+                delta+=part
+            moved=delta[used]/scale
+            assert np.isfinite(moved).all() and np.max(np.abs(moved))>1e-5
+            shaped=v+moved
+            key=control['id']+'_'+side
+            shapes[key]={'vertices':shaped.round(6).tolist(),'normals':normal(shaped,tri).round(6).tolist(),'source_paths':target_sources,'affected_vertices':int(np.count_nonzero(np.any(moved!=0,axis=1)))}
+            entry[side]=key
+        assert shapes[entry['negative']]['vertices']!=shapes[entry['positive']]['vertices']
+        control_list.append(entry)
+    assert len(shapes)==2*len(CONTROLS)
+    result={'status':'CC0_HEAD_MORPH_LAB','revision':REV,'sources':sources,'license':'CC0-1.0','vertices':v.round(6).tolist(),'normals':normal(v,tri).round(6).tolist(),'controls':control_list,'shapes':shapes,'indices':tri[:,[0,2,1]].ravel().tolist(),'vertex_count':len(v),'triangle_count':len(tri)}
     assert len(tri)>500 and np.isfinite(v).all()
     (a.out/'head.json').write_text(json.dumps(result,separators=(',',':')),encoding='utf-8')
-    print('STATECRAFT_MPFB_GEOMETRY_OK',len(v),len(tri))
+    print('STATECRAFT_MPFB_GEOMETRY_OK',len(v),len(tri),len(shapes),len(sources)-len(SOURCES))
 if __name__=='__main__':main()

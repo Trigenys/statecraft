@@ -6,7 +6,8 @@ var rig: Node3D
 var head: MeshInstance3D
 var viewport: SubViewport
 var tone: OptionButton
-var width_slider: HSlider
+var sliders: Dictionary = {}
+var morph_controls: Array = []
 var color_material: StandardMaterial3D
 var qualifying := false
 const TONES=[Color("#b68669"),Color("#72452e"),Color("#e1b4a0"),Color("#956348")]
@@ -16,8 +17,11 @@ func vectors(raw: Array) -> PackedVector3Array:
     return v
 func make_mesh(d: Dictionary) -> ArrayMesh:
     var mesh := ArrayMesh.new()
-    mesh.add_blend_shape("wide")
-    mesh.add_blend_shape("narrow")
+    var keys: Array = []
+    for control in d.controls:
+        keys.append(control.negative)
+        keys.append(control.positive)
+    for key in keys: mesh.add_blend_shape(StringName(key))
     mesh.blend_shape_mode = Mesh.BLEND_SHAPE_MODE_NORMALIZED
     var arrays := []
     arrays.resize(Mesh.ARRAY_MAX)
@@ -25,11 +29,11 @@ func make_mesh(d: Dictionary) -> ArrayMesh:
     arrays[Mesh.ARRAY_NORMAL] = vectors(d.normals)
     arrays[Mesh.ARRAY_INDEX] = PackedInt32Array(d.indices)
     var shapes: Array[Array] = []
-    for key in ["wide","narrow"]:
+    for key in keys:
         var shape := []
         shape.resize(Mesh.ARRAY_MAX)
-        shape[Mesh.ARRAY_VERTEX] = vectors(d[key])
-        shape[Mesh.ARRAY_NORMAL] = vectors(d[key+"_normals"])
+        shape[Mesh.ARRAY_VERTEX] = vectors(d.shapes[key].vertices)
+        shape[Mesh.ARRAY_NORMAL] = vectors(d.shapes[key].normals)
         shapes.append(shape)
     mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,shapes)
     return mesh
@@ -61,7 +65,8 @@ func _ready() -> void:
     rig=Node3D.new()
     viewport.add_child(rig)
     var d: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://data/head.json"))
-    assert(d.status=="CC0_HEAD_GEOMETRY_LAB")
+    assert(d.status=="CC0_HEAD_MORPH_LAB")
+    morph_controls=d.controls
     head=MeshInstance3D.new()
     head.mesh=make_mesh(d)
     rig.add_child(head)
@@ -93,7 +98,12 @@ func _ready() -> void:
     var controls:=VBoxContainer.new()
     controls.custom_minimum_size=Vector2(350,0)
     controls.add_theme_constant_override("separation",16)
-    stack.add_child(controls)
+    var scroll:=ScrollContainer.new()
+    scroll.custom_minimum_size=Vector2(350,0)
+    scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+    stack.add_child(scroll)
+    controls.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+    scroll.add_child(controls)
     var label:=Label.new()
     label.text="STATECRAFT | APPARENCE"
     label.modulate=Color("#dfbf83")
@@ -103,18 +113,21 @@ func _ready() -> void:
     title.add_theme_font_size_override("font_size",25)
     controls.add_child(title)
     var info:=Label.new()
-    info.text="Maillage humain MPFB2 CC0\nMorphologie : composant Configura MIT\nPrototype technique, sans coiffure ni texture finale."
+    info.text="Maillage humain MPFB2 CC0\nMorphologie native MPFB2 + Configura MIT\nPrototype technique, sans coiffure ni texture finale."
     info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
     controls.add_child(info)
-    var width_label:=Label.new()
-    width_label.text="Largeur du visage"
-    controls.add_child(width_label)
-    width_slider=HSlider.new()
-    width_slider.min_value=-1
-    width_slider.max_value=1
-    width_slider.step=0.05
-    controls.add_child(width_slider)
-    width_slider.value_changed.connect(change_width)
+    for control in morph_controls:
+        var morph_label:=Label.new()
+        morph_label.text=control.label
+        controls.add_child(morph_label)
+        var slider:=HSlider.new()
+        slider.min_value=-1
+        slider.max_value=1
+        slider.step=0.05
+        controls.add_child(slider)
+        sliders[control.id]=slider
+        slider.value_changed.connect(change_morph.bind(control))
+        change_morph(0.0,control)
     tone=OptionButton.new()
     for s in ["Teinte 1","Teinte 2","Teinte 3","Teinte 4"]: tone.add_item(s)
     controls.add_child(tone)
@@ -127,26 +140,44 @@ func _ready() -> void:
     var reset:=Button.new()
     reset.text="Réinitialiser"
     controls.add_child(reset)
-    reset.pressed.connect(func(): width_slider.value=0; tone.select(0); change_tone(0); rotate.value=0)
-    change_width(0)
+    reset.pressed.connect(func():
+        for control in morph_controls:
+            sliders[control.id].value=0
+            change_morph(0.0,control)
+        tone.select(0)
+        change_tone(0)
+        rotate.value=0
+    )
     change_tone(0)
     if qualifying: call_deferred("qualify")
-func change_width(value: float) -> void:
-    appearance.record("face_width_percent",roundi(value*100))
-    Blend.apply_to_character(rig,"wide",maxf(0,value))
-    Blend.apply_to_character(rig,"narrow",maxf(0,-value))
+func change_morph(value: float, control: Dictionary) -> void:
+    appearance.record(control.id+"_percent",roundi(value*100))
+    Blend.apply_to_character(rig,control.positive,maxf(0,value))
+    Blend.apply_to_character(rig,control.negative,maxf(0,-value))
 func change_tone(index: int) -> void:
     appearance.record("tone",index)
     color_material.albedo_color=TONES[index]
 func qualify() -> void:
-    change_width(0.65)
-    assert(is_equal_approx(head.get_blend_shape_value(0),0.65))
-    assert(is_zero_approx(head.get_blend_shape_value(1)))
-    change_width(-0.4)
-    assert(is_equal_approx(head.get_blend_shape_value(1),0.4))
-    assert(is_zero_approx(head.get_blend_shape_value(0)))
+    assert(morph_controls.size()==8 and head.mesh.get_blend_shape_count()==16)
+    for control in morph_controls:
+        var pos:=head.find_blend_shape_by_name(control.positive)
+        var neg:=head.find_blend_shape_by_name(control.negative)
+        assert(pos>=0 and neg>=0)
+        change_morph(0.65,control)
+        assert(is_equal_approx(head.get_blend_shape_value(pos),0.65))
+        assert(is_zero_approx(head.get_blend_shape_value(neg)))
+        change_morph(-0.4,control)
+        assert(is_equal_approx(head.get_blend_shape_value(neg),0.4))
+        assert(is_zero_approx(head.get_blend_shape_value(pos)))
+        assert(appearance.values[control.id+"_percent"]==-40)
+        change_morph(0.0,control)
+        assert(is_zero_approx(head.get_blend_shape_value(pos)) and is_zero_approx(head.get_blend_shape_value(neg)))
+    change_morph(0.35,morph_controls[0])
+    change_morph(-0.4,morph_controls[2])
+    assert(is_equal_approx(head.get_blend_shape_value(head.find_blend_shape_by_name(morph_controls[0].positive)),0.35))
+    assert(is_equal_approx(head.get_blend_shape_value(head.find_blend_shape_by_name(morph_controls[2].negative)),0.4))
     change_tone(1)
-    assert(appearance.values.face_width_percent==-40 and appearance.values.tone==1)
+    assert(appearance.values.face_width_percent==35 and appearance.values.nose_width_percent==-40 and appearance.values.tone==1)
     await get_tree().process_frame
     await RenderingServer.frame_post_draw
     assert(get_viewport().get_texture().get_image().save_png("res://capture-avatar.png")==OK)
