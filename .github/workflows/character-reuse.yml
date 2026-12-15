@@ -36,6 +36,8 @@ jobs:
             research/characters/godot/data/brown_eye.png
             research/characters/godot/third_party/configura/LICENSE
             research/characters/licenses/
+      - name: Proxy mapping regression tests
+        run: python research/characters/test_proxy_mapping.py
       - name: Fetch official CC0 system pack and import selected hairstyles
         run: |
           set -euo pipefail
