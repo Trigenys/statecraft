@@ -25,7 +25,7 @@ CREATE TABLE r03_subsidy_decision(
 def deny(ok,reason):
     if not ok: raise Rejected(reason)
 
-def install(authority,minister,executive,startups,vacancies,preferences,policies,demand,social=None):
+def install(authority,minister,executive,startups,vacancies,preferences,policies,demand,social=None,crisis=None):
     k=Kernel(Registry()); events=EventRegistry(); routes=PolicyRegistry(events)
     rate=30; max_imports=40; ceiling=rate*max_imports
     social_hook=None if social is None else social(k)
@@ -33,6 +33,7 @@ def install(authority,minister,executive,startups,vacancies,preferences,policies
         row=db.execute("SELECT evidence FROM r03_unified_period WHERE world_id=? AND tick=? AND command_id=?",(e.world,e.tick,e.command)).fetchone()
         return bool(row and s=={'period':e.tick,'severity':max(0,100-json.loads(row[0])['upstream_output']['firm'])})
     events.register('MM','EnergyOutputObserved','1','SettleUnifiedPeriod',verify)
+    crisis_hook=None if crisis is None else crisis(k,events)
     routes.register('sector-report','1',('MM','EnergyOutputObserved','1'),lambda f:[Plan('report','MO','PublishEnergyReport','1',{'period':f.tick},0,'PUBLICATION_OBSERVATION')])
     def hook(db,e,k,evidence):
         decision=db.execute("SELECT commitment_id,ceiling,actual FROM r03_subsidy_decision WHERE world_id=? AND target_tick=?",(e.world,e.tick)).fetchone()
@@ -44,10 +45,11 @@ def install(authority,minister,executive,startups,vacancies,preferences,policies
                 (amount(spent) if spent else amount(cap),'SETTLED' if spent else 'CANCELLED',e.world,cid))
             db.execute("UPDATE r03_subsidy_decision SET actual=? WHERE world_id=? AND target_tick=?",(spent,e.world,e.tick))
         # One diagnostic at the beginning of this bounded scenario; later periods retain outcome evidence.
-        if e.payload['index']==0:
+        if e.payload['index']==0 or crisis_hook is not None:
             f=events.emit(db,k,e,'energy-'+str(e.tick),'EnergyOutputObserved','1',
                            {'period':e.tick,'severity':max(0,100-evidence['upstream_output']['firm'])})
-            routes.route(db,k,f)
+            if e.payload['index']==0: routes.route(db,k,f)
+            if crisis_hook is not None: crisis_hook(db,k,f)
         if social_hook is not None: social_hook(db,e,k,evidence)
     def policy(db,e,p):
         row=db.execute("SELECT rate,ceiling,actual FROM r03_subsidy_decision WHERE world_id=? AND target_tick=?",(e.world,e.tick)).fetchone()
