@@ -1,8 +1,8 @@
 {
-  "version": "0.14.0",
+  "version": "0.14.1",
   "date": "2026-12-15",
   "baseline": "48ffcd43ad797825efccf09c50c6b31363ba3c30",
-  "status": "INFRASTRUCTURE_LIFECYCLE_CLOSURE_CANDIDATE",
+  "status": "INFRASTRUCTURE_CORRECTIVE_REQUALIFICATION_PENDING",
   "counting": {
     "engines": 16,
     "existing_reuse_engines": 3,
@@ -537,7 +537,8 @@
     "v0.11 Stockpyl base-stock adaptation, prepaid shipments and explicit contract termination lifecycle. New candidate CI pending; no full canonical owner or disruption route engine claim.",
     "v0.12 direct Petgraph stable dependency, multimodal routed procurement and corridor-wide outage pause. Eleven candidate workstreams only after green CI; ten previously qualified. No per-leg transport or energy flow solver.",
     "v0.13 per-segment shipment progress and rerouting, Petgraph power max flow, funded public road milestones and acceptance candidate. 11 of 16 workstreams have partial qualified reuse; new tests pending.",
-    "v0.14 energy derating/production coupling, actual freight surcharge, legacy ETA migration, timed projects and condition maintenance candidate. PyPSA v1.4.0 reference metadata only. New CI pending; 11 partial reuse-qualified workstreams unchanged."
+    "v0.14 energy derating/production coupling, actual freight surcharge, legacy ETA migration, timed projects and condition maintenance candidate. PyPSA v1.4.0 reference metadata only. New CI pending; 11 partial reuse-qualified workstreams unchanged.",
+    "v0.14.1 fixes edition-2024 gen keyword regression (49569870627); adds explicit legacy project migration and wear/capacity rollback tests. No invented dates or production acceptance."
   ],
   "review_baseline": "97590ef6048f2079bf86e0fe53ccb80531b1b5be",
   "realm_coverage": [

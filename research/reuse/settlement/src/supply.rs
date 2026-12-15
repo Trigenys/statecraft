@@ -155,9 +155,9 @@ fn power_budget(c:&Connection,tick:i64)->R<BTreeMap<i64,i64>>{
  let mut st=c.prepare("SELECT id,origin,destination,capacity,open FROM sc_power_line ORDER BY id")?;
  let lines=st.query_map([],|r|Ok(PowerLine{id:r.get(0)?,from:r.get(1)?,to:r.get(2)?,capacity:r.get(3)?,open:r.get(4)?}))?.collect::<Result<Vec<_>,_>>()?;
  let mut st=c.prepare("SELECT bus,capacity FROM sc_power_generation ORDER BY bus")?;
- let gen=st.query_map([],|r|Ok((r.get::<_,u64>(0)?,r.get::<_,u64>(1)?)))?.collect::<Result<Vec<_>,_>>()?;
+ let generation=st.query_map([],|r|Ok((r.get::<_,u64>(0)?,r.get::<_,u64>(1)?)))?.collect::<Result<Vec<_>,_>>()?;
  let demand=loads.iter().map(|&(_,n,q,_)|(n,q)).collect::<Vec<_>>();
- let(p,_loss)=power_with_loss(&lines,&gen,&demand,loss)?;
+ let(p,_loss)=power_with_loss(&lines,&generation,&demand,loss)?;
  let mut budgets=BTreeMap::new();
  for(f,b,_,per)in loads{
   if entity(c,f)?.0!="firm"{return Err("invalid power consumer".into());}
@@ -390,6 +390,20 @@ mod tests{
   assert_eq!(stock(&c,2,1).unwrap().0,10);
   let mut st=c.prepare("SELECT link FROM sc_leg_history ORDER BY tick").unwrap();let legs=st.query_map([],|r|r.get::<_,i64>(0)).unwrap().collect::<Result<Vec<_>,_>>().unwrap();assert_eq!(legs,[1,3,4]);
   assert_eq!(bal(&c,5,1000).unwrap(),50);assert_eq!(stock(&c,2,1).unwrap().1,550);
+ }
+ #[test]fn condition_decay_and_rollback(){
+  let mut c=setup(10);
+  c.execute_batch("UPDATE sc_entities SET territory=1 WHERE id=1; INSERT INTO sc_entities VALUES(5,'firm',0); INSERT INTO sc_links VALUES(1,1,0,'road',2,3,10,1); INSERT INTO sc_condition VALUES(1,8000,2000);").unwrap();
+  let idle=|firm|Step::Produce{firm,inputs:vec![(1,2)],output:3,units:2,capacity:0,batches_per_worker:5};
+  let proc=Step::RoutedProcure{seller:1,buyer:2,good:1,target:10,price:50,vat_bp:1000,carrier:5};
+  let mut p=Cycle{tick:1,population_revision:1,steps:vec![proc,idle(2),idle(3)]};
+  p.steps.push(Step::Remit{firm:2,treasury:10});assert!(run(&mut c,&p).is_err());
+  assert_eq!(c.query_row("SELECT health FROM sc_condition WHERE link=1",[],|r|r.get::<_,i64>(0)).unwrap(),8000);
+  p.steps.pop();assert!(run(&mut c,&p).unwrap());
+  assert_eq!(c.query_row("SELECT health FROM sc_condition WHERE link=1",[],|r|r.get::<_,i64>(0)).unwrap(),6000);
+  assert_eq!(c.query_row("SELECT quantity FROM sc_dispatch WHERE tick=1 AND link=1",[],|r|r.get::<_,i64>(0)).unwrap(),6);
+  assert!(!run(&mut c,&p).unwrap());
+  assert_eq!(c.query_row("SELECT health FROM sc_condition WHERE link=1",[],|r|r.get::<_,i64>(0)).unwrap(),6000);
  }
  #[test]fn energy_shortage_reduces_output(){
   let mut c=setup(10);

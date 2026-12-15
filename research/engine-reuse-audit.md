@@ -177,3 +177,6 @@ IP-01 green domain and reuse CI; 11 partial reuse-qualified workstreams. New IP-
 
 ## v0.14 — Lifecycle closure
 1190e36 all nine workflows green. See infrastructure.md for new energy/industrial coupling, freight reconciliation, compatibility and maintenance/duration candidate scope. No new dependency or production acceptance.
+
+## v0.14.1 — Corrective pass
+Domain run 49569870627 failed compilation on Rust 2024 reserved gen keyword; corrected and regression scope extended to legacy project schedule and wear rollback. New CI pending. RAIDER failure memory recorded in infrastructure.md.

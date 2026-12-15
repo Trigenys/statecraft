@@ -7,6 +7,7 @@ pub fn init(c:&Connection)->R<()>{
  crate::supply::init(c)?;
  c.execute_batch("CREATE TABLE IF NOT EXISTS ip_project(id INTEGER PRIMARY KEY,treasury INTEGER NOT NULL,builder INTEGER NOT NULL,budget INTEGER NOT NULL,spent INTEGER NOT NULL DEFAULT 0,progress INTEGER NOT NULL DEFAULT 0,accepted INTEGER NOT NULL DEFAULT 0,origin INTEGER NOT NULL,destination INTEGER NOT NULL,days INTEGER NOT NULL,tariff INTEGER NOT NULL,capacity INTEGER NOT NULL);
  CREATE TABLE IF NOT EXISTS ip_schedule(project INTEGER PRIMARY KEY REFERENCES ip_project(id),start INTEGER NOT NULL,duration INTEGER NOT NULL CHECK(duration>0));
+ CREATE TABLE IF NOT EXISTS ip_schedule_migration(project INTEGER PRIMARY KEY REFERENCES ip_project(id),source TEXT NOT NULL);
  CREATE TABLE IF NOT EXISTS ip_maintenance(id TEXT PRIMARY KEY,link INTEGER NOT NULL REFERENCES sc_links(id),treasury INTEGER NOT NULL,builder INTEGER NOT NULL,cost INTEGER NOT NULL,restore INTEGER NOT NULL);
  CREATE TABLE IF NOT EXISTS ip_milestone(project INTEGER NOT NULL REFERENCES ip_project(id),progress INTEGER NOT NULL,cost INTEGER NOT NULL,PRIMARY KEY(project,progress));")?;Ok(())
 }
@@ -39,8 +40,20 @@ pub fn milestone(c:&mut Connection,id:i64,progress:i64,cost:i64)->R<bool>{
  tx.execute("UPDATE ip_project SET spent=?1,progress=?2 WHERE id=?3",params![next,progress,id])?;
  tx.commit()?;Ok(true)
 }
-// Legacy projects without an evidenced schedule need explicit operator migration;
-// no invented start or duration is assigned.
+// Legacy project schedules are supplied from explicit evidence, never inferred.
+pub fn migrate_schedule(c:&mut Connection,id:i64,start:i64,duration:i64,source:&str)->R<bool>{
+ if start<0||!(1..=36500).contains(&duration)||source.trim().is_empty()||source.len()>512{return Err("invalid schedule evidence".into());}
+ let tx=c.transaction_with_behavior(TransactionBehavior::Immediate)?;
+ if let Some((old_start,old_duration,old_source))=tx.query_row("SELECT s.start,s.duration,m.source FROM ip_schedule s JOIN ip_schedule_migration m ON m.project=s.project WHERE s.project=?1",[id],|r|Ok((r.get::<_,i64>(0)?,r.get::<_,i64>(1)?,r.get::<_,String>(2)?))).optional()?{
+  if (old_start,old_duration,old_source.as_str())!=(start,duration,source){return Err("migration conflict".into());}
+  tx.commit()?;return Ok(false);
+ }
+ let progress:i64=tx.query_row("SELECT progress FROM ip_project WHERE id=?1",[id],|r|r.get(0))?;
+ let now:i64=tx.query_row("SELECT COALESCE(MAX(tick),0) FROM sc_cycles",[],|r|r.get(0))?;
+ if start>now||i128::from(progress)*i128::from(duration)>i128::from(now-start)*10000{return Err("schedule contradicts recorded progress".into());}
+ tx.execute("INSERT INTO ip_schedule VALUES(?1,?2,?3)",params![id,start,duration])?;
+ tx.execute("INSERT INTO ip_schedule_migration VALUES(?1,?2)",params![id,source])?;tx.commit()?;Ok(true)
+}
 pub fn maintenance(c:&mut Connection,id:&str,link:i64,treasury:i64,builder:i64,cost:i64,restore:i64)->R<bool>{
  if id.is_empty()||id.len()>100||cost<=0||!(1..=10000).contains(&restore)||treasury==builder{return Err("invalid maintenance".into());}
  let tx=c.transaction_with_behavior(TransactionBehavior::Immediate)?;
@@ -64,6 +77,16 @@ pub fn accept(c:&mut Connection,id:i64)->R<bool>{
 }
 #[cfg(test)]mod tests{
  use super::*;
+ #[test]fn legacy_project_schedule_migration(){
+  let mut c=Connection::open_in_memory().unwrap();init(&c).unwrap();
+  c.execute_batch("INSERT INTO sc_entities VALUES(1,'treasury',0),(2,'firm',0); INSERT INTO sc_cycles VALUES(5,'legacy'); INSERT INTO ip_project(id,treasury,builder,budget,spent,progress,origin,destination,days,tariff,capacity) VALUES(7,1,2,800,400,5000,0,1,2,3,10);").unwrap();
+  assert!(migrate_schedule(&mut c,7,4,10,"fixture record").is_err());
+  assert!(migrate_schedule(&mut c,7,0,10,"fixture record").unwrap());
+  assert!(!migrate_schedule(&mut c,7,0,10,"fixture record").unwrap());
+  assert!(migrate_schedule(&mut c,7,0,9,"fixture record").is_err());
+  assert_eq!(c.query_row("SELECT spent FROM ip_project WHERE id=7",[],|r|r.get::<_,i64>(0)).unwrap(),400);
+  assert_eq!(c.query_row("SELECT progress FROM ip_project WHERE id=7",[],|r|r.get::<_,i64>(0)).unwrap(),5000);
+ }
  #[test]fn funded_acceptance_and_replay(){
   let mut c=Connection::open_in_memory().unwrap();init(&c).unwrap();
   c.execute_batch("INSERT INTO sc_entities VALUES(1,'treasury',0),(2,'firm',0);").unwrap();
