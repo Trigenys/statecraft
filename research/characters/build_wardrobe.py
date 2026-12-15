@@ -75,7 +75,7 @@ def main():
             delta=np.zeros_like(base)
             for stem in c['stems']:delta+=target_delta(get(a.cache,TARGET_ROOT+stem+'-'+suffix+'.target.gz'),len(base))
             deltas[c['id']+'_'+side]=delta
-    entries=[]
+    entries=[];rejected=[]
     with zipfile.ZipFile(a.archive) as z,tempfile.TemporaryDirectory() as temp:
         names=z.namelist()
         if len(set(names))!=len(names):raise ValueError('Duplicate archive members')
@@ -91,7 +91,12 @@ def main():
             cropped,retained=crop_vertices(faces,v,bust_cut)
             residual,full_residual=crop_residual(v,base,anchor,weights,retained,scale)
             print('STATECRAFT_GARMENT_RESIDUAL',style,residual,full_residual,flush=True)
-            if residual>=2.5:raise ValueError(f'Neutral cropped garment mismatch: {style} {residual}')
+            if residual>=2.5:
+                # Quarantine only the known incompatible candidate, never hide new failures.
+                if style!='male_worksuit01':raise ValueError(f'Neutral cropped garment mismatch: {style} {residual}')
+                rejected.append({'id':style,'reason':'NEUTRAL_CROPPED_RESIDUAL','measured':residual,'limit':2.5,'source':mapping,'mapping_sha256':digest(raw),'obj_sha256':digest(obj_raw)})
+                print('STATECRAFT_OUTFIT_QUARANTINED',style,residual,flush=True)
+                continue
             hidden=delete_vertices(text,len(base))
             # Never render an unmasked bust as a successful outfit.
             if not hidden:raise ValueError('Missing garment occlusion mask: '+style)
@@ -126,6 +131,7 @@ def main():
             file='outfit-'+style+'.json';write_json(a.out/file,{'garment':garment,'bust':bust,'head_indices':head_indices})
             entries.append({'id':style,'label':label,'file':file,'texture':texture,'license':'CC0-1.0','sources':sources,'masked_vertices':len(hidden),'collar_masked_vertices':len(collar_hidden),'protected_overlap_ignored':len(protected_overlap),'hidden_bust_faces':len(full)-len(visible),'visible_bust_faces':len(visible),'garment_triangles':len(garment['indices'])//3,'neutral_anchor_residual_head_heights':residual,'full_asset_residual_head_heights':full_residual})
             print('STATECRAFT_OUTFIT',style,len(hidden),len(full)-len(visible),flush=True)
-    write_json(a.out/'outfit-catalog.json',{'status':'CC0_WARDROBE_CANDIDATE','catalog_url':CATALOG,'source_url':a.source_url,'archive_sha256':archive_sha,'base_revision':REV,'styles':entries})
-    print('STATECRAFT_WARDROBE_IMPORT_OK',len(entries))
+    write_json(a.out/'outfit-catalog.json',{'status':'CC0_WARDROBE_CANDIDATE','catalog_url':CATALOG,'source_url':a.source_url,'archive_sha256':archive_sha,'base_revision':REV,'styles':entries,'rejected':rejected})
+    assert len(entries)+len(rejected)==len(OUTFITS) and len(entries)>=4
+    print('STATECRAFT_WARDROBE_IMPORT_OK',len(entries),'rejected',len(rejected))
 if __name__=='__main__':main()

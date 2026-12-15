@@ -398,7 +398,7 @@ func qualify() -> void:
         assert(hair_mesh==null and appearance.values.hair_style=="none")
         print("STATECRAFT_HAIR_PREVIEW_OK")
     if "--qualify-wardrobe" in OS.get_cmdline_user_args():
-        assert(outfit_catalog.size()==5 and hair_catalog.size()==5)
+        assert(outfit_catalog.size()>=4 and hair_catalog.size()==5)
         hair_select.select(1)
         change_hair(1)
         for i in range(1,outfit_catalog.size()+1):
@@ -439,7 +439,7 @@ func qualify() -> void:
     assert(is_equal_approx(age_weight(100),1.0))
     assert(gray_fraction(30)==0.0 and gray_fraction(80)>gray_fraction(60))
     if "--qualify-age" in OS.get_cmdline_user_args():
-        assert(hair_catalog.size()==5 and outfit_catalog.size()==5)
+        assert(hair_catalog.size()==5 and outfit_catalog.size()>=4)
         hair_select.select(1)
         change_hair(1)
         outfit_select.select(1)

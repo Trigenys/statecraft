@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "date": "2026-12-15",
   "baseline": "48ffcd43ad797825efccf09c50c6b31363ba3c30",
   "status": "MODERN_PLATFORM_REQUALIFICATION_PENDING",
@@ -255,8 +255,8 @@
       "revision": "cf0e05de95ddc2f5a371cb27eb4af72d016566d0",
       "license": "CC0-1.0 declared; MIT shader components; lineage review required",
       "status": "CANDIDATE",
-      "scope": "Godot 4.5+ MakeHuman-based creator; no import until upstream fork lineage and 4.3 compatibility verified.",
-      "compatibility": "VERSION_BARRIER_REMOVED_PROVENANCE_PENDING",
+      "scope": "Actual character.gd and importer inspected. Useful CPU morph baking approach, but 3 clothes only declared in global list, normals/skin fitting, deterministic RNG and provenance require review. No replacement of qualified asset pipeline.",
+      "compatibility": "SELECTIVE_REUSE_REVIEWED_NO_IMPORT",
       "head_requirement": "Godot 4.5+; chain of derivative code requires review"
     }
   ],
@@ -473,7 +473,8 @@
     "Godot 4.3, Rust 1.85.1, offline PC/Android remain candidate baseline. Evaluate version/MSRV and transitive dependencies before adoption. All canonical facts/commands remain owner-controlled.",
     "Do not conflate reusable candidate coverage with shipped code coverage. Cost labels P0/P1/P2 are priority, not guaranteed implementation estimates.",
     "v0.2 corrects 3.3.3 Godot compatibility assertion and Configura source locator; 20 realm mappings are planning leads only, not owner reassignment. Manifest compatibility is not compilation.",
-    "v0.3 replaces old platform constraint; historical candidates retained for traceability. Previously inspected heads are not automatically release pins or accepted. Modern platform itself requires CI and device tests."
+    "v0.3 replaces old platform constraint; historical candidates retained for traceability. Previously inspected heads are not automatically release pins or accepted. Modern platform itself requires CI and device tests.",
+    "4.8 runtime bridge initializes then editor exits abnormally on Windows/Linux. Direct runtime smoke isolated, editor/export remains open. Work suit quarantined, not qualified."
   ],
   "review_baseline": "97590ef6048f2079bf86e0fe53ccb80531b1b5be",
   "realm_coverage": [

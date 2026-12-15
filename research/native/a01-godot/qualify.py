@@ -37,7 +37,12 @@ def main():
             return result.stdout
         version=run('--version').strip()
         assert version.startswith('4.8.stable'),version
-        run('--headless','--editor','--path',str(project),'--import','--quit')
+        # Pure script/scene lab has no imported image/model assets. Register the
+        # exact extension explicitly to isolate runtime from editor teardown.
+        extension_list=project/'.godot/extension_list.cfg'
+        extension_list.parent.mkdir(parents=True,exist_ok=True)
+        extension_list.write_text('res://statecraft.gdextension\n',encoding='utf-8')
+        print('STATECRAFT_RUNTIME_EXTENSION_LIST',extension_list.read_text().strip())
         output=run('--headless','--path',str(project),'--script','res://smoke.gd','--',str(tmp/'world.sqlite'))
         snapshots=[line.split(' ',1)[1] for line in output.splitlines() if line.startswith('STATECRAFT_SNAPSHOT ')]
         initial,final=reference()
@@ -47,6 +52,7 @@ def main():
         report={'status':'GDEXTENSION_HEADLESS_SUBSET_ONLY','godot':version,'engine_archive_sha256':engine_hash,
           'native_library_bytes':source.stat().st_size,'projection_1000_us':latency[0],
           'sha256_of_matching_snapshots':hashlib.sha256(('\n'.join(snapshots)+'\n').encode()).hexdigest(),
-          'limits':'Headless trusted local lab; projection time includes SQLite validation, serialization and FFI. Not frame latency or isolated boundary overhead. No Android export, rendering or production model.'}
+          'editor_import_qualified':False,
+          'limits':'Headless runtime-only trusted local lab; editor import crash separately open; projection time includes SQLite validation, serialization and FFI. Not frame latency or isolated boundary overhead. No Android export, rendering or production model.'}
         args.output.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,indent=2))
 if __name__=='__main__':main()
