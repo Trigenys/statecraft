@@ -162,3 +162,6 @@ Domain CI 49560113384 all five jobs green. See [closure candidates](reuse/closur
 
 ## v0.9 — Production and market/finance interaction
 Finance extension verified in 49561104963. See [production slice](reuse/production.md) for new OpenVic-inspired input/workforce bottleneck and exact integrated journal, inventory, payroll, sale, replay and rollback tests. No new dependency or complete engine claim.
+
+## v0.10 — Interconnected supply chain
+See [production slice](reuse/production.md): prior ten settlement tests verified, new four-firm chain, cohort-bound employment and input-credit VAT candidate tests. Stockpyl investigated for future shipment and procurement modeling, no import. No new reuse-qualified engine count or production acceptance.
