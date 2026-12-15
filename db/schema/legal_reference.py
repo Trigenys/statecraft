@@ -30,3 +30,9 @@ def resolve(db,world,country,topic,tick):
     if len(winners)!=1:raise Rejected('CONFLICTING_NORMS')
     id=next(iter(winners));version,d=rules[id]
     return id,version,d['value']
+
+def eligible(db,world,country,actor,tick):
+    """Only this narrow office restriction, not full electoral eligibility."""
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='ja_disqualification'").fetchone():return True
+    return not bool(db.execute("""SELECT 1 FROM ja_disqualification d JOIN judgment j ON j.world_id=d.world AND j.case_file_083_review_id=d.id AND j.version='2'
+      WHERE d.world=? AND d.country=? AND d.actor=? AND d.start<=? AND d.end>? AND j.status='DISQUALIFY' AND j.effective_at<=d.start""",(world,country,actor,tick,tick)).fetchone())

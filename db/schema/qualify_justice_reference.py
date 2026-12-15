@@ -4,9 +4,9 @@ from qualify_authority_reference import change,RULE_SOURCE
 from qualify_transactions import observe
 from runtime_reference import tx,Rejected,canonical
 from authority_reference import Authority,Competence,Request
-from justice_reference import init,open_case,respond,decide,appeal,finalize,enforce,provenance,acknowledge_order,fulfill_order,open_breach,suspend_mandate,open_civil,register_debt,outstanding,collect
+from justice_reference import init,open_case,respond,decide,appeal,finalize,enforce,provenance,acknowledge_order,fulfill_order,open_breach,suspend_mandate,open_civil,register_debt,outstanding,collect,open_criminal,execute_sentence,rehabilitate
 from prov.model import ProvDocument
-from legal_reference import resolve
+from legal_reference import resolve,eligible
 from qualify_economic_reference import entry,balance
 def main():
  db=political_fixture()
@@ -18,7 +18,7 @@ def main():
    db.execute("INSERT INTO link_ma_037_territory_jurisdiction VALUES('fiction','1','local','w','j')")
    for actor in ['judge','appeal','author2','executor','outsider']:
     db.execute("INSERT INTO character VALUES('w',?,'CITIZEN','ALIVE')",(actor,))
-   for actor,office in [('a','o'),('judge','x'),('appeal','x'),('executor','x'),('b','o')]:
+   for actor,office in [('a','o'),('judge','x'),('appeal','x'),('executor','x'),('b','o'),('author2','o')]:
     db.execute("INSERT INTO mandate VALUES('w',?,0,29,'ACTIVE',?,?,'1','j',NULL,NULL)",('m-'+actor,actor,office))
     change(db,'m-'+actor,'status-'+actor,'ACTIVE',0,0)
    for actor in ['a','b','judge','appeal']:
@@ -33,7 +33,7 @@ def main():
   for actor in ['a','b','judge','appeal']:
    for cid in ['first','second']:observe(db,'w',actor,cid,20,actor+'-'+cid)
   manifest=db.execute("SELECT manifest_hash FROM country_pack_manifest WHERE pack_id='fiction' AND version='1'").fetchone()[0]
-  authority=Authority([Competence('fiction','1',manifest,'authority-law','1',RULE_SOURCE,office,'1',action) for office,action in [('o','INVESTIGATE'),('x','JUDGE'),('x','FINALIZE'),('x','ENFORCE'),('x','DISCIPLINE'),('o','PROPOSE')]])
+  authority=Authority([Competence('fiction','1',manifest,'authority-law','1',RULE_SOURCE,office,'1',action) for office,action in [('o','INVESTIGATE'),('x','JUDGE'),('x','FINALIZE'),('x','ENFORCE'),('x','DISCIPLINE'),('o','PROPOSE'),('x','REHABILITATE')]])
   authority.specs.update(Authority([Competence('fiction','1',manifest,'authority-law','1',RULE_SOURCE,'x','1','COLLECT',5000,'TEST')]).specs)
   q=lambda actor,action:Request(actor,'m-'+actor,'c','j','local',action,'authority-law','1')
   evidence=lambda actor:[actor+'-first',actor+'-second']
@@ -135,6 +135,49 @@ def main():
    assert collect(db,authority,'w','civil','pay2',request,'debtor','victim',800)==500
    assert outstanding(db,'w','civil')==0 and balance(db,'debtor')==100 and balance(db,'victim')==800
   reject(lambda:collect(db,authority,'w','civil','pay3',request,'debtor','victim',800))
+  with tx(db):
+   norm('criminal-window','criminal_appeal_window',20,1)
+   norm('criminal-duration','criminal_disqualification_duration',20,2)
+   for actor in ['author2']:
+    db.execute("INSERT INTO information_recipient VALUES('w',?,'CHARACTER',?,NULL,NULL,NULL,NULL)",('r-'+actor,actor))
+   for incident in ['penal','reversed']:
+    for n,author in [(1,'b'),(2,'outsider')]:
+     cid=incident+str(n)
+     db.execute("INSERT INTO publication VALUES('w',?,25,'RESTRICTED')",(cid,))
+     data=dict(kind='CHANNEL_REPORT',author=author,incident=incident,sector='energy',severity=80,allegation=dict(subject='author2',offense='TEST_PUBLIC_OFFICE_ABUSE',occurred=25,piece='piece-'+str(n)))
+     db.execute("INSERT INTO information_claim VALUES('w',?,'REPORT',NULL,?,?,NULL)",(cid,canonical(data),cid))
+     for actor in ['a','author2','judge','appeal']:
+      db.execute("INSERT INTO access_grant VALUES('w',?,25,NULL,?,?,?)",(cid+'-'+actor,canonical(dict(kind='CLAIM_READ')),cid,'r-'+actor))
+  for incident in ['penal','reversed']:
+   for actor in ['a','author2','judge','appeal']:
+    for n in [1,2]:observe(db,'w',actor,incident+str(n),25,actor+'-'+incident+str(n))
+  ev=lambda actor,incident:[actor+'-'+incident+str(n) for n in [1,2]]
+  reject(lambda:open_criminal(db,authority,'w','invalid-crime',q('a','INVESTIGATE'),'author2',evidence('a')))
+  with tx(db):
+   for id in ['penal','reversed']:
+    open_criminal(db,authority,'w',id,q('a','INVESTIGATE'),'author2',ev('a',id))
+    respond(db,'w',id,'author2',ev('author2',id),'I contest the allegations.')
+    decide(db,authority,'w',id,q('judge','JUDGE'),ev('judge',id),'DISQUALIFY')
+   appeal(db,'w','reversed','author2','Independent review requested.')
+   finalize(db,authority,'w','reversed',q('appeal','FINALIZE'),ev('appeal','reversed'),'DISMISS')
+   assert eligible(db,'w','c','author2',25)
+  reject(lambda:execute_sentence(db,authority,'w','reversed',q('executor','ENFORCE')))
+  reject(lambda:execute_sentence(db,authority,'w','penal',q('executor','ENFORCE')))
+  with tx(db):
+   db.execute("UPDATE world_session SET logical_time=26 WHERE world_id='w'")
+   finalize(db,authority,'w','penal',q('judge','FINALIZE'),ev('judge','penal'))
+   assert execute_sentence(db,authority,'w','penal',q('executor','ENFORCE'))
+   assert not execute_sentence(db,authority,'w','penal',q('executor','ENFORCE'))
+   assert not eligible(db,'w','c','author2',26) and eligible(db,'w','foreign','author2',26)
+  reject(lambda:authority.check(db,'w',q('author2','PROPOSE')))
+  reject(lambda:rehabilitate(db,authority,'w','penal',q('executor','REHABILITATE')))
+  with tx(db):
+   db.execute("UPDATE world_session SET logical_time=28 WHERE world_id='w'")
+   assert eligible(db,'w','c','author2',28)
+   assert authority.check(db,'w',q('author2','PROPOSE'))['actor']=='author2'
+   assert rehabilitate(db,authority,'w','penal',q('executor','REHABILITATE'))
+   assert not rehabilitate(db,authority,'w','penal',q('executor','REHABILITATE'))
+  assert db.execute('SELECT count(*) FROM ja_disqualification').fetchone()==(1,)
   print('STATECRAFT_JUSTICE_REFERENCE_OK')
  finally:db.close()
 if __name__=='__main__':main()

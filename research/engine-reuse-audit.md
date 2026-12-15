@@ -204,3 +204,6 @@ Prior justice domain green. Catala conflicting exception fixture reviewed; effec
 
 ## v0.20 — Civil restitution
 Prior legal discipline all nine workflows green. PF journal generalized with backwards-compatible world/currency defaults and actual balanced collection, debt and replay. Beankeeper already-qualified accounting pattern reused, no new dependency. See justice.md. CI pending.
+
+## v0.21 — Criminal office restriction
+Prior civil restitution nine workflows green. Catala duration fixture reviewed, existing JA and D05 reused for distinct criminal allegation, appeal, final time-limited office restriction and rehabilitation. No prison simulation or full election integration. CI pending.

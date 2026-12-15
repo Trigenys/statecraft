@@ -25,6 +25,10 @@ def init(db):
     CREATE TABLE IF NOT EXISTS ja_award(world TEXT,id TEXT,amount INTEGER NOT NULL CHECK(amount>0),rule TEXT NOT NULL,version TEXT NOT NULL,PRIMARY KEY(world,id),FOREIGN KEY(world,id) REFERENCES ja_civil(world,id),FOREIGN KEY(world,rule,version) REFERENCES rule_version(world_id,rule_id,version));
     CREATE TABLE IF NOT EXISTS ja_debt(world TEXT,id TEXT,PRIMARY KEY(world,id),FOREIGN KEY(world,id) REFERENCES ja_award(world,id));
     CREATE TABLE IF NOT EXISTS ja_payment(world TEXT,event TEXT,id TEXT NOT NULL,payer TEXT NOT NULL,payee TEXT NOT NULL,requested INTEGER NOT NULL,paid INTEGER NOT NULL CHECK(paid>0),entry TEXT NOT NULL,PRIMARY KEY(world,event),UNIQUE(world,entry),FOREIGN KEY(world,id) REFERENCES ja_debt(world,id),FOREIGN KEY(world,entry) REFERENCES journal_entry(world_id,journal_entry_id));
+    CREATE TABLE IF NOT EXISTS ja_criminal(world TEXT,id TEXT,offense TEXT NOT NULL,occurred INTEGER NOT NULL,PRIMARY KEY(world,id),FOREIGN KEY(world,id) REFERENCES ja_context(world,id));
+    CREATE TABLE IF NOT EXISTS ja_sentence(world TEXT,id TEXT,duration INTEGER NOT NULL CHECK(duration>0),rule TEXT NOT NULL,version TEXT NOT NULL,PRIMARY KEY(world,id),FOREIGN KEY(world,id) REFERENCES ja_criminal(world,id),FOREIGN KEY(world,rule,version) REFERENCES rule_version(world_id,rule_id,version));
+    CREATE TABLE IF NOT EXISTS ja_disqualification(world TEXT,id TEXT,actor TEXT NOT NULL,country TEXT NOT NULL,start INTEGER NOT NULL,end INTEGER NOT NULL CHECK(end>start),PRIMARY KEY(world,id),FOREIGN KEY(world,id) REFERENCES ja_sentence(world,id),FOREIGN KEY(world,actor) REFERENCES character(world_id,character_id),FOREIGN KEY(world,country) REFERENCES world_country(world_id,country_instance_id));
+    CREATE TABLE IF NOT EXISTS ja_rehabilitation(world TEXT,id TEXT,recorded INTEGER NOT NULL,PRIMARY KEY(world,id),FOREIGN KEY(world,id) REFERENCES ja_disqualification(world,id));
     """)
 def tick(db,world):
     require(db.in_transaction,'owner transaction required')
@@ -82,6 +86,7 @@ def respond(db,w,id,actor,observations,statement):
 def outcomes(db,w,id):
     breach=db.execute('SELECT 1 FROM ja_breach WHERE world=? AND id=?',(w,id)).fetchone()
     if breach:return ('DISMISS','SUSPEND_MANDATE')
+    if db.execute('SELECT 1 FROM ja_criminal WHERE world=? AND id=?',(w,id)).fetchone():return ('DISMISS','DISQUALIFY')
     if db.execute('SELECT 1 FROM ja_civil WHERE world=? AND id=?',(w,id)).fetchone():return ('DISMISS','RESTITUTION')
     return ('DISMISS','REQUEST_CORRECTION')
 def decide(db,a,w,id,q,observations,outcome):
@@ -104,6 +109,16 @@ def decide(db,a,w,id,q,observations,outcome):
         rule,version,cap=resolve(db,w,country,'civil_restitution_cap',now)
         loss=db.execute('SELECT loss FROM ja_civil WHERE world=? AND id=?',(w,id)).fetchone()[0]
         db.execute('INSERT INTO ja_award VALUES(?,?,?,?,?)',(w,id,min(cap,loss),rule,version))
+    criminal=db.execute('SELECT occurred FROM ja_criminal WHERE world=? AND id=?',(w,id)).fetchone()
+    if criminal:
+        from legal_reference import resolve
+        _,_,window=resolve(db,w,country,'criminal_appeal_window',now)
+        # Pin sentence to the applicable norm as of the alleged conduct; require
+        # a current rule as well and use the more lenient duration.
+        old=resolve(db,w,country,'criminal_disqualification_duration',criminal[0])
+        current=resolve(db,w,country,'criminal_disqualification_duration',now)
+        rule,version,duration=min((old,current),key=lambda x:x[2])
+        db.execute('INSERT INTO ja_sentence VALUES(?,?,?,?,?)',(w,id,duration,rule,version))
     db.execute("INSERT INTO ja_trial VALUES(?,?,?,?,?)",(w,id,q.actor,outcome,now+window))
 def appeal(db,w,id,actor,statement):
     now=tick(db,w);_,subject,*_=context(db,w,id)
@@ -135,7 +150,7 @@ def enforce(db,a,w,id,q):
     deny(q.actor!=subject,'ENFORCEMENT_CONFLICT')
     row=db.execute("SELECT status,effective_at FROM judgment WHERE world_id=? AND judgment_id=? AND version='2'",(w,'judgment-'+id)).fetchone()
     deny(row and row[1]<=now,'NO_EFFECTIVE_JUDGMENT')
-    deny(row[0] not in ('SUSPEND_MANDATE','RESTITUTION'),'SPECIALIZED_OWNER_REQUIRED')
+    deny(row[0] not in ('SUSPEND_MANDATE','RESTITUTION','DISQUALIFY'),'SPECIALIZED_OWNER_REQUIRED')
     move(db,w,id,'close')
     if row[0]=='REQUEST_CORRECTION':
         db.execute("INSERT INTO ja_order VALUES(?,?,?,'CORRECTION_REQUEST',?)",(w,id,q.actor,now))
@@ -269,3 +284,41 @@ def collect(db,a,w,id,event,q,payer,payee,requested,fault=False):
     db.execute('INSERT INTO ja_payment VALUES(?,?,?,?,?,?,?,?)',(w,event,id,payer,payee,requested,paid,jid))
     deny(balance(db,payer,world=w)==before-paid and balance(db,payee,world=w)==other+paid,'CASH_RECONCILIATION')
     return paid
+
+def open_criminal(db,a,w,id,q,subject,observations):
+    now=tick(db,w);gate(db,a,w,q,'INVESTIGATE')
+    deny(id and subject!=q.actor and len(observations)==2 and len(set(observations))==2,'INVALID_CRIMINAL_CASE')
+    deny(db.execute("SELECT 1 FROM character WHERE world_id=? AND character_id=? AND life_status='ALIVE'",(w,subject)).fetchone(),'SUBJECT_UNAVAILABLE')
+    rows=[claim(db,w,q.actor,o,now) for o in observations]
+    (c1,d1),(c2,d2)=rows
+    deny(c1!=c2 and d1['author']!=d2['author'] and not {subject,q.actor}&{d1['author'],d2['author']} and (d1['incident'],d1['sector'])==(d2['incident'],d2['sector']),'INSUFFICIENT_INDEPENDENT_EVIDENCE')
+    allegations=[d.get('allegation') for _,d in rows]
+    deny(all(type(x) is dict and set(x)=={'subject','offense','occurred','piece'} and x['subject']==subject and x['offense']=='TEST_PUBLIC_OFFICE_ABUSE' and type(x['occurred']) is int and 0<=x['occurred']<=now and type(x['piece']) is str and x['piece'] for x in allegations),'NO_SPECIFIC_ALLEGATION')
+    first,second=allegations
+    deny(first['occurred']==second['occurred'] and first['piece']!=second['piece'],'DUPLICATE_OR_CONFLICTING_PIECE')
+    from legal_reference import resolve
+    resolve(db,w,q.country,'criminal_disqualification_duration',first['occurred'])
+    deny(not db.execute("SELECT 1 FROM ja_criminal c JOIN ja_context x ON x.world=c.world AND x.id=c.id WHERE c.world=? AND x.subject=? AND x.country=? AND x.incident=? AND c.offense=?",(w,subject,q.country,d1['incident'],first['offense'])).fetchone(),'CRIMINAL_CASE_ALREADY_FILED')
+    db.execute("INSERT INTO case_file VALUES(?,?,'CRIMINAL_REVIEW','INVESTIGATION',?)",(w,id,now))
+    db.execute("INSERT INTO ja_context VALUES(?,?,?,?,?,?,?,?)",(w,id,q.actor,subject,q.country,q.territory,d1['incident'],d1['sector']))
+    for oid,(cid,_) in zip(observations,rows):db.execute("INSERT INTO ja_evidence VALUES(?,?,?,?,?)",(w,id,cid,oid,q.actor))
+    db.execute('INSERT INTO ja_criminal VALUES(?,?,?,?)',(w,id,first['offense'],first['occurred']))
+def execute_sentence(db,a,w,id,q):
+    now=tick(db,w);_,subject,country,territory,*_=context(db,w,id)
+    gate(db,a,w,q,'ENFORCE',(country,territory))
+    deny(q.actor!=subject,'ENFORCEMENT_CONFLICT')
+    if db.execute('SELECT 1 FROM ja_disqualification WHERE world=? AND id=?',(w,id)).fetchone():return False
+    row=db.execute("""SELECT j.status,j.effective_at,s.duration FROM judgment j JOIN ja_sentence s ON s.world=j.world_id AND s.id=j.case_file_083_review_id WHERE j.world_id=? AND s.id=? AND j.version='2'""",(w,id)).fetchone()
+    deny(row and row[0]=='DISQUALIFY' and row[1]<=now,'NO_ENFORCEABLE_SENTENCE')
+    move(db,w,id,'close')
+    db.execute('INSERT INTO ja_disqualification VALUES(?,?,?,?,?,?)',(w,id,subject,country,now,now+row[2]))
+    return True
+def rehabilitate(db,a,w,id,q):
+    now=tick(db,w);_,subject,country,territory,*_=context(db,w,id)
+    gate(db,a,w,q,'REHABILITATE',(country,territory))
+    deny(q.actor!=subject,'REHABILITATION_CONFLICT')
+    row=db.execute('SELECT end FROM ja_disqualification WHERE world=? AND id=?',(w,id)).fetchone()
+    deny(row and now>=row[0],'SENTENCE_NOT_SERVED')
+    if db.execute('SELECT 1 FROM ja_rehabilitation WHERE world=? AND id=?',(w,id)).fetchone():return False
+    db.execute('INSERT INTO ja_rehabilitation VALUES(?,?,?)',(w,id,now))
+    return True

@@ -76,6 +76,8 @@ class Authority:
         tickrow=db.execute("SELECT logical_time FROM world_session WHERE world_id=?",(world,)).fetchone()
         deny_unless(tickrow,'UNKNOWN_WORLD')
         tick=tickrow[0]
+        from legal_reference import eligible
+        deny_unless(eligible(db,world,q.country,q.actor,tick),'OFFICE_DISQUALIFICATION')
         deny_unless(db.execute("SELECT 1 FROM character WHERE world_id=? AND character_id=? AND life_status='ALIVE'",(world,q.actor)).fetchone(),'ACTOR_UNAVAILABLE')
         row=db.execute("""SELECT m.status,m.office_definition_039_office_id,m.office_definition_039_version,
               wc.country_pack_manifest_002_pack_id,wc.country_pack_manifest_002_version,p.manifest_hash
