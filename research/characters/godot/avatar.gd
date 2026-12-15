@@ -1,0 +1,154 @@
+extends Control
+const Appearance = preload("res://third_party/configura/appearance_state.gd")
+const Blend = preload("res://third_party/configura/blendshape_apply.gd")
+var appearance = Appearance.new()
+var rig: Node3D
+var head: MeshInstance3D
+var viewport: SubViewport
+var tone: OptionButton
+var width_slider: HSlider
+var color_material: StandardMaterial3D
+var qualifying := false
+const TONES=[Color("#b68669"),Color("#72452e"),Color("#e1b4a0"),Color("#956348")]
+func vectors(raw: Array) -> PackedVector3Array:
+    var v := PackedVector3Array()
+    for x in raw: v.append(Vector3(float(x[0]),float(x[1]),float(x[2])))
+    return v
+func make_mesh(d: Dictionary) -> ArrayMesh:
+    var mesh := ArrayMesh.new()
+    mesh.add_blend_shape("wide")
+    mesh.add_blend_shape("narrow")
+    mesh.blend_shape_mode = Mesh.BLEND_SHAPE_MODE_NORMALIZED
+    var arrays := []
+    arrays.resize(Mesh.ARRAY_MAX)
+    arrays[Mesh.ARRAY_VERTEX] = vectors(d.vertices)
+    arrays[Mesh.ARRAY_NORMAL] = vectors(d.normals)
+    arrays[Mesh.ARRAY_INDEX] = PackedInt32Array(d.indices)
+    var shapes: Array[Array] = []
+    for key in ["wide","narrow"]:
+        var shape := []
+        shape.resize(Mesh.ARRAY_MAX)
+        shape[Mesh.ARRAY_VERTEX] = vectors(d[key])
+        shape[Mesh.ARRAY_NORMAL] = vectors(d[key+"_normals"])
+        shapes.append(shape)
+    mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,shapes)
+    return mesh
+func _ready() -> void:
+    qualifying = "--qualify" in OS.get_cmdline_user_args()
+    var bg := ColorRect.new()
+    bg.color = Color("#101a22")
+    bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    add_child(bg)
+    var stack := HBoxContainer.new()
+    stack.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    stack.offset_left=24
+    stack.offset_right=-24
+    stack.offset_top=24
+    stack.offset_bottom=-24
+    stack.add_theme_constant_override("separation",24)
+    add_child(stack)
+    var display := TextureRect.new()
+    display.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+    display.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    display.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+    stack.add_child(display)
+    viewport=SubViewport.new()
+    viewport.size=Vector2i(640,640)
+    viewport.render_target_update_mode=SubViewport.UPDATE_ALWAYS
+    viewport.own_world_3d=true
+    add_child(viewport)
+    display.texture=viewport.get_texture()
+    rig=Node3D.new()
+    viewport.add_child(rig)
+    var d: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://data/head.json"))
+    assert(d.status=="CC0_HEAD_GEOMETRY_LAB")
+    head=MeshInstance3D.new()
+    head.mesh=make_mesh(d)
+    rig.add_child(head)
+    color_material=StandardMaterial3D.new()
+    color_material.albedo_color=TONES[0]
+    color_material.roughness=0.82
+    color_material.cull_mode=BaseMaterial3D.CULL_DISABLED
+    head.material_override=color_material
+    var camera:=Camera3D.new()
+    camera.position=Vector3(0,0.06,2.1)
+    camera.fov=33
+    viewport.add_child(camera)
+    camera.look_at(Vector3.ZERO)
+    camera.current=true
+    var env:=WorldEnvironment.new()
+    env.environment=Environment.new()
+    env.environment.background_mode=Environment.BG_COLOR
+    env.environment.background_color=Color("#24343d")
+    env.environment.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
+    env.environment.ambient_light_color=Color("#e5d9cc")
+    env.environment.ambient_light_energy=0.42
+    viewport.add_child(env)
+    for pos in [Vector3(-1,1,2),Vector3(1,0.4,1)]:
+        var light:=DirectionalLight3D.new()
+        viewport.add_child(light)
+        light.position=pos
+        light.look_at(Vector3.ZERO)
+        light.light_energy=0.85
+    var controls:=VBoxContainer.new()
+    controls.custom_minimum_size=Vector2(350,0)
+    controls.add_theme_constant_override("separation",16)
+    stack.add_child(controls)
+    var label:=Label.new()
+    label.text="STATECRAFT | APPARENCE"
+    label.modulate=Color("#dfbf83")
+    controls.add_child(label)
+    var title:=Label.new()
+    title.text="Laboratoire du visage"
+    title.add_theme_font_size_override("font_size",25)
+    controls.add_child(title)
+    var info:=Label.new()
+    info.text="Maillage humain MPFB2 CC0\nMorphologie : composant Configura MIT\nPrototype technique, sans coiffure ni texture finale."
+    info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+    controls.add_child(info)
+    var width_label:=Label.new()
+    width_label.text="Largeur du visage"
+    controls.add_child(width_label)
+    width_slider=HSlider.new()
+    width_slider.min_value=-1
+    width_slider.max_value=1
+    width_slider.step=0.05
+    controls.add_child(width_slider)
+    width_slider.value_changed.connect(change_width)
+    tone=OptionButton.new()
+    for s in ["Teinte 1","Teinte 2","Teinte 3","Teinte 4"]: tone.add_item(s)
+    controls.add_child(tone)
+    tone.item_selected.connect(change_tone)
+    var rotate:=HSlider.new()
+    rotate.min_value=-45
+    rotate.max_value=45
+    controls.add_child(rotate)
+    rotate.value_changed.connect(func(v): head.rotation_degrees.y=v)
+    var reset:=Button.new()
+    reset.text="Réinitialiser"
+    controls.add_child(reset)
+    reset.pressed.connect(func(): width_slider.value=0; tone.select(0); change_tone(0); rotate.value=0)
+    change_width(0)
+    change_tone(0)
+    if qualifying: call_deferred("qualify")
+func change_width(value: float) -> void:
+    appearance.record("face_width_percent",roundi(value*100))
+    Blend.apply_to_character(rig,"wide",maxf(0,value))
+    Blend.apply_to_character(rig,"narrow",maxf(0,-value))
+func change_tone(index: int) -> void:
+    appearance.record("tone",index)
+    color_material.albedo_color=TONES[index]
+func qualify() -> void:
+    change_width(0.65)
+    assert(is_equal_approx(head.get_blend_shape_value(0),0.65))
+    assert(is_zero_approx(head.get_blend_shape_value(1)))
+    change_width(-0.4)
+    assert(is_equal_approx(head.get_blend_shape_value(1),0.4))
+    assert(is_zero_approx(head.get_blend_shape_value(0)))
+    change_tone(1)
+    assert(appearance.values.face_width_percent==-40 and appearance.values.tone==1)
+    await get_tree().process_frame
+    await RenderingServer.frame_post_draw
+    assert(get_viewport().get_texture().get_image().save_png("res://capture-avatar.png")==OK)
+    print("STATECRAFT_CONFIGURA_MPFB_OK")
+    get_tree().quit(0)

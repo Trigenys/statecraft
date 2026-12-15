@@ -1,0 +1,14 @@
+config_version=5
+
+[application]
+config/name="Statecraft Character Lab"
+run/main_scene="res://avatar.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+
+[display]
+window/size/viewport_width=1100
+window/size/viewport_height=720
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
