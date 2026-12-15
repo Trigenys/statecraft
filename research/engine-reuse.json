@@ -1,8 +1,8 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "date": "2026-12-15",
   "baseline": "48ffcd43ad797825efccf09c50c6b31363ba3c30",
-  "status": "MODERN_LAB_BASELINE_GREEN_NEW_CANDIDATES_PENDING",
+  "status": "EIGHT_ENGINES_BASELINE_LAB_QUALIFIED_DEMOGRAPHY_PENDING",
   "counting": {
     "engines": 16,
     "existing_reuse_engines": 3,
@@ -100,8 +100,8 @@
       "revision": "6fb13991c9d3ede2d8cf80512bd1102e37b98971",
       "license": "BSD-3-Clause",
       "status": "CANDIDATE",
-      "scope": "Synthetic population from census aggregates; qualify dataset rights separately.",
-      "compatibility": "RESEARCH_ONLY_MANIFEST_PENDING"
+      "scope": "Actual BSD-3-Clause IPF function from pinned source, loaded isolated in modern Python; no obsolete package install or Census credentials. Exact 2x2 rounding and margins checked.",
+      "compatibility": "CI_IPF_FUNCTION_ONLY"
     },
     {
       "id": "mesa",
@@ -110,8 +110,14 @@
       "license": "Apache-2.0",
       "status": "CANDIDATE",
       "scope": "Python ABM experimental harness; no shipped Python runtime.",
-      "compatibility": "RESEARCH_ONLY",
-      "head_requirement": "Python >=3.12"
+      "compatibility": "CI_DEMOGRAPHY_CANDIDATE",
+      "head_requirement": "Python >=3.12",
+      "candidate": {
+        "revision": "ff4951c78ed738a25fd6686562605a21eb00fe29",
+        "version": "3.5.4",
+        "minimum": "Python 3.12",
+        "evidence": "latest stable release 2026-11-26; Model/Agent code reviewed; development branch alpha not selected"
+      }
     },
     {
       "id": "pref_voting",
@@ -120,7 +126,7 @@
       "license": "MIT",
       "status": "CANDIDATE",
       "scope": "Reference voting methods and profile generation; country law separate.",
-      "compatibility": "CI_ORACLE_CANDIDATE",
+      "compatibility": "BASELINE_LAB_QUALIFIED",
       "head_requirement": "Python >=3.10"
     },
     {
@@ -205,7 +211,7 @@
       "license": "MIT",
       "status": "CANDIDATE",
       "scope": "Isolated scripted branching/resume smoke; no authorized observation integration yet.",
-      "compatibility": "CI_CANDIDATE",
+      "compatibility": "BASELINE_LAB_QUALIFIED",
       "head_requirement": "Godot 4.4 project config at v3.3.3",
       "candidate": {
         "revision": "bbf9d2a5f6a9eaa276310eea8b1379a936239d2e",
@@ -475,7 +481,8 @@
     "v0.2 corrects 3.3.3 Godot compatibility assertion and Configura source locator; 20 realm mappings are planning leads only, not owner reassignment. Manifest compatibility is not compilation.",
     "v0.3 replaces old platform constraint; historical candidates retained for traceability. Previously inspected heads are not automatically release pins or accepted. Modern platform itself requires CI and device tests.",
     "4.8 runtime bridge initializes then editor exits abnormally on Windows/Linux. Direct runtime smoke isolated, editor/export remains open. Work suit quarantined, not qualified.",
-    "Baseline fa7aee7 all eight workflows successful; subsequent cache, Bonsai selector and dialogue/voting tests await CI. No production adoption."
+    "Baseline fa7aee7 all eight workflows successful; subsequent cache, Bonsai selector and dialogue/voting tests await CI. No production adoption.",
+    "47dec406 all nine workflows green, including portrait cache and expanded Bonsai selector. Eight of sixteen workstreams have some qualified reuse, not eight complete engines. Demography candidate pending."
   ],
   "review_baseline": "97590ef6048f2079bf86e0fe53ccb80531b1b5be",
   "realm_coverage": [
@@ -599,6 +606,11 @@
       "revision": "fa7aee7969f0f31dca02fce104f4142c746b9aab",
       "run": 49548269676,
       "scope": "Bonsai single-action, rust_decimal minor units, proptest; Linux/Windows and ARM64 library compile-only"
+    },
+    "domain_proof": {
+      "revision": "47dec40665118bf4a7c1517185a04903033d8ddd",
+      "run": 49551511191,
+      "scope": "Dialogue Manager 4.2 branching/resume, Pref Voting plurality/Borda fixtures; no country law or canonical dialogue integration"
     }
   },
   "platform": {

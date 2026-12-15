@@ -53,3 +53,29 @@ jobs:
           path: |
             /tmp/dialogue-import.log
             /tmp/dialogue.log
+  demography:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install 'git+https://github.com/mesa/mesa.git@ff4951c78ed738a25fd6686562605a21eb00fe29'
+          python -m pip check
+          python -m pip freeze --all > /tmp/demography-dependencies.txt
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/UDST/synthpop/6fb13991c9d3ede2d8cf80512bd1102e37b98971/synthpop/ipf/ipf.py -o /tmp/synthpop-ipf.py
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/UDST/synthpop/6fb13991c9d3ede2d8cf80512bd1102e37b98971/LICENSE.txt -o /tmp/synthpop-LICENSE.txt
+          rustup toolchain install 1.100.1 --profile minimal
+          cargo +1.100.1 test --manifest-path research/reuse/Cargo.toml --lib demography
+          cargo +1.100.1 build --manifest-path research/reuse/Cargo.toml --bin population-fixture --release
+          python research/reuse/demographic_oracle.py --ipf /tmp/synthpop-ipf.py --rust research/reuse/target/release/population-fixture --out /tmp/demography.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demographic-reference-candidate
+          if-no-files-found: error
+          path: |
+            /tmp/demography.json
+            /tmp/demography-dependencies.txt
+            /tmp/synthpop-LICENSE.txt
