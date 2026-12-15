@@ -45,7 +45,12 @@ jobs:
       - run: |
           curl --fail --location --retry 3 https://github.com/ShiJbey/neighborly/archive/1303cee0b8c404b1e3cf439e5c1a4b74d5e4ffe3.zip -o /tmp/neighborly.zip
           unzip -q /tmp/neighborly.zip -d /tmp
-          python -m pip install "/tmp/neighborly-1303cee0b8c404b1e3cf439e5c1a4b74d5e4ffe3"
+          # Upstream config.py imports attrs, but pyproject.toml omits it.
+          python -m pip install 'attrs==25.3.0' "/tmp/neighborly-1303cee0b8c404b1e3cf439e5c1a4b74d5e4ffe3"
+          python -m pip check
+          python -c "import attrs; from neighborly.config import SimulationConfig; from neighborly.simulation import Simulation"
+          mkdir -p /tmp/character-social
+          python -m pip freeze --all > /tmp/character-social/dependencies.txt
           python research/characters/neighborly_preview.py --source "/tmp/neighborly-1303cee0b8c404b1e3cf439e5c1a4b74d5e4ffe3" --out /tmp/character-social
       - uses: actions/upload-artifact@v4
         with:
