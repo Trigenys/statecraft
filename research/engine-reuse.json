@@ -1,0 +1,388 @@
+{
+  "version": "0.1.0",
+  "date": "2026-12-15",
+  "baseline": "48ffcd43ad797825efccf09c50c6b31363ba3c30",
+  "status": "DISCOVERY_CANDIDATE",
+  "counting": {
+    "engines": 16,
+    "existing_reuse_engines": 3,
+    "existing_repositories": 5,
+    "new_repositories": 15,
+    "total_repositories": 20
+  },
+  "sources": [
+    {
+      "id": "opengs",
+      "repository": "Thomas-Holtvedt/opengs",
+      "revision": "8cf999c27912b22ca629811b6811e714ec7f1f99",
+      "license": "MIT",
+      "status": "EXISTING",
+      "scope": "Adapted shader, camera damping and labels in map lab."
+    },
+    {
+      "id": "mpfb2",
+      "repository": "makehumancommunity/mpfb2",
+      "revision": "232321450cb8f1090efb30dd70465c6749dc94d6",
+      "license": "CC0-1.0 assets; GPL-3.0 code",
+      "status": "EXISTING",
+      "scope": "Data-only base mesh, targets, region maps; no GPL logic."
+    },
+    {
+      "id": "makehuman",
+      "repository": "makehumancommunity/makehuman",
+      "revision": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+      "license": "CC0-1.0 bundled assets; AGPL code",
+      "status": "EXISTING",
+      "scope": "Eye proxy, texture; separate system archive locked SHA256 b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107."
+    },
+    {
+      "id": "configura",
+      "repository": "Team-Figoose/Configura",
+      "revision": "0a7b08b74a5a7e684d3242cf3f1140cffed023cb",
+      "license": "MIT",
+      "status": "EXISTING",
+      "scope": "Adapted state and blendshape operation; provenance in character lab."
+    },
+    {
+      "id": "neighborly",
+      "repository": "ShiJbey/neighborly",
+      "revision": "1303cee0b8c404b1e3cf439e5c1a4b74d5e4ffe3",
+      "license": "MIT",
+      "status": "EXISTING",
+      "scope": "Archived; isolated Python social fixture, not runtime."
+    },
+    {
+      "id": "nexosim",
+      "repository": "asynchronics/nexosim",
+      "revision": "4aa826ab876391deb48a7aca9ad160e7d1f75e7f",
+      "license": "MIT OR Apache-2.0",
+      "status": "CANDIDATE",
+      "scope": "Rust discrete-event framework; compare scheduler ordering, replay, concurrency, MSRV."
+    },
+    {
+      "id": "bonsai",
+      "repository": "Sollimann/bonsai",
+      "revision": "fa3d2ce378bac510622c52bac14838ca9f4ae9cb",
+      "license": "MIT",
+      "status": "CANDIDATE",
+      "scope": "Behavior tree, bonsai/src/behavior.rs and tests; not an OCEAN psychometric model."
+    },
+    {
+      "id": "synthpop",
+      "repository": "UDST/synthpop",
+      "revision": "6fb13991c9d3ede2d8cf80512bd1102e37b98971",
+      "license": "BSD-3-Clause",
+      "status": "CANDIDATE",
+      "scope": "Synthetic population from census aggregates; qualify dataset rights separately."
+    },
+    {
+      "id": "mesa",
+      "repository": "mesa/mesa",
+      "revision": "6b454320e256c2fd137c7bf4222ef773262d6cdb",
+      "license": "Apache-2.0",
+      "status": "CANDIDATE",
+      "scope": "Python ABM experimental harness; no shipped Python runtime."
+    },
+    {
+      "id": "pref_voting",
+      "repository": "voting-tools/pref_voting",
+      "revision": "a39f43d72cc149658bdff40e3a86287044ea98fd",
+      "license": "MIT",
+      "status": "CANDIDATE",
+      "scope": "Reference voting methods and profile generation; country law separate."
+    },
+    {
+      "id": "cedar",
+      "repository": "cedar-policy/cedar",
+      "revision": "207437a0c3fe2a75901945f424846831ebc54bff",
+      "license": "Apache-2.0",
+      "status": "CANDIDATE",
+      "scope": "Rust authorization policies; not institutional or legal rule semantics."
+    },
+    {
+      "id": "openvic",
+      "repository": "OpenVicProject/OpenVic-Simulation",
+      "revision": "9abb9e0e154dc215157695eacd95182295db72d7",
+      "license": "MIT",
+      "status": "CANDIDATE",
+      "scope": "C++ production, market, political and diplomatic modules observed in source tree; no Victoria assets or historical rules."
+    },
+    {
+      "id": "hark",
+      "repository": "econ-ark/HARK",
+      "revision": "33b7aca7e353758f870878148125f06d826a7be5",
+      "license": "Apache-2.0",
+      "status": "CANDIDATE",
+      "scope": "Research economics reference; no national calibration claim."
+    },
+    {
+      "id": "decimal",
+      "repository": "paupino/rust-decimal",
+      "revision": "e50f9eada3f43994a829b44b6ab81aa2db5c2f57",
+      "license": "MIT",
+      "status": "CANDIDATE",
+      "scope": "Compare exact decimal arithmetic with existing scaled integers; no implicit canonical migration."
+    },
+    {
+      "id": "petgraph",
+      "repository": "petgraph/petgraph",
+      "revision": "926546ca7a02c4c9d4cc8608ca9fa708816f5db7",
+      "license": "MIT OR Apache-2.0",
+      "status": "CANDIDATE",
+      "scope": "Network paths, connectivity and graph algorithms; deterministic tie-break wrapper."
+    },
+    {
+      "id": "diplomacy",
+      "repository": "diplomacy/diplomacy",
+      "revision": "1fa7c124750ee5182d7e3aee83795640d247c6c8",
+      "license": "AGPL-3.0",
+      "status": "REFERENCE_ONLY",
+      "scope": "Board-game adjudication concepts only; no source incorporation without separate legal decision."
+    },
+    {
+      "id": "dialogue",
+      "repository": "nathanhoad/godot_dialogue_manager",
+      "revision": "29e53fdd1e23ec675c032554e382a4da6b2643ac",
+      "license": "MIT",
+      "status": "CANDIDATE",
+      "scope": "v3.3.3 Godot 4.3; restrict mutation and randomness, route all effects as validated commands."
+    },
+    {
+      "id": "proptest",
+      "repository": "proptest-rs/proptest",
+      "revision": "70cf37d46b7d83393b6ed94c611f8c52209f585d",
+      "license": "MIT OR Apache-2.0",
+      "status": "CANDIDATE",
+      "scope": "Dev-only property tests, reproducible seeds and shrinking."
+    },
+    {
+      "id": "rocketbox",
+      "repository": "microsoft/Microsoft-Rocketbox",
+      "revision": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+      "license": "MIT declared; per-animation provenance pending",
+      "status": "CANDIDATE",
+      "scope": "Archived avatar rig library; evaluate asset-specific rights, retargeting and offline size first."
+    },
+    {
+      "id": "gd_human",
+      "repository": "Yni-Viar/gd-human-framework",
+      "revision": "cf0e05de95ddc2f5a371cb27eb4af72d016566d0",
+      "license": "CC0-1.0 declared; MIT shader components; lineage review required",
+      "status": "CANDIDATE",
+      "scope": "Godot 4.5+ MakeHuman-based creator; no import until upstream fork lineage and 4.3 compatibility verified."
+    }
+  ],
+  "engines": [
+    {
+      "id": "ENG-01",
+      "name": "World",
+      "realms": "WT, SP",
+      "sources": [
+        "nexosim"
+      ],
+      "decision": "LEARN",
+      "scope": "Existing Rust scheduler and SQLite save ownership remain; compare deterministic ordering and snapshot/replay, no second clock.",
+      "priority": "P1",
+      "gate": "Same seed and schedule → identical event stream on Windows/Linux/Android; no regression on existing parity."
+    },
+    {
+      "id": "ENG-02",
+      "name": "Map",
+      "realms": "GT",
+      "sources": [
+        "opengs"
+      ],
+      "decision": "ADAPT",
+      "scope": "Maintain actual shader/camera/labels reuse and Natural Earth source pins; no second map engine.",
+      "priority": "P0",
+      "gate": "Country selection, zoom, labels, offline render and physical ARM64 checks."
+    },
+    {
+      "id": "ENG-03",
+      "name": "Character",
+      "realms": "CA (visual)",
+      "sources": [
+        "mpfb2",
+        "makehuman",
+        "configura",
+        "rocketbox",
+        "gd_human"
+      ],
+      "decision": "ADAPT",
+      "scope": "Compare existing pipeline against compatible GD-Human subset before duplicating garment/rig work; check licenses; do not upgrade Godot automatically.",
+      "priority": "P0",
+      "gate": "Same identity across edits, wardrobe, age, animation; actual screenshot review and device budget."
+    },
+    {
+      "id": "ENG-04",
+      "name": "Social",
+      "realms": "CA, MO (relationships)",
+      "sources": [
+        "neighborly"
+      ],
+      "decision": "ADAPT",
+      "scope": "Reuse isolated social fixtures and life events; Rust retains facts, directed relations and memory.",
+      "priority": "P0",
+      "gate": "Asymmetric relationships, stable identity, bounded memory and deterministic replay."
+    },
+    {
+      "id": "ENG-05",
+      "name": "Personality",
+      "realms": "CA (traits/intents)",
+      "sources": [
+        "bonsai"
+      ],
+      "decision": "ADAPT",
+      "scope": "Keep ratified OCEAN profile and utility scoring; evaluate behavior-tree execution only, no psychological calibration claim.",
+      "priority": "P1",
+      "gate": "Same observations and traits produce repeatable intentions; no autonomous unauthorized effects."
+    },
+    {
+      "id": "ENG-06",
+      "name": "Demographic",
+      "realms": "PD",
+      "sources": [
+        "synthpop",
+        "mesa"
+      ],
+      "decision": "ADAPT",
+      "scope": "Offline synthetic cohorts and household distributions; port only useful methods; no real person profiling.",
+      "priority": "P1",
+      "gate": "Population conservation, named/residual reconciliation, seed reproducibility."
+    },
+    {
+      "id": "ENG-07",
+      "name": "Political",
+      "realms": "EP",
+      "sources": [
+        "pref_voting",
+        "openvic"
+      ],
+      "decision": "ADAPT",
+      "scope": "Python reference election algorithms and MIT party/issue code; country-specific electoral law remains owner rules.",
+      "priority": "P1",
+      "gate": "Known ballots, seat reconciliation, tie cases, election certification separate from investiture."
+    },
+    {
+      "id": "ENG-08",
+      "name": "Career",
+      "realms": "CA, PA (career)",
+      "sources": [
+        "neighborly"
+      ],
+      "decision": "ADAPT",
+      "scope": "Inspect business roles, skill components and life events; build education/civil-service/mandate progression; O*NET/ESCO are separately licensed data candidates.",
+      "priority": "P2",
+      "gate": "Career transitions, appointments and skills stay distinct; no role grants legal authority."
+    },
+    {
+      "id": "ENG-09",
+      "name": "Institutional",
+      "realms": "CL, LG, PA",
+      "sources": [
+        "cedar",
+        "openvic"
+      ],
+      "decision": "ADAPT",
+      "scope": "Policy evaluation for permissions and selected government/rule structure; institutional workflows remain Statecraft.",
+      "priority": "P1",
+      "gate": "Authority by office/jurisdiction/date, quorum, denial default and audit; no policy bypass."
+    },
+    {
+      "id": "ENG-10",
+      "name": "Legal",
+      "realms": "JA, CL",
+      "sources": [
+        "cedar"
+      ],
+      "decision": "ADAPT",
+      "scope": "Authorization condition oracle only. Build legal lifecycle, precedence, appeal, remedies and versioned country packs.",
+      "priority": "P2",
+      "gate": "Known legal fixtures, conflict rules and no enforcement before valid judgment."
+    },
+    {
+      "id": "ENG-11",
+      "name": "Economic",
+      "realms": "MM, EE, BM",
+      "sources": [
+        "openvic",
+        "hark",
+        "mesa"
+      ],
+      "decision": "ADAPT",
+      "scope": "Market/production algorithm comparison and research agent models; C++→Rust selective port, accounting and local data independent.",
+      "priority": "P1",
+      "gate": "Conservation, stock/flow, settlement, scarcity; no arbitrary money creation."
+    },
+    {
+      "id": "ENG-12",
+      "name": "Financial",
+      "realms": "PF",
+      "sources": [
+        "decimal"
+      ],
+      "decision": "ADOPT_CANDIDATE",
+      "scope": "Use exact arithmetic only if consistent with existing integer contract. Keep double-entry, budget authority, taxation and debt in Rust.",
+      "priority": "P1",
+      "gate": "Balanced journals, exact round-trip, rounding policy, bounds, no unauthorized spending."
+    },
+    {
+      "id": "ENG-13",
+      "name": "Infrastructure",
+      "realms": "IP",
+      "sources": [
+        "petgraph"
+      ],
+      "decision": "ADOPT_CANDIDATE",
+      "scope": "Graph connectivity and shortest paths; Statecraft owns service capacities and project lifecycle.",
+      "priority": "P2",
+      "gate": "Deterministic graph ordering, service outages, no delivery-before-acceptance."
+    },
+    {
+      "id": "ENG-14",
+      "name": "Diplomacy",
+      "realms": "DT",
+      "sources": [
+        "openvic",
+        "diplomacy"
+      ],
+      "decision": "ADAPT",
+      "scope": "MIT relation/action/alliance history candidates; AGPL board-game reference only, no code transfer.",
+      "priority": "P2",
+      "gate": "Treaty signatures, versioned obligations, time and authority, breach/cancellation replay."
+    },
+    {
+      "id": "ENG-15",
+      "name": "Narrative",
+      "realms": "MO, CN",
+      "sources": [
+        "dialogue"
+      ],
+      "decision": "ADOPT_CANDIDATE",
+      "scope": "Godot 4.3 dialogue plugin; render only authorized observation projections. Disable direct game-state writes and uncontrolled RNG.",
+      "priority": "P1",
+      "gate": "Branching/translation/save-resume offline; unobserved facts hidden; effects via owner commands."
+    },
+    {
+      "id": "ENG-16",
+      "name": "Playtesting",
+      "realms": "Cross-cutting QA",
+      "sources": [
+        "proptest",
+        "mesa"
+      ],
+      "decision": "ADOPT_CANDIDATE",
+      "scope": "Dev-only invariant fuzzing and simulation harness; existing deterministic CI retained.",
+      "priority": "P0",
+      "gate": "Reproducible failing seeds, minimized counterexamples, no runtime dependency."
+    }
+  ],
+  "notes": [
+    "16 is a proposed grouping, not a change to the 20 canonical realms. Cross-cutting QA is not a domain owner; remaining realms must retain explicit ownership and be mapped at G2.",
+    "Existing means actual code or data use in research only; no production adoption implied. Career reuse of Neighborly is prospective, not existing qualification.",
+    "New candidate metadata, pinned commit IDs, and selected source trees/README evidence reviewed. No new dependency imported or executed; licenses are preliminary, not SBOM clearance.",
+    "Natural Earth and MakeHuman system archive are datasets, not separate Git repositories. Godot, SQLite and Rust toolchain are transversal platform components excluded from count. Lutter, GSG, Open Historia and prior references remain historical separate inventory, not counted here.",
+    "Godot 4.3, Rust 1.85.1, offline PC/Android remain candidate baseline. Evaluate version/MSRV and transitive dependencies before adoption. All canonical facts/commands remain owner-controlled.",
+    "Do not conflate reusable candidate coverage with shipped code coverage. Cost labels P0/P1/P2 are priority, not guaranteed implementation estimates."
+  ]
+}

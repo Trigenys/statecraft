@@ -1,0 +1,138 @@
+# Statecraft — Transversal engine reuse audit v0.1
+Date: 2026-12-15 · baseline 48ffcd43ad797825efccf09c50c6b31363ba3c30 · DISCOVERY_CANDIDATE
+
+16 proposed functional/technical workstreams, not 16 independently deployed services. 20 canonical realms remain unchanged; this grouping is a planning hypothesis, not G2 acceptance. 5 existing Git repositories actually used in research (3 engines), 15 new repositories inspected at discovery level (including one reference-only AGPL project). 20 unique main sources. No new upstream code imported, compiled or qualified in this change. See machine-readable [registry](engine-reuse.json).
+
+## Decisions and boundaries
+ADOPT_CANDIDATE: library integration subject to tests. ADAPT: narrow component or algorithm with explicit license and ownership. LEARN: comparative experiment/reference, not dependency. BUILD: Statecraft owns gaps; do not implement from scratch until alternatives evaluated. Existing labs and tests preserved. Canonical Rust owner commands, SQLite transactions and country packs remain authoritative; Godot is a read/interaction layer. Python stays offline research; no runtime network or external inference dependency.
+
+## Engine review
+
+### ENG-01 — World (P1)
+- Candidate realms: WT, SP (non-exhaustive ownership mapping).
+- LEARN: [asynchronics/nexosim](https://github.com/asynchronics/nexosim/tree/4aa826ab876391deb48a7aca9ad160e7d1f75e7f).
+- Scope: Existing Rust scheduler and SQLite save ownership remain; compare deterministic ordering and snapshot/replay, no second clock.
+- Qualification: Same seed and schedule → identical event stream on Windows/Linux/Android; no regression on existing parity.
+
+### ENG-02 — Map (P0)
+- Candidate realms: GT (non-exhaustive ownership mapping).
+- ADAPT: [Thomas-Holtvedt/opengs](https://github.com/Thomas-Holtvedt/opengs/tree/8cf999c27912b22ca629811b6811e714ec7f1f99).
+- Scope: Maintain actual shader/camera/labels reuse and Natural Earth source pins; no second map engine.
+- Qualification: Country selection, zoom, labels, offline render and physical ARM64 checks.
+
+### ENG-03 — Character (P0)
+- Candidate realms: CA (visual) (non-exhaustive ownership mapping).
+- ADAPT: [makehumancommunity/mpfb2](https://github.com/makehumancommunity/mpfb2/tree/232321450cb8f1090efb30dd70465c6749dc94d6), [makehumancommunity/makehuman](https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482), [Team-Figoose/Configura](https://github.com/Team-Figoose/Configura/tree/0a7b08b74a5a7e684d3242cf3f1140cffed023cb), [microsoft/Microsoft-Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9), [Yni-Viar/gd-human-framework](https://github.com/Yni-Viar/gd-human-framework/tree/cf0e05de95ddc2f5a371cb27eb4af72d016566d0).
+- Scope: Compare existing pipeline against compatible GD-Human subset before duplicating garment/rig work; check licenses; do not upgrade Godot automatically.
+- Qualification: Same identity across edits, wardrobe, age, animation; actual screenshot review and device budget.
+
+### ENG-04 — Social (P0)
+- Candidate realms: CA, MO (relationships) (non-exhaustive ownership mapping).
+- ADAPT: [ShiJbey/neighborly](https://github.com/ShiJbey/neighborly/tree/1303cee0b8c404b1e3cf439e5c1a4b74d5e4ffe3).
+- Scope: Reuse isolated social fixtures and life events; Rust retains facts, directed relations and memory.
+- Qualification: Asymmetric relationships, stable identity, bounded memory and deterministic replay.
+
+### ENG-05 — Personality (P1)
+- Candidate realms: CA (traits/intents) (non-exhaustive ownership mapping).
+- ADAPT: [Sollimann/bonsai](https://github.com/Sollimann/bonsai/tree/fa3d2ce378bac510622c52bac14838ca9f4ae9cb).
+- Scope: Keep ratified OCEAN profile and utility scoring; evaluate behavior-tree execution only, no psychological calibration claim.
+- Qualification: Same observations and traits produce repeatable intentions; no autonomous unauthorized effects.
+
+### ENG-06 — Demographic (P1)
+- Candidate realms: PD (non-exhaustive ownership mapping).
+- ADAPT: [UDST/synthpop](https://github.com/UDST/synthpop/tree/6fb13991c9d3ede2d8cf80512bd1102e37b98971), [mesa/mesa](https://github.com/mesa/mesa/tree/6b454320e256c2fd137c7bf4222ef773262d6cdb).
+- Scope: Offline synthetic cohorts and household distributions; port only useful methods; no real person profiling.
+- Qualification: Population conservation, named/residual reconciliation, seed reproducibility.
+
+### ENG-07 — Political (P1)
+- Candidate realms: EP (non-exhaustive ownership mapping).
+- ADAPT: [voting-tools/pref_voting](https://github.com/voting-tools/pref_voting/tree/a39f43d72cc149658bdff40e3a86287044ea98fd), [OpenVicProject/OpenVic-Simulation](https://github.com/OpenVicProject/OpenVic-Simulation/tree/9abb9e0e154dc215157695eacd95182295db72d7).
+- Scope: Python reference election algorithms and MIT party/issue code; country-specific electoral law remains owner rules.
+- Qualification: Known ballots, seat reconciliation, tie cases, election certification separate from investiture.
+
+### ENG-08 — Career (P2)
+- Candidate realms: CA, PA (career) (non-exhaustive ownership mapping).
+- ADAPT: [ShiJbey/neighborly](https://github.com/ShiJbey/neighborly/tree/1303cee0b8c404b1e3cf439e5c1a4b74d5e4ffe3).
+- Scope: Inspect business roles, skill components and life events; build education/civil-service/mandate progression; O*NET/ESCO are separately licensed data candidates.
+- Qualification: Career transitions, appointments and skills stay distinct; no role grants legal authority.
+
+### ENG-09 — Institutional (P1)
+- Candidate realms: CL, LG, PA (non-exhaustive ownership mapping).
+- ADAPT: [cedar-policy/cedar](https://github.com/cedar-policy/cedar/tree/207437a0c3fe2a75901945f424846831ebc54bff), [OpenVicProject/OpenVic-Simulation](https://github.com/OpenVicProject/OpenVic-Simulation/tree/9abb9e0e154dc215157695eacd95182295db72d7).
+- Scope: Policy evaluation for permissions and selected government/rule structure; institutional workflows remain Statecraft.
+- Qualification: Authority by office/jurisdiction/date, quorum, denial default and audit; no policy bypass.
+
+### ENG-10 — Legal (P2)
+- Candidate realms: JA, CL (non-exhaustive ownership mapping).
+- ADAPT: [cedar-policy/cedar](https://github.com/cedar-policy/cedar/tree/207437a0c3fe2a75901945f424846831ebc54bff).
+- Scope: Authorization condition oracle only. Build legal lifecycle, precedence, appeal, remedies and versioned country packs.
+- Qualification: Known legal fixtures, conflict rules and no enforcement before valid judgment.
+
+### ENG-11 — Economic (P1)
+- Candidate realms: MM, EE, BM (non-exhaustive ownership mapping).
+- ADAPT: [OpenVicProject/OpenVic-Simulation](https://github.com/OpenVicProject/OpenVic-Simulation/tree/9abb9e0e154dc215157695eacd95182295db72d7), [econ-ark/HARK](https://github.com/econ-ark/HARK/tree/33b7aca7e353758f870878148125f06d826a7be5), [mesa/mesa](https://github.com/mesa/mesa/tree/6b454320e256c2fd137c7bf4222ef773262d6cdb).
+- Scope: Market/production algorithm comparison and research agent models; C++→Rust selective port, accounting and local data independent.
+- Qualification: Conservation, stock/flow, settlement, scarcity; no arbitrary money creation.
+
+### ENG-12 — Financial (P1)
+- Candidate realms: PF (non-exhaustive ownership mapping).
+- ADOPT_CANDIDATE: [paupino/rust-decimal](https://github.com/paupino/rust-decimal/tree/e50f9eada3f43994a829b44b6ab81aa2db5c2f57).
+- Scope: Use exact arithmetic only if consistent with existing integer contract. Keep double-entry, budget authority, taxation and debt in Rust.
+- Qualification: Balanced journals, exact round-trip, rounding policy, bounds, no unauthorized spending.
+
+### ENG-13 — Infrastructure (P2)
+- Candidate realms: IP (non-exhaustive ownership mapping).
+- ADOPT_CANDIDATE: [petgraph/petgraph](https://github.com/petgraph/petgraph/tree/926546ca7a02c4c9d4cc8608ca9fa708816f5db7).
+- Scope: Graph connectivity and shortest paths; Statecraft owns service capacities and project lifecycle.
+- Qualification: Deterministic graph ordering, service outages, no delivery-before-acceptance.
+
+### ENG-14 — Diplomacy (P2)
+- Candidate realms: DT (non-exhaustive ownership mapping).
+- ADAPT: [OpenVicProject/OpenVic-Simulation](https://github.com/OpenVicProject/OpenVic-Simulation/tree/9abb9e0e154dc215157695eacd95182295db72d7), [diplomacy/diplomacy](https://github.com/diplomacy/diplomacy/tree/1fa7c124750ee5182d7e3aee83795640d247c6c8).
+- Scope: MIT relation/action/alliance history candidates; AGPL board-game reference only, no code transfer.
+- Qualification: Treaty signatures, versioned obligations, time and authority, breach/cancellation replay.
+
+### ENG-15 — Narrative (P1)
+- Candidate realms: MO, CN (non-exhaustive ownership mapping).
+- ADOPT_CANDIDATE: [nathanhoad/godot_dialogue_manager](https://github.com/nathanhoad/godot_dialogue_manager/tree/29e53fdd1e23ec675c032554e382a4da6b2643ac).
+- Scope: Godot 4.3 dialogue plugin; render only authorized observation projections. Disable direct game-state writes and uncontrolled RNG.
+- Qualification: Branching/translation/save-resume offline; unobserved facts hidden; effects via owner commands.
+
+### ENG-16 — Playtesting (P0)
+- Candidate realms: Cross-cutting QA (non-exhaustive ownership mapping).
+- ADOPT_CANDIDATE: [proptest-rs/proptest](https://github.com/proptest-rs/proptest/tree/70cf37d46b7d83393b6ed94c611f8c52209f585d), [mesa/mesa](https://github.com/mesa/mesa/tree/6b454320e256c2fd137c7bf4222ef773262d6cdb).
+- Scope: Dev-only invariant fuzzing and simulation harness; existing deterministic CI retained.
+- Qualification: Reproducible failing seeds, minimized counterexamples, no runtime dependency.
+
+## Source register
+| Repository | Revision | License (preliminary) | State | Scope |
+|---|---|---|---|---|
+| [Thomas-Holtvedt/opengs](https://github.com/Thomas-Holtvedt/opengs/tree/8cf999c27912b22ca629811b6811e714ec7f1f99) | `8cf999c27912` | MIT | EXISTING | Adapted shader, camera damping and labels in map lab. |
+| [makehumancommunity/mpfb2](https://github.com/makehumancommunity/mpfb2/tree/232321450cb8f1090efb30dd70465c6749dc94d6) | `232321450cb8` | CC0-1.0 assets; GPL-3.0 code | EXISTING | Data-only base mesh, targets, region maps; no GPL logic. |
+| [makehumancommunity/makehuman](https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482) | `a8bc2d54ff0a` | CC0-1.0 bundled assets; AGPL code | EXISTING | Eye proxy, texture; separate system archive locked SHA256 b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107. |
+| [Team-Figoose/Configura](https://github.com/Team-Figoose/Configura/tree/0a7b08b74a5a7e684d3242cf3f1140cffed023cb) | `0a7b08b74a5a` | MIT | EXISTING | Adapted state and blendshape operation; provenance in character lab. |
+| [ShiJbey/neighborly](https://github.com/ShiJbey/neighborly/tree/1303cee0b8c404b1e3cf439e5c1a4b74d5e4ffe3) | `1303cee0b8c4` | MIT | EXISTING | Archived; isolated Python social fixture, not runtime. |
+| [asynchronics/nexosim](https://github.com/asynchronics/nexosim/tree/4aa826ab876391deb48a7aca9ad160e7d1f75e7f) | `4aa826ab8763` | MIT OR Apache-2.0 | CANDIDATE | Rust discrete-event framework; compare scheduler ordering, replay, concurrency, MSRV. |
+| [Sollimann/bonsai](https://github.com/Sollimann/bonsai/tree/fa3d2ce378bac510622c52bac14838ca9f4ae9cb) | `fa3d2ce378ba` | MIT | CANDIDATE | Behavior tree, bonsai/src/behavior.rs and tests; not an OCEAN psychometric model. |
+| [UDST/synthpop](https://github.com/UDST/synthpop/tree/6fb13991c9d3ede2d8cf80512bd1102e37b98971) | `6fb13991c9d3` | BSD-3-Clause | CANDIDATE | Synthetic population from census aggregates; qualify dataset rights separately. |
+| [mesa/mesa](https://github.com/mesa/mesa/tree/6b454320e256c2fd137c7bf4222ef773262d6cdb) | `6b454320e256` | Apache-2.0 | CANDIDATE | Python ABM experimental harness; no shipped Python runtime. |
+| [voting-tools/pref_voting](https://github.com/voting-tools/pref_voting/tree/a39f43d72cc149658bdff40e3a86287044ea98fd) | `a39f43d72cc1` | MIT | CANDIDATE | Reference voting methods and profile generation; country law separate. |
+| [cedar-policy/cedar](https://github.com/cedar-policy/cedar/tree/207437a0c3fe2a75901945f424846831ebc54bff) | `207437a0c3fe` | Apache-2.0 | CANDIDATE | Rust authorization policies; not institutional or legal rule semantics. |
+| [OpenVicProject/OpenVic-Simulation](https://github.com/OpenVicProject/OpenVic-Simulation/tree/9abb9e0e154dc215157695eacd95182295db72d7) | `9abb9e0e154d` | MIT | CANDIDATE | C++ production, market, political and diplomatic modules observed in source tree; no Victoria assets or historical rules. |
+| [econ-ark/HARK](https://github.com/econ-ark/HARK/tree/33b7aca7e353758f870878148125f06d826a7be5) | `33b7aca7e353` | Apache-2.0 | CANDIDATE | Research economics reference; no national calibration claim. |
+| [paupino/rust-decimal](https://github.com/paupino/rust-decimal/tree/e50f9eada3f43994a829b44b6ab81aa2db5c2f57) | `e50f9eada3f4` | MIT | CANDIDATE | Compare exact decimal arithmetic with existing scaled integers; no implicit canonical migration. |
+| [petgraph/petgraph](https://github.com/petgraph/petgraph/tree/926546ca7a02c4c9d4cc8608ca9fa708816f5db7) | `926546ca7a02` | MIT OR Apache-2.0 | CANDIDATE | Network paths, connectivity and graph algorithms; deterministic tie-break wrapper. |
+| [diplomacy/diplomacy](https://github.com/diplomacy/diplomacy/tree/1fa7c124750ee5182d7e3aee83795640d247c6c8) | `1fa7c124750e` | AGPL-3.0 | REFERENCE_ONLY | Board-game adjudication concepts only; no source incorporation without separate legal decision. |
+| [nathanhoad/godot_dialogue_manager](https://github.com/nathanhoad/godot_dialogue_manager/tree/29e53fdd1e23ec675c032554e382a4da6b2643ac) | `29e53fdd1e23` | MIT | CANDIDATE | v3.3.3 Godot 4.3; restrict mutation and randomness, route all effects as validated commands. |
+| [proptest-rs/proptest](https://github.com/proptest-rs/proptest/tree/70cf37d46b7d83393b6ed94c611f8c52209f585d) | `70cf37d46b7d` | MIT OR Apache-2.0 | CANDIDATE | Dev-only property tests, reproducible seeds and shrinking. |
+| [microsoft/Microsoft-Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9) | `0943055db6ec` | MIT declared; per-animation provenance pending | CANDIDATE | Archived avatar rig library; evaluate asset-specific rights, retargeting and offline size first. |
+| [Yni-Viar/gd-human-framework](https://github.com/Yni-Viar/gd-human-framework/tree/cf0e05de95ddc2f5a371cb27eb4af72d016566d0) | `cf0e05de95dd` | CC0-1.0 declared; MIT shader components; lineage review required | CANDIDATE | Godot 4.5+ MakeHuman-based creator; no import until upstream fork lineage and 4.3 compatibility verified. |
+
+## Key source evidence and priorities
+OpenVic-Simulation tree at pinned revision contains src/openvic-simulation/economy/production/FactoryProducer.cpp, economy/trading/GoodMarket.cpp, MarketInstance.cpp, politics/Government.hpp, PartyPolicy.hpp, Reform.hpp, diplomacy/CountryRelation.cpp, DiplomaticAction.cpp and history/diplomacy/AllianceHistory.hpp. Inspect algorithm-level dependencies before any C++ port; do not import historical content, game assets or wholesale simulation. Bonsai has bonsai/src/behavior.rs, bonsai/tests/behavior_tests.rs and dynamic_behavior_tests.rs. Neighborly contains components/business.py, components/skills.py and life_event.py; career usage not yet qualified. Dialogue Manager v3.3.3 has addons/dialogue_manager/dialogue_manager.gd and separate LICENSE. Latest Dialogic requires 4.5; prefer the compatible candidate. GD-Human-Framework README explicitly targets 4.5+, derives from Go_MakeHuman_dot, mentions MIT shader components; investigate code provenance and compare to current lab before selection. Rocketbox archived, per-animation provenance needs explicit review. No AGPL code reuse planned.
+
+## Qualification sequence
+P0: Proptest invariant harness; current Character CI blocker, compare GD-Human and Rocketbox; consolidate Map and Neighborly. P1: Bonsai, election reference, population fixture, Cedar, OpenVic market slice, decimal parity, Dialogue Manager, scheduler comparison. P2: career, legal, infrastructure and diplomacy. Separate PR per executable experiment, exact revision, license notices, lockfile, minimal fixture, runtime/device budgets, no hidden state mutation. Use AppFactory existing project workflow; do not mark a gate accepted just because audit is complete.
+
+## Open architecture decisions
+Full 20-realm ownership mapping (including unlisted cross-cutting/security/content scopes), exact MVP subsets, staffing/estimates and adoption decisions still open. No promise of 75% code reuse or 16 production-ready engines. Check asset-specific rights, transitive licenses, MSRV, Android ARM64, memory, offline behavior, deterministic state, maintenance and replacement cost. Existing Character Engine workflow at baseline failed wardrobe import; A01 native, Android lab and other workflows succeeded; this audit does not change those results. Existing source pin citations are inherited from research labs; new metadata/commits were retrieved from GitHub and selected source trees examined, not exhaustive source or security review.
