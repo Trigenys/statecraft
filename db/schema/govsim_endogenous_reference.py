@@ -46,7 +46,9 @@ def install(kernel,events,rules):
     def valid(p):
         return set(p)=={'rule','incident','deadline'} and p['rule'] in byid and type(p['incident']) is str and type(p['deadline']) is int
     def opened(db,e,s):
-        return s==dict(e.payload,severity=100) and db.execute("SELECT 1 FROM publication WHERE world_id=? AND publication_id=? AND published_at=?",(e.world,e.payload['incident'],e.tick)).fetchone()==(1,)
+        rows=observations(db,e.world,e.tick)
+        origin=next((x for x in rows if x[0]==e.cause),None)
+        return bool(origin and s==dict(e.payload,severity=origin[2])) and db.execute("SELECT 1 FROM publication WHERE world_id=? AND publication_id=? AND published_at=?",(e.world,e.payload['incident'],e.tick)).fetchone()==(1,)
     def assessed(db,e,s):
         return s==assessment(db,e)
     def assessment(db,e):
@@ -68,7 +70,7 @@ def install(kernel,events,rules):
         expected='crisis-'+fingerprint([e.world,rule.id,e.cause])
         if e.payload['incident']!=expected:raise Rejected('INVALID_INCIDENT')
         db.execute("INSERT INTO publication VALUES(?,?,?,'RESTRICTED')",(e.world,expected,e.tick))
-        f=events.emit(db,k,e,'opened-'+expected,OPEN[1],'1',dict(e.payload,severity=100))
+        f=events.emit(db,k,e,'opened-'+expected,OPEN[1],'1',dict(e.payload,severity=source[2]))
         p=PolicyRegistry(events)
         p.register('crisis-deadline','1',OPEN,lambda _: [Plan('assessment','MO','AssessEnergyCrisis','1',e.payload,rule.duration,'PUBLICATION_OBSERVATION')])
         p.route(db,k,f)
@@ -76,7 +78,8 @@ def install(kernel,events,rules):
         row=db.execute('SELECT source_ref,occurred_at FROM domain_fact WHERE world_id=? AND fact_id=? AND source_realm=\'MO\'',(e.world,e.cause)).fetchone()
         if not row or e.tick!=e.payload['deadline']:raise Rejected('INVALID_CRISIS_DEADLINE')
         body=json.loads(row[0])
-        if body.get('event')!=OPEN[1] or body.get('source')!=dict(e.payload,severity=100):
+        origin=body.get('source',{})
+        if body.get('event')!=OPEN[1] or body.get('version')!='1' or any(origin.get(key)!=value for key,value in e.payload.items()) or type(origin.get('severity')) is not int or origin['severity']<byid[e.payload['rule']].threshold:
             raise Rejected('INVALID_CRISIS_ORIGIN')
         result=assessment(db,e)
         events.emit(db,k,e,'assessed-'+e.payload['incident'],ASSESS[1],'1',result)
