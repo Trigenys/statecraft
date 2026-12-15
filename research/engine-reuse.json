@@ -1,8 +1,8 @@
 {
-  "version": "0.21.0",
+  "version": "0.22.0",
   "date": "2026-12-15",
   "baseline": "48ffcd43ad797825efccf09c50c6b31363ba3c30",
-  "status": "CRIMINAL_DISQUALIFICATION_CANDIDATE",
+  "status": "ELECTORAL_CONTINUITY_CANDIDATE",
   "counting": {
     "engines": 16,
     "existing_reuse_engines": 3,
@@ -584,7 +584,8 @@
     "v0.18 JA candidate with existing D05/MO/JA, actual transitions and PROV, Catala reference only. 12 partial qualified workstreams; Legal pending.",
     "v0.19 legal hierarchy/explicit exceptions and disciplinary CL suspension linked to separate overdue correction case. Catala conflicting exception fixture inspected. Legal partially qualified; 13/16, new CI pending.",
     "v0.20 civil award and partial restitution via existing PF ledger, D05 authority, scope and rollback. 13 partially qualified engines; new CI pending.",
-    "v0.21 fictional criminal allegation and final sentence, time-bounded country-scoped office restriction and rehabilitation; D05 check, existing libraries reused. New CI pending."
+    "v0.21 fictional criminal allegation and final sentence, time-bounded country-scoped office restriction and rehabilitation; D05 check, existing libraries reused. New CI pending.",
+    "v0.22 existing election registration and appointment check, final judicial vacancy and bounded interim succession. OpenVic government term structure reviewed. Prior criminal CI running; new CI pending."
   ],
   "review_baseline": "97590ef6048f2079bf86e0fe53ccb80531b1b5be",
   "realm_coverage": [

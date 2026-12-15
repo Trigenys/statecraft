@@ -66,7 +66,17 @@ class Authority:
             row=db.execute("""SELECT s.id FROM ja_suspension s JOIN judgment j ON j.world_id=s.world AND j.case_file_083_review_id=s.id AND j.version='2'
               WHERE s.world=? AND s.mandate=? AND s.fact=? AND j.status='SUSPEND_MANDATE' AND j.effective_at<=?""",(world,mandate,fact,effective)).fetchone()
             judicial=bool(row and source==canonical(dict(event='JA_MANDATE_SUSPENSION',case=row[0],mandate=mandate,status=status,effective=effective,recorded=recorded)))
-        deny_unless(realm=='CL' and fact_recorded<=recorded and (fixture or judicial),'UNVERIFIED_MANDATE_HISTORY')
+        continuity=False
+        if not fixture and not judicial and db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='cl_vacancy'").fetchone():
+            if status=='ENDED':
+                row=db.execute("SELECT case_id FROM cl_vacancy WHERE world=? AND mandate=? AND fact=?",(world,mandate,fact)).fetchone()
+                event='JA_OFFICE_VACANCY'
+            elif status=='ACTIVE':
+                row=db.execute("SELECT previous FROM cl_interim WHERE world=? AND mandate=? AND fact=?",(world,mandate,fact)).fetchone()
+                event='CL_INTERIM_APPOINTMENT'
+            else:row=None;event=''
+            continuity=bool(row and source==canonical(dict(event=event,mandate=mandate,related=row[0],status=status,effective=effective,recorded=recorded)))
+        deny_unless(realm=='CL' and fact_recorded<=recorded and (fixture or judicial or continuity),'UNVERIFIED_MANDATE_HISTORY')
         return status
 
     def check(self,db,world,request):

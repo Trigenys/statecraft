@@ -101,17 +101,21 @@ def open_election(db,eid,pack_id='fiction'):
         db.execute("INSERT INTO electorate_snapshot VALUES('w',?,'s1',11,'FROZEN','party-law','v2')",(eid,))
 
 
-def register_candidate(db,eid,cid,actor,route,nomination):
+def register_candidate(db,eid,cid,actor,route,nomination,registered_at=11):
     with tx(db):
         require(db.execute("SELECT 1 FROM election WHERE world_id='w' AND election_id=? AND status='OPEN'",(eid,)).fetchone(),'unsupported election')
+        from legal_reference import eligible
+        country,opens=db.execute("""SELECT o.world_country_035_country_instance_id,e.open_at FROM election e JOIN office_definition o ON o.world_id=e.world_id AND o.office_id=e.office_definition_053_office_id AND o.version=e.office_definition_053_version WHERE e.world_id='w' AND e.election_id=?""",(eid,)).fetchone()
+        require(type(registered_at) is int and 0<=registered_at<=opens and registered_at<=db.execute("SELECT logical_time FROM world_session WHERE world_id='w'").fetchone()[0],'invalid registration time')
+        require(eligible(db,'w',country,actor,registered_at),'candidate disqualified')
         if route=='PARTY_NOMINATION':
             require(nomination and db.execute("""SELECT 1 FROM nomination n JOIN party p ON p.world_id=n.world_id AND p.party_id=n.party_048_party_id
               WHERE n.world_id='w' AND n.nomination_id=? AND n.character_049_character_id=? AND n.status='ACCEPTED'
-              AND n.decided_at IS NOT NULL AND n.decided_at<=11 AND p.recognition_status='RECOGNIZED'""",(nomination,actor)).fetchone(),'no accepted nomination')
+              AND n.decided_at IS NOT NULL AND n.decided_at<=? AND p.recognition_status='RECOGNIZED'""",(nomination,actor,registered_at)).fetchone(),'no accepted nomination')
         elif route=='INDEPENDENT':
             require(eid=='e' and nomination is None,'route not allowed by fixture')
         else: raise ValueError('unknown route')
-        db.execute("INSERT INTO candidacy VALUES('w',?,?,'REGISTERED',11,?,?,?)",(cid,route,actor,nomination,eid))
+        db.execute("INSERT INTO candidacy VALUES('w',?,?,'REGISTERED',?,?,?,?)",(cid,route,registered_at,actor,nomination,eid))
         db.execute("INSERT INTO election_option VALUES('w',?,?,'CANDIDATE','ADMISSIBLE')",(eid,cid))
         db.execute("INSERT INTO link_ma_163_candidacy_election_option VALUES('w',?,?,?)",(cid,eid,cid))
 
@@ -176,6 +180,8 @@ def appoint(db,mid,actor,office,start,end):
     with tx(db):
         # Fictional incompatible pair o/x; both directions, only this jurisdiction.
         require(db.execute("SELECT 1 FROM office_definition WHERE world_id='w' AND office_id=? AND version='1' AND world_country_035_country_instance_id='c'",(office,)).fetchone(),'unknown office')
+        from legal_reference import eligible
+        require(eligible(db,'w','c',actor,start),'appointment disqualified')
         conflict=db.execute("""SELECT 1 FROM mandate WHERE world_id='w' AND character_038_character_id=? AND status='ACTIVE'
           AND office_definition_039_office_id IN ('o','x') AND valid_interval_from<?
           AND (valid_interval_to IS NULL OR valid_interval_to>?)""",(actor,end,start)).fetchone()

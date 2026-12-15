@@ -1,5 +1,5 @@
 from dataclasses import replace
-from qualify_simulation import political_fixture,lift
+from qualify_simulation import political_fixture,lift,register_candidate
 from qualify_authority_reference import change,RULE_SOURCE
 from qualify_transactions import observe
 from runtime_reference import tx,Rejected,canonical
@@ -7,6 +7,7 @@ from authority_reference import Authority,Competence,Request
 from justice_reference import init,open_case,respond,decide,appeal,finalize,enforce,provenance,acknowledge_order,fulfill_order,open_breach,suspend_mandate,open_civil,register_debt,outstanding,collect,open_criminal,execute_sentence,rehabilitate
 from prov.model import ProvDocument
 from legal_reference import resolve,eligible
+from succession_reference import init as init_succession,Plan,vacate,appoint_interim
 from qualify_economic_reference import entry,balance
 def main():
  db=political_fixture()
@@ -33,11 +34,12 @@ def main():
   for actor in ['a','b','judge','appeal']:
    for cid in ['first','second']:observe(db,'w',actor,cid,20,actor+'-'+cid)
   manifest=db.execute("SELECT manifest_hash FROM country_pack_manifest WHERE pack_id='fiction' AND version='1'").fetchone()[0]
-  authority=Authority([Competence('fiction','1',manifest,'authority-law','1',RULE_SOURCE,office,'1',action) for office,action in [('o','INVESTIGATE'),('x','JUDGE'),('x','FINALIZE'),('x','ENFORCE'),('x','DISCIPLINE'),('o','PROPOSE'),('x','REHABILITATE')]])
+  authority=Authority([Competence('fiction','1',manifest,'authority-law','1',RULE_SOURCE,office,'1',action) for office,action in [('o','INVESTIGATE'),('x','JUDGE'),('x','FINALIZE'),('x','ENFORCE'),('x','DISCIPLINE'),('o','PROPOSE'),('x','REHABILITATE'),('x','VACATE'),('x','APPOINT_INTERIM'),('chief','PROPOSE')]])
   authority.specs.update(Authority([Competence('fiction','1',manifest,'authority-law','1',RULE_SOURCE,'x','1','COLLECT',5000,'TEST')]).specs)
   q=lambda actor,action:Request(actor,'m-'+actor,'c','j','local',action,'authority-law','1')
   evidence=lambda actor:[actor+'-first',actor+'-second']
   init(db)
+  init_succession(db)
   def reject(f):
    try:
     with tx(db):f()
@@ -136,6 +138,11 @@ def main():
    assert outstanding(db,'w','civil')==0 and balance(db,'debtor')==100 and balance(db,'victim')==800
   reject(lambda:collect(db,authority,'w','civil','pay3',request,'debtor','victim',800))
   with tx(db):
+   db.execute("INSERT INTO office_definition VALUES('w','chief','1','LOCAL_EXECUTIVE',0,NULL,'c',NULL,NULL)")
+   db.execute("INSERT INTO mandate VALUES('w','chief-old',0,29,'ACTIVE','author2','chief','1','j',NULL,NULL)")
+   change(db,'chief-old','chief-status','ACTIVE',0,0)
+   norm('vacancy-rule','office_vacancy_on_disqualification',20,1)
+   norm('interim-rule','interim_term',20,3)
    norm('criminal-window','criminal_appeal_window',20,1)
    norm('criminal-duration','criminal_disqualification_duration',20,2)
    for actor in ['author2']:
@@ -169,6 +176,17 @@ def main():
    assert execute_sentence(db,authority,'w','penal',q('executor','ENFORCE'))
    assert not execute_sentence(db,authority,'w','penal',q('executor','ENFORCE'))
    assert not eligible(db,'w','c','author2',26) and eligible(db,'w','foreign','author2',26)
+   assert vacate(db,authority,'w','chief-old','penal',q('executor','VACATE'))
+   assert not vacate(db,authority,'w','chief-old','penal',q('executor','VACATE'))
+   plan=Plan('c','chief','1','j','interim-rule','1',('author2','a','outsider'))
+   assert appoint_interim(db,authority,'w','chief-old','chief-new',q('executor','APPOINT_INTERIM'),plan)
+   assert not appoint_interim(db,authority,'w','chief-old','chief-new',q('executor','APPOINT_INTERIM'),plan)
+   assert authority.effective_status(db,'w','chief-old',26)=='ENDED'
+   assert authority.check(db,'w',replace(q('outsider','PROPOSE'),mandate='chief-new'))['actor']=='outsider'
+   db.execute("INSERT INTO election VALUES('w','e',29,30,'OPEN','o','1','fiction','1','seat','authority-law','1')")
+  try:register_candidate(db,'e','blocked','author2','INDEPENDENT',None,26)
+  except ValueError:pass
+  else:raise AssertionError('ineligible candidate accepted')
   reject(lambda:authority.check(db,'w',q('author2','PROPOSE')))
   reject(lambda:rehabilitate(db,authority,'w','penal',q('executor','REHABILITATE')))
   with tx(db):
@@ -177,6 +195,9 @@ def main():
    assert authority.check(db,'w',q('author2','PROPOSE'))['actor']=='author2'
    assert rehabilitate(db,authority,'w','penal',q('executor','REHABILITATE'))
    assert not rehabilitate(db,authority,'w','penal',q('executor','REHABILITATE'))
+  register_candidate(db,'e','restored','author2','INDEPENDENT',None,28)
+  assert db.execute("SELECT status FROM mandate WHERE mandate_id='chief-old'").fetchone()==('ENDED',)
+  assert db.execute("SELECT character_038_character_id,valid_interval_to FROM mandate WHERE mandate_id='chief-new'").fetchone()==('outsider',29)
   assert db.execute('SELECT count(*) FROM ja_disqualification').fetchone()==(1,)
   print('STATECRAFT_JUSTICE_REFERENCE_OK')
  finally:db.close()

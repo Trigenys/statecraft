@@ -207,3 +207,6 @@ Prior legal discipline all nine workflows green. PF journal generalized with bac
 
 ## v0.21 — Criminal office restriction
 Prior civil restitution nine workflows green. Catala duration fixture reviewed, existing JA and D05 reused for distinct criminal allegation, appeal, final time-limited office restriction and rehabilitation. No prison simulation or full election integration. CI pending.
+
+## v0.22 — Electoral continuity
+Existing CL/EP references and D05 authority reused; OpenVic Government.hpp reviewed for government-specific appointment and term structure. Explicit judicial vacancy, bounded succession and candidacy restriction. Prior criminal CI still running, new CI pending.
