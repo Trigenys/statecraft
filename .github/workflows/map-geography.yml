@@ -44,6 +44,7 @@ jobs:
           timeout 150s xvfb-run -a /tmp/godot/Godot_v4.3-stable_linux.x86_64 --rendering-method gl_compatibility --path research/cartography/godot -- --qualify 2>&1 | tee /tmp/map-godot.log
           grep STATECRAFT_MAP_PICKING_OK /tmp/map-godot.log
           grep STATECRAFT_OPEN_GS_PALETTE_OK /tmp/map-godot.log
+          grep STATECRAFT_OPEN_GS_CAMERA_LABELS_OK /tmp/map-godot.log
           if grep -E "SCRIPT ERROR|Shader compilation failed|SHADER ERROR" /tmp/map-godot.log; then exit 1; fi
           cp research/cartography/godot/capture-*.png /tmp/map-pack/
           cp -r research/cartography/godot/data /tmp/map-pack/picking

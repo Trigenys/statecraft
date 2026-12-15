@@ -19,6 +19,15 @@ var terrain_mode := true
 var detail_label: Label
 var mode_button: Button
 var map_size := Vector2.ZERO
+const PanAdapter = preload("res://pan_adapter.gd")
+const LabelLayout = preload("res://third_party/opengs/label_regression.gd")
+var inertia
+var pan_speed := Vector2.ZERO
+var last_motion_ms := 0
+var country_overlay: Control
+var country_labels: Array[Label] = []
+var qualifying := false
+var labels_dirty := true
 
 func _ready() -> void:
     mouse_filter = Control.MOUSE_FILTER_STOP
@@ -26,6 +35,10 @@ func _ready() -> void:
     texture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
     texture.mouse_filter = Control.MOUSE_FILTER_IGNORE
     add_child(texture)
+    inertia = PanAdapter.new(self)
+    country_overlay = Control.new()
+    country_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    add_child(country_overlay)
     material_view = ShaderMaterial.new()
     material_view.shader = preload("res://selection.gdshader")
     texture.material = material_view
@@ -71,11 +84,15 @@ func _ready() -> void:
         z.pressed.connect(zoom_center.bind(factor))
         row.add_child(z)
     resized.connect(layout_map)
+    qualifying = "--qualify" in OS.get_cmdline_user_args()
     load_map("world")
-    if "--qualify" in OS.get_cmdline_user_args():
+    if qualifying:
         call_deferred("qualify")
 
 func load_map(name: String) -> void:
+    inertia.stop()
+    pan_speed = Vector2.ZERO
+    dragging = false
     var root := "res://data/" + name + "/"
     metadata = JSON.parse_string(FileAccess.get_file_as_string(root + "map.json"))
     ids = Image.load_from_file(root + "ids.png")
@@ -104,6 +121,7 @@ func load_map(name: String) -> void:
     zoom = 1.0
     offset = Vector2.ZERO
     select_id(0)
+    rebuild_country_labels()
     layout_map()
 
 func toggle_mode() -> void:
@@ -121,6 +139,64 @@ func layout_map() -> void:
     map_size = native * fit * zoom
     texture.size = map_size
     texture.position = (size-map_size)/2.0 + offset
+    labels_dirty = true
+
+func rebuild_country_labels() -> void:
+    for label in country_labels:
+        country_overlay.remove_child(label)
+        label.queue_free()
+    country_labels.clear()
+    for rec in metadata.get("country_labels",[]):
+        var label := Label.new()
+        label.text = str(metadata.countries[str(rec.id)].label).to_upper()
+        label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        label.add_theme_font_size_override("font_size",13)
+        label.add_theme_color_override("font_color",Color("#f4efe5"))
+        label.add_theme_color_override("font_outline_color",Color("#14232c"))
+        label.add_theme_constant_override("outline_size",4)
+        label.hide()
+        country_overlay.add_child(label)
+        country_labels.append(label)
+    labels_dirty = true
+
+func update_country_labels() -> void:
+    labels_dirty = false
+    var occupied: Array[Rect2] = []
+    var scale_uv := map_size / Vector2(ids.get_size())
+    for i in range(country_labels.size()):
+        var label := country_labels[i]
+        var rec: Dictionary = metadata.country_labels[i]
+        var anchor := texture.position + Vector2(float(rec.x)+0.5,float(rec.y)+0.5)*scale_uv
+        var extent := label.get_combined_minimum_size()
+        var rect := Rect2(anchor-extent/2.0,extent).grow(6.0)
+        var room := float(rec.radius)*minf(scale_uv.x,scale_uv.y)
+        label.hide()
+        if room < maxf(12.0,extent.x*0.32): continue
+        if not Rect2(Vector2.ZERO,size).encloses(rect): continue
+        # Reserve top-left controls; labels do not intercept clicks.
+        if rect.intersects(Rect2(0,0,490,135)): continue
+        var overlaps := false
+        for other in occupied:
+            if other.intersects(rect):
+                overlaps = true
+                break
+        if overlaps: continue
+        var samples: Array = []
+        for p in rec.points:
+            samples.append(Vector2(float(p[0]),float(p[1]))*scale_uv)
+        label.position = anchor-extent/2.0
+        label.size = extent
+        label.pivot_offset = extent/2.0
+        label.rotation = LabelLayout.readable_angle(samples)
+        occupied.append(rect.grow(8.0))
+        label.show()
+
+func _process(delta: float) -> void:
+    if ids == null: return
+    if not qualifying and not dragging and inertia.velocity.length() > 0.0:
+        inertia.step(minf(delta,0.05))
+    if labels_dirty:
+        update_country_labels()
 
 func id_at(screen: Vector2) -> int:
     if ids == null or map_size.x <= 0.0 or map_size.y <= 0.0: return 0
@@ -155,6 +231,7 @@ func set_display_color(id: int, color: Color) -> bool:
     return true
 
 func zoom_at(pos: Vector2, factor: float) -> void:
+    inertia.stop()
     var uv := (pos-texture.position)/map_size
     zoom = clampf(zoom*factor,1.0,12.0)
     layout_map()
@@ -171,13 +248,23 @@ func _gui_input(event: InputEvent) -> void:
         elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_DOWN: zoom_at(event.position,1.0/1.2)
         elif event.button_index == MOUSE_BUTTON_LEFT:
             if event.pressed:
+                inertia.stop()
+                pan_speed = Vector2.ZERO
+                last_motion_ms = Time.get_ticks_msec()
                 dragging = true
                 moved = false
             else:
                 if dragging and not moved: select_id(id_at(event.position))
+                if dragging and moved and Time.get_ticks_msec()-last_motion_ms < 100:
+                    inertia.velocity = pan_speed.limit_length(1800.0)
                 dragging = false
     elif event is InputEventMouseMotion and dragging:
-        if event.relative.length() > 0.0: moved = true
+        if event.relative.length() > 0.0:
+            moved = true
+            var now := Time.get_ticks_msec()
+            var elapsed := maxf(0.008,float(now-last_motion_ms)/1000.0)
+            pan_speed = event.relative/elapsed
+            last_motion_ms = now
         offset = (offset+event.relative).clamp(-(map_size+size)*0.45,(map_size+size)*0.45)
         layout_map()
 
@@ -201,6 +288,23 @@ func qualify() -> void:
             count += 1
         assert(id_at(texture.position-Vector2(1,1)) == 0)
         var cam: Dictionary = metadata.tests[0]
+        # Exercise the actual OpenGS-adapted camera integrator, with deterministic steps.
+        offset = Vector2.ZERO
+        layout_map()
+        inertia.velocity = Vector2(120.0,0.0)
+        inertia.step(0.13)
+        assert(absf(offset.x-15.6)<0.001)
+        assert(absf(inertia.velocity.x-60.0)<0.001)
+        inertia.stop()
+        offset = Vector2.ZERO
+        layout_map()
+        assert(absf(LabelLayout.calculate_linear_regression([Vector2(1,2),Vector2(2,4),Vector2(3,6)]).y-2.0)<0.001)
+        assert(LabelLayout.readable_angle([Vector2(1,2),Vector2(1,3)])==0.0)
+        update_country_labels()
+        assert(country_labels.size()>0)
+        for rec in metadata.country_labels:
+            var p := point_for(rec)
+            assert(id_at(p)==int(rec.id),"country label anchor")
         var original_ids := ids.get_data()
         var cid := int(cam.id)
         var old := palette.get_pixel(cid&255,cid>>8)
@@ -228,6 +332,7 @@ func qualify() -> void:
         await RenderingServer.frame_post_draw
         assert(get_viewport().get_texture().get_image().save_png("res://capture-"+name+"-political.png") == OK)
         toggle_mode()
+    print("STATECRAFT_OPEN_GS_CAMERA_LABELS_OK")
     print("STATECRAFT_OPEN_GS_PALETTE_OK ",palette_updates)
     print("STATECRAFT_MAP_PICKING_OK ",count)
     get_tree().quit(0)

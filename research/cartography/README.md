@@ -28,3 +28,6 @@ Verified baseline fec6be372df6fa6feea48c7f3cdfd594b47feb65, run 49505378155 arti
 ## MAP-05/06 palette reuse
 
 Baseline 71eb01a: six green workflows, including MAP 49507930068 and Android 49507930188 (x86_64 emulator subset, both ABIs packaged). Actual [OpenGS MIT shader adaptation](godot/third_party/opengs/README.md) plus compact mutable palette and CPU SDF preprocessing, compatible-profile candidate. No production political writes. Physical Android ARM64, cartography mobile rendering, performance, real admin1 and local terrain open.
+
+## MAP navigation and labels
+Baseline d14f7a5 MAP 49517255281 green. Reused additional MIT OpenGS camera damping and country label regression, with true geographic label anchors and screen-space placement. Added deterministic integrator and anchor tests. No administrative pack yet; subsequent region work must preserve source provenance and visual/legal ID separation.

@@ -5,7 +5,7 @@ import argparse,hashlib,json
 from pathlib import Path
 import numpy as np
 from PIL import Image
-from scipy.ndimage import distance_transform_edt
+from scipy.ndimage import distance_transform_edt,maximum_position,find_objects
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
     p=argparse.ArgumentParser();p.add_argument('data',type=Path);a=p.parse_args()
@@ -27,6 +27,28 @@ def main():
         assert np.any(encoded>0)
         Image.fromarray(sdf).save(out/'country-sdf.png')
         countries=meta['countries'];max_id=max(map(int,countries));rows=max(1,(max_id+256)//256)
+        # Anchors lie on real country pixels, chosen by greatest distance from a boundary.
+        # A few interior column centres describe the approximate direction of the label.
+        keys=sorted(map(int,countries))
+        centers=maximum_position(distance,labels=ids,index=keys)
+        regions=find_objects(ids,max_label=max_id)
+        country_labels=[]
+        for i,(y,x) in zip(keys,centers):
+            region=regions[i-1]
+            assert ids[y,x]==i
+            if region is None or distance[y,x]<4:continue
+            sy,sx=region
+            points=[]
+            for column in np.linspace(sx.start,sx.stop-1,9,dtype=int):
+                if abs(int(column)-x)>max(8,int(distance[y,x]*2)):continue
+                ys=np.flatnonzero(ids[sy,column]==i)+sy.start
+                if len(ys):
+                    # Prefer interior pixels nearest the label anchor rather than disconnected islands.
+                    nearest=int(ys[np.argmin(abs(ys-y))])
+                    points.append([int(column),nearest])
+            country_labels.append({'id':i,'x':int(x),'y':int(y),'radius':float(distance[y,x]),'points':points})
+        meta['country_labels']=sorted(country_labels,key=lambda a:(-a['radius'],a['id']))
+        assert meta['country_labels']
         colors=np.zeros((rows*3,256,3),dtype=np.uint8)
         for key,record in countries.items():
             i=int(key);x=i&255;y=i>>8
