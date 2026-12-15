@@ -1,8 +1,8 @@
 {
-  "version": "0.8.0",
+  "version": "0.9.0",
   "date": "2026-12-15",
   "baseline": "48ffcd43ad797825efccf09c50c6b31363ba3c30",
-  "status": "TEN_ENGINES_PARTIAL_LAB_REUSE_QUALIFIED_FINANCE_EXTENSION_PENDING",
+  "status": "PRODUCTION_INTEGRATION_CANDIDATE",
   "counting": {
     "engines": 16,
     "existing_reuse_engines": 3,
@@ -156,7 +156,7 @@
       "revision": "9abb9e0e154dc215157695eacd95182295db72d7",
       "license": "MIT",
       "status": "CANDIDATE",
-      "scope": "Pinned MIT GoodMarket.cpp inspected, proportional scarcity allocation and bounded price movement selectively adapted to Rust; exact affordable-capacity weights, largest remainder, no country preference or upstream fixed point port; pure proposed settlement only.",
+      "scope": "Pinned MIT GoodMarket.cpp inspected, proportional scarcity allocation and bounded price movement selectively adapted to Rust; exact affordable-capacity weights, largest remainder, no country preference or upstream fixed point port; pure proposed settlement only. ArtisanalProducer input bottleneck adapted in integrated production candidate, no full port.",
       "compatibility": "BASELINE_LAB_QUALIFIED"
     },
     {
@@ -515,7 +515,8 @@
     "47dec406 all nine workflows green, including portrait cache and expanded Bonsai selector. Eight of sixteen workstreams have some qualified reuse, not eight complete engines. Demography candidate pending.",
     "v0.6 market and named-household candidate tests added; no full engine completion. Households are explicitly supplied fictional named members, not statistically synthesized households; country rates remain scenario parameters, not calibrated; persistent owner integration open.",
     "v0.7 three new source candidates, two new CI jobs. Statistical household fixture uses fictional templates, WPP is reference data not calibrated simulation. Settlement and PD snapshot research candidates, not canonical production persistence.",
-    "v0.8 actual Beankeeper amortization and balanced multi-book journal candidate; no national rates or full owner integration. UN 2026 household workbook located but inaccessible during review; normalized validation only."
+    "v0.8 actual Beankeeper amortization and balanced multi-book journal candidate; no national rates or full owner integration. UN 2026 household workbook located but inaccessible during review; normalized validation only.",
+    "v0.9 one atomic production/payroll/sale cycle added, uses existing market and journal, not canonical world integration. CI pending. Ten of sixteen workstreams with partial qualified reuse unchanged."
   ],
   "review_baseline": "97590ef6048f2079bf86e0fe53ccb80531b1b5be",
   "realm_coverage": [
@@ -659,6 +660,11 @@
       "revision": "bbc105f37bf55232960b91fef8318b74505e8d98",
       "run": 49560113384,
       "scope": "500 synthetic households/1100 persons, 474 WPP rows/237 areas, atomic settlement and population reopen tests, offline pass"
+    },
+    "finance_proof": {
+      "revision": "4c9ed80de59dabba786cf244036ed62f312a9e4b",
+      "run": 49561104963,
+      "scope": "six settlement tests passed including tax, loan, FX, offline replay; all five domain jobs green"
     }
   },
   "platform": {

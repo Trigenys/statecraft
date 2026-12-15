@@ -27,18 +27,23 @@ fn validated(b:&Book)->R<()>{
 // Caller must supply authorized events. Every entity/currency book balances independently.
 // Exact replay, conflicting reuse rejected; no half-posted multi-book transaction.
 pub fn post(c:&mut Connection,id:&str,books:&[Book])->R<bool>{
+ let tx=c.transaction_with_behavior(TransactionBehavior::Immediate)?;
+ let result=post_in(&tx,id,books)?;
+ tx.commit()?;Ok(result)
+}
+pub(crate) fn post_in(tx:&rusqlite::Transaction<'_>,id:&str,books:&[Book])->R<bool>{
  if id.is_empty()||id.len()>128||books.is_empty(){return Err("invalid event".into());}
  for b in books{validated(b)?;}
- let payload=format!("{books:?}");let tx=c.transaction_with_behavior(TransactionBehavior::Immediate)?;
+ let payload=format!("{books:?}");
  if let Some(old)=tx.query_row("SELECT payload FROM finance_events WHERE id=?1",[id],|r|r.get::<_,String>(0)).optional()?{
   if old!=payload{return Err("idempotency conflict".into());}
-  tx.commit()?;return Ok(false);
+  return Ok(false);
  }
  tx.execute("INSERT INTO finance_events VALUES(?1,?2)",params![id,payload])?;
  for (i,b) in books.iter().enumerate(){for (j,l) in b.lines.iter().enumerate(){
   tx.execute("INSERT INTO finance_lines VALUES(?1,?2,?3,?4,?5,?6,?7,?8)",params![id,i as i64,j as i64,i64::try_from(b.entity)?,b.currency,l.account,l.debit,l.amount])?;
  }}
- tx.commit()?;Ok(true)
+ Ok(true)
 }
 fn line(account:u16,debit:bool,amount:i64)->Line{Line{account,debit,amount}}
 fn book(entity:u64,currency:&str,lines:Vec<Line>)->Book{Book{entity,currency:currency.into(),lines:lines.into_iter().filter(|l|l.amount!=0).collect()}}

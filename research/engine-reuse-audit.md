@@ -159,3 +159,6 @@ Three pinned sources added (23 total); PopulationSim, WPP-derived data and Beank
 
 ## v0.8 — Finance extension and verified baseline
 Domain CI 49560113384 all five jobs green. See [closure candidates](reuse/closure.md) for proof and scope of new Beankeeper amortization, company sale/tax and FX journal tests. UN 2026 household data source located but actual workbook ingestion pending. OpenFisca reference candidate only. No new repo counted or production qualification implied.
+
+## v0.9 — Production and market/finance interaction
+Finance extension verified in 49561104963. See [production slice](reuse/production.md) for new OpenVic-inspired input/workforce bottleneck and exact integrated journal, inventory, payroll, sale, replay and rollback tests. No new dependency or complete engine claim.
