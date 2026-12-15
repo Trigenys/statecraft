@@ -171,3 +171,6 @@ Prior supply CI 49562953588 green. Stockpyl 1.0.2 selective base-stock adaptatio
 
 ## v0.12 — Infrastructure
 Prior Stockpyl adaptation qualified in domain CI 49565378966. Petgraph stable version pin resolved; actual reverse Dijkstra plus routed procurement, freight, dispatch capacity and closure pause candidate. See [infrastructure](reuse/infrastructure.md). New CI pending.
+
+## v0.13 — Infrastructure closure
+IP-01 green domain and reuse CI; 11 partial reuse-qualified workstreams. New IP-02/03 candidates documented in infrastructure.md; Petgraph actual max-flow reuse, no PyPSA import. No production acceptance.

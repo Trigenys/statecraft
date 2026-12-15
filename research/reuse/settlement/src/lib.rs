@@ -7,6 +7,7 @@ pub mod population;
 pub mod finance;
 pub mod production;
 pub mod supply;
+pub mod projects;
 type R<T>=Result<T,Box<dyn std::error::Error>>;
 pub fn init(c:&Connection)->R<()>{
     c.execute_batch("PRAGMA foreign_keys=ON;

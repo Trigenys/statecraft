@@ -47,3 +47,38 @@ mod tests{
   assert!(route(&[l[0],l[0]],0,3).is_err());
  }
 }
+
+// Lossless directed capacity model, not an AC/DC electrical load flow.
+#[derive(Clone,Copy,Debug,PartialEq,Eq)]
+pub struct PowerLine{pub id:u64,pub from:u64,pub to:u64,pub capacity:u64,pub open:bool}
+#[derive(Clone,Debug,PartialEq,Eq)]
+pub struct PowerReport{pub served:u64,pub unserved:u64,pub consumers:BTreeMap<u64,u64>}
+pub fn power(lines:&[PowerLine],generation:&[(u64,u64)],demand:&[(u64,u64)])->Result<PowerReport,&'static str>{
+ use petgraph::algo::ford_fulkerson;
+ let mut vertices=BTreeSet::new();let mut ids=BTreeSet::new();
+ for l in lines{if l.id==0||l.from==l.to||!ids.insert(l.id){return Err("invalid power line");}vertices.extend([l.from,l.to]);}
+ let mut gen=BTreeMap::new();let mut load=BTreeMap::new();
+ for &(n,q) in generation{if gen.insert(n,q).is_some(){return Err("duplicate generator bus");}vertices.insert(n);}
+ for &(n,q) in demand{if load.insert(n,q).is_some(){return Err("duplicate load bus");}vertices.insert(n);}
+ let total=load.values().try_fold(0u64,|a,&v|a.checked_add(v).ok_or("demand overflow"))?;
+ gen.values().try_fold(0u64,|a,&v|a.checked_add(v).ok_or("generation overflow"))?;
+ let mut g=DiGraph::<(),u64>::new();let source=g.add_node(());let sink=g.add_node(());
+ let mut nodes=BTreeMap::new();for n in vertices{nodes.insert(n,g.add_node(()));}
+ let mut sorted=lines.to_vec();sorted.sort_by_key(|l|l.id);
+ for l in sorted{if l.open&&l.capacity>0{g.add_edge(nodes[&l.from],nodes[&l.to],l.capacity);}}
+ for (n,q) in gen{g.add_edge(source,nodes[&n],q);}
+ let mut edges=BTreeMap::new();for(n,q)in load{edges.insert(n,g.add_edge(nodes[&n],sink,q));}
+ let(served,flows)=ford_fulkerson(&g,source,sink);
+ let consumers=edges.into_iter().map(|(n,e)|(n,flows[e.index()])).collect();
+ Ok(PowerReport{served,unserved:total-served,consumers})
+}
+#[cfg(test)]mod power_tests{
+ use super::*;
+ #[test]fn bottleneck_and_blackout(){
+  let mut lines=[PowerLine{id:1,from:1,to:2,capacity:70,open:true},PowerLine{id:2,from:2,to:3,capacity:50,open:true}];
+  let p=power(&lines,&[(1,100)],&[(2,20),(3,60)]).unwrap();
+  assert_eq!((p.served,p.unserved),(70,10));assert_eq!(p.consumers.values().sum::<u64>(),70);
+  lines[0].open=false;assert_eq!(power(&lines,&[(1,100)],&[(2,20),(3,60)]).unwrap().served,0);
+  assert!(power(&lines,&[(1,100),(1,10)],&[]).is_err());
+ }
+}

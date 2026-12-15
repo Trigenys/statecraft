@@ -1,8 +1,8 @@
 {
-  "version": "0.12.0",
+  "version": "0.13.0",
   "date": "2026-12-15",
   "baseline": "48ffcd43ad797825efccf09c50c6b31363ba3c30",
-  "status": "INFRASTRUCTURE_ROUTE_CANDIDATE",
+  "status": "INFRASTRUCTURE_CLOSURE_CANDIDATES",
   "counting": {
     "engines": 16,
     "existing_reuse_engines": 3,
@@ -192,7 +192,7 @@
       "license": "MIT OR Apache-2.0",
       "status": "CANDIDATE",
       "scope": "Actual Petgraph reverse Dijkstra, deterministic edge ID tie break, directed links, availability and dispatch capacity; route delay/freight integration candidate.",
-      "compatibility": "CI_DIRECT_DIJKSTRA_CANDIDATE",
+      "compatibility": "BASELINE_LAB_QUALIFIED",
       "head_requirement": "Rust 1.85 but workspace depends on mutable git branch 0.8; stable tag lookup unresolved",
       "candidate": {
         "revision": "162903562ce5b00cdba390a0d9c1bb80f1c75bf5",
@@ -535,7 +535,8 @@
     "v0.9 one atomic production/payroll/sale cycle added, uses existing market and journal, not canonical world integration. CI pending. Ten of sixteen workstreams with partial qualified reuse unchanged.",
     "v0.10 supply chain with multi-input production, named PD employment and VAT credits/remittance in atomic tick candidate. Stockpyl inspected reference only, no new dependency. CI pending.",
     "v0.11 Stockpyl base-stock adaptation, prepaid shipments and explicit contract termination lifecycle. New candidate CI pending; no full canonical owner or disruption route engine claim.",
-    "v0.12 direct Petgraph stable dependency, multimodal routed procurement and corridor-wide outage pause. Eleven candidate workstreams only after green CI; ten previously qualified. No per-leg transport or energy flow solver."
+    "v0.12 direct Petgraph stable dependency, multimodal routed procurement and corridor-wide outage pause. Eleven candidate workstreams only after green CI; ten previously qualified. No per-leg transport or energy flow solver.",
+    "v0.13 per-segment shipment progress and rerouting, Petgraph power max flow, funded public road milestones and acceptance candidate. 11 of 16 workstreams have partial qualified reuse; new tests pending."
   ],
   "review_baseline": "97590ef6048f2079bf86e0fe53ccb80531b1b5be",
   "realm_coverage": [
@@ -699,6 +700,12 @@
       "revision": "b77b01004b055f66008e8ab10473fe2319771953",
       "run": 49565378966,
       "scope": "five domain jobs green, shipment and termination fixtures; Android still running at review"
+    },
+    "infrastructure_proof": {
+      "revision": "6ea6abed2c0c0450eb70beb1c023ae99e782678d",
+      "run": 49566453065,
+      "domain_run": 49566453278,
+      "scope": "Petgraph routing and routed procurement qualified, Android not yet confirmed at review"
     }
   },
   "platform": {
