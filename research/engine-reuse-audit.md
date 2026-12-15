@@ -183,3 +183,6 @@ Domain run 49569870627 failed compilation on Rust 2024 reserved gen keyword; cor
 
 ## v0.15 — Institution
 Infrastructure corrective revision b6bfba2 all nine workflows green. Reuse D05 authority for proposal and approval/appropriation reference; isolated stable Cedar 4.15.0 candidate, see reuse/institution.md. CI pending.
+
+## v0.16 — Administrative workflows
+Prior institution and Cedar reference green, 12 partial reuse-qualified workstreams. pytransitions pinned stable 0.9.3, actual state machine candidate and explicit scoped administrative lifecycle; see reuse/institution.md. CI pending.

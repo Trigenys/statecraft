@@ -1,14 +1,14 @@
 {
-  "version": "0.15.0",
+  "version": "0.16.0",
   "date": "2026-12-15",
   "baseline": "48ffcd43ad797825efccf09c50c6b31363ba3c30",
-  "status": "INSTITUTION_REFERENCE_CANDIDATE",
+  "status": "INSTITUTION_LIFECYCLE_CANDIDATE",
   "counting": {
     "engines": 16,
     "existing_reuse_engines": 3,
     "existing_repositories": 5,
-    "new_repositories": 19,
-    "total_repositories": 24
+    "new_repositories": 20,
+    "total_repositories": 25
   },
   "sources": [
     {
@@ -136,7 +136,7 @@
       "license": "Apache-2.0",
       "status": "CANDIDATE",
       "scope": "Rust authorization policies; not institutional or legal rule semantics.",
-      "compatibility": "CI_DIRECT_AUTHORIZATION_CANDIDATE",
+      "compatibility": "BASELINE_LAB_QUALIFIED",
       "head_requirement": "Rust 1.89",
       "candidate": {
         "revision": "5f9f92e9af79bb0314ca290a832348c30879cd86",
@@ -306,6 +306,15 @@
       "status": "CANDIDATE",
       "scope": "v1.0.2 latest stable verified; policy.py base-stock function adapted to integer stock position incl prepaid transit; exact license retained. Shipment lead-time concept reviewed, not full simulator.",
       "compatibility": "BASELINE_LAB_QUALIFIED"
+    },
+    {
+      "id": "transitions",
+      "repository": "pytransitions/transitions",
+      "revision": "f970687f48f807dd5974f59c4d76abed2bd1e7bd",
+      "license": "MIT",
+      "status": "CANDIDATE",
+      "scope": "Actual Machine finite-state validation in Python owner reference; no persistent state or runtime dependency in Godot.",
+      "compatibility": "CI_DIRECT_WORKFLOW_CANDIDATE"
     }
   ],
   "engines": [
@@ -419,7 +428,8 @@
       "realms": "CL, LG, PA",
       "sources": [
         "cedar",
-        "openvic"
+        "openvic",
+        "transitions"
       ],
       "decision": "ADAPT",
       "scope": "Policy evaluation for permissions and selected government/rule structure; institutional workflows remain Statecraft.",
@@ -539,7 +549,8 @@
     "v0.13 per-segment shipment progress and rerouting, Petgraph power max flow, funded public road milestones and acceptance candidate. 11 of 16 workstreams have partial qualified reuse; new tests pending.",
     "v0.14 energy derating/production coupling, actual freight surcharge, legacy ETA migration, timed projects and condition maintenance candidate. PyPSA v1.4.0 reference metadata only. New CI pending; 11 partial reuse-qualified workstreams unchanged.",
     "v0.14.1 fixes edition-2024 gen keyword regression (49569870627); adds explicit legacy project migration and wear/capacity rollback tests. No invented dates or production acceptance.",
-    "v0.15 D05 institutional decision and appropriation reference, Cedar isolated policy candidate. 11 previously qualified workstreams; institution pending."
+    "v0.15 D05 institutional decision and appropriation reference, Cedar isolated policy candidate. 11 previously qualified workstreams; institution pending.",
+    "v0.16 sector competence and report/assignment lifecycle, transitions source registered, 12 partial qualified workstreams including institutional Cedar baseline; new CI pending."
   ],
   "review_baseline": "97590ef6048f2079bf86e0fe53ccb80531b1b5be",
   "realm_coverage": [
@@ -719,6 +730,11 @@
       "revision": "b6bfba281d5cad40191eb323ffd2f54f86c11a76",
       "run": 49571665635,
       "scope": "all nine workflows green including Android and corrective tests"
+    },
+    "institution_proof": {
+      "revision": "0f5414a2a6c44473930d071a378f0093ce22189e",
+      "run": 49576534445,
+      "scope": "six domain jobs green, Cedar test twice including offline and D05 qualification; all nine workflows green"
     }
   },
   "platform": {

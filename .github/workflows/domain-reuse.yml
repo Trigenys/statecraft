@@ -129,6 +129,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
+          python -m pip install 'git+https://github.com/pytransitions/transitions.git@f970687f48f807dd5974f59c4d76abed2bd1e7bd'
+          python -m pip check
           python db/schema/qualify_institution_reference.py
           rustup toolchain install 1.100.1 --profile minimal
           cargo +1.100.1 test --manifest-path research/reuse/institution/Cargo.toml
