@@ -192,3 +192,6 @@ Prior administrative CI 49581449392 green. Existing MO and WT reference reused, 
 
 ## v0.17.1 — Corrective appraisal
 MO unique recipient failure in 49584100455 fixed by reusing existing character recipient identity. Existing CA profile reused for optional bounded appraisal, no new dependency. Tests pending.
+
+## v0.17.2 — Incentives and review
+Correct WT validation to literal Boolean, preserve unique MO recipient identity. Reuse existing CA career/goal/relationship and observed reports; independent review comparison candidate. CI pending.

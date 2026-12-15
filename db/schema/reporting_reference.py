@@ -19,6 +19,9 @@ class Route:
     bias:int
     public:bool=False
     appraisal:bool=False
+    incentives:bool=False
+    patron:str|None=None
+    verification:bool=False
 
 def deny(ok,reason):
     if not ok:raise Rejected(reason)
@@ -43,12 +46,15 @@ class Reporting:
         for r in routes:
             require(r.id and r.author and r.sector and r.channel in CHANNELS and type(r.delay) is int and 1<=r.delay<=365 and type(r.reliability) is int and 0<=r.reliability<=100 and type(r.bias) is int and -100<=r.bias<=100,'invalid route')
             require(type(r.public) is bool and type(r.appraisal) is bool and type(r.recipients) is tuple and len(set(r.recipients))==len(r.recipients) and (r.public or r.recipients),'invalid audience')
+        for r in routes:
+            require(type(r.incentives) is bool and type(r.verification) is bool and (r.patron is None or type(r.patron) is str and r.patron!=r.author),'invalid incentive configuration')
+            require(not r.incentives or r.appraisal,'incentives require profile')
         self.kernel=kernel or Kernel(Registry())
         self.kernel.registry.register('MO','PublishChannelReport','1',self.valid,self.publish)
         self.kernel.registry.register('MO','ReadChannelReport','1',lambda p:set(p)=={'actor','claim'} and all(type(v) is str and v for v in p.values()),self.read)
     @staticmethod
     def valid(p):
-        return set(p)=={'route','observation','incident','urgency','correction'} and all(type(p[k]) is str and p[k] for k in ('route','observation','incident')) and type(p['urgency']) is int and 0<=p['urgency']<=100 and (p['correction'] is None or type(p['correction']) is str and p['correction'])
+        return set(p)=={'route','observation','incident','urgency','correction'} and all(type(p[k]) is str and p[k] for k in ('route','observation','incident')) and type(p['urgency']) is int and 0<=p['urgency']<=100 and (p['correction'] is None or type(p['correction']) is str and bool(p['correction']))
     def observed(self,db,world,actor,oid,tick):
         row=db.execute("""SELECT o.claim_claim_id,c.source_ref,o.observed_at FROM actor_observation o
           JOIN information_claim c ON c.world_id=o.world_id AND c.claim_id=o.claim_claim_id
@@ -66,12 +72,27 @@ class Reporting:
         self.kernel.enqueue(db,Envelope(world,id,id,'MO','PublishChannelReport','1',tick+r.delay,'PUBLICATION_OBSERVATION',0,None,dict(route=route,observation=observation,incident=incident,urgency=urgency,correction=correction)))
     def alive(self,db,world,actor):
         return db.execute("SELECT 1 FROM character WHERE world_id=? AND character_id=? AND life_status='ALIVE'",(world,actor)).fetchone()
-    def appraisal(self,db,world,actor,severity,base_bias,base_confidence,urgency):
+    def appraisal(self,db,world,actor,severity,base_bias,base_confidence,urgency,route=None,tick=None):
         # Existing CA owner: read only. Traits do not establish honesty or accuracy.
         p=db.execute("SELECT stress,public_service_priority,procedural_integrity_priority FROM character_psychology WHERE world_id=? AND character_id=?",(world,actor)).fetchone()
         traits=dict(db.execute("SELECT dimension,value FROM character_trait_state WHERE world_id=? AND character_id=?",(world,actor)))
         deny(p and set(traits)=={'openness','conscientiousness','extraversion','agreeableness','neuroticism'},'NO_COMPLETE_PROFILE')
         stress,service,integrity=p
+        if route is not None and route.incentives:
+            # Read-only existing goals and directed relationship. Synthetic utility
+            # adjustment, not a claim that ambition or loyalty implies deception.
+            goals={x[0] for x in db.execute("SELECT kind FROM career_goal WHERE world_id=? AND character_142_character_id=? AND status='ACTIVE'",(world,actor))}
+            priorities=dict(db.execute("SELECT kind,MAX(priority) FROM goal WHERE world_id=? AND character_022_character_id=? AND status='ACTIVE' GROUP BY kind",(world,actor)))
+            trust=50
+            if route.patron:
+                row=db.execute("SELECT base_trust FROM relationship WHERE world_id=? AND observer_id=? AND subject_id=? AND created_at<=?",(world,actor,route.patron,tick)).fetchone()
+                if row:trust=row[0]
+            pressure=(15 if 'ENTER_POLITICS' in goals else 0)+max(0,min(100,priorities.get('POLITICAL_ENTRY',0)))//10+max(0,trust-50)//5
+            service_offset=(10 if 'SERVE_LOCAL_COMMUNITY' in goals else 0)+max(0,min(100,priorities.get('PUBLIC_SERVICE',0)))//10
+            # The direction of distortion is configured per channel; private
+            # goals change its magnitude, not the underlying observed fact.
+            direction=1 if base_bias>0 else -1 if base_bias<0 else 0
+            base_bias=max(-100,min(100,base_bias+direction*(pressure-service_offset)))
         return appraise(severity,base_bias,base_confidence,urgency,stress,service,integrity,traits)
     def publish(self,db,e,k):
         r=self.routes.get(e.payload['route']);deny(r and self.alive(db,e.world,r.author),'AUTHOR_UNAVAILABLE')
@@ -88,8 +109,14 @@ class Reporting:
         # or source observation IDs to a recipient.
         severity,confidence,urgency=(max(0,min(100,data['severity']+r.bias)),r.reliability,e.payload['urgency'])
         if r.appraisal:
-            severity,confidence,urgency=self.appraisal(db,e.world,r.author,data['severity'],r.bias,r.reliability,e.payload['urgency'])
+            severity,confidence,urgency=self.appraisal(db,e.world,r.author,data['severity'],r.bias,r.reliability,e.payload['urgency'],r,e.tick)
         payload=dict(kind='CHANNEL_REPORT',channel=r.channel,route=r.id,author=r.author,sector=r.sector,incident=e.payload['incident'],severity=severity,confidence=confidence,urgency=urgency,observed_at=at,correction=old)
+        if r.verification:
+            # Compare only reports actually observed by this independent author.
+            seen=[x for x in self.inbox(db,e.world,r.author,e.tick) if x['incident']==e.payload['incident'] and x['sector']==r.sector and x['author']!=r.author and not x['superseded']]
+            deny(seen,'NO_INDEPENDENT_REPORT_TO_REVIEW')
+            # No verdict about intent or objective truth: comparison of evidence.
+            payload['review']={'count':len(seen),'observed_range':[min(x['severity'] for x in seen),max(x['severity'] for x in seen)],'difference':max(abs(severity-x['severity']) for x in seen)}
         db.execute("INSERT INTO publication VALUES(?,?,?,?)",(e.world,pid,e.tick,'PUBLIC' if r.public else 'RESTRICTED'))
         db.execute("INSERT INTO information_claim VALUES(?,?,'REPORT',NULL,?,?,NULL)",(e.world,pid,canonical(payload),pid))
         for actor in sorted(r.recipients):

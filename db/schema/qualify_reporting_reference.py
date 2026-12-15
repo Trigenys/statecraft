@@ -22,7 +22,10 @@ def main():
    db.execute("INSERT INTO access_grant VALUES('w','grant-outsider',19,NULL,?,'source','ro')",(canonical(dict(kind='CLAIM_READ')),))
   observe(db,'w','outsider','source',20,'obs-outsider')
   routes=[Route(c,c,'a','energy',('b',) if c!='security' else ('a',),1 if c=='emergency' else 2,80,-30 if c=='administrative' else 10 if c=='media' else 0) for c in sorted(CHANNELS)]
+  assert Reporting.valid(dict(route='r',observation='o',incident='i',urgency=1,correction='old')) is True
+  assert Reporting.valid(dict(route='r',observation='o',incident='i',urgency=1,correction='')) is False
   routes.extend([Route('profile-a','administrative','a','energy',('b',),1,80,-30,False,True),Route('profile-o','media','outsider','energy',('b',),1,80,-30,False,True)])
+  routes.extend([Route('career','administrative','a','energy',('b',),1,80,-30,False,True,True,'b'),Route('review','parliamentary_judicial','outsider','energy',('b',),1,90,0,False,False,False,None,True),Route('review-input','media','a','energy',('outsider',),1,80,-30)])
   engine=Reporting(routes);k=engine.kernel
   with tx(db):
    for c in sorted(CHANNELS):engine.enqueue(db,'w',c,c,'obs-source','fuel',100 if c=='emergency' else 70)
@@ -60,6 +63,22 @@ def main():
   assert all('traits' not in x and 'bias' not in x and 'stress' not in x for x in profile)
   assert dict(db.execute("SELECT character_id,value FROM character_trait_state WHERE dimension='neuroticism'"))=={'a':80,'outsider':20}
   assert appraise(0,-100,0,0,0,5,5,{d:5 for d in DIMENSIONS})==(0,0,0)
+  with tx(db):
+   db.execute("INSERT INTO career_goal VALUES('w','career-a','ACTIVE','ENTER_POLITICS','a')")
+   db.execute("INSERT INTO goal VALUES('w','goal-a','POLITICAL_ENTRY','ACTIVE',80,'a')")
+   db.execute("INSERT INTO relationship VALUES('w','a','b',20,50,90,50,50)")
+   engine.enqueue(db,'w','career','career','obs-source','career-case',70)
+   engine.enqueue(db,'w','review-input','review-input','obs-source','review-case',70)
+  drain(30)
+  career=engine.dossier(db,'w','b',30,'career-case')['reports'][0]
+  assert career['severity']==70,career
+  assert 'patron' not in career and 'goals' not in career
+  with tx(db):
+   engine.enqueue(db,'w','review','review','obs-outsider','review-case',90)
+  drain(32)
+  review=engine.dossier(db,'w','b',32,'review-case')['reports'][0]
+  assert review['severity']==80 and review['review']=={'count':1,'observed_range':[50,50],'difference':30},review
+  assert 'review-input' not in [x['id'] for x in engine.inbox(db,'w','b',32)]
   print('STATECRAFT_MULTICHANNEL_REPORTING_OK')
  finally:db.close()
 if __name__=='__main__':main()
