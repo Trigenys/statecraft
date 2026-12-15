@@ -97,7 +97,7 @@ jobs:
           assert len(roots)==2
           reports=[json.loads(p.read_text()) for p in roots]
           assert len({r['sha256_of_matching_snapshots'] for r in reports})==1
-          assert len({p.with_name('Cargo.lock').read_bytes() for p in roots})==1
+          assert len({p.with_name('Cargo.lock').read_text(encoding='utf-8') for p in roots})==1
           print('Cross-platform persistent state identity',reports[0]['sha256_of_matching_snapshots'])
           PY
   godot-bridge:
@@ -145,6 +145,6 @@ jobs:
           assert len(paths)==2
           reports=[json.loads(p.read_text()) for p in paths]
           assert len({r['sha256_of_matching_snapshots'] for r in reports})==1
-          assert len({p.with_name('Cargo.lock').read_bytes() for p in paths})==1
+          assert len({p.with_name('Cargo.lock').read_text(encoding='utf-8') for p in paths})==1
           print('Godot cross-platform state identity:',reports[0]['sha256_of_matching_snapshots'])
           PY

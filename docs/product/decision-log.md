@@ -41,3 +41,7 @@ Product / cofondateur : en attente.
 Technique / cofondateur : en attente.
 Date, révision et preuves : à renseigner après revue.
 Statut : DELIVERED pour rédaction candidate une fois PR soumise ; ACCEPTED non acquis.
+
+## PD-23 — Direction artistique Statecraft
+
+Accord utilisateur du 15/12/2026 : hybride premium, immersif et cinématographique 2D/2.5D (cartographie stratégique, portraits, scènes narratives, interface institutionnelle). Voir [Art Bible C01](../../research/art/c01/README.md). Ne vaut pas approbation des maquettes, choix technique définitif, budget, qualification ou gate.

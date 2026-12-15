@@ -1,0 +1,2 @@
+# Keep dependency lockfiles identical across checkout platforms.
+**/Cargo.lock text eol=lf

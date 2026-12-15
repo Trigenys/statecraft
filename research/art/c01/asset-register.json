@@ -1,0 +1,46 @@
+{
+  "status": "C01_CONCEPT_ONLY",
+  "assets": [
+    {
+      "id": "C01-map-concept",
+      "path": "prototype/index.html#nation",
+      "kind": "SVG",
+      "origin": "Original fictional geometric map, authored for Statecraft",
+      "license": "Project-authored concept; ownership review before production",
+      "final": false
+    },
+    {
+      "id": "C01-portraits-concept",
+      "path": "prototype/index.html#council",
+      "kind": "SVG symbols",
+      "origin": "Original stylized fictional illustrations",
+      "license": "Project-authored concept; ownership review before production",
+      "final": false
+    },
+    {
+      "id": "C01-council-scene",
+      "path": "prototype/index.html#council",
+      "kind": "SVG/CSS",
+      "origin": "Original illustration composed from geometric shapes and portrait symbols",
+      "license": "Project-authored concept; ownership review before production",
+      "final": false
+    },
+    {
+      "id": "C01-ui",
+      "path": "prototype/index.html",
+      "kind": "HTML/CSS/JS",
+      "origin": "Original editable mockup, no external network requests",
+      "license": "Project-authored concept; ownership review before production",
+      "final": false
+    }
+  ],
+  "open": [
+    "Production portraits",
+    "Licensed cartographic dataset",
+    "Final typography",
+    "Audio",
+    "Localized strings",
+    "Responsive and contrast QA",
+    "Three source moodboards"
+  ]
+}
