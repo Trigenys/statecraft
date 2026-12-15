@@ -33,3 +33,6 @@ See [negotiated reporting commitments](../../research/models/r03-dialogue-refere
 ## Accountability and electoral memory reference
 
 See [personal credibility and fictional election](../../research/models/r03-electoral-memory-reference.md) for observed verified commitments and bounded electoral consequences. Research only.
+
+## Multichannel reference v0.17
+Existing MO publication, claim, recipient, grant, observation, memory and WT kernel reused. Ten configured channel types, author observation as input, delayed scheduled publication and recipient read, scope, declared confidence and signed bias, urgency, visible corrections and dossier severity range without hidden facts. No automatic universal knowledge; public claims still require observation. Actual PROV 3.3.1 library exports only visible reports and visible correction links. Fictional route calibration, same-author fixture for ten channels does not model distinct independent organizations or personality-derived bias; routes are trusted configuration. No real national law, authenticated caller, autonomous reporting or automatic action. Prior v0.16 nine workflows green; new CI pending.

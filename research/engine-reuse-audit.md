@@ -186,3 +186,6 @@ Infrastructure corrective revision b6bfba2 all nine workflows green. Reuse D05 a
 
 ## v0.16 — Administrative workflows
 Prior institution and Cedar reference green, 12 partial reuse-qualified workstreams. pytransitions pinned stable 0.9.3, actual state machine candidate and explicit scoped administrative lifecycle; see reuse/institution.md. CI pending.
+
+## v0.17 — Multichannel information
+Prior administrative CI 49581449392 green. Existing MO and WT reference reused, PROV 3.3.1 candidate for visible provenance export; 26 registered sources. See government-reporting-contract.md. New CI pending.
