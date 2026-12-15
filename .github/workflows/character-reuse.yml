@@ -37,6 +37,16 @@ jobs:
             research/characters/godot/data/brown_eye.png
             research/characters/godot/third_party/configura/LICENSE
             research/characters/licenses/
+      - name: Benchmark CPU baked portraits from pinned CC0 geometry
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: python research/characters/benchmark_portraits.py --head research/characters/godot/data/head.json --out /tmp/portrait-benchmark.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: character-portrait-benchmark
+          if-no-files-found: error
+          path: /tmp/portrait-benchmark.json
       - name: Proxy mapping regression tests
         run: |
           python research/characters/test_proxy_mapping.py

@@ -19,7 +19,13 @@ def main():
     for target,abi in [('aarch64-linux-android','arm64-v8a'),('x86_64-linux-android','x86_64')]:
         out=bin/abi;out.mkdir(exist_ok=True)
         shutil.copy2(ROOT/'target'/target/'release/libstatecraft_godot_bridge.so',out/'libstatecraft_godot_bridge.so')
-    shutil.copy2(ROOT/'target/release/libstatecraft_godot_bridge.so',bin/'libstatecraft_godot_bridge.so')
+    # Packaging-only project: the scripts resolve the bridge through ClassDB at runtime.
+    # Do not load the desktop GDExtension into the crashing headless editor.
+    manifest=PROJECT/'statecraft.gdextension'
+    manifest.write_text('\n'.join(line for line in manifest.read_text().splitlines() if not line.startswith(('linux.','windows.')))+'\n')
+    extension_list=PROJECT/'.godot/extension_list.cfg'
+    extension_list.parent.mkdir(parents=True,exist_ok=True)
+    extension_list.write_text('res://statecraft.gdextension\n',encoding='utf-8')
     with tempfile.TemporaryDirectory() as temp:
         t=Path(temp);editor=t/f'Godot_v{VERSION}_linux.x86_64.zip';templates=t/f'Godot_v{VERSION}_export_templates.tpz'
         get(editor.name,editor);get(templates.name,templates)
@@ -33,7 +39,7 @@ def main():
             for name in ('android_debug.apk','android_release.apk'):
                 (dest/name).write_bytes(z.read('templates/'+name))
         apk=ROOT/'statecraft-lab.apk'
-        subprocess.run([str(engine),'--headless','--editor','--path',str(PROJECT),'--import','--quit'],check=True,timeout=180)
+        # Asset-free lab: explicit extension list; no separate editor import.
         subprocess.run([str(engine),'--headless','--path',str(PROJECT),'--verbose','--export-debug','Android Lab',str(apk)],check=True,timeout=300)
     with zipfile.ZipFile(apk) as z:
         native={}
@@ -41,6 +47,9 @@ def main():
             path=f'lib/{abi}/libstatecraft_godot_bridge.so'
             data=z.read(path);assert data[:4]==b'\x7fELF'
             native[abi]=hashlib.sha256(data).hexdigest()
+            target={'arm64-v8a':'aarch64-linux-android','x86_64':'x86_64-linux-android'}[abi]
+            expected=hashlib.sha256((ROOT/'target'/target/'release/libstatecraft_godot_bridge.so').read_bytes()).hexdigest()
+            assert native[abi]==expected,abi
     report={'status':'APK_PACKAGED_ONLY','apk_bytes':apk.stat().st_size,'native_abi_hashes':native,'godot':VERSION,'ndk':'29.0.14206865'}
     (ROOT/'android-package.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
 if __name__=='__main__':main()

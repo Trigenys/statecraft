@@ -10,7 +10,7 @@ mod tests {
     use proptest::prelude::*;
     #[test] fn exact_decimal(){assert!(balanced_minor_units(123,123));assert!(!balanced_minor_units(123,124));}
     #[test] fn behavior_intent_only(){
-        let mut tree:BT<u8,()>=BT::new(Action(7u8));
+        let mut tree:BT<u8,()>=BT::new(Action(7u8), ());
         let event:Event=UpdateArgs{dt:0.1}.into();
         let mut intents=Vec::new();
         let (status,_)=tree.tick(&event,&mut |args:ActionArgs<Event,u8>,_|{

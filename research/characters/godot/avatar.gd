@@ -267,9 +267,11 @@ func change_hair(index: int) -> void:
     appearance.record("hair_style",style.id)
     for control in morph_controls:
         change_morph(float(appearance.values.get(control.id+"_percent",0))/100.0,control)
-    change_hair_color(hair_color_select.selected)
+    change_hair_color(int(appearance.values.get("hair_color",0)))
 func change_hair_color(index: int) -> void:
+    assert(index>=0 and index<HAIR_COLORS.size())
     appearance.record("hair_color",index)
+    if is_instance_valid(hair_color_select): hair_color_select.select(index)
     if is_instance_valid(hair_mesh):
         var age:=int(appearance.values.get("portrait_age",NEUTRAL_AGE))
         # Shader mixes neutral gray independently of the original texture hue.
@@ -343,7 +345,7 @@ func change_age(age: int) -> void:
         if control.id=="visual_age":
             change_morph(age_weight(years),control)
             break
-    if is_instance_valid(hair_color_select): change_hair_color(hair_color_select.selected)
+    if is_instance_valid(hair_color_select): change_hair_color(int(appearance.values.get("hair_color",0)))
 func change_morph(value: float, control: Dictionary) -> void:
     appearance.record(control.id+"_percent",roundi(value*100))
     Blend.apply_to_character(rig,control.positive,maxf(0,value))

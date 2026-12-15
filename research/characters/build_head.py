@@ -225,7 +225,7 @@ def main():
         assert np.isfinite(moved).all() and 1e-5<np.max(np.abs(moved))<0.5
         expressions[name]=surface(v+delta/scale,tri,ids)
     print('STATECRAFT_EXPRESSIONS_OK',len(expressions))
-    result={'status':'CC0_HEAD_MORPH_LAB','revision':REV,'sources':sources,'license':'CC0-1.0',**surface(v,tri,ids),'uv':skin_uv.round(7).tolist(),'controls':control_list,'shapes':shapes,'expressions':expressions,'indices':indices[:,[0,2,1]].ravel().tolist(),'vertex_count':len(ids),'native_vertex_count':len(used),'triangle_count':len(tri),'eyes':{**surface(eyes,etri,eids),'uv':euv.round(7).tolist(),'indices':eindices[:,[0,2,1]].ravel().tolist(),'shapes':eye_shapes,'revision':EYE_REV,'sources':eye_sources,'license':'CC0-1.0'}}
+    result={'status':'CC0_HEAD_MORPH_LAB','revision':REV,'sources':sources,'license':'CC0-1.0',**surface(v,tri,ids),'uv':skin_uv.round(7).tolist(),'controls':control_list,'shapes':shapes,'expressions':expressions,'indices':indices[:,[0,2,1]].ravel().tolist(),'weld_ids':ids.tolist(),'vertex_count':len(ids),'native_vertex_count':len(used),'triangle_count':len(tri),'eyes':{**surface(eyes,etri,eids),'uv':euv.round(7).tolist(),'indices':eindices[:,[0,2,1]].ravel().tolist(),'shapes':eye_shapes,'revision':EYE_REV,'sources':eye_sources,'license':'CC0-1.0'}}
     assert len(tri)>500 and np.isfinite(v).all()
     assert len(result['vertices'])==len(result['uv'])==len(result['normals'])
     assert len(result['eyes']['vertices'])==len(result['eyes']['uv'])

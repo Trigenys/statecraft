@@ -345,7 +345,7 @@ func rebuild_country_labels() -> void:
     country_labels.clear()
     for rec in metadata.get("country_labels",[]):
         var label := Label.new()
-        label.text = str(metadata.countries[str(rec.id)].label).to_upper()
+        label.text = str(metadata.countries[str(int(rec.id))].label).to_upper()
         label.mouse_filter = Control.MOUSE_FILTER_IGNORE
         label.add_theme_font_size_override("font_size",13)
         label.add_theme_color_override("font_color",Color("#f4efe5"))
