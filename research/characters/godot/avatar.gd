@@ -254,13 +254,14 @@ func change_hair(index: int) -> void:
     var data: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://data/"+style.file))
     hair_mesh=MeshInstance3D.new()
     hair_mesh.mesh=make_mesh(data,morph_controls)
-    var mat:=StandardMaterial3D.new()
-    mat.roughness=0.82
-    mat.cull_mode=BaseMaterial3D.CULL_DISABLED
+    var mat:=ShaderMaterial.new()
+    mat.shader=preload("res://hair.gdshader")
     if style.texture!=null:
-        mat.albedo_texture=load_texture(style.texture)
-        mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-        mat.alpha_scissor_threshold=0.4
+        mat.set_shader_parameter("hair_texture",load_texture(style.texture))
+    else:
+        var fallback:=Image.create(1,1,false,Image.FORMAT_RGBA8)
+        fallback.fill(Color.WHITE)
+        mat.set_shader_parameter("hair_texture",ImageTexture.create_from_image(fallback))
     hair_mesh.material_override=mat
     rig.add_child(hair_mesh)
     appearance.record("hair_style",style.id)
@@ -271,8 +272,9 @@ func change_hair_color(index: int) -> void:
     appearance.record("hair_color",index)
     if is_instance_valid(hair_mesh):
         var age:=int(appearance.values.get("portrait_age",NEUTRAL_AGE))
-        # Tint approximation, not a physical depigmentation simulation.
-        hair_mesh.material_override.albedo_color=HAIR_COLORS[index].lerp(Color("#b8b8b8"),gray_fraction(age))
+        # Shader mixes neutral gray independently of the original texture hue.
+        hair_mesh.material_override.set_shader_parameter("hair_tint",HAIR_COLORS[index])
+        hair_mesh.material_override.set_shader_parameter("gray_amount",gray_fraction(age))
 func change_outfit(index: int) -> void:
     for old in [outfit_mesh,bust_mesh]:
         if is_instance_valid(old):
@@ -423,6 +425,14 @@ func qualify() -> void:
             assert(is_equal_approx(head.get_blend_shape_value(head.find_blend_shape_by_name(EXPRESSIONS[j])),1.0 if i==j else 0.0))
         assert(appearance.values.expression==i)
     change_expression(0,false)
+    change_expression(1,true)
+    await expression_tween.finished
+    assert(is_equal_approx(head.get_blend_shape_value(head.find_blend_shape_by_name("smile")),1.0))
+    change_expression(2,true)
+    await expression_tween.finished
+    assert(is_zero_approx(head.get_blend_shape_value(head.find_blend_shape_by_name("smile"))))
+    assert(is_equal_approx(head.get_blend_shape_value(head.find_blend_shape_by_name("concern")),1.0))
+    change_expression(0,false)
     print("STATECRAFT_EXPRESSION_PREVIEW_OK")
     assert(is_equal_approx(age_weight(18),-1.0))
     assert(is_zero_approx(age_weight(40)))
@@ -445,10 +455,14 @@ func qualify() -> void:
                 var node: MeshInstance3D=mesh
                 assert(is_equal_approx(node.get_blend_shape_value(node.find_blend_shape_by_name("visual_age_positive")),maxf(0,age_weight(years))))
                 assert(is_equal_approx(node.get_blend_shape_value(node.find_blend_shape_by_name("visual_age_negative")),maxf(0,-age_weight(years))))
-            assert(hair_mesh.material_override.albedo_color.is_equal_approx(HAIR_COLORS[2].lerp(Color("#b8b8b8"),gray_fraction(years))))
+            assert(is_equal_approx(float(hair_mesh.material_override.get_shader_parameter("gray_amount")),gray_fraction(years)))
+            assert(hair_mesh.material_override.get_shader_parameter("hair_tint").is_equal_approx(HAIR_COLORS[2]))
+            change_expression(1,false)
+            assert(is_equal_approx(head.get_blend_shape_value(head.find_blend_shape_by_name("smile")),1.0))
             await get_tree().process_frame
             await RenderingServer.frame_post_draw
             assert(get_viewport().get_texture().get_image().save_png("res://capture-age-%d.png" % years)==OK)
+            change_expression(0,false)
         change_age(40)
         assert(appearance.values.portrait_age==40 and appearance.values.visual_age_percent==0)
         print("STATECRAFT_AGE_PREVIEW_OK")

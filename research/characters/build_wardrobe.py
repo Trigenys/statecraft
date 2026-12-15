@@ -31,6 +31,20 @@ def delete_vertices(raw,count):
 def visible_bust_faces(faces,base,body,head_cut,bust_cut,hidden):
     return [face for face in faces if all(i in body and base[i,1]>=bust_cut and i not in hidden for i,t in face)
             and not all(base[i,1]>=head_cut for i,t in face)]
+def crop_vertices(faces,v,bust_cut):
+    cropped=[face for face in faces if all(v[i,1]>=bust_cut for i,t in face)]
+    used=sorted({i for face in cropped for i,t in face})
+    if not used:raise ValueError('Empty garment crop')
+    return cropped,np.asarray(used,dtype=np.int32)
+def crop_residual(v,base,anchor,weights,used,scale):
+    residual=np.linalg.norm(v-transfer(base,anchor,weights),axis=1)/scale
+    if not np.isfinite(residual).all():raise ValueError('Nonfinite garment residual')
+    return float(residual[used].max()),float(residual.max())
+def crop_displacement(delta,anchor,weights,used,scale):
+    # Evaluate only vertices actually exported; retain global anchor/index validation in parse_map.
+    out=np.zeros((len(anchor),3),dtype=np.float64)
+    out[used]=checked_transfer(delta,anchor[used],weights[used],scale)
+    return out
 def mesh_data(v,uv,faces,shaped):
     if not faces:raise ValueError('Empty visible surface')
     ids,tri,idx,tex=topology(faces,uv)
@@ -74,8 +88,10 @@ def main():
             obj_path=Path(temp)/'garment.obj';obj_path.write_bytes(obj_raw)
             v,uv,faces=read_obj(obj_path)
             assert len(v)==len(anchor) and 20<len(v)<=50000
-            residual=float(np.max(np.linalg.norm(v-transfer(base,anchor,weights),axis=1))/scale)
-            if not np.isfinite(residual) or residual>=2.5:raise ValueError(f'Neutral garment mismatch: {style} {residual}')
+            cropped,retained=crop_vertices(faces,v,bust_cut)
+            residual,full_residual=crop_residual(v,base,anchor,weights,retained,scale)
+            print('STATECRAFT_GARMENT_RESIDUAL',style,residual,full_residual,flush=True)
+            if residual>=2.5:raise ValueError(f'Neutral cropped garment mismatch: {style} {residual}')
             hidden=delete_vertices(text,len(base))
             # Never render an unmasked bust as a successful outfit.
             if not hidden:raise ValueError('Missing garment occlusion mask: '+style)
@@ -89,9 +105,8 @@ def main():
             visible=visible_bust_faces(base_faces,base,body,head_cut,bust_cut,hidden)
             full=visible_bust_faces(base_faces,base,body,head_cut,bust_cut,set())
             assert len(visible)<len(full)
-            cropped=[face for face in faces if all(v[i,1]>=bust_cut for i,t in face)]
             norm=(v-center)/scale
-            garment=mesh_data(norm,uv,cropped,{k:norm+checked_transfer(delta,anchor,weights,scale) for k,delta in deltas.items()})
+            garment=mesh_data(norm,uv,cropped,{k:norm+crop_displacement(delta,anchor,weights,retained,scale) for k,delta in deltas.items()})
             # A fully covered bust legitimately has no visible skin surface.
             # Still require a nonempty garment and actual masked source faces.
             bust=mesh_data(normalized,base_uv,visible,{k:normalized+delta/scale for k,delta in deltas.items()}) if visible else None
@@ -109,7 +124,7 @@ def main():
                         (a.out/texture).write_bytes(image);sources[tex_name]=digest(image);break
             if texture is None:raise ValueError('Missing diffuse garment texture: '+style)
             file='outfit-'+style+'.json';write_json(a.out/file,{'garment':garment,'bust':bust,'head_indices':head_indices})
-            entries.append({'id':style,'label':label,'file':file,'texture':texture,'license':'CC0-1.0','sources':sources,'masked_vertices':len(hidden),'collar_masked_vertices':len(collar_hidden),'protected_overlap_ignored':len(protected_overlap),'hidden_bust_faces':len(full)-len(visible),'visible_bust_faces':len(visible),'garment_triangles':len(garment['indices'])//3,'neutral_anchor_residual_head_heights':residual})
+            entries.append({'id':style,'label':label,'file':file,'texture':texture,'license':'CC0-1.0','sources':sources,'masked_vertices':len(hidden),'collar_masked_vertices':len(collar_hidden),'protected_overlap_ignored':len(protected_overlap),'hidden_bust_faces':len(full)-len(visible),'visible_bust_faces':len(visible),'garment_triangles':len(garment['indices'])//3,'neutral_anchor_residual_head_heights':residual,'full_asset_residual_head_heights':full_residual})
             print('STATECRAFT_OUTFIT',style,len(hidden),len(full)-len(visible),flush=True)
     write_json(a.out/'outfit-catalog.json',{'status':'CC0_WARDROBE_CANDIDATE','catalog_url':CATALOG,'source_url':a.source_url,'archive_sha256':archive_sha,'base_revision':REV,'styles':entries})
     print('STATECRAFT_WARDROBE_IMPORT_OK',len(entries))
