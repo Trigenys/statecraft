@@ -50,6 +50,7 @@ jobs:
           grep STATECRAFT_OPEN_GS_CAMERA_LABELS_OK /tmp/map-godot.log
           grep STATECRAFT_ADMIN1_DRILLDOWN_OK /tmp/map-godot.log
           grep STATECRAFT_COUNTRY_CATALOG_OK /tmp/map-godot.log
+          grep STATECRAFT_CHARACTER_PREVIEW_OK /tmp/map-godot.log
           if grep -E "SCRIPT ERROR|Shader compilation failed|SHADER ERROR" /tmp/map-godot.log; then exit 1; fi
           cp research/cartography/godot/capture-*.png /tmp/map-pack/
           cp -r research/cartography/godot/data /tmp/map-pack/picking

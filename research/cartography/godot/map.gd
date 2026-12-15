@@ -26,6 +26,10 @@ var country_title: Label
 var country_flag: TextureRect
 var country_details: Label
 var play_button: Button
+var preview_button: Button
+var character_wizard
+var wizard_overlay: ColorRect
+const CharacterWizard = preload("res://character_wizard.gd")
 var search_keys: Array[String] = []
 var drill_button: Button
 var back_button: Button
@@ -110,6 +114,7 @@ func _ready() -> void:
     catalog = JSON.parse_string(FileAccess.get_file_as_string("res://data/country-catalog/catalog.json"))
     assert(catalog.status=="DISPLAY_ONLY_NO_PLAYABLE_COUNTRY")
     create_country_card()
+    create_character_preview()
     country_search = LineEdit.new()
     country_search.placeholder_text = "Rechercher un pays / territoire"
     country_search.text_changed.connect(refresh_search)
@@ -166,7 +171,34 @@ func create_country_card() -> void:
     play_button.disabled = true
     play_button.tooltip_text = "Aucun dossier juridique et moteur de partie qualifiés"
     stack.add_child(play_button)
+    preview_button = Button.new()
+    preview_button.text = "Essayer la création (fiction)"
+    preview_button.pressed.connect(open_character_preview)
+    stack.add_child(preview_button)
     country_card.hide()
+
+func create_character_preview() -> void:
+    wizard_overlay = ColorRect.new()
+    wizard_overlay.color = Color("#101a22dd")
+    wizard_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+    add_child(wizard_overlay)
+    wizard_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    character_wizard = CharacterWizard.new()
+    wizard_overlay.add_child(character_wizard)
+    character_wizard.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+    character_wizard.offset_left = -300
+    character_wizard.offset_right = 300
+    character_wizard.offset_top = -310
+    character_wizard.offset_bottom = 310
+    character_wizard.closed.connect(func(): wizard_overlay.hide())
+    wizard_overlay.hide()
+
+func open_character_preview() -> void:
+    inertia.stop()
+    dragging = false
+    wizard_overlay.move_to_front()
+    wizard_overlay.show()
+    character_wizard.begin()
 
 func refresh_search(query: String) -> void:
     country_results.clear()
@@ -209,6 +241,7 @@ func choose_search_result(index: int) -> void:
 func update_country_card() -> void:
     country_card.visible = selected != 0
     play_button.disabled = true
+    preview_button.visible = current_map != "cameroon-admin1"
     country_flag.texture = null
     country_flag.hide()
     if selected == 0: return
@@ -538,6 +571,16 @@ func qualify() -> void:
     await get_tree().process_frame
     await RenderingServer.frame_post_draw
     assert(get_viewport().get_texture().get_image().save_png("res://capture-country-card.png")==OK)
+    open_character_preview()
+    character_wizard.qualify()
+    assert(wizard_overlay.visible and play_button.disabled)
+    await get_tree().process_frame
+    await RenderingServer.frame_post_draw
+    assert(get_viewport().get_texture().get_image().save_png("res://capture-character-preview.png")==OK)
+    character_wizard.advance()
+    assert(not wizard_overlay.visible and character_wizard.draft.is_empty())
+    assert(play_button.disabled)
+    print("STATECRAFT_CHARACTER_PREVIEW_OK")
     print("STATECRAFT_COUNTRY_CATALOG_OK ",catalog.records.size())
     print("STATECRAFT_ADMIN1_DRILLDOWN_OK 10")
     print("STATECRAFT_OPEN_GS_CAMERA_LABELS_OK")
