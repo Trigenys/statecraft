@@ -92,7 +92,10 @@ def main():
             cropped=[face for face in faces if all(v[i,1]>=bust_cut for i,t in face)]
             norm=(v-center)/scale
             garment=mesh_data(norm,uv,cropped,{k:norm+checked_transfer(delta,anchor,weights,scale) for k,delta in deltas.items()})
-            bust=mesh_data(normalized,base_uv,visible,{k:normalized+delta/scale for k,delta in deltas.items()})
+            # A fully covered bust legitimately has no visible skin surface.
+            # Still require a nonempty garment and actual masked source faces.
+            bust=mesh_data(normalized,base_uv,visible,{k:normalized+delta/scale for k,delta in deltas.items()}) if visible else None
+            print('STATECRAFT_BUST_VISIBILITY',style,len(visible),len(full),flush=True)
             sources={mapping:digest(raw),obj_name:digest(obj_raw)}
             texture=None
             if 'material' in meta:
@@ -106,7 +109,7 @@ def main():
                         (a.out/texture).write_bytes(image);sources[tex_name]=digest(image);break
             if texture is None:raise ValueError('Missing diffuse garment texture: '+style)
             file='outfit-'+style+'.json';write_json(a.out/file,{'garment':garment,'bust':bust,'head_indices':head_indices})
-            entries.append({'id':style,'label':label,'file':file,'texture':texture,'license':'CC0-1.0','sources':sources,'masked_vertices':len(hidden),'collar_masked_vertices':len(collar_hidden),'protected_overlap_ignored':len(protected_overlap),'hidden_bust_faces':len(full)-len(visible),'garment_triangles':len(garment['indices'])//3,'neutral_anchor_residual_head_heights':residual})
+            entries.append({'id':style,'label':label,'file':file,'texture':texture,'license':'CC0-1.0','sources':sources,'masked_vertices':len(hidden),'collar_masked_vertices':len(collar_hidden),'protected_overlap_ignored':len(protected_overlap),'hidden_bust_faces':len(full)-len(visible),'visible_bust_faces':len(visible),'garment_triangles':len(garment['indices'])//3,'neutral_anchor_residual_head_heights':residual})
             print('STATECRAFT_OUTFIT',style,len(hidden),len(full)-len(visible),flush=True)
     write_json(a.out/'outfit-catalog.json',{'status':'CC0_WARDROBE_CANDIDATE','catalog_url':CATALOG,'source_url':a.source_url,'archive_sha256':archive_sha,'base_revision':REV,'styles':entries})
     print('STATECRAFT_WARDROBE_IMPORT_OK',len(entries))

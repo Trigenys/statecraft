@@ -66,6 +66,8 @@ CONTROLS=[
     ]
   }
 ]
+# Shared by head, eye, hair and wardrobe generators.
+CONTROLS.append({'id':'visual_age','label':'Âge visuel','stems':['head/head-age']})
 TARGET_ROOT='src/mpfb/data/targets/'
 def target_delta(path,count):
     # Raw MakeHuman target triples use the native Y-up OBJ coordinate frame.

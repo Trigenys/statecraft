@@ -5,6 +5,11 @@ var appearance = Appearance.new()
 var rig: Node3D
 var head: MeshInstance3D
 var head_data: Dictionary
+var age_slider: HSlider
+var age_label: Label
+const NEUTRAL_AGE=40
+const MIN_AGE=18
+const MAX_AGE=100
 var expression_select: OptionButton
 var expression_tween: Tween
 const EXPRESSIONS=["neutral","smile","concern","displeasure","surprise","blink"]
@@ -181,7 +186,18 @@ func _ready() -> void:
     for name in ["Neutre","Sourire","Inquiétude","Mécontentement","Surprise","Clignement"]: expression_select.add_item(name)
     controls.add_child(expression_select)
     expression_select.item_selected.connect(func(i): change_expression(i,true))
+    age_label=Label.new()
+    controls.add_child(age_label)
+    age_slider=HSlider.new()
+    age_slider.min_value=MIN_AGE
+    age_slider.max_value=MAX_AGE
+    age_slider.step=1
+    age_slider.value=NEUTRAL_AGE
+    controls.add_child(age_slider)
+    age_slider.value_changed.connect(func(value): change_age(roundi(value)))
+    change_age(NEUTRAL_AGE)
     for control in morph_controls:
+        if control.id=="visual_age": continue
         var morph_label:=Label.new()
         morph_label.text=control.label
         controls.add_child(morph_label)
@@ -207,6 +223,7 @@ func _ready() -> void:
     controls.add_child(reset)
     reset.pressed.connect(func():
         for control in morph_controls:
+            if control.id=="visual_age": continue
             sliders[control.id].value=0
             change_morph(0.0,control)
         tone.select(0)
@@ -220,6 +237,8 @@ func _ready() -> void:
         change_outfit(0)
         expression_select.select(0)
         change_expression(0,false)
+        age_slider.value=NEUTRAL_AGE
+        change_age(NEUTRAL_AGE)
     )
     change_tone(0)
     if qualifying: call_deferred("qualify")
@@ -251,7 +270,9 @@ func change_hair(index: int) -> void:
 func change_hair_color(index: int) -> void:
     appearance.record("hair_color",index)
     if is_instance_valid(hair_mesh):
-        hair_mesh.material_override.albedo_color=HAIR_COLORS[index]
+        var age:=int(appearance.values.get("portrait_age",NEUTRAL_AGE))
+        # Tint approximation, not a physical depigmentation simulation.
+        hair_mesh.material_override.albedo_color=HAIR_COLORS[index].lerp(Color("#b8b8b8"),gray_fraction(age))
 func change_outfit(index: int) -> void:
     for old in [outfit_mesh,bust_mesh]:
         if is_instance_valid(old):
@@ -272,10 +293,11 @@ func change_outfit(index: int) -> void:
     var masked: Dictionary=head_data.duplicate(false)
     masked.indices=data.head_indices
     head.mesh=make_mesh(masked,morph_controls)
-    bust_mesh=MeshInstance3D.new()
-    bust_mesh.mesh=make_mesh(data.bust,morph_controls)
-    bust_mesh.material_override=color_material
-    rig.add_child(bust_mesh)
+    if data.bust!=null:
+        bust_mesh=MeshInstance3D.new()
+        bust_mesh.mesh=make_mesh(data.bust,morph_controls)
+        bust_mesh.material_override=color_material
+        rig.add_child(bust_mesh)
     outfit_mesh=MeshInstance3D.new()
     outfit_mesh.mesh=make_mesh(data.garment,morph_controls)
     var mat:=StandardMaterial3D.new()
@@ -306,6 +328,20 @@ func change_expression(index: int, animate: bool) -> void:
             expression_tween.tween_method(func(v): head.set_blend_shape_value(idx,v),head.get_blend_shape_value(idx),value,0.22)
         else:
             head.set_blend_shape_value(idx,value)
+func age_weight(age: int) -> float:
+    var years:=clampi(age,MIN_AGE,MAX_AGE)
+    return float(years-NEUTRAL_AGE)/float(NEUTRAL_AGE-MIN_AGE if years<NEUTRAL_AGE else MAX_AGE-NEUTRAL_AGE)
+func gray_fraction(age: int) -> float:
+    return clampf(float(age-45)/40.0,0.0,0.85)
+func change_age(age: int) -> void:
+    var years:=clampi(age,MIN_AGE,MAX_AGE)
+    appearance.record("portrait_age",years)
+    if is_instance_valid(age_label): age_label.text="Âge visuel : %d ans" % years
+    for control in morph_controls:
+        if control.id=="visual_age":
+            change_morph(age_weight(years),control)
+            break
+    if is_instance_valid(hair_color_select): change_hair_color(hair_color_select.selected)
 func change_morph(value: float, control: Dictionary) -> void:
     appearance.record(control.id+"_percent",roundi(value*100))
     Blend.apply_to_character(rig,control.positive,maxf(0,value))
@@ -314,7 +350,7 @@ func change_tone(index: int) -> void:
     appearance.record("tone",index)
     color_material.set_shader_parameter("skin_tone",TONES[index])
 func qualify() -> void:
-    assert(morph_controls.size()==8 and head.mesh.get_blend_shape_count()==21 and eye_mesh.mesh.get_blend_shape_count()==16)
+    assert(morph_controls.size()==9 and head.mesh.get_blend_shape_count()==23 and eye_mesh.mesh.get_blend_shape_count()==18)
     assert(head.mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV].size()>500)
     assert(eye_mesh.mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV].size()>=96)
     assert(eye_mesh.material_override.albedo_texture!=null)
@@ -347,7 +383,7 @@ func qualify() -> void:
         for i in range(1,hair_catalog.size()+1):
             hair_select.select(i)
             change_hair(i)
-            assert(hair_mesh.mesh.get_blend_shape_count()==16)
+            assert(hair_mesh.mesh.get_blend_shape_count()==18)
             assert(appearance.values.hair_style==hair_catalog[i-1].id)
             change_morph(0.55,morph_controls[0])
             assert(is_equal_approx(hair_mesh.get_blend_shape_value(hair_mesh.find_blend_shape_by_name(morph_controls[0].positive)),0.55))
@@ -366,13 +402,15 @@ func qualify() -> void:
         for i in range(1,outfit_catalog.size()+1):
             outfit_select.select(i)
             change_outfit(i)
-            assert(is_instance_valid(bust_mesh) and is_instance_valid(outfit_mesh))
-            assert(outfit_mesh.mesh.get_blend_shape_count()==16 and bust_mesh.mesh.get_blend_shape_count()==16)
+            assert(is_instance_valid(outfit_mesh))
+            assert(outfit_mesh.mesh.get_blend_shape_count()==18)
+            assert(is_instance_valid(bust_mesh)==(int(outfit_catalog[i-1].visible_bust_faces)>0))
+            if is_instance_valid(bust_mesh): assert(bust_mesh.mesh.get_blend_shape_count()==18)
             assert(outfit_mesh.material_override.albedo_texture!=null)
             assert(appearance.values.outfit==outfit_catalog[i-1].id)
             change_morph(0.55,morph_controls[0])
             assert(is_equal_approx(outfit_mesh.get_blend_shape_value(outfit_mesh.find_blend_shape_by_name(morph_controls[0].positive)),0.55))
-            assert(is_equal_approx(bust_mesh.get_blend_shape_value(bust_mesh.find_blend_shape_by_name(morph_controls[0].positive)),0.55))
+            if is_instance_valid(bust_mesh): assert(is_equal_approx(bust_mesh.get_blend_shape_value(bust_mesh.find_blend_shape_by_name(morph_controls[0].positive)),0.55))
             await get_tree().process_frame
             await RenderingServer.frame_post_draw
             assert(get_viewport().get_texture().get_image().save_png("res://capture-outfit-"+outfit_catalog[i-1].id+".png")==OK)
@@ -386,5 +424,33 @@ func qualify() -> void:
         assert(appearance.values.expression==i)
     change_expression(0,false)
     print("STATECRAFT_EXPRESSION_PREVIEW_OK")
+    assert(is_equal_approx(age_weight(18),-1.0))
+    assert(is_zero_approx(age_weight(40)))
+    assert(is_equal_approx(age_weight(100),1.0))
+    assert(gray_fraction(30)==0.0 and gray_fraction(80)>gray_fraction(60))
+    if "--qualify-age" in OS.get_cmdline_user_args():
+        assert(hair_catalog.size()==5 and outfit_catalog.size()==5)
+        hair_select.select(1)
+        change_hair(1)
+        outfit_select.select(1)
+        change_outfit(1)
+        change_hair_color(2)
+        var identity_width=appearance.values.face_width_percent
+        for years in [18,40,65,85,100]:
+            age_slider.set_value_no_signal(years)
+            change_age(years)
+            assert(appearance.values.portrait_age==years and appearance.values.face_width_percent==identity_width)
+            for mesh in [head,eye_mesh,hair_mesh,outfit_mesh,bust_mesh]:
+                if not is_instance_valid(mesh): continue
+                var node: MeshInstance3D=mesh
+                assert(is_equal_approx(node.get_blend_shape_value(node.find_blend_shape_by_name("visual_age_positive")),maxf(0,age_weight(years))))
+                assert(is_equal_approx(node.get_blend_shape_value(node.find_blend_shape_by_name("visual_age_negative")),maxf(0,-age_weight(years))))
+            assert(hair_mesh.material_override.albedo_color.is_equal_approx(HAIR_COLORS[2].lerp(Color("#b8b8b8"),gray_fraction(years))))
+            await get_tree().process_frame
+            await RenderingServer.frame_post_draw
+            assert(get_viewport().get_texture().get_image().save_png("res://capture-age-%d.png" % years)==OK)
+        change_age(40)
+        assert(appearance.values.portrait_age==40 and appearance.values.visual_age_percent==0)
+        print("STATECRAFT_AGE_PREVIEW_OK")
     print("STATECRAFT_CONFIGURA_MPFB_OK")
     get_tree().quit(0)
