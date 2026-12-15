@@ -59,3 +59,5 @@ pub mod market;
 pub mod households;
 
 pub mod infrastructure;
+
+pub mod influence;
