@@ -39,6 +39,10 @@ jobs:
       - run: python research/cartography/build_palette.py research/cartography/godot/data
       - run: pip install 'cairosvg==2.7.1'
       - run: python research/cartography/build_country_catalog.py --cache /tmp/map-source --data research/cartography/godot/data
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node research/cartography/build_character_profiles.mjs research/cartography/godot/data/character-profile
       - run: |
           curl --fail --location --retry 3 https://github.com/godotengine/godot-builds/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip -o /tmp/godot.zip
           unzip -q /tmp/godot.zip -d /tmp/godot
@@ -51,6 +55,7 @@ jobs:
           grep STATECRAFT_ADMIN1_DRILLDOWN_OK /tmp/map-godot.log
           grep STATECRAFT_COUNTRY_CATALOG_OK /tmp/map-godot.log
           grep STATECRAFT_CHARACTER_PREVIEW_OK /tmp/map-godot.log
+          grep STATECRAFT_CHARACTER_PROFILE_OK /tmp/map-godot.log
           if grep -E "SCRIPT ERROR|Shader compilation failed|SHADER ERROR" /tmp/map-godot.log; then exit 1; fi
           cp research/cartography/godot/capture-*.png /tmp/map-pack/
           cp -r research/cartography/godot/data /tmp/map-pack/picking

@@ -18,6 +18,19 @@ var difficulty: OptionButton
 var ambition: OptionButton
 var scenario: OptionButton
 var affiliation: OptionButton
+var education: OptionButton
+var experience: SpinBox
+var social: OptionButton
+var skill: OptionButton
+var archetype: OptionButton
+var variant_choice: OptionButton
+var personality_text: Label
+var profile_catalog: Dictionary
+const EDUCATION = ["Non précisé","Secondaire","Formation professionnelle","Supérieur"]
+const SOCIAL = ["Non précisé","Vie associative","Réseau professionnel","Engagement de quartier","Réseau limité"]
+const SKILLS = ["Non précisé","Communication","Gestion et organisation","Analyse économique","Droit et institutions","Négociation"]
+const AXIS_NAMES = {"openness":"Ouverture","conscientiousness":"Conscience professionnelle","extraversion":"Extraversion","agreeableness":"Agréabilité","neuroticism":"Sensibilité émotionnelle"}
+
 const PROFESSIONS = ["Salarié","Entrepreneur","Étudiant","Profession libérale","Sans activité"]
 const DIFFICULTIES = ["Facile · militant implanté","Normal · citoyen engagé","Difficile · réseau limité","Expert · aides réduites"]
 const AMBITIONS = ["Mandat local","Engagement civique","Responsabilité partisane"]
@@ -25,6 +38,8 @@ const PATHS = ["Adhésion à un parti","Projet de fondation d'un parti","Indépe
 const SCENARIOS = ["Asteria · contemporain (fiction)"]
 
 func _ready() -> void:
+    profile_catalog = JSON.parse_string(FileAccess.get_file_as_string("res://data/character-profile/profiles.json"))
+    assert(profile_catalog.status=="FICTIONAL_RESEARCH_PREVIEW_ONLY")
     var style := StyleBoxFlat.new()
     style.bg_color = Color("#14232c")
     style.border_color = Color("#dfbf83")
@@ -73,7 +88,7 @@ func _ready() -> void:
     hide()
 
 func begin() -> void:
-    draft = {"scenario":0,"given":"","surname":"","age":30,"profession":0,"difficulty":1,"ambition":0,"affiliation":3,"initial_status":"CITIZEN_NO_MANDATE","world_created":false,"lab_only":true}
+    draft = {"scenario":0,"given":"","surname":"","age":30,"profession":0,"education":0,"experience":0,"social":0,"skill":0,"archetype":0,"variant":0,"personality":{},"difficulty":1,"ambition":0,"affiliation":3,"initial_status":"CITIZEN_NO_MANDATE","world_created":false,"lab_only":true}
     step = 0
     render_step()
     show()
@@ -106,9 +121,9 @@ func render_step() -> void:
         content.remove_child(node)
         node.queue_free()
     error_label.text = ""
-    progress.text = "STATECRAFT  /  APERÇU FICTIF  /  %d SUR 4" % (step+1)
+    progress.text = "STATECRAFT  /  APERÇU FICTIF  /  %d SUR 6" % (step+1)
     back_button.text = "Fermer" if step==0 else "Précédent"
-    next_button.text = "Continuer" if step<3 else "Terminer l'aperçu"
+    next_button.text = "Continuer" if step<5 else "Terminer l'aperçu"
     match step:
         0:
             title_label.text = "Votre point de départ"
@@ -130,21 +145,67 @@ func render_step() -> void:
             content.add_child(age)
             profession = options("Situation professionnelle",PROFESSIONS,int(draft.profession))
         2:
+            title_label.text = "Votre parcours"
+            description.text = "Décrivez le passé de votre personnage. Ces choix sont des intentions de profil, pas des bonus calculés."
+            education = options("Formation",EDUCATION,int(draft.education))
+            label("Années d'expérience professionnelle (aperçu)")
+            experience = SpinBox.new()
+            experience.min_value = 0
+            experience.max_value = maxi(0,int(draft.age)-18)
+            experience.step = 1
+            experience.value = mini(int(draft.experience),int(experience.max_value))
+            content.add_child(experience)
+            social = options("Milieu relationnel",SOCIAL,int(draft.social))
+            skill = options("Domaine de compétence envisagé",SKILLS,int(draft.skill))
+        3:
+            title_label.text = "Votre personnalité"
+            description.text = "Archétypes fictifs, non psychométriques. Le modèle OCEAN existant génère des profils variables ; aucune action du joueur n'est interdite par ses traits."
+            var types: Array = ["Ne pas définir"]
+            types.append_array(profile_catalog.archetypes)
+            archetype = options("Archétype de départ (facultatif)",types,int(draft.archetype))
+            variant_choice = options("Variante de profil",["Variante A","Variante B"],int(draft.variant))
+            personality_text = Label.new()
+            personality_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+            content.add_child(personality_text)
+            archetype.item_selected.connect(func(_i): refresh_personality())
+            variant_choice.item_selected.connect(func(_i): refresh_personality())
+            refresh_personality()
+        4:
             title_label.text = "Construire votre trajectoire"
             description.text = "L'ambition est révisable. Le niveau de difficulté ne modifie aucune règle de candidature."
             difficulty = options("Difficulté",DIFFICULTIES,int(draft.difficulty))
             ambition = options("Première ambition",AMBITIONS,int(draft.ambition))
             affiliation = options("Voie politique envisagée",PATHS,int(draft.affiliation))
             label("Adhésion, reconnaissance d'un parti et indépendance restent soumises aux règles du futur scénario.")
-        3:
+        5:
             title_label.text = "Votre histoire commence ici"
             description.text = "Récapitulatif du brouillon uniquement. Aucun monde ni mandat ne sera créé."
             label("%s %s · %d ans" % [draft.given,draft.surname,draft.age])
-            label(PROFESSIONS[int(draft.profession)])
+            label(PROFESSIONS[int(draft.profession)]+" · "+EDUCATION[int(draft.education)]+" · "+str(draft.experience)+" ans d’expérience")
+            label(SOCIAL[int(draft.social)]+" · "+SKILLS[int(draft.skill)])
+            label("Personnalité : "+("non définie" if draft.personality.is_empty() else str(draft.personality.archetype)+" · profil OCEAN fictif"))
             label(SCENARIOS[int(draft.scenario)])
             label(DIFFICULTIES[int(draft.difficulty)])
             label(AMBITIONS[int(draft.ambition)]+" · "+PATHS[int(draft.affiliation)])
             label("Statut : citoyen sans mandat. Éligibilité : non évaluée.")
+
+func profile_choice() -> Dictionary:
+    if archetype.selected<=0: return {}
+    var type: String = profile_catalog.archetypes[archetype.selected-1]
+    var seed: int = int(profile_catalog.seeds[variant_choice.selected])
+    var generated: Dictionary = profile_catalog.profiles[str(seed)][type]
+    return {"archetype":type,"seed":seed,"traits":generated.traits.duplicate(true),"coefficients":generated.coefficients.duplicate(true),"source_sha256":profile_catalog.source_sha256,"status":"RESEARCH_PREVIEW_ONLY"}
+
+func refresh_personality() -> void:
+    var p := profile_choice()
+    variant_choice.disabled = p.is_empty()
+    if p.is_empty():
+        personality_text.text = "Aucun profil imposé. Les traits seront définis par le futur scénario."
+        return
+    var lines := PackedStringArray()
+    for axis in profile_catalog.axes:
+        lines.append("%s : %d / 100" % [AXIS_NAMES[axis],int(p.traits[axis])])
+    personality_text.text = "\n".join(lines)+"\nValeurs simulées, ni diagnostic ni score de compétence."
 
 func collect() -> bool:
     match step:
@@ -159,8 +220,18 @@ func collect() -> bool:
             draft.given = first
             draft.surname = last
             draft.age = int(age.value)
+            draft.experience = mini(int(draft.experience),maxi(0,int(draft.age)-18))
             draft.profession = profession.selected
         2:
+            draft.education = education.selected
+            draft.experience = int(experience.value)
+            draft.social = social.selected
+            draft.skill = skill.selected
+        3:
+            draft.archetype = archetype.selected
+            draft.variant = variant_choice.selected
+            draft.personality = profile_choice()
+        4:
             draft.difficulty = difficulty.selected
             draft.ambition = ambition.selected
             draft.affiliation = affiliation.selected
@@ -168,7 +239,7 @@ func collect() -> bool:
 
 func advance() -> void:
     if not collect(): return
-    if step==3:
+    if step==5:
         discard()
         return
     step += 1
@@ -178,7 +249,12 @@ func back() -> void:
     if step==0:
         discard()
         return
-    if not collect(): return
+    # Going back from an invalid required field must remain possible.
+    if step==1 and (given.text.strip_edges().is_empty() or surname.text.strip_edges().is_empty()):
+        draft.given = given.text.strip_edges()
+        draft.surname = surname.text.strip_edges()
+    else:
+        if not collect(): return
     step -= 1
     render_step()
 
@@ -193,18 +269,43 @@ func qualify() -> void:
     assert(step==1)
     advance()
     assert(step==1 and not error_label.text.is_empty())
+    back()
+    assert(step==0)
+    advance()
     given.text = "Camille"
     surname.text = "Moreau"
     age.value = 34
     profession.select(1)
     advance()
     assert(step==2)
+    education.select(3)
+    experience.value = 12
+    social.select(2)
+    skill.select(5)
+    advance()
+    assert(step==3 and profile_choice().is_empty())
+    archetype.select(1)
+    variant_choice.select(0)
+    refresh_personality()
+    var first := profile_choice()
+    assert(first.traits.size()==5 and first.status=="RESEARCH_PREVIEW_ONLY")
+    variant_choice.select(1)
+    refresh_personality()
+    var second := profile_choice()
+    assert(first.seed!=second.seed and first.traits!=second.traits)
+    assert(second.traits==profile_catalog.profiles[str(second.seed)][second.archetype].traits)
+    advance()
+    assert(step==4 and draft.personality==second)
     difficulty.select(3)
     affiliation.select(1)
     advance()
-    assert(step==3 and draft.initial_status=="CITIZEN_NO_MANDATE")
+    assert(step==5 and draft.initial_status=="CITIZEN_NO_MANDATE")
     assert(draft.world_created==false and draft.age==34 and draft.difficulty==3)
+    assert(draft.experience==12 and draft.skill==5 and draft.education==3)
     back()
-    assert(step==2 and difficulty.selected==3 and affiliation.selected==1)
+    assert(step==4 and difficulty.selected==3 and affiliation.selected==1)
+    back()
+    assert(step==3 and profile_choice()==second)
     advance()
-    assert(step==3)
+    advance()
+    assert(step==5)

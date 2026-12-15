@@ -577,9 +577,17 @@ func qualify() -> void:
     await get_tree().process_frame
     await RenderingServer.frame_post_draw
     assert(get_viewport().get_texture().get_image().save_png("res://capture-character-preview.png")==OK)
+    character_wizard.back()
+    character_wizard.back()
+    await get_tree().process_frame
+    await RenderingServer.frame_post_draw
+    assert(get_viewport().get_texture().get_image().save_png("res://capture-personality-preview.png")==OK)
+    character_wizard.advance()
+    character_wizard.advance()
     character_wizard.advance()
     assert(not wizard_overlay.visible and character_wizard.draft.is_empty())
     assert(play_button.disabled)
+    print("STATECRAFT_CHARACTER_PROFILE_OK")
     print("STATECRAFT_CHARACTER_PREVIEW_OK")
     print("STATECRAFT_COUNTRY_CATALOG_OK ",catalog.records.size())
     print("STATECRAFT_ADMIN1_DRILLDOWN_OK 10")
