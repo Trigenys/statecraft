@@ -82,3 +82,31 @@ pub fn power(lines:&[PowerLine],generation:&[(u64,u64)],demand:&[(u64,u64)])->Re
   assert!(power(&lines,&[(1,100),(1,10)],&[]).is_err());
  }
 }
+
+// Scenario-wide delivery loss allowance; not a physical electrical load-flow.
+pub fn power_with_loss(lines:&[PowerLine],generation:&[(u64,u64)],demand:&[(u64,u64)],loss_bp:u16)->Result<(PowerReport,u64),&'static str>{
+ if loss_bp>=10000{return Err("invalid loss");}
+ let efficiency=10000-u128::from(loss_bp);
+ let gross=demand.iter().map(|&(n,q)|{
+  let needed=(u128::from(q)*10000).div_ceil(efficiency);
+  Ok((n,u64::try_from(needed).map_err(|_|"gross demand overflow")?))
+ }).collect::<Result<Vec<_>,&'static str>>()?;
+ let p=power(lines,generation,&gross)?;
+ let mut served=0u64;let mut total=0u64;let mut consumers=BTreeMap::new();
+ for &(n,q) in demand{
+  let delivered=u64::try_from(u128::from(p.consumers[&n])*efficiency/10000).map_err(|_|"delivery overflow")?.min(q);
+  served=served.checked_add(delivered).ok_or("delivery overflow")?;
+  total=total.checked_add(q).ok_or("demand overflow")?;
+  consumers.insert(n,delivered);
+ }
+ Ok((PowerReport{served,unserved:total-served,consumers},p.served-served))
+}
+#[cfg(test)]mod loss_tests{
+ use super::*;
+ #[test]fn loss_conservation(){
+  let l=[PowerLine{id:1,from:1,to:2,capacity:100,open:true}];
+  let(p,loss)=power_with_loss(&l,&[(1,100)],&[(2,100)],1000).unwrap();
+  assert_eq!((p.served,p.unserved,loss),(90,10,10));
+  assert!(power_with_loss(&l,&[(1,100)],&[(2,100)],10000).is_err());
+ }
+}

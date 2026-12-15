@@ -29,6 +29,15 @@ pub fn init(c:&Connection)->R<()>{
  CREATE TABLE IF NOT EXISTS sc_shipment_path(shipment TEXT NOT NULL REFERENCES sc_shipments(id),seq INTEGER NOT NULL,link INTEGER NOT NULL REFERENCES sc_links(id),PRIMARY KEY(shipment,seq));
  CREATE TABLE IF NOT EXISTS sc_progress(shipment TEXT PRIMARY KEY REFERENCES sc_shipments(id),node INTEGER NOT NULL,destination INTEGER NOT NULL,edge INTEGER REFERENCES sc_links(id),remaining INTEGER NOT NULL CHECK(remaining>=0));
  CREATE TABLE IF NOT EXISTS sc_leg_history(shipment TEXT NOT NULL REFERENCES sc_shipments(id),tick INTEGER NOT NULL,link INTEGER NOT NULL REFERENCES sc_links(id),PRIMARY KEY(shipment,tick));
+ CREATE TABLE IF NOT EXISTS sc_legacy_transit(shipment TEXT PRIMARY KEY REFERENCES sc_shipments(id));
+ CREATE TABLE IF NOT EXISTS sc_freight(shipment TEXT PRIMARY KEY REFERENCES sc_shipments(id),carrier INTEGER NOT NULL REFERENCES sc_entities(id),prepaid INTEGER NOT NULL CHECK(prepaid>=0));
+ CREATE TABLE IF NOT EXISTS sc_leg_cost(shipment TEXT NOT NULL,tick INTEGER NOT NULL,cost INTEGER NOT NULL CHECK(cost>=0),PRIMARY KEY(shipment,tick),FOREIGN KEY(shipment,tick) REFERENCES sc_leg_history(shipment,tick));
+ CREATE TABLE IF NOT EXISTS sc_condition(link INTEGER PRIMARY KEY REFERENCES sc_links(id),health INTEGER NOT NULL CHECK(health BETWEEN 0 AND 10000),wear INTEGER NOT NULL CHECK(wear BETWEEN 0 AND 10000));
+ CREATE TABLE IF NOT EXISTS sc_power_config(slot INTEGER PRIMARY KEY CHECK(slot=1),loss_bp INTEGER NOT NULL CHECK(loss_bp BETWEEN 0 AND 9999));
+ CREATE TABLE IF NOT EXISTS sc_power_line(id INTEGER PRIMARY KEY,origin INTEGER NOT NULL,destination INTEGER NOT NULL,capacity INTEGER NOT NULL CHECK(capacity>=0),open INTEGER NOT NULL CHECK(open IN(0,1)));
+ CREATE TABLE IF NOT EXISTS sc_power_generation(bus INTEGER PRIMARY KEY,capacity INTEGER NOT NULL CHECK(capacity>=0));
+ CREATE TABLE IF NOT EXISTS sc_power_load(firm INTEGER PRIMARY KEY REFERENCES sc_entities(id),bus INTEGER NOT NULL UNIQUE,demand INTEGER NOT NULL CHECK(demand>=0),per_batch INTEGER NOT NULL CHECK(per_batch>0));
+ CREATE TABLE IF NOT EXISTS sc_power_result(tick INTEGER NOT NULL,firm INTEGER NOT NULL,served INTEGER NOT NULL,PRIMARY KEY(tick,firm));
  CREATE TABLE IF NOT EXISTS sc_cycles(tick INTEGER PRIMARY KEY CHECK(tick>0),request TEXT NOT NULL);
  CREATE TABLE IF NOT EXISTS sc_results(tick INTEGER NOT NULL REFERENCES sc_cycles(tick),seq INTEGER NOT NULL,quantity INTEGER NOT NULL,net INTEGER NOT NULL,vat INTEGER NOT NULL,PRIMARY KEY(tick,seq));")?;Ok(())
 }
@@ -70,7 +79,11 @@ fn reorder(target:i64,on_hand:i64,in_transit:i64)->R<i64>{
  if target<0||on_hand<0||in_transit<0{return Err("invalid stock position".into());}
  Ok(target.saturating_sub(add(on_hand,in_transit)?).max(0))
 }
-fn receive(c:&Connection,tick:i64)->R<()>{
+fn receive(c:&rusqlite::Transaction<'_>,tick:i64)->R<()>{
+ // Legacy saves lack exact segment position. Preserve original ETA and
+ // corridor-wide pause rather than fabricating a position or delivering early.
+ c.execute("INSERT OR IGNORE INTO sc_legacy_transit SELECT s.id FROM sc_shipments s WHERE s.received IS NULL AND EXISTS(SELECT 1 FROM sc_shipment_path p WHERE p.shipment=s.id) AND NOT EXISTS(SELECT 1 FROM sc_progress p WHERE p.shipment=s.id)",[])?;
+ c.execute("UPDATE sc_shipments SET arrival=arrival+1 WHERE received IS NULL AND id IN(SELECT shipment FROM sc_legacy_transit) AND EXISTS(SELECT 1 FROM sc_shipment_path p JOIN sc_links l ON l.id=p.link LEFT JOIN sc_condition k ON k.link=l.id WHERE p.shipment=sc_shipments.id AND (l.open=0 OR COALESCE(k.health,10000)=0))",[])?;
  // Advance an occupied segment only while open. At intermediate terminals,
  // choose a fresh route; a blocked segment cannot be teleported around.
  let mut stmt=c.prepare("SELECT p.shipment,p.node,p.destination,p.edge,p.remaining,s.qty FROM sc_progress p JOIN sc_shipments s ON s.id=p.shipment WHERE s.received IS NULL ORDER BY p.shipment")?;
@@ -78,7 +91,7 @@ fn receive(c:&Connection,tick:i64)->R<()>{
  drop(stmt);
  for(id,mut node,destination,edge,remaining,qty)in rows{
   if let Some(e)=edge{
-   let(to,open):(i64,bool)=c.query_row("SELECT destination,open FROM sc_links WHERE id=?1",[e],|r|Ok((r.get(0)?,r.get(1)?)))?;
+   let(to,open):(i64,bool)=c.query_row("SELECT l.destination,(l.open=1 AND COALESCE(k.health,10000)>0) FROM sc_links l LEFT JOIN sc_condition k ON k.link=l.id WHERE l.id=?1",[e],|r|Ok((r.get(0)?,r.get(1)?)))?;
    if !open{continue;}
    if remaining>1{c.execute("UPDATE sc_progress SET remaining=remaining-1 WHERE shipment=?1",[&id])?;continue;}
    node=to;
@@ -98,23 +111,61 @@ fn receive(c:&Connection,tick:i64)->R<()>{
  let mut st=c.prepare("SELECT s.id,s.buyer,s.good,s.qty,s.value FROM sc_shipments s LEFT JOIN sc_progress p ON p.shipment=s.id WHERE s.received IS NULL AND s.arrival<=?1 AND (p.shipment IS NULL OR (p.node=p.destination AND p.edge IS NULL)) ORDER BY s.arrival,s.id")?;
  let rows=st.query_map([tick],|r|Ok((r.get::<_,String>(0)?,r.get::<_,i64>(1)?,r.get::<_,i64>(2)?,r.get::<_,i64>(3)?,r.get::<_,i64>(4)?)))?.collect::<Result<Vec<_>,_>>()?;
  drop(st);
- for(id,buyer,good,q,v)in rows{let(q0,v0)=stock(c,buyer,good)?;put(c,buyer,good,add(q0,q)?,add(v0,v)?)?;c.execute("UPDATE sc_shipments SET received=?1 WHERE id=?2 AND received IS NULL",params![tick,id])?;}
+ for(id,buyer,good,q,mut v)in rows{
+  if let Some((carrier,prepaid))=c.query_row("SELECT carrier,prepaid FROM sc_freight WHERE shipment=?1",[&id],|r|Ok((r.get::<_,i64>(0)?,r.get::<_,i64>(1)?))).optional()?{
+   let actual:i64=c.query_row("SELECT COALESCE(SUM(cost),0) FROM sc_leg_cost WHERE shipment=?1",[&id],|r|r.get(0))?;
+   let extra=actual.saturating_sub(prepaid).max(0);
+   if extra>0{
+    // Agreed candidate policy: positive actual-cost delta payable at delivery.
+    // If unpaid, keep goods in transit inventory, never create negative cash.
+    if bal(c,buyer,1000)?<extra{continue;}
+    post(c,&format!("freight:{id}"),&[book(buyer,vec![line(1200,true,extra),line(1000,false,extra)]),book(carrier,vec![line(1000,true,extra),line(4400,false,extra)])])?;
+    v=add(v,extra)?;c.execute("UPDATE sc_shipments SET value=?1 WHERE id=?2",params![v,id])?;
+   }
+  }
+  let(q0,v0)=stock(c,buyer,good)?;put(c,buyer,good,add(q0,q)?,add(v0,v)?)?;
+  c.execute("UPDATE sc_shipments SET received=?1 WHERE id=?2 AND received IS NULL",params![tick,id])?;
+ }
  Ok(())
 }
 fn dispatch(c:&Connection,tick:i64,edge:i64,q:i64,id:&str)->R<()>{
  c.execute("INSERT INTO sc_dispatch VALUES(?1,?2,?3) ON CONFLICT(tick,link) DO UPDATE SET quantity=quantity+excluded.quantity",params![tick,edge,q])?;
- c.execute("INSERT INTO sc_leg_history VALUES(?1,?2,?3)",params![id,tick,edge])?;Ok(())
+ c.execute("INSERT INTO sc_leg_history VALUES(?1,?2,?3)",params![id,tick,edge])?;
+ let tariff:i64=c.query_row("SELECT tariff FROM sc_links WHERE id=?1",[edge],|r|r.get(0))?;
+ c.execute("INSERT INTO sc_leg_cost VALUES(?1,?2,?3)",params![id,tick,mul(q,tariff)?])?;Ok(())
 }
 fn transport(c:&Connection,tick:i64,from:i64,to:i64)->R<Option<statecraft_reuse_qualification::infrastructure::Route>>{transport_min(c,tick,from,to,1)}
 fn transport_min(c:&Connection,tick:i64,from:i64,to:i64,minimum:i64)->R<Option<statecraft_reuse_qualification::infrastructure::Route>>{
  use statecraft_reuse_qualification::infrastructure::{Link,Mode,route};
- let mut st=c.prepare("SELECT l.id,l.origin,l.destination,l.mode,l.days,l.tariff,MAX(0,l.capacity-COALESCE(d.quantity,0)),l.open FROM sc_links l LEFT JOIN sc_dispatch d ON d.link=l.id AND d.tick=?1 ORDER BY l.id")?;
+ let mut st=c.prepare("SELECT l.id,l.origin,l.destination,l.mode,l.days,l.tariff,MAX(0,(l.capacity/10000)*COALESCE(k.health,10000)+(l.capacity%10000)*COALESCE(k.health,10000)/10000-COALESCE(d.quantity,0)),l.open FROM sc_links l LEFT JOIN sc_dispatch d ON d.link=l.id AND d.tick=?1 LEFT JOIN sc_condition k ON k.link=l.id ORDER BY l.id")?;
  let links=st.query_map([tick],|r|{
   let mode:String=r.get(3)?;
   Ok(Link{id:r.get(0)?,from:r.get(1)?,to:r.get(2)?,mode:match mode.as_str(){"rail"=>Mode::Rail,"sea"=>Mode::Sea,_=>Mode::Road},days:r.get(4)?,tariff:r.get(5)?,capacity:r.get(6)?,open:r.get(7)?})
  })?.collect::<Result<Vec<_>,_>>()?;
  let links:Vec<_>=links.into_iter().filter(|l|l.capacity>=minimum as u64).collect();
  Ok(route(&links,u64::try_from(from)?,u64::try_from(to)?)?)
+}
+fn power_budget(c:&Connection,tick:i64)->R<BTreeMap<i64,i64>>{
+ use statecraft_reuse_qualification::infrastructure::{PowerLine,power_with_loss};
+ let loss:Option<u16>=c.query_row("SELECT loss_bp FROM sc_power_config WHERE slot=1",[],|r|r.get(0)).optional()?;
+ let mut loads=c.prepare("SELECT firm,bus,demand,per_batch FROM sc_power_load ORDER BY firm")?;
+ let loads=loads.query_map([],|r|Ok((r.get::<_,i64>(0)?,r.get::<_,u64>(1)?,r.get::<_,u64>(2)?,r.get::<_,i64>(3)?)))?.collect::<Result<Vec<_>,_>>()?;
+ if loads.is_empty(){return Ok(BTreeMap::new());}
+ let loss=loss.ok_or("missing power configuration")?;
+ let mut st=c.prepare("SELECT id,origin,destination,capacity,open FROM sc_power_line ORDER BY id")?;
+ let lines=st.query_map([],|r|Ok(PowerLine{id:r.get(0)?,from:r.get(1)?,to:r.get(2)?,capacity:r.get(3)?,open:r.get(4)?}))?.collect::<Result<Vec<_>,_>>()?;
+ let mut st=c.prepare("SELECT bus,capacity FROM sc_power_generation ORDER BY bus")?;
+ let gen=st.query_map([],|r|Ok((r.get::<_,u64>(0)?,r.get::<_,u64>(1)?)))?.collect::<Result<Vec<_>,_>>()?;
+ let demand=loads.iter().map(|&(_,n,q,_)|(n,q)).collect::<Vec<_>>();
+ let(p,_loss)=power_with_loss(&lines,&gen,&demand,loss)?;
+ let mut budgets=BTreeMap::new();
+ for(f,b,_,per)in loads{
+  if entity(c,f)?.0!="firm"{return Err("invalid power consumer".into());}
+  let served=i64::try_from(p.consumers[&b])?;
+  c.execute("INSERT INTO sc_power_result VALUES(?1,?2,?3)",params![tick,f,served])?;
+  budgets.insert(f,served/per);
+ }
+ Ok(budgets)
 }
 fn add(a:i64,b:i64)->R<i64>{Ok(a.checked_add(b).ok_or("overflow")?)}
 fn mul(a:i64,b:i64)->R<i64>{Ok(a.checked_mul(b).ok_or("overflow")?)}
@@ -162,7 +213,9 @@ pub fn run(c:&mut Connection,cycle:&Cycle)->R<bool>{
  let revision:i64=tx.query_row("SELECT revision FROM pd_revision WHERE slot=1",[],|r|r.get(0))?;
  if revision<=0||revision!=cycle.population_revision{return Err("stale demographic snapshot".into());}
  let before=reconcile(&tx)?;
+ tx.execute("UPDATE sc_condition SET health=MAX(0,health-wear)",[])?;
  receive(&tx,cycle.tick)?;
+ let power=power_budget(&tx,cycle.tick)?;
  let mut labor:BTreeMap<i64,Vec<(i64,i64)>>=BTreeMap::new();let mut workers=BTreeSet::new();
  {let mut st=tx.prepare("SELECT k.person,k.firm,k.wage FROM sc_contract k WHERE start<=?1 AND end>=?1 AND NOT EXISTS(SELECT 1 FROM sc_termination t WHERE t.person=k.person AND t.start=k.start AND t.effective<=?1) ORDER BY k.person")?;
  for row in st.query_map([cycle.tick],|r|Ok((r.get::<_,i64>(0)?,r.get::<_,i64>(1)?,r.get::<_,i64>(2)?)))?{
@@ -177,7 +230,7 @@ pub fn run(c:&mut Connection,cycle:&Cycle)->R<bool>{
   let (quantity,net,vat)=match step{
    Step::Produce{firm,inputs,output,units,capacity,batches_per_worker}=>{
     if entity(&tx,*firm)?.0!="firm"||!produced.insert(*firm)||*output<=0||*units<=0||*capacity<0||*batches_per_worker<=0{return Err("invalid production".into());}
-    let mut keys=BTreeSet::new();let mut batches=*capacity;
+    let mut keys=BTreeSet::new();let mut batches=(*capacity).min(*power.get(firm).unwrap_or(&i64::MAX));
     let staff=labor.get(firm).cloned().unwrap_or_default();
     batches=batches.min(mul(i64::try_from(staff.len())?,*batches_per_worker)?);
     for &(g,n) in inputs{
@@ -237,7 +290,9 @@ pub fn run(c:&mut Connection,cycle:&Cycle)->R<bool>{
       let(q0,v0)=stock(&tx,*buyer,*good)?;
       if lead==0{put(&tx,*buyer,*good,add(q0,q)?,add(v0,net)?)?;}else{
        tx.execute("INSERT INTO sc_shipments(id,buyer,good,qty,value,arrival) VALUES(?1,?2,?3,?4,?5,?6)",params![key,buyer,good,q,add(net,shipping)?,add(cycle.tick,lead)?])?;
-       if let Some(ref p)=path{for (j,&edge) in p.edges.iter().enumerate(){
+       if let Some(ref p)=path{
+        tx.execute("INSERT INTO sc_freight VALUES(?1,?2,?3)",params![key,carrier.ok_or("carrier required")?,shipping])?;
+        for (j,&edge) in p.edges.iter().enumerate(){
         tx.execute("INSERT INTO sc_shipment_path VALUES(?1,?2,?3)",params![key,j as i64,i64::try_from(edge)?])?;
         if j==0{
          let e=i64::try_from(edge)?;let days:i64=tx.query_row("SELECT days FROM sc_links WHERE id=?1",[e],|r|r.get(0))?;
@@ -334,6 +389,27 @@ mod tests{
   for tick in 2..=4{run(&mut c,&Cycle{tick,population_revision:1,steps:vec![idle(2),idle(3)]}).unwrap();if tick<4{assert_eq!(stock(&c,2,1).unwrap().0,0);}}
   assert_eq!(stock(&c,2,1).unwrap().0,10);
   let mut st=c.prepare("SELECT link FROM sc_leg_history ORDER BY tick").unwrap();let legs=st.query_map([],|r|r.get::<_,i64>(0)).unwrap().collect::<Result<Vec<_>,_>>().unwrap();assert_eq!(legs,[1,3,4]);
+  assert_eq!(bal(&c,5,1000).unwrap(),50);assert_eq!(stock(&c,2,1).unwrap().1,550);
+ }
+ #[test]fn energy_shortage_reduces_output(){
+  let mut c=setup(10);
+  c.execute_batch("INSERT INTO sc_power_config VALUES(1,1000); INSERT INTO sc_power_generation VALUES(1,10); INSERT INTO sc_power_line VALUES(1,1,2,10,1); INSERT INTO sc_power_load VALUES(2,2,10,3);").unwrap();
+  run(&mut c,&plan()).unwrap();assert_eq!(result(&c,2),6);assert_eq!(result(&c,5),6);
+  assert_eq!(c.query_row("SELECT served FROM sc_power_result WHERE tick=1 AND firm=2",[],|r|r.get::<_,i64>(0)).unwrap(),9);
+ }
+ #[test]fn legacy_migration_preserves_eta(){
+  let mut c=setup(10);
+  c.execute_batch("UPDATE sc_entities SET territory=1 WHERE id=1; INSERT INTO sc_entities VALUES(5,'firm',0); INSERT INTO sc_links VALUES(1,1,0,'road',2,3,10,1);").unwrap();
+  let idle=|firm|Step::Produce{firm,inputs:vec![(1,2)],output:3,units:2,capacity:0,batches_per_worker:5};
+  let cycle=|tick,steps|Cycle{tick,population_revision:1,steps};
+  run(&mut c,&cycle(1,vec![Step::RoutedProcure{seller:1,buyer:2,good:1,target:10,price:50,vat_bp:1000,carrier:5},idle(2),idle(3)])).unwrap();
+  // Recreate old persisted representation: no segment, freight metadata or history.
+  c.execute_batch("DELETE FROM sc_leg_cost; DELETE FROM sc_leg_history; DELETE FROM sc_freight; DELETE FROM sc_progress; UPDATE sc_links SET open=0 WHERE id=1;").unwrap();
+  run(&mut c,&cycle(2,vec![idle(2),idle(3)])).unwrap();
+  assert_eq!(c.query_row("SELECT COUNT(*) FROM sc_legacy_transit",[],|r|r.get::<_,i64>(0)).unwrap(),1);
+  c.execute("UPDATE sc_links SET open=1 WHERE id=1",[]).unwrap();
+  run(&mut c,&cycle(3,vec![idle(2),idle(3)])).unwrap();assert_eq!(stock(&c,2,1).unwrap().0,0);
+  run(&mut c,&cycle(4,vec![idle(2),idle(3)])).unwrap();assert_eq!(stock(&c,2,1).unwrap().0,10);
  }
  #[test]fn routed_capacity_freight_outage(){
   let mut c=setup(10);

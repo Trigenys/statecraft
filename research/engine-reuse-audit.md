@@ -174,3 +174,6 @@ Prior Stockpyl adaptation qualified in domain CI 49565378966. Petgraph stable ve
 
 ## v0.13 — Infrastructure closure
 IP-01 green domain and reuse CI; 11 partial reuse-qualified workstreams. New IP-02/03 candidates documented in infrastructure.md; Petgraph actual max-flow reuse, no PyPSA import. No production acceptance.
+
+## v0.14 — Lifecycle closure
+1190e36 all nine workflows green. See infrastructure.md for new energy/industrial coupling, freight reconciliation, compatibility and maintenance/duration candidate scope. No new dependency or production acceptance.
