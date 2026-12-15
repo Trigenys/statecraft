@@ -6,6 +6,11 @@ var rig: Node3D
 var head: MeshInstance3D
 var eye_mesh: MeshInstance3D
 var hair_mesh: MeshInstance3D
+var outfit_mesh: MeshInstance3D
+var bust_mesh: MeshInstance3D
+var outfit_catalog: Array = []
+var outfit_select: OptionButton
+var portrait_camera: Camera3D
 var hair_catalog: Array = []
 var hair_select: OptionButton
 var hair_color_select: OptionButton
@@ -105,6 +110,7 @@ func _ready() -> void:
     viewport.add_child(camera)
     camera.look_at(Vector3.ZERO)
     camera.current=true
+    portrait_camera=camera
     var env:=WorldEnvironment.new()
     env.environment=Environment.new()
     env.environment.background_mode=Environment.BG_COLOR
@@ -154,6 +160,16 @@ func _ready() -> void:
     hair_select.item_selected.connect(change_hair)
     hair_color_select.item_selected.connect(change_hair_color)
     change_hair(0)
+    outfit_select=OptionButton.new()
+    outfit_select.add_item("Portrait visage")
+    controls.add_child(outfit_select)
+    if FileAccess.file_exists("res://data/outfit-catalog.json"):
+        var wardrobe: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://data/outfit-catalog.json"))
+        assert(wardrobe.status=="CC0_WARDROBE_CANDIDATE")
+        outfit_catalog=wardrobe.styles
+        for outfit in outfit_catalog: outfit_select.add_item(outfit.label)
+    outfit_select.item_selected.connect(change_outfit)
+    change_outfit(0)
     for control in morph_controls:
         var morph_label:=Label.new()
         morph_label.text=control.label
@@ -189,6 +205,8 @@ func _ready() -> void:
         hair_color_select.select(0)
         change_hair(0)
         change_hair_color(0)
+        outfit_select.select(0)
+        change_outfit(0)
     )
     change_tone(0)
     if qualifying: call_deferred("qualify")
@@ -221,6 +239,37 @@ func change_hair_color(index: int) -> void:
     appearance.record("hair_color",index)
     if is_instance_valid(hair_mesh):
         hair_mesh.material_override.albedo_color=HAIR_COLORS[index]
+func change_outfit(index: int) -> void:
+    for old in [outfit_mesh,bust_mesh]:
+        if is_instance_valid(old):
+            rig.remove_child(old)
+            old.queue_free()
+    outfit_mesh=null
+    bust_mesh=null
+    if index==0:
+        appearance.record("outfit","none")
+        portrait_camera.position=Vector3(0,0.06,2.1)
+        portrait_camera.look_at(Vector3.ZERO)
+        return
+    var style: Dictionary=outfit_catalog[index-1]
+    var data: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://data/"+style.file))
+    bust_mesh=MeshInstance3D.new()
+    bust_mesh.mesh=make_mesh(data.bust,morph_controls)
+    bust_mesh.material_override=color_material
+    rig.add_child(bust_mesh)
+    outfit_mesh=MeshInstance3D.new()
+    outfit_mesh.mesh=make_mesh(data.garment,morph_controls)
+    var mat:=StandardMaterial3D.new()
+    mat.albedo_texture=load_texture(style.texture)
+    mat.roughness=0.8
+    mat.cull_mode=BaseMaterial3D.CULL_DISABLED
+    outfit_mesh.material_override=mat
+    rig.add_child(outfit_mesh)
+    appearance.record("outfit",style.id)
+    for control in morph_controls:
+        change_morph(float(appearance.values.get(control.id+"_percent",0))/100.0,control)
+    portrait_camera.position=Vector3(0,-0.36,3.8)
+    portrait_camera.look_at(Vector3(0,-0.36,0))
 func change_morph(value: float, control: Dictionary) -> void:
     appearance.record(control.id+"_percent",roundi(value*100))
     Blend.apply_to_character(rig,control.positive,maxf(0,value))
@@ -274,5 +323,25 @@ func qualify() -> void:
         change_hair(0)
         assert(hair_mesh==null and appearance.values.hair_style=="none")
         print("STATECRAFT_HAIR_PREVIEW_OK")
+    if "--qualify-wardrobe" in OS.get_cmdline_user_args():
+        assert(outfit_catalog.size()==5 and hair_catalog.size()==5)
+        hair_select.select(1)
+        change_hair(1)
+        for i in range(1,outfit_catalog.size()+1):
+            outfit_select.select(i)
+            change_outfit(i)
+            assert(is_instance_valid(bust_mesh) and is_instance_valid(outfit_mesh))
+            assert(outfit_mesh.mesh.get_blend_shape_count()==16 and bust_mesh.mesh.get_blend_shape_count()==16)
+            assert(outfit_mesh.material_override.albedo_texture!=null)
+            assert(appearance.values.outfit==outfit_catalog[i-1].id)
+            change_morph(0.55,morph_controls[0])
+            assert(is_equal_approx(outfit_mesh.get_blend_shape_value(outfit_mesh.find_blend_shape_by_name(morph_controls[0].positive)),0.55))
+            assert(is_equal_approx(bust_mesh.get_blend_shape_value(bust_mesh.find_blend_shape_by_name(morph_controls[0].positive)),0.55))
+            await get_tree().process_frame
+            await RenderingServer.frame_post_draw
+            assert(get_viewport().get_texture().get_image().save_png("res://capture-outfit-"+outfit_catalog[i-1].id+".png")==OK)
+        change_outfit(0)
+        assert(outfit_mesh==null and bust_mesh==null and appearance.values.outfit=="none")
+        print("STATECRAFT_WARDROBE_PREVIEW_OK")
     print("STATECRAFT_CONFIGURA_MPFB_OK")
     get_tree().quit(0)

@@ -7,6 +7,11 @@ from build_head import SOURCES,CONTROLS,TARGET_ROOT,get,read_obj,topology,surfac
 STYLES={'afro01':'Afro','short01':'Court','bob01':'Carré','braid01':'Tresse','long01':'Long'}
 CATALOG='https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html'
 ARCHIVES=['https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip','https://files2.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip']
+ARCHIVE_SHA256='b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107'
+def verify_archive(path):
+    with path.open('rb') as f:actual=hashlib.file_digest(f,'sha256').hexdigest()
+    if actual!=ARCHIVE_SHA256:raise ValueError(f'Unapproved system asset archive SHA256: {actual}')
+    return actual
 def digest(raw):return hashlib.sha256(raw).hexdigest()
 def member(z,name,maxsize=32*1024*1024):
     info=z.getinfo(name)
@@ -61,6 +66,7 @@ def checked_transfer(delta,ids,weights,scale):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--cache',type=Path,required=True);p.add_argument('--archive',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--source-url',required=True);a=p.parse_args()
     if a.source_url not in ARCHIVES:raise ValueError('Unapproved archive source')
+    archive_sha=verify_archive(a.archive)
     a.out.mkdir(parents=True,exist_ok=True)
     obj,groups=map(lambda s:get(a.cache,s),SOURCES)
     base,_,faces=read_obj(obj);g=json.loads(groups.read_text())
@@ -115,7 +121,6 @@ def main():
             data={**surface(v,tri,ids),'uv':tex.round(7).tolist(),'indices':idx[:,[0,2,1]].ravel().tolist(),'shapes':shapes}
             file='hair-'+style+'.json';(a.out/file).write_text(json.dumps(data,separators=(',',':')),encoding='utf-8')
             entries.append({'id':style,'label':label,'file':file,'texture':texture,'license':'CC0-1.0','sources':sources,'vertex_count':len(ids),'triangle_count':len(tri),'mapping_stats':stats})
-    with a.archive.open('rb') as f:archive_sha=hashlib.file_digest(f,'sha256').hexdigest()
     result={'status':'CC0_HAIR_CANDIDATE','catalog_url':CATALOG,'source_url':a.source_url,'archive_sha256':archive_sha,'base_revision':REV,'styles':entries}
     (a.out/'hair-catalog.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
     print('STATECRAFT_HAIR_IMPORT_OK',len(entries),archive_sha)

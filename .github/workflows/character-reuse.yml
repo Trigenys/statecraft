@@ -37,7 +37,9 @@ jobs:
             research/characters/godot/third_party/configura/LICENSE
             research/characters/licenses/
       - name: Proxy mapping regression tests
-        run: python research/characters/test_proxy_mapping.py
+        run: |
+          python research/characters/test_proxy_mapping.py
+          python research/characters/test_wardrobe.py
       - name: Fetch official CC0 system pack and import selected hairstyles
         run: |
           set -euo pipefail
@@ -47,6 +49,7 @@ jobs:
             curl --fail --location --retry 2 --max-time 180 "$source" -o /tmp/system-assets.zip
           fi
           python research/characters/build_hair.py --cache /tmp/mpfb --archive /tmp/system-assets.zip --source-url "$source" --out research/characters/godot/data
+          printf "%s\n" "$source" > /tmp/system-assets-source.txt
       - name: Qualify hairstyle selection, morph synchronization and screenshots
         run: |
           set -o pipefail
@@ -60,6 +63,22 @@ jobs:
           path: |
             research/characters/godot/capture-hair-*.png
             research/characters/godot/data/hair-*
+      - name: Import pinned wardrobe and masked bust
+        run: |
+          python research/characters/build_wardrobe.py --cache /tmp/mpfb --archive /tmp/system-assets.zip --source-url "$(cat /tmp/system-assets-source.txt)" --out research/characters/godot/data
+      - name: Qualify wardrobe, combined hair and morphs
+        run: |
+          set -o pipefail
+          timeout 180s xvfb-run -a /tmp/godot/Godot_v4.3-stable_linux.x86_64 --rendering-method gl_compatibility --path research/characters/godot -- --qualify --qualify-wardrobe 2>&1 | tee /tmp/wardrobe.log
+          grep STATECRAFT_WARDROBE_PREVIEW_OK /tmp/wardrobe.log
+          if grep -E "SCRIPT ERROR|Shader compilation failed|SHADER ERROR" /tmp/wardrobe.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: character-wardrobe-candidate
+          if-no-files-found: error
+          path: |
+            research/characters/godot/capture-outfit-*.png
+            research/characters/godot/data/outfit-*
   social:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
