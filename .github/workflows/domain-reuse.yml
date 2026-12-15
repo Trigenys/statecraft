@@ -93,6 +93,7 @@ jobs:
           python -m pip freeze --all > /tmp/household-dependencies.txt
           curl --fail --location --retry 3 https://raw.githubusercontent.com/ActivitySim/populationsim/64449c8a0c345d654a1f30fa4cd237abea67656f/populationsim/integerizing/smart_round.py -o /tmp/smart_round.py
           curl --fail --location --retry 3 https://raw.githubusercontent.com/ActivitySim/populationsim/64449c8a0c345d654a1f30fa4cd237abea67656f/LICENSE.txt -o /tmp/populationsim-LICENSE.txt
+          python research/reuse/household_controls_test.py
           python research/reuse/household_synthesis.py /tmp/smart_round.py /tmp/households.json
           curl --fail --location --retry 3 https://raw.githubusercontent.com/datasets/world-population-prospects/ac1b6168e969b435827f625b5fb9b2bd7d967e99/data/population-indicators.csv -o /tmp/wpp.csv
           python research/reuse/wpp_import.py /tmp/wpp.csv /tmp/wpp-pack.json

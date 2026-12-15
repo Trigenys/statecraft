@@ -4,6 +4,7 @@ use rusqlite::{Connection,TransactionBehavior,OptionalExtension,params};
 use statecraft_reuse_qualification::market::{self,Buy,Sell,PriceRule};
 use std::collections::BTreeSet;
 pub mod population;
+pub mod finance;
 type R<T>=Result<T,Box<dyn std::error::Error>>;
 pub fn init(c:&Connection)->R<()>{
     c.execute_batch("PRAGMA foreign_keys=ON;

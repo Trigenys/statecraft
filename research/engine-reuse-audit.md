@@ -156,3 +156,6 @@ At b7e62ac all nine workflows green, demographic proof run 49555228574: 9 IPF it
 
 ## v0.7 — Complementary reuse closure
 Three pinned sources added (23 total); PopulationSim, WPP-derived data and Beankeeper. See [closure candidates](reuse/closure.md). Prior market/household test CI successful; new exact household controls, demographic data import, SQLite cash/stock settlement and named population snapshot tests prepared. No new qualification claim until CI succeeds.
+
+## v0.8 — Finance extension and verified baseline
+Domain CI 49560113384 all five jobs green. See [closure candidates](reuse/closure.md) for proof and scope of new Beankeeper amortization, company sale/tax and FX journal tests. UN 2026 household data source located but actual workbook ingestion pending. OpenFisca reference candidate only. No new repo counted or production qualification implied.
