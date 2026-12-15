@@ -4,6 +4,8 @@ on:
     paths:
       - 'research/reuse/**'
       - 'db/schema/*situation_reference.py'
+      - 'db/schema/situation_native_oracle.py'
+      - 'db/schema/qualify_justice_reference.py'
       - '.github/workflows/domain-reuse.yml'
   workflow_dispatch:
 permissions:
@@ -147,3 +149,25 @@ jobs:
         with:
           name: institution-lock-candidate
           path: research/reuse/institution/Cargo.lock
+  situation-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install 'git+https://github.com/pytransitions/transitions.git@f970687f48f807dd5974f59c4d76abed2bd1e7bd'
+          python db/schema/situation_native_oracle.py /tmp/situation-traces.tsv
+          rustup toolchain install 1.100.1 --profile minimal
+          cargo +1.100.1 test --manifest-path research/reuse/situation-native/Cargo.toml
+          cargo +1.100.1 run --manifest-path research/reuse/situation-native/Cargo.toml -- /tmp/situation-traces.tsv
+          cargo +1.100.1 run --manifest-path research/reuse/situation-native/Cargo.toml --locked --offline -- /tmp/situation-traces.tsv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: situation-native-candidate
+          if-no-files-found: error
+          path: |
+            /tmp/situation-traces.tsv
+            research/reuse/situation-native/Cargo.lock
