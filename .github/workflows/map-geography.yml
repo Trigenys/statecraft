@@ -1,0 +1,37 @@
+name: MAP geographic acquisition
+on:
+  pull_request:
+    paths:
+      - 'research/cartography/**'
+      - '.github/workflows/map-geography.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'geopandas==1.0.1' 'shapely==2.0.7' 'matplotlib==3.10.1'
+      - run: python research/cartography/acquire.py --cache /tmp/map-source --out /tmp/map-pack
+      - run: python research/cartography/acquire.py --cache /tmp/map-source --out /tmp/map-replay --offline --lock /tmp/map-pack/observed-source-digests.json
+      - run: |
+          python - <<'PY'
+          import json,pathlib
+          a=pathlib.Path('/tmp/map-pack')
+          b=pathlib.Path('/tmp/map-replay')
+          for f in a.glob('*.geojson'):
+              assert f.read_bytes()==(b/f.name).read_bytes(),f.name
+          print('Offline locked geometry replay verified')
+          PY
+      - run: |
+          python research/cartography/render_geometry.py /tmp/map-pack --scale 50m
+          python research/cartography/render_geometry.py /tmp/map-pack --scale 10m
+      - uses: actions/upload-artifact@v4
+        with:
+          name: map-cameroon-candidate
+          path: /tmp/map-pack/

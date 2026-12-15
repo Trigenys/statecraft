@@ -1,0 +1,18 @@
+# MAP Engineering — approved direction / candidate implementation
+
+Scope: real world geography, offline rendering, no manual fictional polygons masquerading as production map. Cameroon is visual qualification area only, not a ratified playable country. Prior geometric C01 map retained only as historical layout prototype, superseded visually.
+
+## MAP-01 options
+- Geodot (https://github.com/boku-ilen/geodot-plugin): GIS import, raster/vector extraction, evaluate native dependency and Android burden.
+- Terrain3D (https://tokisan.com/terrain3d/): heightmaps and 3D terrain, not a full political map engine.
+- Godotiles (https://github.com/ziv/godotiles): Rust tile lifecycle, LOD/cache approach, check version/license/platform, avoid provider-runtime dependencies.
+- Candidate: offline Python/GDAL-style compilation and lightweight Godot renderer, shared Rust geographical keys. No plugin adoption before actual prototype, Android and license audit. Reuse algorithms where qualified rather than fork by default.
+
+## MAP-02/03 delivered candidate
+sources.json lists real Natural Earth 50m/10m country/rivers/places archives, separate planned DEM/OSM. acquire.py clips to Central Africa bbox, validates geometry, records upstream versions where present, hashes sources/outputs and can replay locked offline. Display IDs are not authoritative territory IDs. Natural Earth de facto maps do not establish legal boundaries. CDN URLs mutable: first CI captures digests, commit approved source lock after review. The workflow renders two vector layers and uploads actual artifacts, not visual acceptance. No generated assets checked into git yet. Dependencies direct pinned, transitive lock open.
+
+## MAP-04 actual local relief study
+A separate real shaded-relief composition was generated locally using basemap 2.0.0, basemap-data 2.0.0, matplotlib 3.10.8, Pillow 12.3.0; source shadedrelief.com via Basemap with historical GSHHG/GMT lines. Source imagery SHA256 e52e46e82d14f7d321a287c9c323603cbe0fe9c25861e191eadfcad4129a39d0; output SHA256 034ee9aeea058ed18e1e061c98259f2f702fbcd1487bc365ba1599d9b7b6ba96. Preview distributed in conversation only; not checked into repository. No Copernicus data or OSM downloaded locally (network unavailable), dates/licences and source boundaries not qualified. This is a real-geography visual study, not final fidelity or Godot rendering.
+
+## MAP-05/06/07/08
+Tile manifest with projection, bbox, LOD, source provenance and stable mapping to qualified territorial pack; offline texture and vector import with view bounds, memory limits, zoom, labels and picking. Political, economic, demographic, infrastructure and electoral layers derived solely from read models; no UI mutation of canonical state. Require no network in play, PC and Android snapshots, measured frame/tile latency and peak memory, visual inspection at world/continent/country/locality scales. No expansion of playable legal scope. MAP work tracked as sublots of C01/C02/A03/F02/R01; re-estimation after measured evidence, no gate acceptance.

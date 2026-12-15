@@ -20,3 +20,7 @@ Orientation approuvée. Trois écrans livrés pour revue; les trois moodboards o
 ## Planches sources v0.2
 
 Trois études originales, éditables en SVG : [territoire](boards/map.svg), [portraits](boards/portraits.svg), [scène](boards/scene.svg). Elles explorent les trois composantes d'une même direction approuvée, pas trois directions alternatives. Les variantes artistiques historiques sont documentées; les planches ne constituent pas des assets définitifs ni des illustrations photoréalistes. Revue visuelle et exports PNG restent ouverts.
+
+## Révision cartographique approuvée
+
+La carte polygonale est obsolète en tant que proposition artistique. Conserver uniquement comme wireframe historique. [MAP Engineering](../../cartography/README.md) remplace cette approche par des données géographiques réelles et qualification visuelle.
