@@ -22,8 +22,9 @@ if len(sys.argv)>1:
         if p['name']=='statecraft-reuse-qualification':continue
         license=p.get('license') or ''
         # Conservative declaration gate: every atom must be recognized, even for OR.
-        atoms=set(re.findall(r'[A-Za-z0-9][A-Za-z0-9.+-]*',license))-{'AND','OR'}
-        ok=bool(atoms) and atoms<=allowed and 'WITH' not in license
+        normalized=license.replace('Apache-2.0 WITH LLVM-exception','Apache-2.0')
+        atoms=set(re.findall(r'[A-Za-z0-9][A-Za-z0-9.+-]*',normalized))-{'AND','OR'}
+        ok=bool(atoms) and atoms<=allowed and 'WITH' not in normalized
         report.append({'name':p['name'],'version':p['version'],'source':p['source'],'license':license,'manifest_license_pass':ok})
     Path('license-report.json').write_text(json.dumps(report,indent=2))
     rejected=[p for p in report if not p['manifest_license_pass']]

@@ -1,8 +1,8 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "date": "2026-12-15",
   "baseline": "48ffcd43ad797825efccf09c50c6b31363ba3c30",
-  "status": "STATIC_COMPATIBILITY_REVIEWED_PARTIAL",
+  "status": "MODERN_PLATFORM_REQUALIFICATION_PENDING",
   "counting": {
     "engines": 16,
     "existing_reuse_engines": 3,
@@ -64,9 +64,14 @@
       "license": "MIT OR Apache-2.0",
       "status": "CANDIDATE",
       "scope": "Rust discrete-event framework; compare scheduler ordering, replay, concurrency, MSRV.",
-      "compatibility": "HEAD_BLOCKED",
+      "compatibility": "MODERN_REQUALIFICATION_REQUIRED",
       "head_requirement": "Rust 1.88",
       "candidate": {
+        "revision": "4aa826ab876391deb48a7aca9ad160e7d1f75e7f",
+        "version": "1.0.0",
+        "evidence": "Previously reviewed pinned manifest; now fits target platform by declared minimum, actual tests pending; stable release provenance check before adoption."
+      },
+      "previous_candidate": {
         "revision": "ff7d9de5e2db0fe3bf53ada663f10d85bf15dcfa",
         "version": "0.3.0",
         "minimum": "Rust 1.77",
@@ -125,9 +130,14 @@
       "license": "Apache-2.0",
       "status": "CANDIDATE",
       "scope": "Rust authorization policies; not institutional or legal rule semantics.",
-      "compatibility": "HEAD_BLOCKED",
+      "compatibility": "MODERN_REQUALIFICATION_REQUIRED",
       "head_requirement": "Rust 1.89",
       "candidate": {
+        "revision": "207437a0c3fe2a75901945f424846831ebc54bff",
+        "version": "4.16.0",
+        "evidence": "Previously reviewed pinned manifest; now fits target platform by declared minimum, actual tests pending; stable release provenance check before adoption."
+      },
+      "previous_candidate": {
         "revision": "cab0229d993e844d4364143b876752de22bc30a9",
         "version": "4.4.0",
         "minimum": "Rust 1.81",
@@ -160,7 +170,7 @@
       "license": "MIT",
       "status": "CANDIDATE",
       "scope": "Compare exact decimal arithmetic with existing scaled integers; no implicit canonical migration.",
-      "compatibility": "HEAD_PRERELEASE",
+      "compatibility": "STABLE_RELEASE_RESELECTION_REQUIRED_HEAD_ALPHA",
       "head_requirement": "2.0.0-alpha.0",
       "candidate": {
         "revision": "38ab8254ad77e0a612f8eef8f12a2f7febee3ff8",
@@ -176,7 +186,7 @@
       "license": "MIT OR Apache-2.0",
       "status": "CANDIDATE",
       "scope": "Network paths, connectivity and graph algorithms; deterministic tie-break wrapper.",
-      "compatibility": "HOLD_VERSION_SELECTION",
+      "compatibility": "STABLE_RELEASE_RESELECTION_REQUIRED_MUTABLE_HEAD",
       "head_requirement": "Rust 1.85 but workspace depends on mutable git branch 0.8; stable tag lookup unresolved"
     },
     {
@@ -195,9 +205,14 @@
       "license": "MIT",
       "status": "CANDIDATE",
       "scope": "Original 3.3.3 project requires Godot 4.4; candidate 3.0.0 declares 4.3. No runtime compatibility claim.",
-      "compatibility": "HEAD_BLOCKED",
+      "compatibility": "MODERN_REQUALIFICATION_REQUIRED",
       "head_requirement": "Godot 4.4 project config at v3.3.3",
       "candidate": {
+        "revision": "29e53fdd1e23ec675c032554e382a4da6b2643ac",
+        "version": "3.3.3",
+        "evidence": "Previously reviewed pinned manifest; now fits target platform by declared minimum, actual tests pending; stable release provenance check before adoption."
+      },
+      "previous_candidate": {
         "revision": "de14a11f10e18c779f9612129ba2608b00101bdb",
         "version": "3.0.0",
         "minimum": "Godot 4.3 declared project config",
@@ -211,9 +226,14 @@
       "license": "MIT OR Apache-2.0",
       "status": "CANDIDATE",
       "scope": "Dev-only property tests, reproducible seeds and shrinking.",
-      "compatibility": "HEAD_BLOCKED",
+      "compatibility": "MODERN_REQUALIFICATION_REQUIRED",
       "head_requirement": "Rust 1.88",
       "candidate": {
+        "revision": "70cf37d46b7d83393b6ed94c611f8c52209f585d",
+        "version": "1.12.0",
+        "evidence": "Previously reviewed pinned manifest; now fits target platform by declared minimum, actual tests pending; stable release provenance check before adoption."
+      },
+      "previous_candidate": {
         "revision": "e5b6c65be5cefc830cb92f48d94382f36b704284",
         "version": "1.6.0",
         "minimum": "Rust 1.65",
@@ -236,7 +256,7 @@
       "license": "CC0-1.0 declared; MIT shader components; lineage review required",
       "status": "CANDIDATE",
       "scope": "Godot 4.5+ MakeHuman-based creator; no import until upstream fork lineage and 4.3 compatibility verified.",
-      "compatibility": "HOLD_PROVENANCE_AND_VERSION",
+      "compatibility": "VERSION_BARRIER_REMOVED_PROVENANCE_PENDING",
       "head_requirement": "Godot 4.5+; chain of derivative code requires review"
     }
   ],
@@ -452,7 +472,8 @@
     "Natural Earth and MakeHuman system archive are datasets, not separate Git repositories. Godot, SQLite and Rust toolchain are transversal platform components excluded from count. Lutter, GSG, Open Historia and prior references remain historical separate inventory, not counted here.",
     "Godot 4.3, Rust 1.85.1, offline PC/Android remain candidate baseline. Evaluate version/MSRV and transitive dependencies before adoption. All canonical facts/commands remain owner-controlled.",
     "Do not conflate reusable candidate coverage with shipped code coverage. Cost labels P0/P1/P2 are priority, not guaranteed implementation estimates.",
-    "v0.2 corrects 3.3.3 Godot compatibility assertion and Configura source locator; 20 realm mappings are planning leads only, not owner reassignment. Manifest compatibility is not compilation."
+    "v0.2 corrects 3.3.3 Godot compatibility assertion and Configura source locator; 20 realm mappings are planning leads only, not owner reassignment. Manifest compatibility is not compilation.",
+    "v0.3 replaces old platform constraint; historical candidates retained for traceability. Previously inspected heads are not automatically release pins or accepted. Modern platform itself requires CI and device tests."
   ],
   "review_baseline": "97590ef6048f2079bf86e0fe53ccb80531b1b5be",
   "realm_coverage": [
@@ -564,7 +585,7 @@
     "ENG_16": "QA only"
   },
   "qualification": {
-    "status": "CI_CONFIGURED_NOT_RUN",
+    "status": "MODERN_CI_CONFIGURED",
     "selected": [
       "bonsai",
       "decimal",
@@ -572,5 +593,14 @@
     ],
     "scope": "isolated research crate, Linux/Windows runtime test, Android aarch64 compile-only, metadata declared license allowlist, lock resolution artifact",
     "production_gate": "Separate owner approval, verified transitive license texts and vulnerability review, committed lockfile, reproducible offline replay, performance and real Android smoke required."
+  },
+  "platform": {
+    "godot": "4.8-stable",
+    "rust": "1.100.1",
+    "gdext": "0.5.6",
+    "gdext_api": "4.7",
+    "android_sdk": 36,
+    "android_ndk": "29.0.14206865",
+    "policy": "modern supported stable first; no pre-release or unverified production adoption"
   }
 }
