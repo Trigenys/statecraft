@@ -18,6 +18,11 @@ var palette_updates := 0
 var terrain_mode := true
 var detail_label: Label
 var mode_button: Button
+var drill_button: Button
+var back_button: Button
+var current_map := "world"
+var previous_map := "world"
+var previous_source_key := ""
 var map_size := Vector2.ZERO
 const PanAdapter = preload("res://pan_adapter.gd")
 const LabelLayout = preload("res://third_party/opengs/label_regression.gd")
@@ -74,6 +79,16 @@ func _ready() -> void:
         b.text = "Monde" if item == "world" else "Afrique centrale"
         b.pressed.connect(load_map.bind(item))
         row.add_child(b)
+    drill_button = Button.new()
+    drill_button.text = "Explorer les régions"
+    drill_button.disabled = true
+    drill_button.pressed.connect(drill_selected)
+    stack.add_child(drill_button)
+    back_button = Button.new()
+    back_button.text = "Retour au pays"
+    back_button.pressed.connect(back_to_country)
+    back_button.hide()
+    stack.add_child(back_button)
     mode_button = Button.new()
     mode_button.text = "Terrain / Politique"
     mode_button.pressed.connect(toggle_mode)
@@ -93,6 +108,9 @@ func load_map(name: String) -> void:
     inertia.stop()
     pan_speed = Vector2.ZERO
     dragging = false
+    current_map = name
+    back_button.visible = name == "cameroon-admin1"
+    heading.text = "STATECRAFT  |  CAMEROUN · RÉGIONS" if name == "cameroon-admin1" else "STATECRAFT  |  CHOISIR UN PAYS"
     var root := "res://data/" + name + "/"
     metadata = JSON.parse_string(FileAccess.get_file_as_string(root + "map.json"))
     ids = Image.load_from_file(root + "ids.png")
@@ -123,6 +141,23 @@ func load_map(name: String) -> void:
     select_id(0)
     rebuild_country_labels()
     layout_map()
+
+func drill_selected() -> void:
+    if selected == 0 or current_map == "cameroon-admin1": return
+    var record: Dictionary = metadata.countries[str(selected)]
+    if record.code != "CMR": return
+    previous_map = current_map
+    previous_source_key = record.source_key
+    load_map("cameroon-admin1")
+    assert(metadata.parent_source_key == previous_source_key)
+
+func back_to_country() -> void:
+    if current_map != "cameroon-admin1": return
+    load_map(previous_map)
+    for key in metadata.countries:
+        if metadata.countries[key].source_key == previous_source_key:
+            select_id(int(key))
+            return
 
 func toggle_mode() -> void:
     terrain_mode = not terrain_mode
@@ -174,7 +209,7 @@ func update_country_labels() -> void:
         if room < maxf(12.0,extent.x*0.32): continue
         if not Rect2(Vector2.ZERO,size).encloses(rect): continue
         # Reserve top-left controls; labels do not intercept clicks.
-        if rect.intersects(Rect2(0,0,490,135)): continue
+        if rect.intersects(Rect2(0,0,550,200)): continue
         var overlaps := false
         for other in occupied:
             if other.intersects(rect):
@@ -214,13 +249,19 @@ func select_id(id: int) -> void:
         palette.set_pixel(selected&255,(selected>>8)+2*palette_rows,Color("#dfbf83"))
     palette_texture.update(palette)
     palette_updates += 1
+    drill_button.disabled = true
+    drill_button.visible = current_map != "cameroon-admin1"
     if selected == 0:
         info.text = "Sélectionnez un territoire"
         detail_label.text = "Géographie réelle · données politiques non chargées"
     else:
         var country: Dictionary = metadata.countries[str(selected)]
         info.text = "%s  ·  %s" % [country.label,country.code]
-        detail_label.text = "Fiche géographique · pays jouable non qualifié"
+        if current_map == "cameroon-admin1":
+            detail_label.text = "Cameroun · Région administrative · géographie de référence"
+        else:
+            detail_label.text = "Fiche géographique · pays jouable non qualifié"
+            drill_button.disabled = country.code != "CMR"
 
 # A display-only palette update, not a political state mutation.
 func set_display_color(id: int, color: Color) -> bool:
@@ -273,7 +314,7 @@ func point_for(t: Dictionary) -> Vector2:
 
 func qualify() -> void:
     var count := 0
-    for name in ["world","central-africa"]:
+    for name in ["world","central-africa","cameroon-admin1"]:
         load_map(name)
         for t in metadata.tests:
             var point := point_for(t)
@@ -332,6 +373,23 @@ func qualify() -> void:
         await RenderingServer.frame_post_draw
         assert(get_viewport().get_texture().get_image().save_png("res://capture-"+name+"-political.png") == OK)
         toggle_mode()
+    # Traverse the public UI actions, not a second unrelated mock.
+    load_map("world")
+    select_id(int(metadata.tests[0].id))
+    assert(not drill_button.disabled)
+    var parent_key: String = metadata.countries[str(selected)].source_key
+    drill_selected()
+    assert(current_map=="cameroon-admin1" and metadata.parent_source_key==parent_key)
+    assert(metadata.countries.size()==10)
+    for t in metadata.tests:
+        select_id(id_at(point_for(t)))
+        assert(selected==int(t.id))
+        if selected!=0:
+            assert(metadata.countries[str(selected)].parent_source_key==parent_key)
+    back_to_country()
+    assert(current_map=="world" and selected!=0)
+    assert(metadata.countries[str(selected)].source_key==parent_key)
+    print("STATECRAFT_ADMIN1_DRILLDOWN_OK 10")
     print("STATECRAFT_OPEN_GS_CAMERA_LABELS_OK")
     print("STATECRAFT_OPEN_GS_PALETTE_OK ",palette_updates)
     print("STATECRAFT_MAP_PICKING_OK ",count)
