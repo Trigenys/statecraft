@@ -60,9 +60,13 @@ class Authority:
         top=rows[0]
         deny_unless(len(rows)==1 or rows[1][:2]!=top[:2],'AMBIGUOUS_MANDATE_HISTORY')
         effective,recorded,status,fact,realm,source,fact_recorded=top
-        deny_unless(realm=='CL' and fact_recorded<=recorded and source==canonical(
-            dict(event='TEST_MANDATE_STATUS',mandate=mandate,status=status,effective=effective,recorded=recorded)),
-            'UNVERIFIED_MANDATE_HISTORY')
+        fixture=source==canonical(dict(event='TEST_MANDATE_STATUS',mandate=mandate,status=status,effective=effective,recorded=recorded))
+        judicial=False
+        if not fixture and status=='SUSPENDED' and db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='ja_suspension'").fetchone():
+            row=db.execute("""SELECT s.id FROM ja_suspension s JOIN judgment j ON j.world_id=s.world AND j.case_file_083_review_id=s.id AND j.version='2'
+              WHERE s.world=? AND s.mandate=? AND s.fact=? AND j.status='SUSPEND_MANDATE' AND j.effective_at<=?""",(world,mandate,fact,effective)).fetchone()
+            judicial=bool(row and source==canonical(dict(event='JA_MANDATE_SUSPENSION',case=row[0],mandate=mandate,status=status,effective=effective,recorded=recorded)))
+        deny_unless(realm=='CL' and fact_recorded<=recorded and (fixture or judicial),'UNVERIFIED_MANDATE_HISTORY')
         return status
 
     def check(self,db,world,request):

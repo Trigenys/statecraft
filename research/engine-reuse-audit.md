@@ -198,3 +198,6 @@ Correct WT validation to literal Boolean, preserve unique MO recipient identity.
 
 ## v0.18 — Justice procedure
 9bedc52 all nine workflows green. Catala 1.3.2 actual precedence fixture reviewed (LEARN, no import); OpenFisca and Concerto screened. JA research procedure uses D05, MO observation and existing case/judgment/finding, transitions and PROV. CI pending. See reuse/justice.md.
+
+## v0.19 — Legal norms and discipline
+Prior justice domain green. Catala conflicting exception fixture reviewed; effective CL rule editions, acknowledgment and compliance, separate disciplinary hearing and final judgment, CL owner suspension with history. See justice.md. CI pending.

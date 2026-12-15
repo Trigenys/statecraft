@@ -4,8 +4,9 @@ from qualify_authority_reference import change,RULE_SOURCE
 from qualify_transactions import observe
 from runtime_reference import tx,Rejected,canonical
 from authority_reference import Authority,Competence,Request
-from justice_reference import init,open_case,respond,decide,appeal,finalize,enforce,provenance
+from justice_reference import init,open_case,respond,decide,appeal,finalize,enforce,provenance,acknowledge_order,fulfill_order,open_breach,suspend_mandate
 from prov.model import ProvDocument
+from legal_reference import resolve
 def main():
  db=political_fixture()
  try:
@@ -16,7 +17,7 @@ def main():
    db.execute("INSERT INTO link_ma_037_territory_jurisdiction VALUES('fiction','1','local','w','j')")
    for actor in ['judge','appeal','author2','executor','outsider']:
     db.execute("INSERT INTO character VALUES('w',?,'CITIZEN','ALIVE')",(actor,))
-   for actor,office in [('a','o'),('judge','x'),('appeal','x'),('executor','x')]:
+   for actor,office in [('a','o'),('judge','x'),('appeal','x'),('executor','x'),('b','o')]:
     db.execute("INSERT INTO mandate VALUES('w',?,0,29,'ACTIVE',?,?,'1','j',NULL,NULL)",('m-'+actor,actor,office))
     change(db,'m-'+actor,'status-'+actor,'ACTIVE',0,0)
    for actor in ['a','b','judge','appeal']:
@@ -30,7 +31,7 @@ def main():
   for actor in ['a','b','judge','appeal']:
    for cid in ['first','second']:observe(db,'w',actor,cid,20,actor+'-'+cid)
   manifest=db.execute("SELECT manifest_hash FROM country_pack_manifest WHERE pack_id='fiction' AND version='1'").fetchone()[0]
-  authority=Authority([Competence('fiction','1',manifest,'authority-law','1',RULE_SOURCE,office,'1',action) for office,action in [('o','INVESTIGATE'),('x','JUDGE'),('x','FINALIZE'),('x','ENFORCE')]])
+  authority=Authority([Competence('fiction','1',manifest,'authority-law','1',RULE_SOURCE,office,'1',action) for office,action in [('o','INVESTIGATE'),('x','JUDGE'),('x','FINALIZE'),('x','ENFORCE'),('x','DISCIPLINE'),('o','PROPOSE')]])
   q=lambda actor,action:Request(actor,'m-'+actor,'c','j','local',action,'authority-law','1')
   evidence=lambda actor:[actor+'-first',actor+'-second']
   init(db)
@@ -69,6 +70,33 @@ def main():
   assert db.execute("SELECT count(*) FROM ja_order").fetchone()==(1,)
   assert db.execute("SELECT count(*) FROM judgment").fetchone()==(4,)
   assert db.execute("SELECT count(*) FROM audit_finding WHERE status='DISCREPANCY_NOT_MISCONDUCT'").fetchone()==(2,)
+  def norm(id,topic,rank,value,overrides=(),start=0):
+   db.execute("INSERT INTO rule_version VALUES('w',?,'1',?,30,20,?,'c')",(id,start,canonical(dict(kind='JA_NORM',topic=topic,rank=rank,value=value,overrides=list(overrides)))))
+  with tx(db):
+   norm('base','correction_window',10,3);norm('higher','correction_window',20,2)
+   norm('exception','correction_window',20,1,['higher'])
+   norm('appeal-window','disciplinary_appeal_window',20,1)
+   norm('suspension-permitted','disciplinary_suspension',20,1)
+   assert resolve(db,'w','c','correction_window',22)==('exception','1',1)
+   assert acknowledge_order(db,'w','c2','b')
+   assert not acknowledge_order(db,'w','c2','b')
+  reject(lambda:open_breach(db,authority,'w','c3',q('a','INVESTIGATE'),'c2','m-b',evidence('a')))
+  with tx(db):
+   db.execute("UPDATE world_session SET logical_time=23 WHERE world_id='w'")
+   open_breach(db,authority,'w','c3',q('a','INVESTIGATE'),'c2','m-b',evidence('a'))
+   respond(db,'w','c3','b',evidence('b'),'Explanation of late compliance.')
+   decide(db,authority,'w','c3',q('judge','JUDGE'),evidence('judge'),'SUSPEND_MANDATE')
+  reject(lambda:suspend_mandate(db,authority,'w','c3',q('executor','DISCIPLINE')))
+  with tx(db):
+   db.execute("UPDATE world_session SET logical_time=24 WHERE world_id='w'")
+   finalize(db,authority,'w','c3',q('judge','FINALIZE'),evidence('judge'))
+   assert suspend_mandate(db,authority,'w','c3',q('executor','DISCIPLINE'))
+   assert not suspend_mandate(db,authority,'w','c3',q('executor','DISCIPLINE'))
+   assert authority.effective_status(db,'w','m-b',24)=='SUSPENDED'
+  reject(lambda:authority.check(db,'w',q('b','PROPOSE')))
+  with tx(db):
+   norm('conflict','correction_window',20,2,['higher'])
+  reject(lambda:resolve(db,'w','c','correction_window',24))
   print('STATECRAFT_JUSTICE_REFERENCE_OK')
  finally:db.close()
 if __name__=='__main__':main()
