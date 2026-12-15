@@ -1,0 +1,9 @@
+[package]
+name = "statecraft-situation-native-lab"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[dependencies]
+statig = { git = "https://github.com/mdeloof/statig", rev = "3780eecdbcf4326051c38676d592c6c2b4a3bab5" }
