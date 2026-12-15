@@ -18,6 +18,15 @@ var palette_updates := 0
 var terrain_mode := true
 var detail_label: Label
 var mode_button: Button
+var catalog: Dictionary
+var country_search: LineEdit
+var country_results: ItemList
+var country_card: PanelContainer
+var country_title: Label
+var country_flag: TextureRect
+var country_details: Label
+var play_button: Button
+var search_keys: Array[String] = []
 var drill_button: Button
 var back_button: Button
 var current_map := "world"
@@ -98,11 +107,129 @@ func _ready() -> void:
         z.text = "+" if factor > 1.0 else "−"
         z.pressed.connect(zoom_center.bind(factor))
         row.add_child(z)
+    catalog = JSON.parse_string(FileAccess.get_file_as_string("res://data/country-catalog/catalog.json"))
+    assert(catalog.status=="DISPLAY_ONLY_NO_PLAYABLE_COUNTRY")
+    create_country_card()
+    country_search = LineEdit.new()
+    country_search.placeholder_text = "Rechercher un pays / territoire"
+    country_search.text_changed.connect(refresh_search)
+    stack.add_child(country_search)
+    country_results = ItemList.new()
+    country_results.custom_minimum_size = Vector2(280,100)
+    country_results.item_selected.connect(choose_search_result)
+    country_results.hide()
+    stack.add_child(country_results)
     resized.connect(layout_map)
     qualifying = "--qualify" in OS.get_cmdline_user_args()
     load_map("world")
     if qualifying:
         call_deferred("qualify")
+
+func create_country_card() -> void:
+    country_card = PanelContainer.new()
+    var style := StyleBoxFlat.new()
+    style.bg_color = Color("#14232cf2")
+    style.border_color = Color("#dfbf83")
+    style.set_border_width_all(1)
+    style.content_margin_left = 18
+    style.content_margin_right = 18
+    style.content_margin_top = 18
+    style.content_margin_bottom = 18
+    country_card.add_theme_stylebox_override("panel",style)
+    add_child(country_card)
+    country_card.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+    country_card.offset_left = -304
+    country_card.offset_right = -16
+    country_card.offset_top = 16
+    var stack := VBoxContainer.new()
+    stack.add_theme_constant_override("separation",10)
+    country_card.add_child(stack)
+    var eyebrow := Label.new()
+    eyebrow.text = "FICHE TERRITORIALE"
+    eyebrow.add_theme_color_override("font_color",Color("#dfbf83"))
+    stack.add_child(eyebrow)
+    country_flag = TextureRect.new()
+    country_flag.custom_minimum_size = Vector2(160,84)
+    country_flag.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    country_flag.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    stack.add_child(country_flag)
+    country_title = Label.new()
+    country_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    country_title.add_theme_font_size_override("font_size",24)
+    stack.add_child(country_title)
+    country_details = Label.new()
+    country_details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    country_details.add_theme_font_size_override("font_size",14)
+    stack.add_child(country_details)
+    play_button = Button.new()
+    play_button.text = "Commencer une partie"
+    play_button.disabled = true
+    play_button.tooltip_text = "Aucun dossier juridique et moteur de partie qualifiés"
+    stack.add_child(play_button)
+    country_card.hide()
+
+func refresh_search(query: String) -> void:
+    country_results.clear()
+    search_keys.clear()
+    var q := query.strip_edges().to_lower()
+    country_results.visible = not q.is_empty()
+    if q.is_empty(): return
+    var options: Array[String] = []
+    for key in metadata.countries:
+        var rec: Dictionary = metadata.countries[key]
+        var profile: Dictionary = catalog.records.get(rec.source_key,{})
+        var search_text := ("%s %s %s" % [rec.label,rec.code,profile.get("name_fr","")]).to_lower()
+        if search_text.contains(q):
+            options.append(str(key))
+    options.sort_custom(func(x,y): return str(metadata.countries[x].label)<str(metadata.countries[y].label))
+    for key in options:
+        var rec: Dictionary = metadata.countries[key]
+        country_results.add_item("%s · %s" % [catalog.records.get(rec.source_key,{}).get("name_fr",rec.label),rec.code])
+        search_keys.append(key)
+    if search_keys.is_empty():
+        country_results.add_item("Aucun territoire visible")
+        country_results.set_item_disabled(0,true)
+
+func choose_search_result(index: int) -> void:
+    if index<0 or index>=search_keys.size(): return
+    var id := int(search_keys[index])
+    select_id(id)
+    for anchor in metadata.country_labels:
+        if int(anchor.id)==id:
+            inertia.stop()
+            zoom = maxf(zoom,2.0)
+            layout_map()
+            offset += size/2.0-point_for(anchor)
+            offset = offset.clamp(-(map_size+size)*0.45,(map_size+size)*0.45)
+            layout_map()
+            break
+    country_search.clear()
+    refresh_search("")
+
+func update_country_card() -> void:
+    country_card.visible = selected != 0
+    play_button.disabled = true
+    country_flag.texture = null
+    country_flag.hide()
+    if selected == 0: return
+    var rec: Dictionary = metadata.countries[str(selected)]
+    if current_map == "cameroon-admin1":
+        country_title.text = rec.label
+        country_details.text = "Cameroun · Région administrative\nIdentifiant : "+str(rec.code)+"\n\nGéographie de référence uniquement."
+        return
+    var profile: Dictionary = catalog.records.get(rec.source_key,{})
+    country_title.text = str(profile.get("name_fr",rec.label))
+    var capitals: Array = profile.get("capital_candidates",[])
+    var cap := "Non documentée dans ce référentiel"
+    if not capitals.is_empty(): cap = ", ".join(PackedStringArray(capitals))
+    var continent: Variant = profile.get("continent")
+    country_details.text = "Capitale : %s\nContinent : %s\nCode : %s\n\nContexte politique : dossier non qualifié.\n\nAccès : consultation uniquement." % [cap,continent if continent!=null else "Non documenté",rec.code]
+    var flag: Variant = profile.get("flag")
+    if flag is String:
+        var image := Image.load_from_file("res://data/country-catalog/"+flag)
+        if image != null and not image.is_empty():
+            country_flag.texture = ImageTexture.create_from_image(image)
+            country_flag.show()
 
 func load_map(name: String) -> void:
     inertia.stop()
@@ -138,6 +265,8 @@ func load_map(name: String) -> void:
     material_view.set_shader_parameter("terrain_mode",terrain_mode)
     zoom = 1.0
     offset = Vector2.ZERO
+    country_search.clear()
+    refresh_search("")
     select_id(0)
     rebuild_country_labels()
     layout_map()
@@ -209,7 +338,8 @@ func update_country_labels() -> void:
         if room < maxf(12.0,extent.x*0.32): continue
         if not Rect2(Vector2.ZERO,size).encloses(rect): continue
         # Reserve top-left controls; labels do not intercept clicks.
-        if rect.intersects(Rect2(0,0,550,200)): continue
+        if rect.intersects(Rect2(0,0,550,310)): continue
+        if country_card.visible and rect.intersects(country_card.get_rect()): continue
         var overlaps := false
         for other in occupied:
             if other.intersects(rect):
@@ -262,6 +392,8 @@ func select_id(id: int) -> void:
         else:
             detail_label.text = "Fiche géographique · pays jouable non qualifié"
             drill_button.disabled = country.code != "CMR"
+    update_country_card()
+    labels_dirty = true
 
 # A display-only palette update, not a political state mutation.
 func set_display_color(id: int, color: Color) -> bool:
@@ -389,6 +521,24 @@ func qualify() -> void:
     back_to_country()
     assert(current_map=="world" and selected!=0)
     assert(metadata.countries[str(selected)].source_key==parent_key)
+    # Search and selection go through the same public UI handlers.
+    refresh_search("cameroun")
+    assert(search_keys.size()==1)
+    choose_search_result(0)
+    assert(metadata.countries[str(selected)].code=="CMR")
+    assert(country_title.text=="Cameroun" and country_flag.texture!=null)
+    assert(country_details.text.to_lower().contains("yaound"))
+    assert(play_button.disabled)
+    refresh_search("zzzz-no-such-country")
+    assert(search_keys.is_empty() and country_results.is_item_disabled(0))
+    refresh_search("")
+    select_id(0)
+    assert(not country_card.visible and play_button.disabled)
+    select_id(int(metadata.tests[0].id))
+    await get_tree().process_frame
+    await RenderingServer.frame_post_draw
+    assert(get_viewport().get_texture().get_image().save_png("res://capture-country-card.png")==OK)
+    print("STATECRAFT_COUNTRY_CATALOG_OK ",catalog.records.size())
     print("STATECRAFT_ADMIN1_DRILLDOWN_OK 10")
     print("STATECRAFT_OPEN_GS_CAMERA_LABELS_OK")
     print("STATECRAFT_OPEN_GS_PALETTE_OK ",palette_updates)
