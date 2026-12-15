@@ -3,26 +3,26 @@ extends RefCounted
 # Copyright (c) 2025 Thomas-Holtvedt. MIT; see LICENSE.
 # Replace Province inputs with screen-space Vector2; guard degenerate vertical samples.
 static func calculate_linear_regression(points: Array) -> Vector2:
-	var n: int = points.size()
-	var sum_x: float = 0.0
-	var sum_y: float = 0.0
-	var sum_xy: float = 0.0
-	var sum_x_squared: float = 0.0
+    var n: int = points.size()
+    var sum_x: float = 0.0
+    var sum_y: float = 0.0
+    var sum_xy: float = 0.0
+    var sum_x_squared: float = 0.0
 
-	for point: Vector2 in points:
-		var x: float = point.x
-		var y: float = point.y
-		sum_x += x
-		sum_y += y
-		sum_xy += x * y
-		sum_x_squared += x * x
+    for point: Vector2 in points:
+        var x: float = point.x
+        var y: float = point.y
+        sum_x += x
+        sum_y += y
+        sum_xy += x * y
+        sum_x_squared += x * x
 
-	var denominator: float = n * sum_x_squared - sum_x * sum_x
-	if n < 2 or absf(denominator) < 0.000001:
-		return Vector2(sum_y / max(1,n),0.0)
-	var slope: float = (n * sum_xy - sum_x * sum_y) / denominator
-	var intercept: float = (sum_y - slope * sum_x) / n
-	return Vector2(intercept, slope)
+    var denominator: float = n * sum_x_squared - sum_x * sum_x
+    if n < 2 or absf(denominator) < 0.000001:
+        return Vector2(sum_y / max(1,n),0.0)
+    var slope: float = (n * sum_xy - sum_x * sum_y) / denominator
+    var intercept: float = (sum_y - slope * sum_x) / n
+    return Vector2(intercept, slope)
 
 
 

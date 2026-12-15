@@ -1,6 +1,6 @@
-// Adapted from OpenGS core/utils/pva_calculator.gd at 8cf999c27912b22ca629811b6811e714ec7f1f99.
-// Copyright (c) 2025 Thomas-Holtvedt. MIT; LICENSE in parent directory.
-// Statecraft: Node instead of Node3D, no global class registration.
+# Adapted from OpenGS core/utils/pva_calculator.gd at 8cf999c27912b22ca629811b6811e714ec7f1f99.
+# Copyright (c) 2025 Thomas-Holtvedt. MIT; LICENSE in parent directory.
+# Statecraft: Node instead of Node3D, no global class registration.
 extends RefCounted
 
 # Dataclass to calculate an acceleration, velocity and position system
@@ -22,61 +22,61 @@ var frame_acceleration: Variant # Auto merged into velocity, reset each frame
 
 
 func _init(global_node: Node, _acceleration_speed_factor, _velocity_half_life: float, _min_bound, _max_bound, _starting_value):
-	global = global_node
-	acceleration_speed_factor = _acceleration_speed_factor
-	velocity_half_life = _velocity_half_life
-	min_bound = _min_bound
-	max_bound = _max_bound
-	velocity = _starting_value
-	frame_acceleration = _starting_value
-	starting_value = _starting_value
+    global = global_node
+    acceleration_speed_factor = _acceleration_speed_factor
+    velocity_half_life = _velocity_half_life
+    min_bound = _min_bound
+    max_bound = _max_bound
+    velocity = _starting_value
+    frame_acceleration = _starting_value
+    starting_value = _starting_value
 
 func process(delta: float) -> void:
-	update_velocity()
-	
-	# Apply velocity, dampen and clamp to bounds
-	var new_value = get_value() + velocity * delta
-	set_value(_clamp_value(new_value))
-	velocity *= _dampen_with_half_life(delta)
+    update_velocity()
+    
+    # Apply velocity, dampen and clamp to bounds
+    var new_value = get_value() + velocity * delta
+    set_value(_clamp_value(new_value))
+    velocity *= _dampen_with_half_life(delta)
 
 
 # Can be overridden by subclases
 func update_velocity() -> void:
-	# Add acceleration to velocity and reset
-	velocity += get_final_frame_acceleration() * acceleration_speed_factor
-	frame_acceleration = starting_value
+    # Add acceleration to velocity and reset
+    velocity += get_final_frame_acceleration() * acceleration_speed_factor
+    frame_acceleration = starting_value
 
 
 # Must be overridden by subclasses
 func get_value() -> Variant:
-	push_error("Internal Method of PVACalculator missing implementation")
-	return null
+    push_error("Internal Method of PVACalculator missing implementation")
+    return null
 
 # Must be overridden by subclasses
 @warning_ignore("unused_parameter")
 func set_value(new_value) -> void:
-	push_error("Internal Method of PVACalculator missing implementation")
+    push_error("Internal Method of PVACalculator missing implementation")
 
 # Must be overridden by subclasses
 func get_final_frame_acceleration() -> Variant:
-	push_error("Internal Method of PVACalculator missing implementation")
-	return null
+    push_error("Internal Method of PVACalculator missing implementation")
+    return null
 
 # Must be overridden by subclasses
 @warning_ignore("unused_parameter")
 func on_input_event(event: InputEvent) -> void:
-	push_error("Internal Method of PVACalculator missing implementation")
+    push_error("Internal Method of PVACalculator missing implementation")
 
 
 
 # Helpers (Variant means float or vector)
 var __NLOG2 = - log(2)
 func _dampen_with_half_life(delta:float) -> Variant: # TODO: migrate to helper
-	if velocity_half_life == 0: return 0 # Fully reset velocity if half_life is 0
-	return exp(__NLOG2 * delta / velocity_half_life)
+    if velocity_half_life == 0: return 0 # Fully reset velocity if half_life is 0
+    return exp(__NLOG2 * delta / velocity_half_life)
 
 func _clamp_value(value:Variant) -> Variant:
-	if value is float:
-		return clamp(value, min_bound, max_bound)
-	else: # vectors
-		return value.clamp(min_bound, max_bound)
+    if value is float:
+        return clamp(value, min_bound, max_bound)
+    else: # vectors
+        return value.clamp(min_bound, max_bound)
