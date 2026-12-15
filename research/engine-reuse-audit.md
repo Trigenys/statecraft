@@ -189,3 +189,6 @@ Prior institution and Cedar reference green, 12 partial reuse-qualified workstre
 
 ## v0.17 — Multichannel information
 Prior administrative CI 49581449392 green. Existing MO and WT reference reused, PROV 3.3.1 candidate for visible provenance export; 26 registered sources. See government-reporting-contract.md. New CI pending.
+
+## v0.17.1 — Corrective appraisal
+MO unique recipient failure in 49584100455 fixed by reusing existing character recipient identity. Existing CA profile reused for optional bounded appraisal, no new dependency. Tests pending.

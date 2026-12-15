@@ -1,7 +1,7 @@
 from qualify_simulation import political_fixture,lift
-from qualify_transactions import observe
+from qualify_transactions import observe,activate,DIMENSIONS
 from runtime_reference import tx,canonical,Rejected
-from reporting_reference import Reporting,Route,CHANNELS
+from reporting_reference import Reporting,Route,CHANNELS,appraise
 from prov.model import ProvDocument
 def main():
  db=political_fixture()
@@ -15,7 +15,14 @@ def main():
    db.execute("INSERT INTO information_recipient VALUES('w','ra','CHARACTER','a',NULL,NULL,NULL,NULL)")
    db.execute("INSERT INTO access_grant VALUES('w','grant-source',19,NULL,?,'source','ra')",(canonical(dict(kind='CLAIM_READ')),))
   observe(db,'w','a','source',20,'obs-source')
+  activate(db,'w','a','activate-a',{d:80 if d=='neuroticism' else 50 for d in DIMENSIONS})
+  activate(db,'w','outsider','activate-outsider',{d:20 if d=='neuroticism' else 50 for d in DIMENSIONS})
+  with tx(db):
+   db.execute("INSERT INTO information_recipient VALUES('w','ro','CHARACTER','outsider',NULL,NULL,NULL,NULL)")
+   db.execute("INSERT INTO access_grant VALUES('w','grant-outsider',19,NULL,?,'source','ro')",(canonical(dict(kind='CLAIM_READ')),))
+  observe(db,'w','outsider','source',20,'obs-outsider')
   routes=[Route(c,c,'a','energy',('b',) if c!='security' else ('a',),1 if c=='emergency' else 2,80,-30 if c=='administrative' else 10 if c=='media' else 0) for c in sorted(CHANNELS)]
+  routes.extend([Route('profile-a','administrative','a','energy',('b',),1,80,-30,False,True),Route('profile-o','media','outsider','energy',('b',),1,80,-30,False,True)])
   engine=Reporting(routes);k=engine.kernel
   with tx(db):
    for c in sorted(CHANNELS):engine.enqueue(db,'w',c,c,'obs-source','fuel',100 if c=='emergency' else 70)
@@ -41,6 +48,18 @@ def main():
   doc=ProvDocument.deserialize(content=engine.provenance(db,'w','b',26),format='json')
   assert len(doc.get_records())>10
   assert 'security' not in engine.provenance(db,'w','b',26)
+  assert db.execute("SELECT count(*) FROM information_recipient WHERE world_id='w' AND alt_character_character_id='b'").fetchone()==(1,)
+  with tx(db):
+   engine.enqueue(db,'w','profile-a','profile-a','obs-source','profile-comparison',70)
+   engine.enqueue(db,'w','profile-o','profile-o','obs-outsider','profile-comparison',70)
+  drain(28)
+  profile=engine.dossier(db,'w','b',28,'profile-comparison')['reports']
+  assert len(profile)==2
+  scores={x['author']:x['severity'] for x in profile}
+  assert scores=={'a':79,'outsider':67},scores
+  assert all('traits' not in x and 'bias' not in x and 'stress' not in x for x in profile)
+  assert dict(db.execute("SELECT character_id,value FROM character_trait_state WHERE dimension='neuroticism'"))=={'a':80,'outsider':20}
+  assert appraise(0,-100,0,0,0,5,5,{d:5 for d in DIMENSIONS})==(0,0,0)
   print('STATECRAFT_MULTICHANNEL_REPORTING_OK')
  finally:db.close()
 if __name__=='__main__':main()

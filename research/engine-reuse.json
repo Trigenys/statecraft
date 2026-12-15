@@ -1,8 +1,8 @@
 {
-  "version": "0.17.0",
+  "version": "0.17.1",
   "date": "2026-12-15",
   "baseline": "48ffcd43ad797825efccf09c50c6b31363ba3c30",
-  "status": "MULTICHANNEL_REPORTING_CANDIDATE",
+  "status": "MULTICHANNEL_CORRECTIVE_APPRAISAL_CANDIDATE",
   "counting": {
     "engines": 16,
     "existing_reuse_engines": 3,
@@ -561,7 +561,8 @@
     "v0.14.1 fixes edition-2024 gen keyword regression (49569870627); adds explicit legacy project migration and wear/capacity rollback tests. No invented dates or production acceptance.",
     "v0.15 D05 institutional decision and appropriation reference, Cedar isolated policy candidate. 11 previously qualified workstreams; institution pending.",
     "v0.16 sector competence and report/assignment lifecycle, transitions source registered, 12 partial qualified workstreams including institutional Cedar baseline; new CI pending.",
-    "v0.17 multichannel reporting using canonical candidate MO/WT reference relations, actual PROV export candidate; 12 partial qualified workstreams unchanged."
+    "v0.17 multichannel reporting using canonical candidate MO/WT reference relations, actual PROV export candidate; 12 partial qualified workstreams unchanged.",
+    "v0.17.1 corrects unique MO recipient failure in 49584100455; reuses CA OCEAN and psychology rows for opt-in deterministic report appraisal, no additional dependency or private profile disclosure. New CI pending."
   ],
   "review_baseline": "97590ef6048f2079bf86e0fe53ccb80531b1b5be",
   "realm_coverage": [

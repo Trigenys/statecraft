@@ -18,9 +18,23 @@ class Route:
     reliability:int
     bias:int
     public:bool=False
+    appraisal:bool=False
 
 def deny(ok,reason):
     if not ok:raise Rejected(reason)
+
+def appraise(severity,bias,confidence,urgency,stress,service,integrity,traits):
+    # Bounded deterministic design hypothesis, not a validated psychological model.
+    # Integrity attenuates scenario incentive bias; stress and neuroticism alter
+    # appraisal, conscientiousness influences expressed certainty.
+    clamp=lambda v:max(0,min(100,v))
+    pressure=(stress+traits['neuroticism']-100)//5
+    incentive=bias*(100-integrity)//100 if bias>=0 else -(abs(bias)*(100-integrity)//100)
+    concern=(service-50)//10
+    reported=clamp(severity+incentive+pressure+concern)
+    certainty=clamp(confidence+(traits['conscientiousness']-50)//5-stress//10)
+    priority=clamp(urgency+pressure+concern)
+    return reported,certainty,priority
 
 class Reporting:
     def __init__(self,routes,kernel=None):
@@ -28,7 +42,7 @@ class Reporting:
         require(len(self.routes)==len(routes),'duplicate route')
         for r in routes:
             require(r.id and r.author and r.sector and r.channel in CHANNELS and type(r.delay) is int and 1<=r.delay<=365 and type(r.reliability) is int and 0<=r.reliability<=100 and type(r.bias) is int and -100<=r.bias<=100,'invalid route')
-            require(type(r.public) is bool and type(r.recipients) is tuple and len(set(r.recipients))==len(r.recipients) and (r.public or r.recipients),'invalid audience')
+            require(type(r.public) is bool and type(r.appraisal) is bool and type(r.recipients) is tuple and len(set(r.recipients))==len(r.recipients) and (r.public or r.recipients),'invalid audience')
         self.kernel=kernel or Kernel(Registry())
         self.kernel.registry.register('MO','PublishChannelReport','1',self.valid,self.publish)
         self.kernel.registry.register('MO','ReadChannelReport','1',lambda p:set(p)=={'actor','claim'} and all(type(v) is str and v for v in p.values()),self.read)
@@ -52,6 +66,13 @@ class Reporting:
         self.kernel.enqueue(db,Envelope(world,id,id,'MO','PublishChannelReport','1',tick+r.delay,'PUBLICATION_OBSERVATION',0,None,dict(route=route,observation=observation,incident=incident,urgency=urgency,correction=correction)))
     def alive(self,db,world,actor):
         return db.execute("SELECT 1 FROM character WHERE world_id=? AND character_id=? AND life_status='ALIVE'",(world,actor)).fetchone()
+    def appraisal(self,db,world,actor,severity,base_bias,base_confidence,urgency):
+        # Existing CA owner: read only. Traits do not establish honesty or accuracy.
+        p=db.execute("SELECT stress,public_service_priority,procedural_integrity_priority FROM character_psychology WHERE world_id=? AND character_id=?",(world,actor)).fetchone()
+        traits=dict(db.execute("SELECT dimension,value FROM character_trait_state WHERE world_id=? AND character_id=?",(world,actor)))
+        deny(p and set(traits)=={'openness','conscientiousness','extraversion','agreeableness','neuroticism'},'NO_COMPLETE_PROFILE')
+        stress,service,integrity=p
+        return appraise(severity,base_bias,base_confidence,urgency,stress,service,integrity,traits)
     def publish(self,db,e,k):
         r=self.routes.get(e.payload['route']);deny(r and self.alive(db,e.world,r.author),'AUTHOR_UNAVAILABLE')
         src,data,at=self.observed(db,e.world,r.author,e.payload['observation'],e.tick)
@@ -63,16 +84,24 @@ class Reporting:
             previous=json.loads(row[0])
             deny(previous.get('kind')=='CHANNEL_REPORT' and previous.get('author')==r.author and previous.get('route')==r.id and previous.get('incident')==e.payload['incident'],'CORRECTION_SCOPE')
         pid='channel-'+e.command
-        # Bias is explicit scenario calibration, not inferred psychological truth.
-        payload=dict(kind='CHANNEL_REPORT',channel=r.channel,route=r.id,author=r.author,sector=r.sector,incident=e.payload['incident'],severity=max(0,min(100,data['severity']+r.bias)),confidence=r.reliability,urgency=e.payload['urgency'],observed_at=at,correction=old)
+        # Only the report is exposed: never expose hidden traits, objective severity
+        # or source observation IDs to a recipient.
+        severity,confidence,urgency=(max(0,min(100,data['severity']+r.bias)),r.reliability,e.payload['urgency'])
+        if r.appraisal:
+            severity,confidence,urgency=self.appraisal(db,e.world,r.author,data['severity'],r.bias,r.reliability,e.payload['urgency'])
+        payload=dict(kind='CHANNEL_REPORT',channel=r.channel,route=r.id,author=r.author,sector=r.sector,incident=e.payload['incident'],severity=severity,confidence=confidence,urgency=urgency,observed_at=at,correction=old)
         db.execute("INSERT INTO publication VALUES(?,?,?,?)",(e.world,pid,e.tick,'PUBLIC' if r.public else 'RESTRICTED'))
         db.execute("INSERT INTO information_claim VALUES(?,?,'REPORT',NULL,?,?,NULL)",(e.world,pid,canonical(payload),pid))
         for actor in sorted(r.recipients):
             deny(self.alive(db,e.world,actor),'RECIPIENT_UNAVAILABLE')
-            rid='recipient-'+fingerprint([pid,actor])
-            db.execute("INSERT INTO information_recipient VALUES(?,?,'CHARACTER',?,NULL,NULL,NULL,NULL)",(e.world,rid,actor))
-            db.execute("INSERT INTO access_grant VALUES(?,?,?,NULL,?,?,?)",(e.world,'grant-'+rid,e.tick,canonical({'kind':'CLAIM_READ'}),pid,rid))
-            oid='read-'+rid
+            # Recipient identity belongs to MO, not to an individual report.
+            row=db.execute("SELECT recipient_id FROM information_recipient WHERE world_id=? AND kind='CHARACTER' AND alt_character_character_id=?",(e.world,actor)).fetchone()
+            rid=row[0] if row else 'recipient-'+fingerprint([e.world,actor])
+            if not row:
+                db.execute("INSERT INTO information_recipient VALUES(?,?,'CHARACTER',?,NULL,NULL,NULL,NULL)",(e.world,rid,actor))
+            delivery=fingerprint([pid,actor])
+            db.execute("INSERT INTO access_grant VALUES(?,?,?,NULL,?,?,?)",(e.world,'grant-'+delivery,e.tick,canonical({'kind':'CLAIM_READ'}),pid,rid))
+            oid='read-'+delivery
             k.enqueue(db,Envelope(e.world,oid,oid,'MO','ReadChannelReport','1',e.tick+1,'DUE_AUTHORITY',0,None,{'actor':actor,'claim':pid}))
     def read(self,db,e,k):
         actor=e.payload['actor'];claim=e.payload['claim']
@@ -91,8 +120,9 @@ class Reporting:
         out={}
         for cid,raw,seen,pub in rows:
             if not access(db,world,actor,cid,seen):continue
-            data=json.loads(raw)
-            if data.get('kind')!='CHANNEL_REPORT':continue
+            try:data=json.loads(raw)
+            except (TypeError,ValueError):continue
+            if type(data) is not dict or data.get('kind')!='CHANNEL_REPORT':continue
             out[cid]=dict(id=cid,seen=seen,published=pub,age=tick-data['observed_at'],**data)
         # Corrections only supersede reports visible to this observer.
         superseded={x['correction'] for x in out.values() if x['correction'] in out}
