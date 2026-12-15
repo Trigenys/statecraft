@@ -16,3 +16,7 @@ A separate real shaded-relief composition was generated locally using basemap 2.
 
 ## MAP-05/06/07/08
 Tile manifest with projection, bbox, LOD, source provenance and stable mapping to qualified territorial pack; offline texture and vector import with view bounds, memory limits, zoom, labels and picking. Political, economic, demographic, infrastructure and electoral layers derived solely from read models; no UI mutation of canonical state. Require no network in play, PC and Android snapshots, measured frame/tile latency and peak memory, visual inspection at world/continent/country/locality scales. No expansion of playable legal scope. MAP work tracked as sublots of C01/C02/A03/F02/R01; re-estimation after measured evidence, no gate acceptance.
+
+## Country selection implementation candidate
+
+See [reuse audit](reuse-audit.md). Native Godot map lab consumes real generated world and regional political textures with lossless ID texture and camera transform. CI screenshots and picking tests pending. No claim of final art or adoption of upstream engine.

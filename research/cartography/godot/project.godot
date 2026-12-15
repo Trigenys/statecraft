@@ -1,0 +1,15 @@
+config_version=5
+
+[application]
+config/name="Statecraft Map Lab"
+run/main_scene="res://map.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=800
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.063,0.102,0.133,1)
