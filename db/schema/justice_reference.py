@@ -21,6 +21,10 @@ def init(db):
     CREATE TABLE IF NOT EXISTS ja_compliance(world TEXT,id TEXT,notified INTEGER NOT NULL,deadline INTEGER NOT NULL,rule TEXT NOT NULL,version TEXT NOT NULL,fulfilled TEXT,PRIMARY KEY(world,id),FOREIGN KEY(world,id) REFERENCES ja_order(world,id),FOREIGN KEY(world,rule,version) REFERENCES rule_version(world_id,rule_id,version));
     CREATE TABLE IF NOT EXISTS ja_breach(world TEXT,id TEXT,original TEXT NOT NULL,mandate TEXT NOT NULL,PRIMARY KEY(world,id),UNIQUE(world,original),FOREIGN KEY(world,id) REFERENCES ja_context(world,id),FOREIGN KEY(world,original) REFERENCES ja_compliance(world,id),FOREIGN KEY(world,mandate) REFERENCES mandate(world_id,mandate_id));
     CREATE TABLE IF NOT EXISTS ja_suspension(world TEXT,id TEXT,mandate TEXT NOT NULL,fact TEXT NOT NULL,PRIMARY KEY(world,id),UNIQUE(world,fact),FOREIGN KEY(world,id) REFERENCES ja_breach(world,id),FOREIGN KEY(world,mandate) REFERENCES mandate(world_id,mandate_id),FOREIGN KEY(world,fact) REFERENCES domain_fact(world_id,fact_id));
+    CREATE TABLE IF NOT EXISTS ja_civil(world TEXT,id TEXT,beneficiary TEXT NOT NULL,loss INTEGER NOT NULL CHECK(loss>0),currency TEXT NOT NULL,PRIMARY KEY(world,id),FOREIGN KEY(world,id) REFERENCES ja_context(world,id));
+    CREATE TABLE IF NOT EXISTS ja_award(world TEXT,id TEXT,amount INTEGER NOT NULL CHECK(amount>0),rule TEXT NOT NULL,version TEXT NOT NULL,PRIMARY KEY(world,id),FOREIGN KEY(world,id) REFERENCES ja_civil(world,id),FOREIGN KEY(world,rule,version) REFERENCES rule_version(world_id,rule_id,version));
+    CREATE TABLE IF NOT EXISTS ja_debt(world TEXT,id TEXT,PRIMARY KEY(world,id),FOREIGN KEY(world,id) REFERENCES ja_award(world,id));
+    CREATE TABLE IF NOT EXISTS ja_payment(world TEXT,event TEXT,id TEXT NOT NULL,payer TEXT NOT NULL,payee TEXT NOT NULL,requested INTEGER NOT NULL,paid INTEGER NOT NULL CHECK(paid>0),entry TEXT NOT NULL,PRIMARY KEY(world,event),UNIQUE(world,entry),FOREIGN KEY(world,id) REFERENCES ja_debt(world,id),FOREIGN KEY(world,entry) REFERENCES journal_entry(world_id,journal_entry_id));
     """)
 def tick(db,world):
     require(db.in_transaction,'owner transaction required')
@@ -77,7 +81,9 @@ def respond(db,w,id,actor,observations,statement):
     db.execute("INSERT INTO ja_response VALUES(?,?,?,?)",(w,id,actor,statement))
 def outcomes(db,w,id):
     breach=db.execute('SELECT 1 FROM ja_breach WHERE world=? AND id=?',(w,id)).fetchone()
-    return ('DISMISS','SUSPEND_MANDATE') if breach else ('DISMISS','REQUEST_CORRECTION')
+    if breach:return ('DISMISS','SUSPEND_MANDATE')
+    if db.execute('SELECT 1 FROM ja_civil WHERE world=? AND id=?',(w,id)).fetchone():return ('DISMISS','RESTITUTION')
+    return ('DISMISS','REQUEST_CORRECTION')
 def decide(db,a,w,id,q,observations,outcome):
     now=tick(db,w);investigator,subject,country,territory,*_=context(db,w,id)
     gate(db,a,w,q,'JUDGE',(country,territory))
@@ -92,6 +98,12 @@ def decide(db,a,w,id,q,observations,outcome):
     if db.execute('SELECT 1 FROM ja_breach WHERE world=? AND id=?',(w,id)).fetchone():
         from legal_reference import resolve
         _,_,window=resolve(db,w,country,'disciplinary_appeal_window',now)
+    if db.execute('SELECT 1 FROM ja_civil WHERE world=? AND id=?',(w,id)).fetchone():
+        from legal_reference import resolve
+        _,_,window=resolve(db,w,country,'civil_appeal_window',now)
+        rule,version,cap=resolve(db,w,country,'civil_restitution_cap',now)
+        loss=db.execute('SELECT loss FROM ja_civil WHERE world=? AND id=?',(w,id)).fetchone()[0]
+        db.execute('INSERT INTO ja_award VALUES(?,?,?,?,?)',(w,id,min(cap,loss),rule,version))
     db.execute("INSERT INTO ja_trial VALUES(?,?,?,?,?)",(w,id,q.actor,outcome,now+window))
 def appeal(db,w,id,actor,statement):
     now=tick(db,w);_,subject,*_=context(db,w,id)
@@ -123,7 +135,7 @@ def enforce(db,a,w,id,q):
     deny(q.actor!=subject,'ENFORCEMENT_CONFLICT')
     row=db.execute("SELECT status,effective_at FROM judgment WHERE world_id=? AND judgment_id=? AND version='2'",(w,'judgment-'+id)).fetchone()
     deny(row and row[1]<=now,'NO_EFFECTIVE_JUDGMENT')
-    deny(row[0]!='SUSPEND_MANDATE','CL_OWNER_REQUIRED')
+    deny(row[0] not in ('SUSPEND_MANDATE','RESTITUTION'),'SPECIALIZED_OWNER_REQUIRED')
     move(db,w,id,'close')
     if row[0]=='REQUEST_CORRECTION':
         db.execute("INSERT INTO ja_order VALUES(?,?,?,'CORRECTION_REQUEST',?)",(w,id,q.actor,now))
@@ -201,3 +213,59 @@ def suspend_mandate(db,a,w,id,q):
     db.execute("UPDATE mandate SET status='SUSPENDED' WHERE world_id=? AND mandate_id=?",(w,mandate))
     move(db,w,id,'close')
     return True
+
+def open_civil(db,a,w,id,q,subject,beneficiary,observations):
+    now=tick(db,w)
+    deny(subject!=beneficiary and q.actor!=beneficiary,'CIVIL_CONFLICT')
+    # A fictional independent damage assessment is a distinct, observed claim.
+    rows=[claim(db,w,q.actor,o,now)[1] for o in observations]
+    loss=[d['verified_loss'] for d in rows if d['author'] not in (subject,beneficiary,q.actor) and isinstance(d.get('verified_loss'),dict)]
+    deny(len(loss)==1,'NO_INDEPENDENT_DAMAGE_ASSESSMENT')
+    loss=loss[0]
+    deny(set(loss)=={'subject','beneficiary','amount','currency'} and (loss['subject'],loss['beneficiary'],loss['currency'])==(subject,beneficiary,'TEST') and type(loss['amount']) is int and 0<loss['amount']<=10**12,'INVALID_DAMAGE_ASSESSMENT')
+    deny(db.execute("SELECT 1 FROM character WHERE world_id=? AND character_id=? AND life_status='ALIVE'",(w,beneficiary)).fetchone(),'BENEFICIARY_UNAVAILABLE')
+    open_case(db,a,w,id,q,subject,observations)
+    db.execute("UPDATE case_file SET kind='CIVIL_RESTITUTION' WHERE world_id=? AND review_id=?",(w,id))
+    db.execute('INSERT INTO ja_civil VALUES(?,?,?,?,?)',(w,id,beneficiary,loss['amount'],loss['currency']))
+def register_debt(db,a,w,id,q):
+    now=tick(db,w);investigator,subject,country,territory,*_=context(db,w,id)
+    gate(db,a,w,q,'ENFORCE',(country,territory))
+    beneficiary=db.execute('SELECT beneficiary FROM ja_civil WHERE world=? AND id=?',(w,id)).fetchone()
+    deny(beneficiary and q.actor not in (subject,beneficiary[0]),'COLLECTION_CONFLICT')
+    if db.execute('SELECT 1 FROM ja_debt WHERE world=? AND id=?',(w,id)).fetchone():return False
+    row=db.execute("SELECT status,effective_at FROM judgment WHERE world_id=? AND judgment_id=? AND version='2'",(w,'judgment-'+id)).fetchone()
+    deny(row and row[0]=='RESTITUTION' and row[1]<=now,'NO_ENFORCEABLE_AWARD')
+    move(db,w,id,'close')
+    db.execute('INSERT INTO ja_debt VALUES(?,?)',(w,id))
+    return True
+def outstanding(db,w,id):
+    row=db.execute('SELECT a.amount FROM ja_debt d JOIN ja_award a ON a.world=d.world AND a.id=d.id WHERE d.world=? AND d.id=?',(w,id)).fetchone()
+    deny(row,'NO_DEBT')
+    paid=db.execute('SELECT COALESCE(SUM(paid),0) FROM ja_payment WHERE world=? AND id=?',(w,id)).fetchone()[0]
+    deny(0<=paid<=row[0],'DEBT_RECONCILIATION')
+    return row[0]-paid
+def collect(db,a,w,id,event,q,payer,payee,requested,fault=False):
+    from qualify_economic_reference import entry,balance
+    now=tick(db,w);_,subject,country,territory,*_=context(db,w,id)
+    gate(db,a,w,q,'COLLECT',(country,territory))
+    row=db.execute('SELECT beneficiary,currency FROM ja_civil WHERE world=? AND id=?',(w,id)).fetchone()
+    deny(row and q.actor not in (subject,row[0]) and type(requested) is int and requested>0 and q.amount==requested and q.currency==row[1] and event,'INVALID_COLLECTION')
+    beneficiary,currency=row
+    prior=db.execute('SELECT id,payer,payee,requested,paid FROM ja_payment WHERE world=? AND event=?',(w,event)).fetchone()
+    if prior:
+        deny(prior[:4]==(id,payer,payee,requested),'PAYMENT_CONFLICT');return prior[4]
+    # Account selection is trusted PF cash-account configuration, not arbitrary
+    # access to a debtor's accounts. Validate exact owner and open currency.
+    for account,actor in [(payer,subject),(payee,beneficiary)]:
+        owner=db.execute("""SELECT o.alt_character_character_id FROM account a JOIN account_owner o ON a.world_id=o.world_id AND a.account_owner_owner_id=o.owner_id WHERE a.world_id=? AND a.account_id=? AND a.currency=? AND a.status='OPEN' AND o.owner_kind='CHARACTER'""",(w,account,currency)).fetchone()
+        deny(owner==(actor,),'ACCOUNT_SCOPE')
+    before=balance(db,payer,world=w);other=balance(db,payee,world=w)
+    deny(before>=0 and other>=0 and payer!=payee,'INVALID_CASH')
+    paid=min(before,outstanding(db,w,id),requested)
+    deny(paid>0,'NO_COLLECTIBLE_CASH')
+    jid='ja-payment-'+fingerprint([w,event])
+    entry(db,jid,[(payee,'DEBIT',paid),(payer,'CREDIT',paid)],now,world=w,currency=currency)
+    if fault:raise RuntimeError('injected')
+    db.execute('INSERT INTO ja_payment VALUES(?,?,?,?,?,?,?,?)',(w,event,id,payer,payee,requested,paid,jid))
+    deny(balance(db,payer,world=w)==before-paid and balance(db,payee,world=w)==other+paid,'CASH_RECONCILIATION')
+    return paid

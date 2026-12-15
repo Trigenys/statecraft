@@ -12,7 +12,7 @@ def resolve(db,world,country,topic,tick):
         try:d=json.loads(raw)
         except (ValueError,TypeError):continue
         if not isinstance(d,dict) or d.get('kind')!='JA_NORM' or d.get('topic')!=topic:continue
-        if id in rules or set(d)!={'kind','topic','rank','overrides','value'} or type(d['rank']) is not int or not 1<=d['rank']<=100 or type(d['value']) is not int or not 1<=d['value']<=365 or type(d['overrides']) is not list or any(type(x) is not str or not x for x in d['overrides']) or len(set(d['overrides']))!=len(d['overrides']):
+        if id in rules or set(d)!={'kind','topic','rank','overrides','value'} or type(d['rank']) is not int or not 1<=d['rank']<=100 or type(d['value']) is not int or not 1<=d['value']<=(10**12 if topic=='civil_restitution_cap' else 365) or type(d['overrides']) is not list or any(type(x) is not str or not x for x in d['overrides']) or len(set(d['overrides']))!=len(d['overrides']):
             raise Rejected('INVALID_NORM')
         rules[id]=(version,d)
     if not rules:raise Rejected('NO_APPLICABLE_NORM')

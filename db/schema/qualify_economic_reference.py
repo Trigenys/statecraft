@@ -15,17 +15,17 @@ def amount(v):
     require(type(v) is int and v>0,'nonpositive money')
     return f'{v//100}.{v%100:02d}'
 
-def entry(db,id,lines,tick=20):
+def entry(db,id,lines,tick=20,*,world='w',currency='TEST'):
     require(db.in_transaction,'owner transaction required')
     require(sum(v for _,side,v in lines if side=='DEBIT')==sum(v for _,side,v in lines if side=='CREDIT'),'unbalanced')
-    db.execute("INSERT INTO journal_entry VALUES('w',?,'TEST',?)",(id,tick))
+    db.execute('INSERT INTO journal_entry VALUES(?,?,?,?)',(world,id,currency,tick))
     for i,(account,side,value) in enumerate(lines):
-        require(side in ('DEBIT','CREDIT') and db.execute("SELECT 1 FROM account WHERE world_id='w' AND account_id=? AND currency='TEST' AND status='OPEN'",(account,)).fetchone(),'bad account')
-        db.execute("INSERT INTO posting VALUES('w',?,?,?,?,?)",(id,str(i),side,amount(value),account))
+        require(side in ('DEBIT','CREDIT') and db.execute("SELECT 1 FROM account WHERE world_id=? AND account_id=? AND currency=? AND status='OPEN'",(world,account,currency)).fetchone(),'bad account')
+        db.execute('INSERT INTO posting VALUES(?,?,?,?,?,?)',(world,id,str(i),side,amount(value),account))
 
-def balance(db,account):
+def balance(db,account,*,world='w'):
     return sum(cents(v)*(1 if s=='DEBIT' else -1) for s,v in db.execute(
-        "SELECT side,amount FROM posting WHERE world_id='w' AND account_086_account_id=?",(account,)))
+        "SELECT side,amount FROM posting WHERE world_id=? AND account_086_account_id=?",(world,account)))
 
 def seed():
     db=fixture(); pack(db); lift(db,'enterprise','bank')

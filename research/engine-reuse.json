@@ -1,8 +1,8 @@
 {
-  "version": "0.19.0",
+  "version": "0.20.0",
   "date": "2026-12-15",
   "baseline": "48ffcd43ad797825efccf09c50c6b31363ba3c30",
-  "status": "LEGAL_HIERARCHY_DISCIPLINE_CANDIDATE",
+  "status": "CIVIL_RESTITUTION_PF_CANDIDATE",
   "counting": {
     "engines": 16,
     "existing_reuse_engines": 3,
@@ -582,7 +582,8 @@
     "v0.17.1 corrects unique MO recipient failure in 49584100455; reuses CA OCEAN and psychology rows for opt-in deterministic report appraisal, no additional dependency or private profile disclosure. New CI pending.",
     "v0.17.2 correction validator strict bool regression fixed (49590941134); existing career goals and relationship trust read-only incentive model and observed independent review. No new dependency, no objective truth inference; CI pending.",
     "v0.18 JA candidate with existing D05/MO/JA, actual transitions and PROV, Catala reference only. 12 partial qualified workstreams; Legal pending.",
-    "v0.19 legal hierarchy/explicit exceptions and disciplinary CL suspension linked to separate overdue correction case. Catala conflicting exception fixture inspected. Legal partially qualified; 13/16, new CI pending."
+    "v0.19 legal hierarchy/explicit exceptions and disciplinary CL suspension linked to separate overdue correction case. Catala conflicting exception fixture inspected. Legal partially qualified; 13/16, new CI pending.",
+    "v0.20 civil award and partial restitution via existing PF ledger, D05 authority, scope and rollback. 13 partially qualified engines; new CI pending."
   ],
   "review_baseline": "97590ef6048f2079bf86e0fe53ccb80531b1b5be",
   "realm_coverage": [
@@ -782,6 +783,11 @@
       "revision": "a67e330a1f95847905fe5421f624a9f109224daa",
       "run": 49596771312,
       "scope": "six domain jobs green including JA evidence, hearing, appeal and correction; eight workflows confirmed green, Android pending at observation"
+    },
+    "legal_discipline_proof": {
+      "revision": "882028b8e5792008cb4d0d3e92dda4d2ebda26ee",
+      "run": 49597848042,
+      "scope": "all nine workflows green, including CL suspension and legal hierarchy"
     }
   },
   "platform": {

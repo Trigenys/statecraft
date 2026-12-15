@@ -201,3 +201,6 @@ Correct WT validation to literal Boolean, preserve unique MO recipient identity.
 
 ## v0.19 — Legal norms and discipline
 Prior justice domain green. Catala conflicting exception fixture reviewed; effective CL rule editions, acknowledgment and compliance, separate disciplinary hearing and final judgment, CL owner suspension with history. See justice.md. CI pending.
+
+## v0.20 — Civil restitution
+Prior legal discipline all nine workflows green. PF journal generalized with backwards-compatible world/currency defaults and actual balanced collection, debt and replay. Beankeeper already-qualified accounting pattern reused, no new dependency. See justice.md. CI pending.

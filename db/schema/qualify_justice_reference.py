@@ -4,9 +4,10 @@ from qualify_authority_reference import change,RULE_SOURCE
 from qualify_transactions import observe
 from runtime_reference import tx,Rejected,canonical
 from authority_reference import Authority,Competence,Request
-from justice_reference import init,open_case,respond,decide,appeal,finalize,enforce,provenance,acknowledge_order,fulfill_order,open_breach,suspend_mandate
+from justice_reference import init,open_case,respond,decide,appeal,finalize,enforce,provenance,acknowledge_order,fulfill_order,open_breach,suspend_mandate,open_civil,register_debt,outstanding,collect
 from prov.model import ProvDocument
 from legal_reference import resolve
+from qualify_economic_reference import entry,balance
 def main():
  db=political_fixture()
  try:
@@ -25,6 +26,7 @@ def main():
    for cid,author,severity in [('first','b',40),('second','author2',80)]:
     db.execute("INSERT INTO publication VALUES('w',?,19,'RESTRICTED')",(cid,))
     data=dict(kind='CHANNEL_REPORT',author=author,incident='fuel',sector='energy',severity=severity)
+    if cid=='second':data['verified_loss']=dict(subject='b',beneficiary='outsider',amount=1000,currency='TEST')
     db.execute("INSERT INTO information_claim VALUES('w',?,'REPORT',NULL,?,?,NULL)",(cid,canonical(data),cid))
     for actor in ['a','b','judge','appeal']:
      db.execute("INSERT INTO access_grant VALUES('w',?,19,NULL,?,?,?)",(cid+'-'+actor,canonical(dict(kind='CLAIM_READ')),cid,'r-'+actor))
@@ -32,6 +34,7 @@ def main():
    for cid in ['first','second']:observe(db,'w',actor,cid,20,actor+'-'+cid)
   manifest=db.execute("SELECT manifest_hash FROM country_pack_manifest WHERE pack_id='fiction' AND version='1'").fetchone()[0]
   authority=Authority([Competence('fiction','1',manifest,'authority-law','1',RULE_SOURCE,office,'1',action) for office,action in [('o','INVESTIGATE'),('x','JUDGE'),('x','FINALIZE'),('x','ENFORCE'),('x','DISCIPLINE'),('o','PROPOSE')]])
+  authority.specs.update(Authority([Competence('fiction','1',manifest,'authority-law','1',RULE_SOURCE,'x','1','COLLECT',5000,'TEST')]).specs)
   q=lambda actor,action:Request(actor,'m-'+actor,'c','j','local',action,'authority-law','1')
   evidence=lambda actor:[actor+'-first',actor+'-second']
   init(db)
@@ -97,6 +100,41 @@ def main():
   with tx(db):
    norm('conflict','correction_window',20,2,['higher'])
   reject(lambda:resolve(db,'w','c','correction_window',24))
+  with tx(db):
+   norm('civil-window','civil_appeal_window',20,1);norm('civil-cap','civil_restitution_cap',20,800)
+   for owner,actor in [('debtor','b'),('victim','outsider')]:
+    db.execute("INSERT INTO account_owner VALUES('w',?,'CHARACTER',?,NULL,NULL,NULL,NULL,NULL)",(owner,actor))
+    db.execute("INSERT INTO account VALUES('w',?,'TEST','OPEN',?)",(owner,owner))
+   db.execute("INSERT INTO account_owner VALUES('w','state','WORLD_COUNTRY',NULL,NULL,NULL,NULL,'c',NULL)")
+   db.execute("INSERT INTO account VALUES('w','offset','TEST','OPEN','state')")
+   entry(db,'opening-civil',[('debtor','DEBIT',300),('offset','CREDIT',300)],24)
+   open_civil(db,authority,'w','civil',q('a','INVESTIGATE'),'b','outsider',evidence('a'))
+   respond(db,'w','civil','b',evidence('b'),'I dispute liability.')
+   decide(db,authority,'w','civil',q('judge','JUDGE'),evidence('judge'),'RESTITUTION')
+  reject(lambda:register_debt(db,authority,'w','civil',q('executor','ENFORCE')))
+  with tx(db):
+   db.execute("UPDATE world_session SET logical_time=25 WHERE world_id='w'")
+   finalize(db,authority,'w','civil',q('judge','FINALIZE'),evidence('judge'))
+   assert register_debt(db,authority,'w','civil',q('executor','ENFORCE'))
+   assert not register_debt(db,authority,'w','civil',q('executor','ENFORCE'))
+   assert outstanding(db,'w','civil')==800
+  request=replace(q('executor','COLLECT'),amount=800,currency='TEST')
+  reject(lambda:collect(db,authority,'w','civil','bad',request,'victim','debtor',800))
+  try:
+   with tx(db):collect(db,authority,'w','civil','fault',request,'debtor','victim',800,True)
+  except RuntimeError:pass
+  else:raise AssertionError('expected rollback')
+  assert balance(db,'debtor')==300 and outstanding(db,'w','civil')==800
+  with tx(db):
+   assert collect(db,authority,'w','civil','pay1',request,'debtor','victim',800)==300
+   assert collect(db,authority,'w','civil','pay1',request,'debtor','victim',800)==300
+   assert outstanding(db,'w','civil')==500
+  reject(lambda:collect(db,authority,'w','civil','pay2',request,'debtor','victim',800))
+  with tx(db):
+   entry(db,'later-income',[('debtor','DEBIT',600),('offset','CREDIT',600)],25)
+   assert collect(db,authority,'w','civil','pay2',request,'debtor','victim',800)==500
+   assert outstanding(db,'w','civil')==0 and balance(db,'debtor')==100 and balance(db,'victim')==800
+  reject(lambda:collect(db,authority,'w','civil','pay3',request,'debtor','victim',800))
   print('STATECRAFT_JUSTICE_REFERENCE_OK')
  finally:db.close()
 if __name__=='__main__':main()
