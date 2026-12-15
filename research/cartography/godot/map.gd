@@ -11,6 +11,10 @@ var offset := Vector2.ZERO
 var dragging := false
 var moved := false
 var selected := 0
+var palette: Image
+var palette_texture: ImageTexture
+var palette_rows := 0
+var palette_updates := 0
 var terrain_mode := true
 var detail_label: Label
 var mode_button: Button
@@ -78,6 +82,14 @@ func load_map(name: String) -> void:
     var visible := Image.load_from_file(root + "political.png")
     var terrain := Image.load_from_file(root + "terrain.png")
     var labels := Image.load_from_file(root + "labels.png")
+    var sdf := Image.load_from_file(root + "country-sdf.png")
+    palette = Image.load_from_file(root + "palette.png")
+    assert(sdf != null and palette != null)
+    palette_rows = int(metadata.palette.rows_per_bank)
+    assert(palette.get_width()==256 and palette.get_height()==palette_rows*3)
+    assert(sdf.get_size()==ids.get_size())
+    palette_texture = ImageTexture.create_from_image(palette)
+    selected = 0
     assert(terrain != null and labels != null)
     assert(terrain.get_size() == ids.get_size() and labels.get_size() == ids.get_size())
     assert(ids != null and visible != null)
@@ -86,6 +98,8 @@ func load_map(name: String) -> void:
     material_view.set_shader_parameter("id_map", ImageTexture.create_from_image(ids))
     material_view.set_shader_parameter("terrain_map", ImageTexture.create_from_image(terrain))
     material_view.set_shader_parameter("label_map", ImageTexture.create_from_image(labels))
+    material_view.set_shader_parameter("color_map_image",palette_texture)
+    material_view.set_shader_parameter("country_sdf_image",ImageTexture.create_from_image(sdf))
     material_view.set_shader_parameter("terrain_mode",terrain_mode)
     zoom = 1.0
     offset = Vector2.ZERO
@@ -117,8 +131,13 @@ func id_at(screen: Vector2) -> int:
     return c.r8 + c.g8*256
 
 func select_id(id: int) -> void:
+    if selected != 0:
+        palette.set_pixel(selected&255,(selected>>8)+2*palette_rows,Color.BLACK)
     selected = id if metadata.get("countries",{}).has(str(id)) else 0
-    material_view.set_shader_parameter("selected_id",Vector2(float(selected&255),float(selected>>8))/255.0)
+    if selected != 0:
+        palette.set_pixel(selected&255,(selected>>8)+2*palette_rows,Color("#dfbf83"))
+    palette_texture.update(palette)
+    palette_updates += 1
     if selected == 0:
         info.text = "Sélectionnez un territoire"
         detail_label.text = "Géographie réelle · données politiques non chargées"
@@ -126,6 +145,14 @@ func select_id(id: int) -> void:
         var country: Dictionary = metadata.countries[str(selected)]
         info.text = "%s  ·  %s" % [country.label,country.code]
         detail_label.text = "Fiche géographique · pays jouable non qualifié"
+
+# A display-only palette update, not a political state mutation.
+func set_display_color(id: int, color: Color) -> bool:
+    if id == 0 or not metadata.countries.has(str(id)): return false
+    palette.set_pixel(id&255,id>>8,color)
+    palette_texture.update(palette)
+    palette_updates += 1
+    return true
 
 func zoom_at(pos: Vector2, factor: float) -> void:
     var uv := (pos-texture.position)/map_size
@@ -174,7 +201,23 @@ func qualify() -> void:
             count += 1
         assert(id_at(texture.position-Vector2(1,1)) == 0)
         var cam: Dictionary = metadata.tests[0]
-        select_id(int(cam.id))
+        var original_ids := ids.get_data()
+        var cid := int(cam.id)
+        var old := palette.get_pixel(cid&255,cid>>8)
+        var tex_instance := palette_texture.get_instance_id()
+        var updates_before := palette_updates
+        assert(set_display_color(cid,Color("#618caa")))
+        assert(palette.get_pixel(cid&255,cid>>8).is_equal_approx(Color("#618caa")))
+        assert(not set_display_color(0,Color.WHITE))
+        assert(set_display_color(cid,old))
+        assert(palette_updates == updates_before + 2)
+        assert(palette_texture.get_instance_id()==tex_instance)
+        assert(ids.get_data()==original_ids)
+        select_id(cid)
+        assert(palette.get_pixel(cid&255,(cid>>8)+2*palette_rows).is_equal_approx(Color("#dfbf83")))
+        select_id(0)
+        assert(palette.get_pixel(cid&255,(cid>>8)+2*palette_rows).is_equal_approx(Color.BLACK))
+        select_id(cid)
         await get_tree().process_frame
         await RenderingServer.frame_post_draw
         var screenshot := get_viewport().get_texture().get_image()
@@ -185,5 +228,6 @@ func qualify() -> void:
         await RenderingServer.frame_post_draw
         assert(get_viewport().get_texture().get_image().save_png("res://capture-"+name+"-political.png") == OK)
         toggle_mode()
+    print("STATECRAFT_OPEN_GS_PALETTE_OK ",palette_updates)
     print("STATECRAFT_MAP_PICKING_OK ",count)
     get_tree().quit(0)
