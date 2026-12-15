@@ -48,12 +48,15 @@ def install(kernel,events,rules):
     def opened(db,e,s):
         return s==dict(e.payload,severity=100) and db.execute("SELECT 1 FROM publication WHERE world_id=? AND publication_id=? AND published_at=?",(e.world,e.payload['incident'],e.tick)).fetchone()==(1,)
     def assessed(db,e,s):
-        return s==dict(e.payload,severity=assessment(db,e))
+        return s==assessment(db,e)
     def assessment(db,e):
         rows=observations(db,e.world,e.tick)
         # No extrapolation: a reading from an earlier tick is not proof of current recovery/escalation.
-        if not rows or rows[-1][1]!=e.tick:return 50
-        return rows[-1][2]
+        fresh=bool(rows and rows[-1][1]==e.tick)
+        severity=rows[-1][2] if fresh else None
+        c=chart()
+        state=c.step(c.step(c.initial(),OPEN,100),ASSESS,severity if fresh else 50)['crisis']
+        return dict(e.payload,severity=severity,fresh=fresh,state=state)
     events.register(*OPEN,'OpenEnergyCrisis',opened,command_version='1')
     events.register(*ASSESS,'AssessEnergyCrisis',assessed,command_version='1')
     def open_incident(db,e,k):
@@ -75,11 +78,9 @@ def install(kernel,events,rules):
         body=json.loads(row[0])
         if body.get('event')!=OPEN[1] or body.get('source')!=dict(e.payload,severity=100):
             raise Rejected('INVALID_CRISIS_ORIGIN')
-        severity=assessment(db,e)
-        c=chart()
-        state=c.step(c.step(c.initial(),OPEN,100),ASSESS,severity)
-        events.emit(db,k,e,'assessed-'+e.payload['incident'],ASSESS[1],'1',dict(e.payload,severity=severity))
-        require(state['crisis']!='active.monitoring','unclassified assessment')
+        result=assessment(db,e)
+        events.emit(db,k,e,'assessed-'+e.payload['incident'],ASSESS[1],'1',result)
+        require(result['state']!='active.monitoring','unclassified assessment')
     kernel.registry.register('MO','OpenEnergyCrisis','1',valid,open_incident)
     kernel.registry.register('MO','AssessEnergyCrisis','1',valid,assess_incident)
     def observe(db,k,f):
