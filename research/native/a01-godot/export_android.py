@@ -23,6 +23,9 @@ def main():
     with tempfile.TemporaryDirectory() as temp:
         t=Path(temp);editor=t/f'Godot_v{VERSION}_linux.x86_64.zip';templates=t/f'Godot_v{VERSION}_export_templates.tpz'
         get(editor.name,editor);get(templates.name,templates)
+        for path,expected in [(editor,'df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893'),(templates,'b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78')]:
+            with path.open('rb') as stream:actual=hashlib.file_digest(stream,'sha256').hexdigest()
+            if actual!=expected:raise ValueError('Godot official release digest mismatch: '+path.name)
         with zipfile.ZipFile(editor) as z:z.extractall(t)
         engine=t/f'Godot_v{VERSION}_linux.x86_64';engine.chmod(0o755)
         dest=Path.home()/'.local/share/godot/export_templates/4.8.stable';dest.mkdir(parents=True,exist_ok=True)

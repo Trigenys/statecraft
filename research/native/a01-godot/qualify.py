@@ -20,6 +20,8 @@ def main():
         url=f'https://github.com/godotengine/godot-builds/releases/download/{GODOT}/{asset}'
         urllib.request.urlretrieve(url,archive)
         engine_hash=hashlib.sha256(archive.read_bytes()).hexdigest()
+        expected='a7e86c1dcbf8a1846f5f26c3d35a2bdd222459b5fc74c52f13f4422941e38001' if windows else 'df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893'
+        if engine_hash!=expected:raise ValueError('Godot official release digest mismatch')
         with zipfile.ZipFile(archive) as z:z.extractall(tmp)
         if windows:
             candidates=list(tmp.rglob('*console.exe'))
