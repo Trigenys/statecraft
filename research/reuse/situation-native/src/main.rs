@@ -10,15 +10,15 @@ impl Office {
         match event { Event::Vacancy => Transition(State::vacant()), _ => Super }
     }
     #[superstate]
-    fn occupied(_: &Event) -> Outcome<State> { Super }
+    fn occupied(event: &Event) -> Outcome<State> { let _ = event; Super }
     #[state(superstate = "continuity")]
     fn vacant(event: &Event) -> Outcome<State> {
         match event { Event::Appointment => Transition(State::interim()), _ => Super }
     }
     #[state(superstate = "continuity")]
-    fn interim(_: &Event) -> Outcome<State> { Super }
+    fn interim(event: &Event) -> Outcome<State> { let _ = event; Super }
     #[superstate]
-    fn continuity(_: &Event) -> Outcome<State> { Super }
+    fn continuity(event: &Event) -> Outcome<State> { let _ = event; Super }
 }
 fn run(trace: &str) -> String {
     let mut machine = Office.state_machine();
