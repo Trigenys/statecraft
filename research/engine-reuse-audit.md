@@ -165,3 +165,6 @@ Finance extension verified in 49561104963. See [production slice](reuse/producti
 
 ## v0.10 — Interconnected supply chain
 See [production slice](reuse/production.md): prior ten settlement tests verified, new four-firm chain, cohort-bound employment and input-credit VAT candidate tests. Stockpyl investigated for future shipment and procurement modeling, no import. No new reuse-qualified engine count or production acceptance.
+
+## v0.11 — Logistics
+Prior supply CI 49562953588 green. Stockpyl 1.0.2 selective base-stock adaptation adds 24th registered source. See [production slice](reuse/production.md). New procurement and termination tests pending CI.

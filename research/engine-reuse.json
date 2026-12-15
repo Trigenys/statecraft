@@ -1,14 +1,14 @@
 {
-  "version": "0.10.0",
+  "version": "0.11.0",
   "date": "2026-12-15",
   "baseline": "48ffcd43ad797825efccf09c50c6b31363ba3c30",
-  "status": "SUPPLY_CHAIN_PD_FINANCE_CANDIDATE",
+  "status": "LOGISTICS_AND_CONTRACT_LIFECYCLE_CANDIDATE",
   "counting": {
     "engines": 16,
     "existing_reuse_engines": 3,
     "existing_repositories": 5,
-    "new_repositories": 18,
-    "total_repositories": 23
+    "new_repositories": 19,
+    "total_repositories": 24
   },
   "sources": [
     {
@@ -291,6 +291,15 @@
       "status": "CANDIDATE",
       "scope": "Actual JournalEntry validation, no CLI or separate database; existing SQLite transaction owns cash/stock and receipts",
       "compatibility": "BASELINE_LAB_QUALIFIED"
+    },
+    {
+      "id": "stockpyl",
+      "repository": "LarrySnyder/stockpyl",
+      "revision": "097d99e2c0cd469465933f1aec3608796177010d",
+      "license": "MIT",
+      "status": "CANDIDATE",
+      "scope": "v1.0.2 latest stable verified; policy.py base-stock function adapted to integer stock position incl prepaid transit; exact license retained. Shipment lead-time concept reviewed, not full simulator.",
+      "compatibility": "CI_SELECTIVE_ADAPTATION"
     }
   ],
   "engines": [
@@ -430,7 +439,8 @@
       "sources": [
         "openvic",
         "hark",
-        "mesa"
+        "mesa",
+        "stockpyl"
       ],
       "decision": "ADAPT",
       "scope": "Market/production algorithm comparison and research agent models; C++→Rust selective port, accounting and local data independent.",
@@ -517,7 +527,8 @@
     "v0.7 three new source candidates, two new CI jobs. Statistical household fixture uses fictional templates, WPP is reference data not calibrated simulation. Settlement and PD snapshot research candidates, not canonical production persistence.",
     "v0.8 actual Beankeeper amortization and balanced multi-book journal candidate; no national rates or full owner integration. UN 2026 household workbook located but inaccessible during review; normalized validation only.",
     "v0.9 one atomic production/payroll/sale cycle added, uses existing market and journal, not canonical world integration. CI pending. Ten of sixteen workstreams with partial qualified reuse unchanged.",
-    "v0.10 supply chain with multi-input production, named PD employment and VAT credits/remittance in atomic tick candidate. Stockpyl inspected reference only, no new dependency. CI pending."
+    "v0.10 supply chain with multi-input production, named PD employment and VAT credits/remittance in atomic tick candidate. Stockpyl inspected reference only, no new dependency. CI pending.",
+    "v0.11 Stockpyl base-stock adaptation, prepaid shipments and explicit contract termination lifecycle. New candidate CI pending; no full canonical owner or disruption route engine claim."
   ],
   "review_baseline": "97590ef6048f2079bf86e0fe53ccb80531b1b5be",
   "realm_coverage": [
@@ -671,6 +682,11 @@
       "revision": "4fa83ae3d35ca6a6532d6b19bb16ecf7c73d4b5f",
       "run": 49561908927,
       "scope": "ten settlement tests passed twice, five domain jobs green; Android still running at review"
+    },
+    "supply_proof": {
+      "revision": "ced4fd75902a29b6765a98f6b17722f2d33639e3",
+      "run": 49562953588,
+      "scope": "all nine workflows green, integrated supply chain and employment/VAT fixtures"
     }
   },
   "platform": {

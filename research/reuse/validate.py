@@ -6,7 +6,7 @@ root=Path(__file__).resolve().parents[1]
 a=json.loads((root/'engine-reuse.json').read_text())
 engines={x['id'] for x in a['engines']};sources={x['id'] for x in a['sources']}
 assert len(engines)==len(a['engines'])==16
-assert len(sources)==len(a['sources'])==a['counting']['total_repositories']==23
+assert len(sources)==len(a['sources'])==a['counting']['total_repositories']==24
 realms='WT GT PD CA CL EP LG PA JA PF MM EE BM IP MO SO DT EC CN SP'.split()
 assert sorted(x['realm'] for x in a['realm_coverage'])==sorted(realms)
 assert all(x['lead'] in engines for x in a['realm_coverage'])

@@ -11,6 +11,7 @@ pub struct Contract{pub person:i64,pub firm:i64,pub start:i64,pub end:i64,pub wa
 pub enum Step{
  Produce{firm:i64,inputs:Vec<(i64,i64)>,output:i64,units:i64,capacity:i64,batches_per_worker:i64},
  Trade{seller:i64,buyer:i64,good:i64,demand:i64,price:i64,vat_bp:u16},
+ Procure{seller:i64,buyer:i64,good:i64,target:i64,price:i64,vat_bp:u16,lead:i64},
  Remit{firm:i64,treasury:i64},
 }
 #[derive(Clone,Debug,PartialEq,Eq)]
@@ -20,6 +21,8 @@ pub fn init(c:&Connection)->R<()>{
  c.execute_batch("CREATE TABLE IF NOT EXISTS sc_entities(id INTEGER PRIMARY KEY CHECK(id>0), kind TEXT NOT NULL CHECK(kind IN('firm','household','treasury')),territory INTEGER NOT NULL CHECK(territory BETWEEN 0 AND 3));
  CREATE TABLE IF NOT EXISTS sc_stock(entity INTEGER NOT NULL REFERENCES sc_entities(id),good INTEGER NOT NULL CHECK(good>0),qty INTEGER NOT NULL CHECK(qty>=0),value INTEGER NOT NULL CHECK(value>=0),PRIMARY KEY(entity,good));
  CREATE TABLE IF NOT EXISTS sc_contract(person INTEGER NOT NULL,firm INTEGER NOT NULL REFERENCES sc_entities(id),start INTEGER NOT NULL CHECK(start>0),end INTEGER NOT NULL CHECK(end>=start),wage INTEGER NOT NULL CHECK(wage>0),PRIMARY KEY(person,start));
+ CREATE TABLE IF NOT EXISTS sc_termination(person INTEGER NOT NULL,start INTEGER NOT NULL,effective INTEGER NOT NULL,reason TEXT NOT NULL,PRIMARY KEY(person,start),FOREIGN KEY(person,start) REFERENCES sc_contract(person,start));
+ CREATE TABLE IF NOT EXISTS sc_shipments(id TEXT PRIMARY KEY,buyer INTEGER NOT NULL REFERENCES sc_entities(id),good INTEGER NOT NULL,qty INTEGER NOT NULL CHECK(qty>0),value INTEGER NOT NULL CHECK(value>=0),arrival INTEGER NOT NULL,received INTEGER CHECK(received IS NULL OR received>=arrival));
  CREATE TABLE IF NOT EXISTS sc_cycles(tick INTEGER PRIMARY KEY CHECK(tick>0),request TEXT NOT NULL);
  CREATE TABLE IF NOT EXISTS sc_results(tick INTEGER NOT NULL REFERENCES sc_cycles(tick),seq INTEGER NOT NULL,quantity INTEGER NOT NULL,net INTEGER NOT NULL,vat INTEGER NOT NULL,PRIMARY KEY(tick,seq));")?;Ok(())
 }
@@ -39,9 +42,34 @@ pub fn contract(c:&mut Connection,k:Contract)->R<()>{
  if entity(&tx,k.firm)?!=("firm".into(),territory){return Err("workplace mismatch".into());}
  let last:i64=tx.query_row("SELECT COALESCE(MAX(tick),0) FROM sc_cycles",[],|r|r.get(0))?;
  if k.start<=last{return Err("retroactive contract".into());}
- let n:i64=tx.query_row("SELECT COUNT(*) FROM sc_contract WHERE person=?1 AND start<=?2 AND end>=?3",params![k.person,k.end,k.start],|r|r.get(0))?;
+ let n:i64=tx.query_row("SELECT COUNT(*) FROM sc_contract k WHERE person=?1 AND start<=?2 AND end>=?3 AND NOT EXISTS(SELECT 1 FROM sc_termination t WHERE t.person=k.person AND t.start=k.start AND t.effective<=?3)",params![k.person,k.end,k.start],|r|r.get(0))?;
  if n!=0{return Err("overlapping employment".into());}
  tx.execute("INSERT INTO sc_contract VALUES(?1,?2,?3,?4,?5)",params![k.person,k.firm,k.start,k.end,k.wage])?;tx.commit()?;Ok(())
+}
+// Authorized caller boundary is a candidate; preserves original contract and history.
+pub fn terminate(c:&mut Connection,person:i64,start:i64,effective:i64,reason:&str)->R<bool>{
+ if reason.trim().is_empty()||reason.len()>120{return Err("invalid termination reason".into());}
+ let tx=c.transaction_with_behavior(TransactionBehavior::Immediate)?;
+ if let Some((old,r))=tx.query_row("SELECT effective,reason FROM sc_termination WHERE person=?1 AND start=?2",params![person,start],|r|Ok((r.get::<_,i64>(0)?,r.get::<_,String>(1)?))).optional()?{
+  if old!=effective||r!=reason{return Err("termination conflict".into());}tx.commit()?;return Ok(false)
+ }
+ let end:i64=tx.query_row("SELECT end FROM sc_contract WHERE person=?1 AND start=?2",params![person,start],|r|r.get(0))?;
+ let last:i64=tx.query_row("SELECT COALESCE(MAX(tick),0) FROM sc_cycles",[],|r|r.get(0))?;
+ if effective<start||effective>end||effective<=last{return Err("invalid effective tick".into());}
+ tx.execute("INSERT INTO sc_termination VALUES(?1,?2,?3,?4)",params![person,start,effective,reason])?;tx.commit()?;Ok(true)
+}
+// Stockpyl v1.0.2 policy.py _get_order_quantity_base_stock, MIT.
+// Integer adaptation: position includes already purchased goods in transit.
+fn reorder(target:i64,on_hand:i64,in_transit:i64)->R<i64>{
+ if target<0||on_hand<0||in_transit<0{return Err("invalid stock position".into());}
+ Ok(target.saturating_sub(add(on_hand,in_transit)?).max(0))
+}
+fn receive(c:&Connection,tick:i64)->R<()>{
+ let mut st=c.prepare("SELECT id,buyer,good,qty,value FROM sc_shipments WHERE received IS NULL AND arrival<=?1 ORDER BY arrival,id")?;
+ let rows=st.query_map([tick],|r|Ok((r.get::<_,String>(0)?,r.get::<_,i64>(1)?,r.get::<_,i64>(2)?,r.get::<_,i64>(3)?,r.get::<_,i64>(4)?)))?.collect::<Result<Vec<_>,_>>()?;
+ drop(st);
+ for(id,buyer,good,q,v)in rows{let(q0,v0)=stock(c,buyer,good)?;put(c,buyer,good,add(q0,q)?,add(v0,v)?)?;c.execute("UPDATE sc_shipments SET received=?1 WHERE id=?2 AND received IS NULL",params![tick,id])?;}
+ Ok(())
 }
 fn add(a:i64,b:i64)->R<i64>{Ok(a.checked_add(b).ok_or("overflow")?)}
 fn mul(a:i64,b:i64)->R<i64>{Ok(a.checked_mul(b).ok_or("overflow")?)}
@@ -72,7 +100,7 @@ fn reconcile(c:&Connection)->R<i128>{
   if cash<0{return Err("insolvent entity".into());}
   total+=i128::from(cash);
   if kind=="firm"{
-   let value:i64=c.query_row("SELECT COALESCE(SUM(value),0) FROM sc_stock WHERE entity=?1",[id],|r|r.get(0))?;
+   let value:i64=c.query_row("SELECT (SELECT COALESCE(SUM(value),0) FROM sc_stock WHERE entity=?1)+(SELECT COALESCE(SUM(value),0) FROM sc_shipments WHERE buyer=?1 AND received IS NULL)",[id],|r|r.get(0))?;
    if value!=bal(c,id,1200)?{return Err("inventory ledger mismatch".into());}
   }
  }
@@ -89,8 +117,9 @@ pub fn run(c:&mut Connection,cycle:&Cycle)->R<bool>{
  let revision:i64=tx.query_row("SELECT revision FROM pd_revision WHERE slot=1",[],|r|r.get(0))?;
  if revision<=0||revision!=cycle.population_revision{return Err("stale demographic snapshot".into());}
  let before=reconcile(&tx)?;
+ receive(&tx,cycle.tick)?;
  let mut labor:BTreeMap<i64,Vec<(i64,i64)>>=BTreeMap::new();let mut workers=BTreeSet::new();
- {let mut st=tx.prepare("SELECT person,firm,wage FROM sc_contract WHERE start<=?1 AND end>=?1 ORDER BY person")?;
+ {let mut st=tx.prepare("SELECT k.person,k.firm,k.wage FROM sc_contract k WHERE start<=?1 AND end>=?1 AND NOT EXISTS(SELECT 1 FROM sc_termination t WHERE t.person=k.person AND t.start=k.start AND t.effective<=?1) ORDER BY k.person")?;
  for row in st.query_map([cycle.tick],|r|Ok((r.get::<_,i64>(0)?,r.get::<_,i64>(1)?,r.get::<_,i64>(2)?)))?{
   let(id,firm,wage)=row?;let(h,territory)=person(&tx,id)?;
   if !workers.insert(id)||entity(&tx,firm)?!=("firm".into(),territory){return Err("invalid active employment".into());}
@@ -124,14 +153,15 @@ pub fn run(c:&mut Connection,cycle:&Cycle)->R<bool>{
     }
     (q,0,0)
    },
-   Step::Trade{seller,buyer,good,demand,price,vat_bp}=>{
+   Step::Trade{seller,buyer,good,demand,price,vat_bp}|Step::Procure{seller,buyer,good,target:demand,price,vat_bp,..}=>{
+    let (demand,lead)=match step{Step::Procure{lead,..}=>{if *lead<=0||*lead>365||entity(&tx,*buyer)?.0!="firm"{return Err("invalid procurement lead/buyer".into());}let transit:i64=tx.query_row("SELECT COALESCE(SUM(qty),0) FROM sc_shipments WHERE buyer=?1 AND good=?2 AND received IS NULL",params![buyer,good],|r|r.get(0))?;(reorder(*demand,stock(&tx,*buyer,*good)?.0,transit)?,*lead)},_=>(*demand,0)};
     let kind=entity(&tx,*buyer)?.0;
-    if seller==buyer||entity(&tx,*seller)?.0!="firm"||!(kind=="firm"||kind=="household")||*good<=0||*demand<0||!(50..=150).contains(price)||*vat_bp>10000{return Err("invalid trade".into());}
+    if seller==buyer||entity(&tx,*seller)?.0!="firm"||!(kind=="firm"||kind=="household")||*good<=0||demand<0||!(50..=150).contains(price)||*vat_bp>10000{return Err("invalid trade".into());}
     let available=stock(&tx,*seller,*good)?.0;
     let gross_budget=bal(&tx,*buyer,1000)?;
     if gross_budget<0{return Err("negative buyer cash".into());}
     let budget=u64::try_from(i128::from(gross_budget)*10000/(10000+i128::from(*vat_bp)))?;
-    let proposal=market::clear(*price as u64,PriceRule{floor:50,ceiling:150,step:10},&[Buy{id:*buyer as u64,demand:*demand as u64,budget}],&[Sell{id:*seller as u64,supply:available as u64}])?;
+    let proposal=market::clear(*price as u64,PriceRule{floor:50,ceiling:150,step:10},&[Buy{id:*buyer as u64,demand:demand as u64,budget}],&[Sell{id:*seller as u64,supply:available as u64}])?;
     let q=i64::try_from(proposal.quantity)?;let net=mul(q,i64::try_from(proposal.price)?)?;
     let vat=i64::try_from((i128::from(net)*i128::from(*vat_bp)+5000)/10000)?;
     let gross=add(net,vat)?;
@@ -141,7 +171,9 @@ pub fn run(c:&mut Connection,cycle:&Cycle)->R<bool>{
      let sale=finance::sale(*seller as u64,"USD",net,cost,*vat_bp)?;
      let purchase=if kind=="firm"{
       let(q0,v0)=stock(&tx,*buyer,*good)?;
-      put(&tx,*buyer,*good,add(q0,q)?,add(v0,net)?)?;
+      if lead==0{put(&tx,*buyer,*good,add(q0,q)?,add(v0,net)?)?;}else{
+       tx.execute("INSERT INTO sc_shipments(id,buyer,good,qty,value,arrival) VALUES(?1,?2,?3,?4,?5,?6)",params![key,buyer,good,q,net,add(cycle.tick,lead)?])?;
+      }
       book(*buyer,vec![line(1200,true,net),line(1500,true,vat),line(1000,false,gross)])
      }else{book(*buyer,vec![line(5300,true,gross),line(1000,false,gross)])};
      post(&tx,&key,&[sale,purchase])?;
@@ -217,6 +249,37 @@ mod tests{
   assert!(run(&mut c,&plan()).is_err());
   let mut p=plan();p.population_revision=2;assert!(run(&mut c,&p).is_err());
   assert_eq!(stock(&c,1,1).unwrap(),(10,100));
+ }
+ #[test]fn delayed_procurement_no_double_order(){
+  let mut c=setup(10);
+  let procurement=Step::Procure{seller:1,buyer:2,good:1,target:10,price:50,vat_bp:1000,lead:2};
+  let idle=|firm|Step::Produce{firm,inputs:vec![(1,2)],output:3,units:2,capacity:0,batches_per_worker:5};
+  let plan=|tick|Cycle{tick,population_revision:1,steps:vec![procurement.clone(),idle(2),idle(3)]};
+  assert!(run(&mut c,&plan(1)).unwrap());assert_eq!(stock(&c,2,1).unwrap(),(0,0));
+  assert_eq!(bal(&c,2,1200).unwrap(),500);
+  assert!(run(&mut c,&plan(2)).unwrap());assert_eq!(stock(&c,2,1).unwrap(),(0,0));
+  assert!(run(&mut c,&plan(3)).unwrap());assert_eq!(stock(&c,2,1).unwrap(),(10,500));
+  assert_eq!(c.query_row("SELECT COUNT(*) FROM sc_shipments",[],|r|r.get::<_,i64>(0)).unwrap(),1);
+  assert!(!run(&mut c,&plan(3)).unwrap());assert_eq!(reconcile(&c).unwrap(),60000);
+ }
+ #[test]fn termination_releases_dead_worker(){
+  let mut c=setup(10);
+  let(_,mut w)=crate::population::load(&mut c).unwrap();w.apply(Event::Death{person:101}).unwrap();crate::population::save(&mut c,1,&w).unwrap();
+  assert!(terminate(&mut c,101,1,1,"death").unwrap());
+  assert!(!terminate(&mut c,101,1,1,"death").unwrap());
+  assert!(terminate(&mut c,101,1,2,"death").is_err());
+  let mut p=plan();p.population_revision=2;
+  assert!(run(&mut c,&p).unwrap());assert_eq!(result(&c,2),0);
+  assert_eq!(bal(&c,10,4300).unwrap(),-10);
+  assert_eq!(c.query_row("SELECT COUNT(*) FROM sc_contract",[],|r|r.get::<_,i64>(0)).unwrap(),2);
+ }
+ #[test]fn arrival_rollback(){
+  let mut c=setup(10);
+  let mut p=plan();p.steps[0]=Step::Procure{seller:1,buyer:2,good:1,target:10,price:50,vat_bp:1000,lead:1};
+  run(&mut c,&p).unwrap();
+  let bad=Cycle{tick:2,population_revision:1,steps:vec![Step::Remit{firm:2,treasury:10}]};
+  assert!(run(&mut c,&bad).is_err());assert_eq!(stock(&c,2,1).unwrap(),(0,0));
+  assert_eq!(c.query_row("SELECT COUNT(*) FROM sc_shipments WHERE received IS NULL",[],|r|r.get::<_,i64>(0)).unwrap(),1);
  }
  #[test]fn late_failure_rollback(){
   let mut c=setup(10);let mut p=plan();p.steps.push(Step::Remit{firm:2,treasury:10});
