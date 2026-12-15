@@ -153,3 +153,6 @@ Prior revision 47dec406 all nine workflows green. New source evidence: SynthPop 
 
 ## v0.6 — Market and named population consolidation
 At b7e62ac all nine workflows green, demographic proof run 49555228574: 9 IPF iterations, [436,564,264,736], all six snapshots matched Mesa/Rust, 2000 to 2009. Nine of sixteen workstreams with qualified reuse. New OpenVic market selective adaptation from pinned GoodMarket.cpp; exact LICENSE.md retained, no full C++ runtime, no proprietary assets. Budget-aware capacity, proportional allocation with integer remainder and stable order IDs, bounded price, balanced proposed money movement; actual owner settlement remains separate. Named household registry, cross-border household move, aging, retained deceased identity, exact named reconciliation and rate carry candidate tests. No statistical household generation, national parameter calibration, or persistent production owner wiring. See reuse/economy.md. New CI pending.
+
+## v0.7 — Complementary reuse closure
+Three pinned sources added (23 total); PopulationSim, WPP-derived data and Beankeeper. See [closure candidates](reuse/closure.md). Prior market/household test CI successful; new exact household controls, demographic data import, SQLite cash/stock settlement and named population snapshot tests prepared. No new qualification claim until CI succeeds.

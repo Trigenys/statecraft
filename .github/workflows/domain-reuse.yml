@@ -79,3 +79,46 @@ jobs:
             /tmp/demography.json
             /tmp/demography-dependencies.txt
             /tmp/synthpop-LICENSE.txt
+  household-data:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install 'numpy>=2,<3' 'ortools>=9.8,<10'
+          python -m pip check
+          python -m pip freeze --all > /tmp/household-dependencies.txt
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/ActivitySim/populationsim/64449c8a0c345d654a1f30fa4cd237abea67656f/populationsim/integerizing/smart_round.py -o /tmp/smart_round.py
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/ActivitySim/populationsim/64449c8a0c345d654a1f30fa4cd237abea67656f/LICENSE.txt -o /tmp/populationsim-LICENSE.txt
+          python research/reuse/household_synthesis.py /tmp/smart_round.py /tmp/households.json
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/datasets/world-population-prospects/ac1b6168e969b435827f625b5fb9b2bd7d967e99/data/population-indicators.csv -o /tmp/wpp.csv
+          python research/reuse/wpp_import.py /tmp/wpp.csv /tmp/wpp-pack.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: household-national-data-candidate
+          if-no-files-found: error
+          path: |
+            /tmp/households.json
+            /tmp/wpp-pack.json
+            /tmp/household-dependencies.txt
+            /tmp/populationsim-LICENSE.txt
+  settlement:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          cargo +1.100.1 test --manifest-path research/reuse/settlement/Cargo.toml
+          cargo +1.100.1 test --manifest-path research/reuse/settlement/Cargo.toml --locked --offline
+          cargo +1.100.1 metadata --manifest-path research/reuse/settlement/Cargo.toml --locked --format-version 1 > /tmp/settlement-metadata.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: settlement-candidate
+          path: |
+            research/reuse/settlement/Cargo.lock
+            /tmp/settlement-metadata.json

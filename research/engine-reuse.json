@@ -1,14 +1,14 @@
 {
-  "version": "0.6.0",
+  "version": "0.7.0",
   "date": "2026-12-15",
   "baseline": "48ffcd43ad797825efccf09c50c6b31363ba3c30",
-  "status": "NINE_ENGINES_BASELINE_LAB_QUALIFIED_MARKET_PENDING",
+  "status": "TEN_ENGINES_PARTIAL_LAB_REUSE_QUALIFIED_NEW_CLOSURE_PENDING",
   "counting": {
     "engines": 16,
     "existing_reuse_engines": 3,
     "existing_repositories": 5,
-    "new_repositories": 15,
-    "total_repositories": 20
+    "new_repositories": 18,
+    "total_repositories": 23
   },
   "sources": [
     {
@@ -157,7 +157,7 @@
       "license": "MIT",
       "status": "CANDIDATE",
       "scope": "Pinned MIT GoodMarket.cpp inspected, proportional scarcity allocation and bounded price movement selectively adapted to Rust; exact affordable-capacity weights, largest remainder, no country preference or upstream fixed point port; pure proposed settlement only.",
-      "compatibility": "CI_SELECTIVE_MARKET_ADAPTATION"
+      "compatibility": "BASELINE_LAB_QUALIFIED"
     },
     {
       "id": "hark",
@@ -264,6 +264,33 @@
       "scope": "Actual character.gd and importer inspected. Useful CPU morph baking approach, but 3 clothes only declared in global list, normals/skin fitting, deterministic RNG and provenance require review. No replacement of qualified asset pipeline.",
       "compatibility": "SELECTIVE_REUSE_REVIEWED_NO_IMPORT",
       "head_requirement": "Godot 4.5+; chain of derivative code requires review"
+    },
+    {
+      "id": "populationsim",
+      "repository": "ActivitySim/populationsim",
+      "revision": "64449c8a0c345d654a1f30fa4cd237abea67656f",
+      "license": "BSD-3-Clause verified LICENSE.txt",
+      "status": "CANDIDATE",
+      "scope": "Actual smart_round plus exact OR-Tools household/person controls",
+      "compatibility": "CI_HOUSEHOLD_CANDIDATE"
+    },
+    {
+      "id": "wpp",
+      "repository": "datasets/world-population-prospects",
+      "revision": "ac1b6168e969b435827f625b5fb9b2bd7d967e99",
+      "license": "CC BY 3.0 IGO declared dataset attribution",
+      "status": "CANDIDATE",
+      "scope": "Pinned 2023 estimates/2024 projections, Git blob verified, 237 country/area coverage expected",
+      "compatibility": "CI_DATA_CANDIDATE"
+    },
+    {
+      "id": "beankeeper",
+      "repository": "Govcraft/beankeeper",
+      "revision": "764bcedbce36c5caf276faabeae60c866bfd97c4",
+      "license": "MIT OR Apache-2.0 manifest; full transitive review pending",
+      "status": "CANDIDATE",
+      "scope": "Actual JournalEntry validation, no CLI or separate database; existing SQLite transaction owns cash/stock and receipts",
+      "compatibility": "CI_SETTLEMENT_CANDIDATE"
     }
   ],
   "engines": [
@@ -337,7 +364,9 @@
       "realms": "PD",
       "sources": [
         "synthpop",
-        "mesa"
+        "mesa",
+        "populationsim",
+        "wpp"
       ],
       "decision": "ADAPT",
       "scope": "Offline synthetic cohorts and household distributions; port only useful methods; no real person profiling.",
@@ -413,7 +442,8 @@
       "name": "Financial",
       "realms": "PF",
       "sources": [
-        "decimal"
+        "decimal",
+        "beankeeper"
       ],
       "decision": "ADOPT_CANDIDATE",
       "scope": "Use exact arithmetic only if consistent with existing integer contract. Keep double-entry, budget authority, taxation and debt in Rust.",
@@ -483,7 +513,8 @@
     "4.8 runtime bridge initializes then editor exits abnormally on Windows/Linux. Direct runtime smoke isolated, editor/export remains open. Work suit quarantined, not qualified.",
     "Baseline fa7aee7 all eight workflows successful; subsequent cache, Bonsai selector and dialogue/voting tests await CI. No production adoption.",
     "47dec406 all nine workflows green, including portrait cache and expanded Bonsai selector. Eight of sixteen workstreams have some qualified reuse, not eight complete engines. Demography candidate pending.",
-    "v0.6 market and named-household candidate tests added; no full engine completion. Households are explicitly supplied fictional named members, not statistically synthesized households; country rates remain scenario parameters, not calibrated; persistent owner integration open."
+    "v0.6 market and named-household candidate tests added; no full engine completion. Households are explicitly supplied fictional named members, not statistically synthesized households; country rates remain scenario parameters, not calibrated; persistent owner integration open.",
+    "v0.7 three new source candidates, two new CI jobs. Statistical household fixture uses fictional templates, WPP is reference data not calibrated simulation. Settlement and PD snapshot research candidates, not canonical production persistence."
   ],
   "review_baseline": "97590ef6048f2079bf86e0fe53ccb80531b1b5be",
   "realm_coverage": [
@@ -617,6 +648,11 @@
       "revision": "b7e62acb6712ccb28980d179d57cb1a10026fff5",
       "run": 49555228574,
       "scope": "Actual SynthPop IPF nine iterations and Mesa 3.5.4 six snapshots matched Rust; 2000 to 2009"
+    },
+    "market_proof": {
+      "revision": "8512341c6eb62e913b75f4eae3f3f488502ee998",
+      "run": 49559101555,
+      "scope": "OpenVic-inspired exact market and household unit tests passed Linux/Windows; remaining unrelated workflows at time of review not all complete"
     }
   },
   "platform": {
