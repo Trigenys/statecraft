@@ -32,6 +32,30 @@
       "origin": "Original editable mockup, no external network requests",
       "license": "Project-authored concept; ownership review before production",
       "final": false
+    },
+    {
+      "id": "C01-board-map",
+      "path": "boards/map.svg",
+      "kind": "SVG",
+      "origin": "Original editable art study; fictional subjects",
+      "license": "Project-authored concept; ownership review before production",
+      "final": false
+    },
+    {
+      "id": "C01-board-portraits",
+      "path": "boards/portraits.svg",
+      "kind": "SVG",
+      "origin": "Original editable art study; fictional subjects",
+      "license": "Project-authored concept; ownership review before production",
+      "final": false
+    },
+    {
+      "id": "C01-board-scene",
+      "path": "boards/scene.svg",
+      "kind": "SVG",
+      "origin": "Original editable art study; fictional subjects",
+      "license": "Project-authored concept; ownership review before production",
+      "final": false
     }
   ],
   "open": [
@@ -41,6 +65,6 @@
     "Audio",
     "Localized strings",
     "Responsive and contrast QA",
-    "Three source moodboards"
+    "Review three original source boards; export and browser/contrast validation pending"
   ]
 }

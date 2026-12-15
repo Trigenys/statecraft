@@ -8,3 +8,8 @@ linux.debug.x86_64 = "res://bin/libstatecraft_godot_bridge.so"
 linux.release.x86_64 = "res://bin/libstatecraft_godot_bridge.so"
 windows.debug.x86_64 = "res://bin/statecraft_godot_bridge.dll"
 windows.release.x86_64 = "res://bin/statecraft_godot_bridge.dll"
+
+android.debug.arm64 = "res://bin/arm64-v8a/libstatecraft_godot_bridge.so"
+android.release.arm64 = "res://bin/arm64-v8a/libstatecraft_godot_bridge.so"
+android.debug.x86_64 = "res://bin/x86_64/libstatecraft_godot_bridge.so"
+android.release.x86_64 = "res://bin/x86_64/libstatecraft_godot_bridge.so"

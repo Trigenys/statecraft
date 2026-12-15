@@ -1,0 +1,81 @@
+name: A01 Android lab
+on:
+  pull_request:
+    paths:
+      - 'research/native/**'
+      - '.github/workflows/a01-android.yml'
+      - 'db/schema/sealed_command_reference.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: research/native/a01-godot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: |
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" "ndk;23.2.8568313"
+          rustup toolchain install 1.85.1 --profile minimal
+          rustup target add --toolchain 1.85.1 aarch64-linux-android x86_64-linux-android
+      - run: |
+          if [[ ! -f Cargo.lock ]]; then cp ../a01-storage/Cargo.lock Cargo.lock; cargo +1.85.1 generate-lockfile; fi
+          cargo +1.85.1 build --release --locked
+          ndk="$ANDROID_HOME/ndk/23.2.8568313/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$ndk/aarch64-linux-android23-clang"
+          export CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER="$ndk/x86_64-linux-android23-clang"
+          export CC_aarch64_linux_android="$CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER"
+          export CC_x86_64_linux_android="$CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER"
+          export AR_aarch64_linux_android="$ndk/llvm-ar"
+          export AR_x86_64_linux_android="$ndk/llvm-ar"
+          cargo +1.85.1 build --release --locked --target aarch64-linux-android
+          cargo +1.85.1 build --release --locked --target x86_64-linux-android
+      - run: python export_android.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: statecraft-android-lab
+          path: |
+            research/native/a01-godot/statecraft-lab.apk
+            research/native/a01-godot/android-package.json
+            research/native/a01-godot/Cargo.lock
+  emulator:
+    needs: apk
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@v4
+        with:
+          name: statecraft-android-lab
+          path: research/native/a01-godot
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_2
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: python research/native/a01-godot/verify_android.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: statecraft-android-smoke
+          path: research/native/a01-godot/android-smoke.json

@@ -16,3 +16,7 @@ La politique comme expérience humaine et institutionnelle, pas comme ERP. La ca
 Textures 2D compressées par cible, atlas, budget mémoire/VRAM mesuré sur appareil de référence, couches par écran et transitions sans dépendance au framerate de simulation; réduire les effets sur Android. Touch targets de 44 px visés, focus clavier, réduction de mouvement, pas de logique métier dans les scènes. Étendre à FR/EN en C02. Tests de contraste et lecteurs d'écran nécessaires avant acceptation.
 ## État
 Orientation approuvée. Trois écrans livrés pour revue; les trois moodboards originaux/sourcés exigés par BACKLOG, export de captures, revue d'accessibilité et budget/performance/licences finaux restent ouverts. Le prototype est une pièce de conception, non F02, non G1/G2 accepté. C02 vise six écrans haute fidélité PC/mobile, kit composants et registre des assets. Ne pas produire tous les assets avant l'approbation du kit.
+
+## Planches sources v0.2
+
+Trois études originales, éditables en SVG : [territoire](boards/map.svg), [portraits](boards/portraits.svg), [scène](boards/scene.svg). Elles explorent les trois composantes d'une même direction approuvée, pas trois directions alternatives. Les variantes artistiques historiques sont documentées; les planches ne constituent pas des assets définitifs ni des illustrations photoréalistes. Revue visuelle et exports PNG restent ouverts.

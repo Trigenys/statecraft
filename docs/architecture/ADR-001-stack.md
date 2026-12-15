@@ -24,3 +24,7 @@ See [native wire and scheduling lab](../../research/native/a01-contract/README.m
 ## Headless Godot integration candidate
 
 See [A01 GDExtension bridge](../../research/native/a01-godot/README.md). Actual loading and snapshot parity configured on Windows/Linux; Android and platform acceptance remain open.
+
+## Android lab candidate
+
+See [Android export and emulator protocol](../../research/native/a01-godot/ANDROID.md). APK and emulator CI pending; physical ARM64 qualification open.

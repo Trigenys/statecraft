@@ -1,0 +1,43 @@
+"""Export an isolated Godot 4.3 lab APK with two verified native libraries."""
+import hashlib,json,os,shutil,subprocess,tempfile,urllib.request,zipfile
+from pathlib import Path
+ROOT=Path(__file__).resolve().parent
+PROJECT=ROOT/'project'
+VERSION='4.3-stable'
+def get(asset,path):
+    urllib.request.urlretrieve(f'https://github.com/godotengine/godot-builds/releases/download/{VERSION}/{asset}',path)
+def main():
+    sdk=os.environ['ANDROID_HOME'];java=os.environ['JAVA_HOME']
+    config=Path.home()/'.config/godot';config.mkdir(parents=True,exist_ok=True)
+    (config/'editor_settings-4.3.tres').write_text('[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = '+json.dumps(java)+'\nexport/android/android_sdk_path = '+json.dumps(sdk)+'\n')
+    key=Path.home()/'.android/debug.keystore';key.parent.mkdir(parents=True,exist_ok=True)
+    if not key.exists():subprocess.run(['keytool','-genkeypair','-keystore',str(key),'-storepass','android','-keypass','android','-alias','androiddebugkey','-keyalg','RSA','-keysize','2048','-validity','10000','-dname','CN=Statecraft CI Lab'],check=True)
+    # Configure the debug key explicitly; throwaway test key only, never production signing.
+    p=PROJECT/'export_presets.cfg'
+    p.write_text(p.read_text().replace('keystore/debug=""','keystore/debug='+json.dumps(str(key))).replace('keystore/debug_user=""','keystore/debug_user="androiddebugkey"').replace('keystore/debug_password=""','keystore/debug_password="android"'))
+    bin=PROJECT/'bin';bin.mkdir(exist_ok=True)
+    for target,abi in [('aarch64-linux-android','arm64-v8a'),('x86_64-linux-android','x86_64')]:
+        out=bin/abi;out.mkdir(exist_ok=True)
+        shutil.copy2(ROOT/'target'/target/'release/libstatecraft_godot_bridge.so',out/'libstatecraft_godot_bridge.so')
+    shutil.copy2(ROOT/'target/release/libstatecraft_godot_bridge.so',bin/'libstatecraft_godot_bridge.so')
+    with tempfile.TemporaryDirectory() as temp:
+        t=Path(temp);editor=t/f'Godot_v{VERSION}_linux.x86_64.zip';templates=t/f'Godot_v{VERSION}_export_templates.tpz'
+        get(editor.name,editor);get(templates.name,templates)
+        with zipfile.ZipFile(editor) as z:z.extractall(t)
+        engine=t/f'Godot_v{VERSION}_linux.x86_64';engine.chmod(0o755)
+        dest=Path.home()/'.local/share/godot/export_templates/4.3.stable';dest.mkdir(parents=True,exist_ok=True)
+        with zipfile.ZipFile(templates) as z:
+            for name in ('android_debug.apk','android_release.apk'):
+                (dest/name).write_bytes(z.read('templates/'+name))
+        apk=ROOT/'statecraft-lab.apk'
+        subprocess.run([str(engine),'--headless','--editor','--path',str(PROJECT),'--import','--quit'],check=True,timeout=180)
+        subprocess.run([str(engine),'--headless','--path',str(PROJECT),'--export-debug','Android Lab',str(apk)],check=True,timeout=300)
+    with zipfile.ZipFile(apk) as z:
+        native={}
+        for abi in ('arm64-v8a','x86_64'):
+            path=f'lib/{abi}/libstatecraft_godot_bridge.so'
+            data=z.read(path);assert data[:4]==b'\x7fELF'
+            native[abi]=hashlib.sha256(data).hexdigest()
+    report={'status':'APK_PACKAGED_ONLY','apk_bytes':apk.stat().st_size,'native_abi_hashes':native,'godot':VERSION,'ndk':'23.2.8568313'}
+    (ROOT/'android-package.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
+if __name__=='__main__':main()
