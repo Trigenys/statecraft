@@ -29,21 +29,21 @@ jobs:
           packages: platform-tools
       - run: |
           command -v sdkmanager
-          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" "ndk;23.2.8568313"
-          rustup toolchain install 1.85.1 --profile minimal
-          rustup target add --toolchain 1.85.1 aarch64-linux-android x86_64-linux-android
+          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.1.0" "ndk;29.0.14206865"
+          rustup toolchain install 1.100.1 --profile minimal
+          rustup target add --toolchain 1.100.1 aarch64-linux-android x86_64-linux-android
       - run: |
-          if [[ ! -f Cargo.lock ]]; then cp ../a01-storage/Cargo.lock Cargo.lock; cargo +1.85.1 generate-lockfile; fi
-          cargo +1.85.1 build --release --locked
-          ndk="$ANDROID_HOME/ndk/23.2.8568313/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          if [[ ! -f Cargo.lock ]]; then cp ../a01-storage/Cargo.lock Cargo.lock; cargo +1.100.1 generate-lockfile; fi
+          cargo +1.100.1 build --release --locked
+          ndk="$ANDROID_HOME/ndk/29.0.14206865/toolchains/llvm/prebuilt/linux-x86_64/bin"
           export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$ndk/aarch64-linux-android23-clang"
           export CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER="$ndk/x86_64-linux-android23-clang"
           export CC_aarch64_linux_android="$CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER"
           export CC_x86_64_linux_android="$CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER"
           export AR_aarch64_linux_android="$ndk/llvm-ar"
           export AR_x86_64_linux_android="$ndk/llvm-ar"
-          cargo +1.85.1 build --release --locked --target aarch64-linux-android
-          cargo +1.85.1 build --release --locked --target x86_64-linux-android
+          cargo +1.100.1 build --release --locked --target aarch64-linux-android
+          cargo +1.100.1 build --release --locked --target x86_64-linux-android
       - run: python export_android.py
       - uses: actions/upload-artifact@v4
         with:
@@ -79,7 +79,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: 36
           arch: x86_64
           target: google_apis
           profile: pixel_2

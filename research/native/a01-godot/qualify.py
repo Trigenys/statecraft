@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT.parent/'a01-storage'))
 from parity import reference
-GODOT='4.3-stable'
+GODOT='4.8-stable'
 def main():
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);args=p.parse_args()
     windows=platform.system()=='Windows'
@@ -34,7 +34,7 @@ def main():
             assert result.returncode==0,result.returncode
             return result.stdout
         version=run('--version').strip()
-        assert version.startswith('4.3.stable'),version
+        assert version.startswith('4.8.stable'),version
         run('--headless','--editor','--path',str(project),'--import','--quit')
         output=run('--headless','--path',str(project),'--script','res://smoke.gd','--',str(tmp/'world.sqlite'))
         snapshots=[line.split(' ',1)[1] for line in output.splitlines() if line.startswith('STATECRAFT_SNAPSHOT ')]

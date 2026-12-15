@@ -1,15 +1,15 @@
-"""Export an isolated Godot 4.3 lab APK with two verified native libraries."""
+"""Export an isolated Godot 4.8 lab APK with two verified native libraries."""
 import hashlib,json,os,shutil,subprocess,tempfile,urllib.request,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 PROJECT=ROOT/'project'
-VERSION='4.3-stable'
+VERSION='4.8-stable'
 def get(asset,path):
     urllib.request.urlretrieve(f'https://github.com/godotengine/godot-builds/releases/download/{VERSION}/{asset}',path)
 def main():
     sdk=os.environ['ANDROID_HOME'];java=os.environ['JAVA_HOME']
     config=Path.home()/'.config/godot';config.mkdir(parents=True,exist_ok=True)
-    (config/'editor_settings-4.3.tres').write_text('[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = '+json.dumps(java)+'\nexport/android/android_sdk_path = '+json.dumps(sdk)+'\n')
+    (config/'editor_settings-4.8.tres').write_text('[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = '+json.dumps(java)+'\nexport/android/android_sdk_path = '+json.dumps(sdk)+'\n')
     key=Path.home()/'.android/debug.keystore';key.parent.mkdir(parents=True,exist_ok=True)
     if not key.exists():subprocess.run(['keytool','-genkeypair','-keystore',str(key),'-storepass','android','-keypass','android','-alias','androiddebugkey','-keyalg','RSA','-keysize','2048','-validity','10000','-dname','CN=Statecraft CI Lab'],check=True)
     # Configure the debug key explicitly; throwaway test key only, never production signing.
@@ -25,7 +25,7 @@ def main():
         get(editor.name,editor);get(templates.name,templates)
         with zipfile.ZipFile(editor) as z:z.extractall(t)
         engine=t/f'Godot_v{VERSION}_linux.x86_64';engine.chmod(0o755)
-        dest=Path.home()/'.local/share/godot/export_templates/4.3.stable';dest.mkdir(parents=True,exist_ok=True)
+        dest=Path.home()/'.local/share/godot/export_templates/4.8.stable';dest.mkdir(parents=True,exist_ok=True)
         with zipfile.ZipFile(templates) as z:
             for name in ('android_debug.apk','android_release.apk'):
                 (dest/name).write_bytes(z.read('templates/'+name))
@@ -38,6 +38,6 @@ def main():
             path=f'lib/{abi}/libstatecraft_godot_bridge.so'
             data=z.read(path);assert data[:4]==b'\x7fELF'
             native[abi]=hashlib.sha256(data).hexdigest()
-    report={'status':'APK_PACKAGED_ONLY','apk_bytes':apk.stat().st_size,'native_abi_hashes':native,'godot':VERSION,'ndk':'23.2.8568313'}
+    report={'status':'APK_PACKAGED_ONLY','apk_bytes':apk.stat().st_size,'native_abi_hashes':native,'godot':VERSION,'ndk':'29.0.14206865'}
     (ROOT/'android-package.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
 if __name__=='__main__':main()
