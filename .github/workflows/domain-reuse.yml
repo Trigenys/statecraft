@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'research/reuse/**'
+      - 'db/schema/*govsim_calendar_reference.py'
       - 'db/schema/*situation_reference.py'
       - 'db/schema/situation_native_oracle.py'
       - 'db/schema/qualify_justice_reference.py'
@@ -171,3 +172,22 @@ jobs:
           path: |
             /tmp/situation-traces.tsv
             research/reuse/situation-native/Cargo.lock
+  govsim-calendar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          node --experimental-strip-types research/reuse/govsim/qualify.ts /tmp/govsim-calendar.json
+          python db/schema/qualify_govsim_calendar_reference.py /tmp/govsim-calendar.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: govsim-calendar-candidate
+          if-no-files-found: error
+          path: /tmp/govsim-calendar.json
