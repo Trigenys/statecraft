@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'research/reuse/**'
+      - 'db/schema/*situation_reference.py'
       - '.github/workflows/domain-reuse.yml'
   workflow_dispatch:
 permissions:
@@ -132,6 +133,8 @@ jobs:
           python -m pip install 'git+https://github.com/pytransitions/transitions.git@f970687f48f807dd5974f59c4d76abed2bd1e7bd'
           python -m pip check
           python db/schema/qualify_institution_reference.py
+          python db/schema/qualify_causal_reference.py
+          python db/schema/qualify_situation_reference.py
           python -m pip install 'git+https://github.com/trungdong/prov.git@473349619e4ab524ace3233a043551f9c27b411b'
           python -m pip check
           python db/schema/qualify_reporting_reference.py
