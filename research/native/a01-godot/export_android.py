@@ -31,7 +31,7 @@ def main():
                 (dest/name).write_bytes(z.read('templates/'+name))
         apk=ROOT/'statecraft-lab.apk'
         subprocess.run([str(engine),'--headless','--editor','--path',str(PROJECT),'--import','--quit'],check=True,timeout=180)
-        subprocess.run([str(engine),'--headless','--path',str(PROJECT),'--export-debug','Android Lab',str(apk)],check=True,timeout=300)
+        subprocess.run([str(engine),'--headless','--path',str(PROJECT),'--verbose','--export-debug','Android Lab',str(apk)],check=True,timeout=300)
     with zipfile.ZipFile(apk) as z:
         native={}
         for abi in ('arm64-v8a','x86_64'):

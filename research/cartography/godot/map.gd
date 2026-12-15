@@ -11,6 +11,9 @@ var offset := Vector2.ZERO
 var dragging := false
 var moved := false
 var selected := 0
+var terrain_mode := true
+var detail_label: Label
+var mode_button: Button
 var map_size := Vector2.ZERO
 
 func _ready() -> void:
@@ -24,6 +27,15 @@ func _ready() -> void:
     texture.material = material_view
     var panel := PanelContainer.new()
     panel.position = Vector2(18,18)
+    var style := StyleBoxFlat.new()
+    style.bg_color = Color("#14232cee")
+    style.border_color = Color("#dfbf83")
+    style.set_border_width_all(1)
+    style.content_margin_left = 16
+    style.content_margin_right = 16
+    style.content_margin_top = 12
+    style.content_margin_bottom = 12
+    panel.add_theme_stylebox_override("panel",style)
     add_child(panel)
     var stack := VBoxContainer.new()
     panel.add_child(stack)
@@ -33,6 +45,11 @@ func _ready() -> void:
     info = Label.new()
     info.text = "Sélectionnez un territoire"
     stack.add_child(info)
+    detail_label = Label.new()
+    detail_label.text = "Géographie réelle · données politiques non chargées"
+    detail_label.modulate = Color("#a8bdc2")
+    detail_label.add_theme_font_size_override("font_size",13)
+    stack.add_child(detail_label)
     var row := HBoxContainer.new()
     stack.add_child(row)
     for item in ["world","central-africa"]:
@@ -40,6 +57,15 @@ func _ready() -> void:
         b.text = "Monde" if item == "world" else "Afrique centrale"
         b.pressed.connect(load_map.bind(item))
         row.add_child(b)
+    mode_button = Button.new()
+    mode_button.text = "Terrain / Politique"
+    mode_button.pressed.connect(toggle_mode)
+    row.add_child(mode_button)
+    for factor in [1.2,1.0/1.2]:
+        var z := Button.new()
+        z.text = "+" if factor > 1.0 else "−"
+        z.pressed.connect(zoom_center.bind(factor))
+        row.add_child(z)
     resized.connect(layout_map)
     load_map("world")
     if "--qualify" in OS.get_cmdline_user_args():
@@ -50,14 +76,29 @@ func load_map(name: String) -> void:
     metadata = JSON.parse_string(FileAccess.get_file_as_string(root + "map.json"))
     ids = Image.load_from_file(root + "ids.png")
     var visible := Image.load_from_file(root + "political.png")
+    var terrain := Image.load_from_file(root + "terrain.png")
+    var labels := Image.load_from_file(root + "labels.png")
+    assert(terrain != null and labels != null)
+    assert(terrain.get_size() == ids.get_size() and labels.get_size() == ids.get_size())
     assert(ids != null and visible != null)
     assert(ids.get_size() == visible.get_size())
     texture.texture = ImageTexture.create_from_image(visible)
     material_view.set_shader_parameter("id_map", ImageTexture.create_from_image(ids))
+    material_view.set_shader_parameter("terrain_map", ImageTexture.create_from_image(terrain))
+    material_view.set_shader_parameter("label_map", ImageTexture.create_from_image(labels))
+    material_view.set_shader_parameter("terrain_mode",terrain_mode)
     zoom = 1.0
     offset = Vector2.ZERO
     select_id(0)
     layout_map()
+
+func toggle_mode() -> void:
+    terrain_mode = not terrain_mode
+    material_view.set_shader_parameter("terrain_mode",terrain_mode)
+    mode_button.text = "Terrain" if terrain_mode else "Politique"
+
+func zoom_center(factor: float) -> void:
+    zoom_at(size/2.0,factor)
 
 func layout_map() -> void:
     if ids == null: return
@@ -80,9 +121,11 @@ func select_id(id: int) -> void:
     material_view.set_shader_parameter("selected_id",Vector2(float(selected&255),float(selected>>8))/255.0)
     if selected == 0:
         info.text = "Sélectionnez un territoire"
+        detail_label.text = "Géographie réelle · données politiques non chargées"
     else:
         var country: Dictionary = metadata.countries[str(selected)]
-        info.text = "%s  ·  %s  |  Pays pilote non qualifié" % [country.label,country.code]
+        info.text = "%s  ·  %s" % [country.label,country.code]
+        detail_label.text = "Fiche géographique · pays jouable non qualifié"
 
 func zoom_at(pos: Vector2, factor: float) -> void:
     var uv := (pos-texture.position)/map_size
@@ -94,7 +137,9 @@ func zoom_at(pos: Vector2, factor: float) -> void:
     layout_map()
 
 func _gui_input(event: InputEvent) -> void:
-    if event is InputEventMouseButton:
+    if event is InputEventMagnifyGesture:
+        zoom_at(event.position,event.factor)
+    elif event is InputEventMouseButton:
         if event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_UP: zoom_at(event.position,1.2)
         elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_DOWN: zoom_at(event.position,1.0/1.2)
         elif event.button_index == MOUSE_BUTTON_LEFT:
@@ -134,5 +179,11 @@ func qualify() -> void:
         await RenderingServer.frame_post_draw
         var screenshot := get_viewport().get_texture().get_image()
         assert(screenshot.save_png("res://capture-"+name+".png") == OK)
+        toggle_mode()
+        assert(id_at(point_for(cam)) == int(cam.id))
+        await get_tree().process_frame
+        await RenderingServer.frame_post_draw
+        assert(get_viewport().get_texture().get_image().save_png("res://capture-"+name+"-political.png") == OK)
+        toggle_mode()
     print("STATECRAFT_MAP_PICKING_OK ",count)
     get_tree().quit(0)
