@@ -54,3 +54,6 @@ mod tests {
 }
 
 pub mod demography;
+
+pub mod market;
+pub mod households;

@@ -1,8 +1,8 @@
 {
-  "version": "0.5.0",
+  "version": "0.6.0",
   "date": "2026-12-15",
   "baseline": "48ffcd43ad797825efccf09c50c6b31363ba3c30",
-  "status": "EIGHT_ENGINES_BASELINE_LAB_QUALIFIED_DEMOGRAPHY_PENDING",
+  "status": "NINE_ENGINES_BASELINE_LAB_QUALIFIED_MARKET_PENDING",
   "counting": {
     "engines": 16,
     "existing_reuse_engines": 3,
@@ -101,7 +101,7 @@
       "license": "BSD-3-Clause",
       "status": "CANDIDATE",
       "scope": "Actual BSD-3-Clause IPF function from pinned source, loaded isolated in modern Python; no obsolete package install or Census credentials. Exact 2x2 rounding and margins checked.",
-      "compatibility": "CI_IPF_FUNCTION_ONLY"
+      "compatibility": "BASELINE_LAB_QUALIFIED"
     },
     {
       "id": "mesa",
@@ -110,7 +110,7 @@
       "license": "Apache-2.0",
       "status": "CANDIDATE",
       "scope": "Python ABM experimental harness; no shipped Python runtime.",
-      "compatibility": "CI_DEMOGRAPHY_CANDIDATE",
+      "compatibility": "BASELINE_LAB_QUALIFIED",
       "head_requirement": "Python >=3.12",
       "candidate": {
         "revision": "ff4951c78ed738a25fd6686562605a21eb00fe29",
@@ -156,8 +156,8 @@
       "revision": "9abb9e0e154dc215157695eacd95182295db72d7",
       "license": "MIT",
       "status": "CANDIDATE",
-      "scope": "C++ production, market, political and diplomatic modules observed in source tree; no Victoria assets or historical rules.",
-      "compatibility": "SELECTIVE_PORT_ONLY"
+      "scope": "Pinned MIT GoodMarket.cpp inspected, proportional scarcity allocation and bounded price movement selectively adapted to Rust; exact affordable-capacity weights, largest remainder, no country preference or upstream fixed point port; pure proposed settlement only.",
+      "compatibility": "CI_SELECTIVE_MARKET_ADAPTATION"
     },
     {
       "id": "hark",
@@ -482,7 +482,8 @@
     "v0.3 replaces old platform constraint; historical candidates retained for traceability. Previously inspected heads are not automatically release pins or accepted. Modern platform itself requires CI and device tests.",
     "4.8 runtime bridge initializes then editor exits abnormally on Windows/Linux. Direct runtime smoke isolated, editor/export remains open. Work suit quarantined, not qualified.",
     "Baseline fa7aee7 all eight workflows successful; subsequent cache, Bonsai selector and dialogue/voting tests await CI. No production adoption.",
-    "47dec406 all nine workflows green, including portrait cache and expanded Bonsai selector. Eight of sixteen workstreams have some qualified reuse, not eight complete engines. Demography candidate pending."
+    "47dec406 all nine workflows green, including portrait cache and expanded Bonsai selector. Eight of sixteen workstreams have some qualified reuse, not eight complete engines. Demography candidate pending.",
+    "v0.6 market and named-household candidate tests added; no full engine completion. Households are explicitly supplied fictional named members, not statistically synthesized households; country rates remain scenario parameters, not calibrated; persistent owner integration open."
   ],
   "review_baseline": "97590ef6048f2079bf86e0fe53ccb80531b1b5be",
   "realm_coverage": [
@@ -611,6 +612,11 @@
       "revision": "47dec40665118bf4a7c1517185a04903033d8ddd",
       "run": 49551511191,
       "scope": "Dialogue Manager 4.2 branching/resume, Pref Voting plurality/Borda fixtures; no country law or canonical dialogue integration"
+    },
+    "demographic_proof": {
+      "revision": "b7e62acb6712ccb28980d179d57cb1a10026fff5",
+      "run": 49555228574,
+      "scope": "Actual SynthPop IPF nine iterations and Mesa 3.5.4 six snapshots matched Rust; 2000 to 2009"
     }
   },
   "platform": {
