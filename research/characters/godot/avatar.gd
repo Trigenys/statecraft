@@ -5,6 +5,11 @@ var appearance = Appearance.new()
 var rig: Node3D
 var head: MeshInstance3D
 var eye_mesh: MeshInstance3D
+var hair_mesh: MeshInstance3D
+var hair_catalog: Array = []
+var hair_select: OptionButton
+var hair_color_select: OptionButton
+const HAIR_COLORS=[Color.WHITE,Color("#4a2d21"),Color("#a56b3d"),Color("#c9b17f"),Color("#999999")]
 var viewport: SubViewport
 var tone: OptionButton
 var sliders: Dictionary = {}
@@ -132,9 +137,23 @@ func _ready() -> void:
     title.add_theme_font_size_override("font_size",25)
     controls.add_child(title)
     var info:=Label.new()
-    info.text="Maillage humain MPFB2 CC0\nMorphologie native MPFB2 + Configura MIT\nCartes de peau et yeux MakeHuman CC0. Sans coiffure."
+    info.text="Maillage humain MPFB2 CC0\nMorphologie native MPFB2 + Configura MIT\nCartes de peau et yeux MakeHuman CC0."
     info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
     controls.add_child(info)
+    hair_select=OptionButton.new()
+    hair_select.add_item("Sans cheveux")
+    hair_color_select=OptionButton.new()
+    for name in ["Original","Brun foncé","Châtain","Blond","Gris"]: hair_color_select.add_item(name)
+    controls.add_child(hair_select)
+    controls.add_child(hair_color_select)
+    if FileAccess.file_exists("res://data/hair-catalog.json"):
+        var catalog: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://data/hair-catalog.json"))
+        assert(catalog.status=="CC0_HAIR_CANDIDATE")
+        hair_catalog=catalog.styles
+        for style in hair_catalog: hair_select.add_item(style.label)
+    hair_select.item_selected.connect(change_hair)
+    hair_color_select.item_selected.connect(change_hair_color)
+    change_hair(0)
     for control in morph_controls:
         var morph_label:=Label.new()
         morph_label.text=control.label
@@ -166,9 +185,42 @@ func _ready() -> void:
         tone.select(0)
         change_tone(0)
         rotate.value=0
+        hair_select.select(0)
+        hair_color_select.select(0)
+        change_hair(0)
+        change_hair_color(0)
     )
     change_tone(0)
     if qualifying: call_deferred("qualify")
+func change_hair(index: int) -> void:
+    if is_instance_valid(hair_mesh):
+        rig.remove_child(hair_mesh)
+        hair_mesh.queue_free()
+        hair_mesh=null
+    if index==0:
+        appearance.record("hair_style","none")
+        return
+    var style: Dictionary=hair_catalog[index-1]
+    var data: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://data/"+style.file))
+    hair_mesh=MeshInstance3D.new()
+    hair_mesh.mesh=make_mesh(data,morph_controls)
+    var mat:=StandardMaterial3D.new()
+    mat.roughness=0.82
+    mat.cull_mode=BaseMaterial3D.CULL_DISABLED
+    if style.texture!=null:
+        mat.albedo_texture=load_texture(style.texture)
+        mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+        mat.alpha_scissor_threshold=0.4
+    hair_mesh.material_override=mat
+    rig.add_child(hair_mesh)
+    appearance.record("hair_style",style.id)
+    for control in morph_controls:
+        change_morph(float(appearance.values.get(control.id+"_percent",0))/100.0,control)
+    change_hair_color(hair_color_select.selected)
+func change_hair_color(index: int) -> void:
+    appearance.record("hair_color",index)
+    if is_instance_valid(hair_mesh):
+        hair_mesh.material_override.albedo_color=HAIR_COLORS[index]
 func change_morph(value: float, control: Dictionary) -> void:
     appearance.record(control.id+"_percent",roundi(value*100))
     Blend.apply_to_character(rig,control.positive,maxf(0,value))
@@ -205,5 +257,22 @@ func qualify() -> void:
     await get_tree().process_frame
     await RenderingServer.frame_post_draw
     assert(get_viewport().get_texture().get_image().save_png("res://capture-avatar.png")==OK)
+    if "--qualify-hair" in OS.get_cmdline_user_args():
+        assert(hair_catalog.size()==5)
+        for i in range(1,hair_catalog.size()+1):
+            hair_select.select(i)
+            change_hair(i)
+            assert(hair_mesh.mesh.get_blend_shape_count()==16)
+            assert(appearance.values.hair_style==hair_catalog[i-1].id)
+            change_morph(0.55,morph_controls[0])
+            assert(is_equal_approx(hair_mesh.get_blend_shape_value(hair_mesh.find_blend_shape_by_name(morph_controls[0].positive)),0.55))
+            change_hair_color(2)
+            assert(appearance.values.hair_color==2)
+            await get_tree().process_frame
+            await RenderingServer.frame_post_draw
+            assert(get_viewport().get_texture().get_image().save_png("res://capture-hair-"+hair_catalog[i-1].id+".png")==OK)
+        change_hair(0)
+        assert(hair_mesh==null and appearance.values.hair_style=="none")
+        print("STATECRAFT_HAIR_PREVIEW_OK")
     print("STATECRAFT_CONFIGURA_MPFB_OK")
     get_tree().quit(0)
