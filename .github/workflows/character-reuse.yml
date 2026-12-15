@@ -47,6 +47,19 @@ jobs:
           name: character-portrait-benchmark
           if-no-files-found: error
           path: /tmp/portrait-benchmark.json
+      - name: Qualify bounded Godot portrait cache
+        run: |
+          set -o pipefail
+          timeout 180s xvfb-run -a /tmp/godot/Godot_v4.8-stable_linux.x86_64 --audio-driver Dummy --rendering-method gl_compatibility --path research/characters/godot -- --qualify --qualify-cache 2>&1 | tee /tmp/cache.log
+          grep STATECRAFT_PORTRAIT_CACHE_OK /tmp/cache.log
+          if grep -E "SCRIPT ERROR|Shader compilation failed|SHADER ERROR" /tmp/cache.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: character-portrait-cache-candidate
+          if-no-files-found: error
+          path: |
+            /tmp/cache.log
+            research/characters/godot/capture-cache.png
       - name: Proxy mapping regression tests
         run: |
           python research/characters/test_proxy_mapping.py

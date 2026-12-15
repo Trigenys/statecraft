@@ -1,8 +1,8 @@
 {
-  "version": "0.3.1",
+  "version": "0.4.0",
   "date": "2026-12-15",
   "baseline": "48ffcd43ad797825efccf09c50c6b31363ba3c30",
-  "status": "MODERN_PLATFORM_REQUALIFICATION_PENDING",
+  "status": "MODERN_LAB_BASELINE_GREEN_NEW_CANDIDATES_PENDING",
   "counting": {
     "engines": 16,
     "existing_reuse_engines": 3,
@@ -85,7 +85,7 @@
       "license": "MIT",
       "status": "CANDIDATE",
       "scope": "Behavior tree, bonsai/src/behavior.rs and tests; not an OCEAN psychometric model.",
-      "compatibility": "MANIFEST_COMPATIBLE",
+      "compatibility": "BASELINE_LAB_QUALIFIED",
       "candidate": {
         "revision": "fa3d2ce378bac510622c52bac14838ca9f4ae9cb",
         "version": "0.14.0",
@@ -120,7 +120,7 @@
       "license": "MIT",
       "status": "CANDIDATE",
       "scope": "Reference voting methods and profile generation; country law separate.",
-      "compatibility": "RESEARCH_ONLY",
+      "compatibility": "CI_ORACLE_CANDIDATE",
       "head_requirement": "Python >=3.10"
     },
     {
@@ -170,7 +170,7 @@
       "license": "MIT",
       "status": "CANDIDATE",
       "scope": "Compare exact decimal arithmetic with existing scaled integers; no implicit canonical migration.",
-      "compatibility": "STABLE_RELEASE_RESELECTION_REQUIRED_HEAD_ALPHA",
+      "compatibility": "BASELINE_LAB_QUALIFIED",
       "head_requirement": "2.0.0-alpha.0",
       "candidate": {
         "revision": "38ab8254ad77e0a612f8eef8f12a2f7febee3ff8",
@@ -204,19 +204,19 @@
       "revision": "29e53fdd1e23ec675c032554e382a4da6b2643ac",
       "license": "MIT",
       "status": "CANDIDATE",
-      "scope": "Original 3.3.3 project requires Godot 4.4; candidate 3.0.0 declares 4.3. No runtime compatibility claim.",
-      "compatibility": "MODERN_REQUALIFICATION_REQUIRED",
+      "scope": "Isolated scripted branching/resume smoke; no authorized observation integration yet.",
+      "compatibility": "CI_CANDIDATE",
       "head_requirement": "Godot 4.4 project config at v3.3.3",
       "candidate": {
+        "revision": "bbf9d2a5f6a9eaa276310eea8b1379a936239d2e",
+        "version": "4.2.0",
+        "minimum": "Godot 4.7 declared",
+        "evidence": "latest stable release 2026-10-30, project.godot and plugin.cfg"
+      },
+      "previous_candidate": {
         "revision": "29e53fdd1e23ec675c032554e382a4da6b2643ac",
         "version": "3.3.3",
         "evidence": "Previously reviewed pinned manifest; now fits target platform by declared minimum, actual tests pending; stable release provenance check before adoption."
-      },
-      "previous_candidate": {
-        "revision": "de14a11f10e18c779f9612129ba2608b00101bdb",
-        "version": "3.0.0",
-        "minimum": "Godot 4.3 declared project config",
-        "evidence": "project.godot; addons/dialogue_manager/plugin.cfg"
       }
     },
     {
@@ -226,7 +226,7 @@
       "license": "MIT OR Apache-2.0",
       "status": "CANDIDATE",
       "scope": "Dev-only property tests, reproducible seeds and shrinking.",
-      "compatibility": "MODERN_REQUALIFICATION_REQUIRED",
+      "compatibility": "BASELINE_LAB_QUALIFIED",
       "head_requirement": "Rust 1.88",
       "candidate": {
         "revision": "70cf37d46b7d83393b6ed94c611f8c52209f585d",
@@ -474,7 +474,8 @@
     "Do not conflate reusable candidate coverage with shipped code coverage. Cost labels P0/P1/P2 are priority, not guaranteed implementation estimates.",
     "v0.2 corrects 3.3.3 Godot compatibility assertion and Configura source locator; 20 realm mappings are planning leads only, not owner reassignment. Manifest compatibility is not compilation.",
     "v0.3 replaces old platform constraint; historical candidates retained for traceability. Previously inspected heads are not automatically release pins or accepted. Modern platform itself requires CI and device tests.",
-    "4.8 runtime bridge initializes then editor exits abnormally on Windows/Linux. Direct runtime smoke isolated, editor/export remains open. Work suit quarantined, not qualified."
+    "4.8 runtime bridge initializes then editor exits abnormally on Windows/Linux. Direct runtime smoke isolated, editor/export remains open. Work suit quarantined, not qualified.",
+    "Baseline fa7aee7 all eight workflows successful; subsequent cache, Bonsai selector and dialogue/voting tests await CI. No production adoption."
   ],
   "review_baseline": "97590ef6048f2079bf86e0fe53ccb80531b1b5be",
   "realm_coverage": [
@@ -586,14 +587,19 @@
     "ENG_16": "QA only"
   },
   "qualification": {
-    "status": "MODERN_CI_CONFIGURED",
+    "status": "BASELINE_API_AND_OFFLINE_QUALIFIED",
     "selected": [
       "bonsai",
       "decimal",
       "proptest"
     ],
     "scope": "isolated research crate, Linux/Windows runtime test, Android aarch64 compile-only, metadata declared license allowlist, lock resolution artifact",
-    "production_gate": "Separate owner approval, verified transitive license texts and vulnerability review, committed lockfile, reproducible offline replay, performance and real Android smoke required."
+    "production_gate": "Separate owner approval, verified transitive license texts and vulnerability review, committed lockfile, reproducible offline replay, performance and real Android smoke required.",
+    "proof": {
+      "revision": "fa7aee7969f0f31dca02fce104f4142c746b9aab",
+      "run": 49548269676,
+      "scope": "Bonsai single-action, rust_decimal minor units, proptest; Linux/Windows and ARM64 library compile-only"
+    }
   },
   "platform": {
     "godot": "4.8-stable",

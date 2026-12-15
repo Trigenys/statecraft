@@ -468,5 +468,33 @@ func qualify() -> void:
         change_age(40)
         assert(appearance.values.portrait_age==40 and appearance.values.visual_age_percent==0)
         print("STATECRAFT_AGE_PREVIEW_OK")
+    if "--qualify-cache" in OS.get_cmdline_user_args():
+        var cache=preload("res://portrait_cache.gd").new(head_data,16)
+        var profile:Array[int]=[]
+        profile.resize(morph_controls.size())
+        profile.fill(0)
+        var start:=Time.get_ticks_usec()
+        var neutral: ArrayMesh=cache.get_portrait(profile)
+        assert(neutral.get_blend_shape_count()==0)
+        var baseline: PackedVector3Array=neutral.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+        var expected:=vectors(head_data.vertices)
+        assert(baseline.size()==expected.size())
+        for i in baseline.size(): assert(baseline[i].is_equal_approx(expected[i]))
+        assert(cache.get_portrait(profile)==neutral)
+        for i in range(1,21):
+            profile[0]=i*5
+            var candidate: ArrayMesh=cache.get_portrait(profile)
+            assert(candidate.get_blend_shape_count()==0)
+        assert(cache.entries.size()==16 and cache.evictions==5 and cache.hits==1)
+        var final_mesh: ArrayMesh=cache.get_portrait(profile)
+        assert(cache.hits==2)
+        var endpoint:=vectors(head_data.shapes[morph_controls[0].positive].vertices)
+        var actual: PackedVector3Array=final_mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+        for i in actual.size(): assert(actual[i].distance_to(endpoint[i])<0.0001)
+        head.mesh=final_mesh
+        await get_tree().process_frame
+        await RenderingServer.frame_post_draw
+        assert(get_viewport().get_texture().get_image().save_png("res://capture-cache.png")==OK)
+        print("STATECRAFT_PORTRAIT_CACHE_OK ",JSON.stringify({"capacity":16,"entries":cache.entries.size(),"hits":cache.hits,"misses":cache.misses,"evictions":cache.evictions,"elapsed_us_including_render":Time.get_ticks_usec()-start}))
     print("STATECRAFT_CONFIGURA_MPFB_OK")
     get_tree().quit(0)
