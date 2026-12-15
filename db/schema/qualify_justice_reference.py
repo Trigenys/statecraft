@@ -8,6 +8,7 @@ from justice_reference import init,open_case,respond,decide,appeal,finalize,enfo
 from prov.model import ProvDocument
 from legal_reference import resolve,eligible
 from succession_reference import init as init_succession,Plan,vacate,appoint_interim
+from succession_situation_reference import view as succession_view,ACTIVE,VACANT,INTERIM
 from qualify_economic_reference import entry,balance
 def main():
  db=political_fixture()
@@ -176,11 +177,17 @@ def main():
    assert execute_sentence(db,authority,'w','penal',q('executor','ENFORCE'))
    assert not execute_sentence(db,authority,'w','penal',q('executor','ENFORCE'))
    assert not eligible(db,'w','c','author2',26) and eligible(db,'w','foreign','author2',26)
+   assert succession_view(db,'w','chief-old')['state']==ACTIVE
    assert vacate(db,authority,'w','chief-old','penal',q('executor','VACATE'))
+   assert succession_view(db,'w','chief-old')['state']==VACANT
    assert not vacate(db,authority,'w','chief-old','penal',q('executor','VACATE'))
    plan=Plan('c','chief','1','j','interim-rule','1',('author2','a','outsider'))
    assert appoint_interim(db,authority,'w','chief-old','chief-new',q('executor','APPOINT_INTERIM'),plan)
    assert not appoint_interim(db,authority,'w','chief-old','chief-new',q('executor','APPOINT_INTERIM'),plan)
+   projection=succession_view(db,'w','chief-old')
+   assert projection['state']==INTERIM and len(projection['history'])==2
+   assert succession_view(db,'w','chief-old',25)['state']==ACTIVE
+   assert succession_view(db,'w','chief-old')==projection
    assert authority.effective_status(db,'w','chief-old',26)=='ENDED'
    assert authority.check(db,'w',replace(q('outsider','PROPOSE'),mandate='chief-new'))['actor']=='outsider'
    db.execute("INSERT INTO election VALUES('w','e',29,30,'OPEN','o','1','fiction','1','seat','authority-law','1')")
@@ -199,6 +206,8 @@ def main():
   assert db.execute("SELECT status FROM mandate WHERE mandate_id='chief-old'").fetchone()==('ENDED',)
   assert db.execute("SELECT character_038_character_id,valid_interval_to FROM mandate WHERE mandate_id='chief-new'").fetchone()==('outsider',29)
   assert db.execute('SELECT count(*) FROM ja_disqualification').fetchone()==(1,)
+  assert succession_view(db,'w','chief-old')['state']==INTERIM
+  assert len(succession_view(db,'w','chief-old')['history'])==2
   print('STATECRAFT_JUSTICE_REFERENCE_OK')
  finally:db.close()
 if __name__=='__main__':main()
