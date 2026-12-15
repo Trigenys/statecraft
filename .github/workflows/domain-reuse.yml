@@ -135,6 +135,7 @@ jobs:
           python -m pip install 'git+https://github.com/trungdong/prov.git@473349619e4ab524ace3233a043551f9c27b411b'
           python -m pip check
           python db/schema/qualify_reporting_reference.py
+          python db/schema/qualify_justice_reference.py
           rustup toolchain install 1.100.1 --profile minimal
           cargo +1.100.1 test --manifest-path research/reuse/institution/Cargo.toml
           cargo +1.100.1 test --manifest-path research/reuse/institution/Cargo.toml --locked --offline

@@ -195,3 +195,6 @@ MO unique recipient failure in 49584100455 fixed by reusing existing character r
 
 ## v0.17.2 — Incentives and review
 Correct WT validation to literal Boolean, preserve unique MO recipient identity. Reuse existing CA career/goal/relationship and observed reports; independent review comparison candidate. CI pending.
+
+## v0.18 — Justice procedure
+9bedc52 all nine workflows green. Catala 1.3.2 actual precedence fixture reviewed (LEARN, no import); OpenFisca and Concerto screened. JA research procedure uses D05, MO observation and existing case/judgment/finding, transitions and PROV. CI pending. See reuse/justice.md.
