@@ -1,5 +1,5 @@
 """MPFB2 CC0 data-only head preview. No GPL program code shipped."""
-import argparse,gzip,hashlib,json,urllib.request
+import argparse,gzip,hashlib,json,urllib.request,shutil
 from pathlib import Path
 import numpy as np
 REV='232321450cb8f1090efb30dd70465c6749dc94d6'
@@ -88,6 +88,46 @@ def get(cache,source):
     if not out.exists():
         with urllib.request.urlopen(ROOT+source,timeout=90) as r:out.write_bytes(r.read())
     return out
+EYE_REV='a8bc2d54ff0ac92e78ff71431b1023eda42bf482'
+EYE_ROOT=f'https://raw.githubusercontent.com/makehumancommunity/makehuman/{EYE_REV}/'
+EYE_OBJ='makehuman/data/eyes/low-poly/low-poly.obj'
+EYE_MAP='makehuman/data/eyes/low-poly/low-poly.mhclo'
+EYE_TEXTURE='makehuman/data/eyes/materials/brown_eye.png'
+SKIN_MASKS=['mpfb_face.jpg','mpfb_eyelids.jpg','mpfb_lips.jpg']
+def read_obj(path):
+    vertices=[];uv=[];faces=[]
+    for line in path.read_text().splitlines():
+        fields=line.split()
+        if not fields:continue
+        if fields[0]=='v':vertices.append([float(x) for x in fields[1:4]])
+        elif fields[0]=='vt':uv.append([float(fields[1]),1-float(fields[2])])
+        elif fields[0]=='f':
+            face=[]
+            for token in fields[1:]:
+                v,t,*_=token.split('/')
+                assert int(v)>0 and int(t)>0
+                face.append((int(v)-1,int(t)-1))
+            faces.append(face)
+    v=np.asarray(vertices,dtype=np.float64);uv=np.asarray(uv,dtype=np.float64)
+    assert np.isfinite(v).all() and np.isfinite(uv).all()
+    assert all(0<=i<len(v) and 0<=t<len(uv) for face in faces for i,t in face)
+    return v,uv,faces
+def topology(faces,uv):
+    # Split UV seams without changing native vertex IDs used by the morph library.
+    corners=[(face[0],face[j],face[j+1]) for face in faces for j in range(1,len(face)-1)]
+    pairs=sorted({p for tri in corners for p in tri})
+    index={p:i for i,p in enumerate(pairs)}
+    ids=np.asarray([p[0] for p in pairs],dtype=np.int32)
+    raw_tri=np.asarray([[p[0] for p in tri] for tri in corners],dtype=np.int32)
+    indices=np.asarray([[index[p] for p in tri] for tri in corners],dtype=np.int32)
+    return ids,raw_tri,indices,uv[[p[1] for p in pairs]]
+def surface(v,tri,ids):
+    return {'vertices':v[ids].round(6).tolist(),'normals':normal(v,tri)[ids].round(6).tolist()}
+def get_eye(cache,source):
+    out=cache/('mh-'+Path(source).name)
+    if not out.exists():
+        with urllib.request.urlopen(EYE_ROOT+source,timeout=90) as r:out.write_bytes(r.read())
+    return out
 def normal(v,tri):
     n=np.zeros_like(v)
     cross=np.cross(v[tri[:,1]]-v[tri[:,0]],v[tri[:,2]]-v[tri[:,0]])
@@ -98,14 +138,8 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--cache',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
     a.cache.mkdir(parents=True,exist_ok=True);a.out.mkdir(parents=True,exist_ok=True)
     obj,groups=map(lambda s:get(a.cache,s),SOURCES)
-    g=json.loads(groups.read_text());verts=[];faces=[]
-    for line in obj.read_text().splitlines():
-        if line.startswith('v '):verts.append([float(x) for x in line.split()[1:4]])
-        elif line.startswith('f '):
-            face=[int(x.split('/')[0])-1 for x in line.split()[1:]]
-            assert min(face)>=0
-            faces.append(face)
-    v=np.asarray(verts,dtype=np.float64)
+    g=json.loads(groups.read_text())
+    v,uv,faces=read_obj(obj)
     def group(name):return {i for lo,hi in g[name] for i in range(lo,hi+1)}
     body=group('body')
     neck=v[sorted(group('joint-neck'))].mean(axis=0)
@@ -113,20 +147,36 @@ def main():
     assert head[1]>neck[1]
     # Only head/upper neck, never body or helper geometry.
     cutoff=neck[1]-.12*(head[1]-neck[1])
-    ts=[]
-    for face in faces:
-        if all(i in body and v[i,1]>=cutoff for i in face):
-            ts.extend((face[0],face[j],face[j+1]) for j in range(1,len(face)-1))
-    used=sorted(set(i for t in ts for i in t));assert 500<len(used)<len(body)
-    remap={x:i for i,x in enumerate(used)}
-    tri=np.asarray([[remap[i] for i in t] for t in ts],dtype=np.int32)
+    head_faces=[face for face in faces if all(i in body and v[i,1]>=cutoff for i,t in face)]
+    ids,tri,indices,skin_uv=topology(head_faces,uv)
+    used=sorted(set(ids));assert 500<len(used)<len(body)
     original=v
     head_vertices=original[used];lo=head_vertices.min(0);hi=head_vertices.max(0);center=(lo+hi)/2
-    scale=hi[1]-lo[1]
-    assert scale>0
-    v=(head_vertices-center)/scale
+    scale=hi[1]-lo[1];assert scale>0
+    v=(original-center)/scale
+    eye_obj,eye_map,eye_texture=map(lambda s:get_eye(a.cache,s),(EYE_OBJ,EYE_MAP,EYE_TEXTURE))
+    eye_v,eye_uv,eye_faces=read_obj(eye_obj)
+    lines=eye_map.read_text().splitlines()
+    start=lines.index('verts 0')
+    mapping=[int(line.strip()) for line in lines[start+1:] if line.strip() and not line.startswith('#')]
+    assert len(mapping)==len(eye_v)==96 and len(set(mapping))==96
+    eye_group=group('helper-l-eye')|group('helper-r-eye')
+    assert set(mapping)<=eye_group
+    mapping=np.asarray(mapping,dtype=np.int32)
+    # Proxy mapping follows native helper vertices, not a guessed sphere.
+    # Reject incompatible base revisions rather than silently misplacing eyes.
+    assert np.max(np.linalg.norm(original[mapping]-eye_v,axis=1))<0.05
+    eids,etri,eindices,euv=topology(eye_faces,eye_uv)
+    eyes=(original[mapping]-center)/scale
+    assert len(etri)>0 and len(eids)>=96
+    for name in SKIN_MASKS:
+        source='src/mpfb/data/textures/'+name
+        shutil.copyfile(get(a.cache,source),a.out/name)
+    shutil.copyfile(eye_texture,a.out/'brown_eye.png')
     sources={s:sha(p) for s,p in zip(SOURCES,(obj,groups))}
-    shapes={};control_list=[]
+    sources.update({'src/mpfb/data/textures/'+name:sha(a.out/name) for name in SKIN_MASKS})
+    eye_sources={s:sha(path) for s,path in zip((EYE_OBJ,EYE_MAP,EYE_TEXTURE),(eye_obj,eye_map,eye_texture))}
+    shapes={};eye_shapes={};control_list=[]
     for control in CONTROLS:
         entry={'id':control['id'],'label':control['label']}
         for side,suffix in [('negative','decr'),('positive','incr')]:
@@ -140,15 +190,18 @@ def main():
                 delta+=part
             moved=delta[used]/scale
             assert np.isfinite(moved).all() and np.max(np.abs(moved))>1e-5
-            shaped=v+moved
+            shaped=v+delta/scale
             key=control['id']+'_'+side
-            shapes[key]={'vertices':shaped.round(6).tolist(),'normals':normal(shaped,tri).round(6).tolist(),'source_paths':target_sources,'affected_vertices':int(np.count_nonzero(np.any(moved!=0,axis=1)))}
+            shapes[key]={**surface(shaped,tri,ids),'source_paths':target_sources,'affected_vertices':int(np.count_nonzero(np.any(moved!=0,axis=1)))}
+            eye_shapes[key]=surface(eyes+delta[mapping]/scale,etri,eids)
             entry[side]=key
         assert shapes[entry['negative']]['vertices']!=shapes[entry['positive']]['vertices']
         control_list.append(entry)
     assert len(shapes)==2*len(CONTROLS)
-    result={'status':'CC0_HEAD_MORPH_LAB','revision':REV,'sources':sources,'license':'CC0-1.0','vertices':v.round(6).tolist(),'normals':normal(v,tri).round(6).tolist(),'controls':control_list,'shapes':shapes,'indices':tri[:,[0,2,1]].ravel().tolist(),'vertex_count':len(v),'triangle_count':len(tri)}
+    result={'status':'CC0_HEAD_MORPH_LAB','revision':REV,'sources':sources,'license':'CC0-1.0',**surface(v,tri,ids),'uv':skin_uv.round(7).tolist(),'controls':control_list,'shapes':shapes,'indices':indices[:,[0,2,1]].ravel().tolist(),'vertex_count':len(ids),'native_vertex_count':len(used),'triangle_count':len(tri),'eyes':{**surface(eyes,etri,eids),'uv':euv.round(7).tolist(),'indices':eindices[:,[0,2,1]].ravel().tolist(),'shapes':eye_shapes,'revision':EYE_REV,'sources':eye_sources,'license':'CC0-1.0'}}
     assert len(tri)>500 and np.isfinite(v).all()
+    assert len(result['vertices'])==len(result['uv'])==len(result['normals'])
+    assert len(result['eyes']['vertices'])==len(result['eyes']['uv'])
     (a.out/'head.json').write_text(json.dumps(result,separators=(',',':')),encoding='utf-8')
-    print('STATECRAFT_MPFB_GEOMETRY_OK',len(v),len(tri),len(shapes),len(sources)-len(SOURCES))
+    print('STATECRAFT_MPFB_GEOMETRY_OK',len(v),len(tri),len(shapes),len(sources)-len(SOURCES)-len(SKIN_MASKS))
 if __name__=='__main__':main()
