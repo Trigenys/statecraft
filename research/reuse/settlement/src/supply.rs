@@ -12,6 +12,7 @@ pub enum Step{
  Produce{firm:i64,inputs:Vec<(i64,i64)>,output:i64,units:i64,capacity:i64,batches_per_worker:i64},
  Trade{seller:i64,buyer:i64,good:i64,demand:i64,price:i64,vat_bp:u16},
  Procure{seller:i64,buyer:i64,good:i64,target:i64,price:i64,vat_bp:u16,lead:i64},
+ RoutedProcure{seller:i64,buyer:i64,good:i64,target:i64,price:i64,vat_bp:u16,carrier:i64},
  Remit{firm:i64,treasury:i64},
 }
 #[derive(Clone,Debug,PartialEq,Eq)]
@@ -23,6 +24,9 @@ pub fn init(c:&Connection)->R<()>{
  CREATE TABLE IF NOT EXISTS sc_contract(person INTEGER NOT NULL,firm INTEGER NOT NULL REFERENCES sc_entities(id),start INTEGER NOT NULL CHECK(start>0),end INTEGER NOT NULL CHECK(end>=start),wage INTEGER NOT NULL CHECK(wage>0),PRIMARY KEY(person,start));
  CREATE TABLE IF NOT EXISTS sc_termination(person INTEGER NOT NULL,start INTEGER NOT NULL,effective INTEGER NOT NULL,reason TEXT NOT NULL,PRIMARY KEY(person,start),FOREIGN KEY(person,start) REFERENCES sc_contract(person,start));
  CREATE TABLE IF NOT EXISTS sc_shipments(id TEXT PRIMARY KEY,buyer INTEGER NOT NULL REFERENCES sc_entities(id),good INTEGER NOT NULL,qty INTEGER NOT NULL CHECK(qty>0),value INTEGER NOT NULL CHECK(value>=0),arrival INTEGER NOT NULL,received INTEGER CHECK(received IS NULL OR received>=arrival));
+ CREATE TABLE IF NOT EXISTS sc_links(id INTEGER PRIMARY KEY CHECK(id>0),origin INTEGER NOT NULL,destination INTEGER NOT NULL,mode TEXT NOT NULL CHECK(mode IN('road','rail','sea')),days INTEGER NOT NULL CHECK(days BETWEEN 1 AND 365),tariff INTEGER NOT NULL CHECK(tariff>=0),capacity INTEGER NOT NULL CHECK(capacity>=0),open INTEGER NOT NULL CHECK(open IN(0,1)));
+ CREATE TABLE IF NOT EXISTS sc_dispatch(tick INTEGER NOT NULL,link INTEGER NOT NULL REFERENCES sc_links(id),quantity INTEGER NOT NULL CHECK(quantity>0),PRIMARY KEY(tick,link));
+ CREATE TABLE IF NOT EXISTS sc_shipment_path(shipment TEXT NOT NULL REFERENCES sc_shipments(id),seq INTEGER NOT NULL,link INTEGER NOT NULL REFERENCES sc_links(id),PRIMARY KEY(shipment,seq));
  CREATE TABLE IF NOT EXISTS sc_cycles(tick INTEGER PRIMARY KEY CHECK(tick>0),request TEXT NOT NULL);
  CREATE TABLE IF NOT EXISTS sc_results(tick INTEGER NOT NULL REFERENCES sc_cycles(tick),seq INTEGER NOT NULL,quantity INTEGER NOT NULL,net INTEGER NOT NULL,vat INTEGER NOT NULL,PRIMARY KEY(tick,seq));")?;Ok(())
 }
@@ -65,11 +69,23 @@ fn reorder(target:i64,on_hand:i64,in_transit:i64)->R<i64>{
  Ok(target.saturating_sub(add(on_hand,in_transit)?).max(0))
 }
 fn receive(c:&Connection,tick:i64)->R<()>{
+ // Conservative corridor-wide pause: one closed link delays the whole shipment.
+ // No per-leg movement yet. Only unreceived routed shipments are affected.
+ c.execute("UPDATE sc_shipments SET arrival=arrival+1 WHERE received IS NULL AND EXISTS(SELECT 1 FROM sc_shipment_path p JOIN sc_links l ON l.id=p.link WHERE p.shipment=sc_shipments.id AND l.open=0)",[])?;
  let mut st=c.prepare("SELECT id,buyer,good,qty,value FROM sc_shipments WHERE received IS NULL AND arrival<=?1 ORDER BY arrival,id")?;
  let rows=st.query_map([tick],|r|Ok((r.get::<_,String>(0)?,r.get::<_,i64>(1)?,r.get::<_,i64>(2)?,r.get::<_,i64>(3)?,r.get::<_,i64>(4)?)))?.collect::<Result<Vec<_>,_>>()?;
  drop(st);
  for(id,buyer,good,q,v)in rows{let(q0,v0)=stock(c,buyer,good)?;put(c,buyer,good,add(q0,q)?,add(v0,v)?)?;c.execute("UPDATE sc_shipments SET received=?1 WHERE id=?2 AND received IS NULL",params![tick,id])?;}
  Ok(())
+}
+fn transport(c:&Connection,tick:i64,from:i64,to:i64)->R<Option<statecraft_reuse_qualification::infrastructure::Route>>{
+ use statecraft_reuse_qualification::infrastructure::{Link,Mode,route};
+ let mut st=c.prepare("SELECT l.id,l.origin,l.destination,l.mode,l.days,l.tariff,MAX(0,l.capacity-COALESCE(d.quantity,0)),l.open FROM sc_links l LEFT JOIN sc_dispatch d ON d.link=l.id AND d.tick=?1 ORDER BY l.id")?;
+ let links=st.query_map([tick],|r|{
+  let mode:String=r.get(3)?;
+  Ok(Link{id:r.get(0)?,from:r.get(1)?,to:r.get(2)?,mode:match mode.as_str(){"rail"=>Mode::Rail,"sea"=>Mode::Sea,_=>Mode::Road},days:r.get(4)?,tariff:r.get(5)?,capacity:r.get(6)?,open:r.get(7)?})
+ })?.collect::<Result<Vec<_>,_>>()?;
+ Ok(route(&links,u64::try_from(from)?,u64::try_from(to)?)?)
 }
 fn add(a:i64,b:i64)->R<i64>{Ok(a.checked_add(b).ok_or("overflow")?)}
 fn mul(a:i64,b:i64)->R<i64>{Ok(a.checked_mul(b).ok_or("overflow")?)}
@@ -153,18 +169,37 @@ pub fn run(c:&mut Connection,cycle:&Cycle)->R<bool>{
     }
     (q,0,0)
    },
-   Step::Trade{seller,buyer,good,demand,price,vat_bp}|Step::Procure{seller,buyer,good,target:demand,price,vat_bp,..}=>{
-    let (demand,lead)=match step{Step::Procure{lead,..}=>{if *lead<=0||*lead>365||entity(&tx,*buyer)?.0!="firm"{return Err("invalid procurement lead/buyer".into());}let transit:i64=tx.query_row("SELECT COALESCE(SUM(qty),0) FROM sc_shipments WHERE buyer=?1 AND good=?2 AND received IS NULL",params![buyer,good],|r|r.get(0))?;(reorder(*demand,stock(&tx,*buyer,*good)?.0,transit)?,*lead)},_=>(*demand,0)};
+   Step::Trade{seller,buyer,good,demand,price,vat_bp}|Step::Procure{seller,buyer,good,target:demand,price,vat_bp,..}|Step::RoutedProcure{seller,buyer,good,target:demand,price,vat_bp,..}=>{
+    let mut path=None;let mut freight=0i64;let mut carrier=None;
+    if let Step::RoutedProcure{carrier:provider,..}=step{
+     if provider==seller||provider==buyer||entity(&tx,*provider)?.0!="firm"||entity(&tx,*buyer)?.0!="firm"{return Err("invalid carrier".into());}
+     carrier=Some(*provider);
+     path=transport(&tx,cycle.tick,entity(&tx,*seller)?.1,entity(&tx,*buyer)?.1)?;
+     if let Some(ref route)=path{freight=i64::try_from(route.tariff)?;}
+    }
+    let (demand,lead)=match step{
+     Step::Procure{..}|Step::RoutedProcure{..}=>{
+      let transit:i64=tx.query_row("SELECT COALESCE(SUM(qty),0) FROM sc_shipments WHERE buyer=?1 AND good=?2 AND received IS NULL",params![buyer,good],|r|r.get(0))?;
+      let required=reorder(*demand,stock(&tx,*buyer,*good)?.0,transit)?;
+      let (n,l)=match step{Step::Procure{lead,..}=>(required,*lead),_=>match &path{Some(p)=>(required.min(i64::try_from(p.capacity)?),i64::try_from(p.days)?),None=>(0,1)}};
+      if l<=0||l>365||entity(&tx,*buyer)?.0!="firm"{return Err("invalid procurement lead/buyer".into());}(n,l)
+     },_=>(*demand,0)
+    };
     let kind=entity(&tx,*buyer)?.0;
     if seller==buyer||entity(&tx,*seller)?.0!="firm"||!(kind=="firm"||kind=="household")||*good<=0||demand<0||!(50..=150).contains(price)||*vat_bp>10000{return Err("invalid trade".into());}
     let available=stock(&tx,*seller,*good)?.0;
     let gross_budget=bal(&tx,*buyer,1000)?;
     if gross_budget<0{return Err("negative buyer cash".into());}
-    let budget=u64::try_from(i128::from(gross_budget)*10000/(10000+i128::from(*vat_bp)))?;
+    // Reserve the worst-case freight for the feasible requested units first.
+    // Conservative affordability; unused reservation is not debited.
+    let demand=if freight>0{demand.min(gross_budget/freight)}else{demand};
+    let remaining=gross_budget-mul(demand,freight)?;
+    let budget=u64::try_from(i128::from(remaining)*10000/(10000+i128::from(*vat_bp)))?;
     let proposal=market::clear(*price as u64,PriceRule{floor:50,ceiling:150,step:10},&[Buy{id:*buyer as u64,demand:demand as u64,budget}],&[Sell{id:*seller as u64,supply:available as u64}])?;
     let q=i64::try_from(proposal.quantity)?;let net=mul(q,i64::try_from(proposal.price)?)?;
     let vat=i64::try_from((i128::from(net)*i128::from(*vat_bp)+5000)/10000)?;
-    let gross=add(net,vat)?;
+    let shipping=mul(q,freight)?;
+    let gross=add(add(net,vat)?,shipping)?;
     if gross>gross_budget{return Err("gross budget exceeded".into());}
     if q>0{
      let cost=take(&tx,*seller,*good,q)?;
@@ -172,11 +207,17 @@ pub fn run(c:&mut Connection,cycle:&Cycle)->R<bool>{
      let purchase=if kind=="firm"{
       let(q0,v0)=stock(&tx,*buyer,*good)?;
       if lead==0{put(&tx,*buyer,*good,add(q0,q)?,add(v0,net)?)?;}else{
-       tx.execute("INSERT INTO sc_shipments(id,buyer,good,qty,value,arrival) VALUES(?1,?2,?3,?4,?5,?6)",params![key,buyer,good,q,net,add(cycle.tick,lead)?])?;
+       tx.execute("INSERT INTO sc_shipments(id,buyer,good,qty,value,arrival) VALUES(?1,?2,?3,?4,?5,?6)",params![key,buyer,good,q,add(net,shipping)?,add(cycle.tick,lead)?])?;
+       if let Some(ref p)=path{for (j,&edge) in p.edges.iter().enumerate(){
+        tx.execute("INSERT INTO sc_shipment_path VALUES(?1,?2,?3)",params![key,j as i64,i64::try_from(edge)?])?;
+        tx.execute("INSERT INTO sc_dispatch VALUES(?1,?2,?3) ON CONFLICT(tick,link) DO UPDATE SET quantity=quantity+excluded.quantity",params![cycle.tick,i64::try_from(edge)?,q])?;
+       }}
       }
-      book(*buyer,vec![line(1200,true,net),line(1500,true,vat),line(1000,false,gross)])
+      book(*buyer,vec![line(1200,true,add(net,shipping)?),line(1500,true,vat),line(1000,false,gross)])
      }else{book(*buyer,vec![line(5300,true,gross),line(1000,false,gross)])};
-     post(&tx,&key,&[sale,purchase])?;
+     let mut books=vec![sale,purchase];
+     if shipping>0{books.push(book(carrier.ok_or("carrier required")?,vec![line(1000,true,shipping),line(4400,false,shipping)]));}
+     post(&tx,&key,&books)?;
     }
     (q,net,vat)
    },
@@ -249,6 +290,27 @@ mod tests{
   assert!(run(&mut c,&plan()).is_err());
   let mut p=plan();p.population_revision=2;assert!(run(&mut c,&p).is_err());
   assert_eq!(stock(&c,1,1).unwrap(),(10,100));
+ }
+ #[test]fn routed_capacity_freight_outage(){
+  let mut c=setup(10);
+  c.execute_batch("UPDATE sc_entities SET territory=1 WHERE id=1; INSERT INTO sc_entities VALUES(5,'firm',0); INSERT INTO sc_links VALUES(1,1,0,'road',2,3,6,1),(2,1,0,'rail',3,2,10,1);").unwrap();
+  let proc=Step::RoutedProcure{seller:1,buyer:2,good:1,target:10,price:50,vat_bp:1000,carrier:5};
+  let idle=|firm|Step::Produce{firm,inputs:vec![(1,2)],output:3,units:2,capacity:0,batches_per_worker:5};
+  let cycle=|tick,steps|Cycle{tick,population_revision:1,steps};
+  run(&mut c,&cycle(1,vec![proc.clone(),proc.clone(),idle(2),idle(3)])).unwrap();
+  assert_eq!(stock(&c,2,1).unwrap(),(0,0));
+  assert_eq!(c.query_row("SELECT SUM(qty) FROM sc_shipments",[],|r|r.get::<_,i64>(0)).unwrap(),10);
+  assert_eq!(bal(&c,5,1000).unwrap(),26);
+  assert_eq!(c.query_row("SELECT quantity FROM sc_dispatch WHERE tick=1 AND link=1",[],|r|r.get::<_,i64>(0)).unwrap(),6);
+  c.execute("UPDATE sc_links SET open=0 WHERE id=1",[]).unwrap();
+  run(&mut c,&cycle(2,vec![idle(2),idle(3)])).unwrap();
+  run(&mut c,&cycle(3,vec![idle(2),idle(3)])).unwrap();
+  assert_eq!(stock(&c,2,1).unwrap(),(0,0));
+  c.execute("UPDATE sc_links SET open=1 WHERE id=1",[]).unwrap();
+  run(&mut c,&cycle(4,vec![idle(2),idle(3)])).unwrap();
+  assert_eq!(stock(&c,2,1).unwrap().0,4);
+  run(&mut c,&cycle(5,vec![idle(2),idle(3)])).unwrap();
+  assert_eq!(stock(&c,2,1).unwrap().0,10);assert_eq!(reconcile(&c).unwrap(),60000);
  }
  #[test]fn delayed_procurement_no_double_order(){
   let mut c=setup(10);

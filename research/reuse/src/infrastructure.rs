@@ -1,0 +1,49 @@
+//! Infrastructure candidate using actual Petgraph Dijkstra, deterministic edge ID tie break.
+use petgraph::{graph::DiGraph,algo::dijkstra};
+use std::collections::{BTreeMap,BTreeSet};
+#[derive(Clone,Copy,Debug,PartialEq,Eq)]
+pub enum Mode{Road,Rail,Sea}
+#[derive(Clone,Copy,Debug,PartialEq,Eq)]
+pub struct Link{pub id:u64,pub from:u64,pub to:u64,pub mode:Mode,pub days:u32,pub tariff:u64,pub capacity:u64,pub open:bool}
+#[derive(Clone,Debug,PartialEq,Eq)]
+pub struct Route{pub edges:Vec<u64>,pub days:u64,pub tariff:u64,pub capacity:u64}
+pub fn route(links:&[Link],from:u64,to:u64)->Result<Option<Route>,&'static str>{
+ if from==to{return Err("same terminal");}
+ if links.len()>100000{return Err("network too large");}
+ let mut ids=BTreeSet::new();let mut vertices=BTreeSet::from([from,to]);
+ for l in links{
+  if l.id==0||l.from==l.to||l.days==0||!ids.insert(l.id){return Err("invalid link");}
+  vertices.insert(l.from);vertices.insert(l.to);
+ }
+ // Reverse graph: distances from every node to destination. Positive weights
+ // guarantee greedy reconstruction strictly descends the distance labels.
+ let mut g=DiGraph::<u64,u64>::new();let mut nodes=BTreeMap::new();
+ for v in vertices{nodes.insert(v,g.add_node(v));}
+ let mut sorted=links.to_vec();sorted.sort_by_key(|l|l.id);
+ for l in &sorted{if l.open&&l.capacity>0{g.add_edge(nodes[&l.to],nodes[&l.from],u64::from(l.days));}}
+ let dist=dijkstra(&g,nodes[&to],None,|e|*e.weight());
+ let Some(&days)=dist.get(&nodes[&from])else{return Ok(None)};
+ let mut pos=from;let mut edges=Vec::new();let mut tariff=0u64;let mut capacity=u64::MAX;
+ while pos!=to{
+  let d=dist[&nodes[&pos]];
+  let l=sorted.iter().find(|l|l.from==pos&&l.open&&l.capacity>0&&dist.get(&nodes[&l.to]).is_some_and(|x|x.checked_add(u64::from(l.days))==Some(d))).ok_or("route reconstruction")?;
+  tariff=tariff.checked_add(l.tariff).ok_or("tariff overflow")?;
+  capacity=capacity.min(l.capacity);edges.push(l.id);pos=l.to;
+ }
+ Ok(Some(Route{edges,days,tariff,capacity}))
+}
+#[cfg(test)]
+mod tests{
+ use super::*;
+ fn link(id:u64,from:u64,to:u64,days:u32,capacity:u64)->Link{Link{id,from,to,mode:Mode::Road,days,tariff:2,capacity,open:true}}
+ #[test]fn shortest_and_outage(){
+  let mut l=[link(1,0,1,1,10),link(2,1,3,1,8),link(3,0,3,4,20)];
+  assert_eq!(route(&l,0,3).unwrap().unwrap(),Route{edges:vec![1,2],days:2,tariff:4,capacity:8});
+  l[1].open=false;assert_eq!(route(&l,0,3).unwrap().unwrap().edges,vec![3]);l[2].capacity=0;assert_eq!(route(&l,0,3).unwrap(),None);
+ }
+ #[test]fn stable_ties(){
+  let l=[link(9,0,2,1,10),link(2,0,1,1,10),link(8,2,3,1,10),link(7,1,3,1,10)];
+  let a=route(&l,0,3).unwrap().unwrap();let mut r=l;r.reverse();assert_eq!(a,route(&r,0,3).unwrap().unwrap());assert_eq!(a.edges,vec![2,7]);
+  assert!(route(&[l[0],l[0]],0,3).is_err());
+ }
+}

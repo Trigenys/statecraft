@@ -1,8 +1,8 @@
 {
-  "version": "0.11.0",
+  "version": "0.12.0",
   "date": "2026-12-15",
   "baseline": "48ffcd43ad797825efccf09c50c6b31363ba3c30",
-  "status": "LOGISTICS_AND_CONTRACT_LIFECYCLE_CANDIDATE",
+  "status": "INFRASTRUCTURE_ROUTE_CANDIDATE",
   "counting": {
     "engines": 16,
     "existing_reuse_engines": 3,
@@ -191,9 +191,15 @@
       "revision": "926546ca7a02c4c9d4cc8608ca9fa708816f5db7",
       "license": "MIT OR Apache-2.0",
       "status": "CANDIDATE",
-      "scope": "Network paths, connectivity and graph algorithms; deterministic tie-break wrapper.",
-      "compatibility": "STABLE_RELEASE_RESELECTION_REQUIRED_MUTABLE_HEAD",
-      "head_requirement": "Rust 1.85 but workspace depends on mutable git branch 0.8; stable tag lookup unresolved"
+      "scope": "Actual Petgraph reverse Dijkstra, deterministic edge ID tie break, directed links, availability and dispatch capacity; route delay/freight integration candidate.",
+      "compatibility": "CI_DIRECT_DIJKSTRA_CANDIDATE",
+      "head_requirement": "Rust 1.85 but workspace depends on mutable git branch 0.8; stable tag lookup unresolved",
+      "candidate": {
+        "revision": "162903562ce5b00cdba390a0d9c1bb80f1c75bf5",
+        "version": "0.8.3",
+        "minimum": "Rust 1.64 declared",
+        "evidence": "latest stable release tag petgraph@v0.8.3 verified; manifest no mutable git dependency"
+      }
     },
     {
       "id": "diplomacy",
@@ -299,7 +305,7 @@
       "license": "MIT",
       "status": "CANDIDATE",
       "scope": "v1.0.2 latest stable verified; policy.py base-stock function adapted to integer stock position incl prepaid transit; exact license retained. Shipment lead-time concept reviewed, not full simulator.",
-      "compatibility": "CI_SELECTIVE_ADAPTATION"
+      "compatibility": "BASELINE_LAB_QUALIFIED"
     }
   ],
   "engines": [
@@ -528,7 +534,8 @@
     "v0.8 actual Beankeeper amortization and balanced multi-book journal candidate; no national rates or full owner integration. UN 2026 household workbook located but inaccessible during review; normalized validation only.",
     "v0.9 one atomic production/payroll/sale cycle added, uses existing market and journal, not canonical world integration. CI pending. Ten of sixteen workstreams with partial qualified reuse unchanged.",
     "v0.10 supply chain with multi-input production, named PD employment and VAT credits/remittance in atomic tick candidate. Stockpyl inspected reference only, no new dependency. CI pending.",
-    "v0.11 Stockpyl base-stock adaptation, prepaid shipments and explicit contract termination lifecycle. New candidate CI pending; no full canonical owner or disruption route engine claim."
+    "v0.11 Stockpyl base-stock adaptation, prepaid shipments and explicit contract termination lifecycle. New candidate CI pending; no full canonical owner or disruption route engine claim.",
+    "v0.12 direct Petgraph stable dependency, multimodal routed procurement and corridor-wide outage pause. Eleven candidate workstreams only after green CI; ten previously qualified. No per-leg transport or energy flow solver."
   ],
   "review_baseline": "97590ef6048f2079bf86e0fe53ccb80531b1b5be",
   "realm_coverage": [
@@ -687,6 +694,11 @@
       "revision": "ced4fd75902a29b6765a98f6b17722f2d33639e3",
       "run": 49562953588,
       "scope": "all nine workflows green, integrated supply chain and employment/VAT fixtures"
+    },
+    "logistics_proof": {
+      "revision": "b77b01004b055f66008e8ab10473fe2319771953",
+      "run": 49565378966,
+      "scope": "five domain jobs green, shipment and termination fixtures; Android still running at review"
     }
   },
   "platform": {

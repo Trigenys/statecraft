@@ -7,5 +7,6 @@ publish = false
 [dependencies]
 bonsai-bt = { git = "https://github.com/Sollimann/bonsai", rev = "fa3d2ce378bac510622c52bac14838ca9f4ae9cb", default-features = false }
 rust_decimal = { git = "https://github.com/paupino/rust-decimal", rev = "38ab8254ad77e0a612f8eef8f12a2f7febee3ff8", default-features = false, features = ["std"] }
+petgraph = { git = "https://github.com/petgraph/petgraph", rev = "162903562ce5b00cdba390a0d9c1bb80f1c75bf5", default-features = false, features = ["std"] }
 [dev-dependencies]
 proptest = { git = "https://github.com/proptest-rs/proptest", rev = "70cf37d46b7d83393b6ed94c611f8c52209f585d", default-features = false, features = ["std"] }

@@ -168,3 +168,6 @@ See [production slice](reuse/production.md): prior ten settlement tests verified
 
 ## v0.11 — Logistics
 Prior supply CI 49562953588 green. Stockpyl 1.0.2 selective base-stock adaptation adds 24th registered source. See [production slice](reuse/production.md). New procurement and termination tests pending CI.
+
+## v0.12 — Infrastructure
+Prior Stockpyl adaptation qualified in domain CI 49565378966. Petgraph stable version pin resolved; actual reverse Dijkstra plus routed procurement, freight, dispatch capacity and closure pause candidate. See [infrastructure](reuse/infrastructure.md). New CI pending.
