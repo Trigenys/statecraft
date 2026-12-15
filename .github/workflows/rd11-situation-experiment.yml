@@ -1,0 +1,25 @@
+name: RD11 situation experiment
+on:
+  pull_request:
+    paths:
+      - 'research/rd11-situation-engine/**'
+      - '.github/workflows/rd11-situation-experiment.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.11', '3.12']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install transitions==0.9.3 six==1.17.0
+      - run: python research/rd11-situation-engine/experiment.py -v
