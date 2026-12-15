@@ -82,6 +82,24 @@ def target_delta(path,count):
             seen.add(i);delta[i]=values
     if not seen:raise ValueError(f'Empty target: {path.name}')
     return delta
+# Neutral, fixed average of the three upstream expression libraries; not an ethnicity inference.
+EXPRESSION_UNITS={
+    'smile':[('mouth-corner-puller',.8)],
+    'concern':[('eyebrows-left-inner-up',.65),('eyebrows-right-inner-up',.65),('mouth-depression',.35)],
+    'displeasure':[('eyebrows-left-down',.65),('eyebrows-right-down',.65),('mouth-compression',.5)],
+    'surprise':[('eyebrows-left-up',.7),('eyebrows-right-up',.7),('eye-left-opened-up',.5),('eye-right-opened-up',.5),('mouth-open',.3)],
+    'blink':[('eye-left-closure',1.),('eye-right-closure',1.)],
+}
+def expression_delta(cache,count,units,sources):
+    delta=np.zeros((count,3),dtype=np.float64)
+    for unit,weight in units:
+        for variant in ('african','asian','caucasian'):
+            source=TARGET_ROOT+'expression/units/'+variant+'/'+unit+'.target.gz'
+            # Names repeat across variants; isolate each cache directory.
+            folder=cache/variant;folder.mkdir(parents=True,exist_ok=True)
+            path=get(folder,source);sources[source]=sha(path)
+            delta+=target_delta(path,count)*(weight/3)
+    return delta
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def get(cache,source):
     out=cache/Path(source).name
@@ -198,7 +216,14 @@ def main():
         assert shapes[entry['negative']]['vertices']!=shapes[entry['positive']]['vertices']
         control_list.append(entry)
     assert len(shapes)==2*len(CONTROLS)
-    result={'status':'CC0_HEAD_MORPH_LAB','revision':REV,'sources':sources,'license':'CC0-1.0',**surface(v,tri,ids),'uv':skin_uv.round(7).tolist(),'controls':control_list,'shapes':shapes,'indices':indices[:,[0,2,1]].ravel().tolist(),'vertex_count':len(ids),'native_vertex_count':len(used),'triangle_count':len(tri),'eyes':{**surface(eyes,etri,eids),'uv':euv.round(7).tolist(),'indices':eindices[:,[0,2,1]].ravel().tolist(),'shapes':eye_shapes,'revision':EYE_REV,'sources':eye_sources,'license':'CC0-1.0'}}
+    expressions={}
+    for name,units in EXPRESSION_UNITS.items():
+        delta=expression_delta(a.cache,len(original),units,sources)
+        moved=delta[used]/scale
+        assert np.isfinite(moved).all() and 1e-5<np.max(np.abs(moved))<0.5
+        expressions[name]=surface(v+delta/scale,tri,ids)
+    print('STATECRAFT_EXPRESSIONS_OK',len(expressions))
+    result={'status':'CC0_HEAD_MORPH_LAB','revision':REV,'sources':sources,'license':'CC0-1.0',**surface(v,tri,ids),'uv':skin_uv.round(7).tolist(),'controls':control_list,'shapes':shapes,'expressions':expressions,'indices':indices[:,[0,2,1]].ravel().tolist(),'vertex_count':len(ids),'native_vertex_count':len(used),'triangle_count':len(tri),'eyes':{**surface(eyes,etri,eids),'uv':euv.round(7).tolist(),'indices':eindices[:,[0,2,1]].ravel().tolist(),'shapes':eye_shapes,'revision':EYE_REV,'sources':eye_sources,'license':'CC0-1.0'}}
     assert len(tri)>500 and np.isfinite(v).all()
     assert len(result['vertices'])==len(result['uv'])==len(result['normals'])
     assert len(result['eyes']['vertices'])==len(result['eyes']['uv'])

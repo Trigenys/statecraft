@@ -51,6 +51,10 @@ def main():
     used=sorted({i for face in base_faces if all(i in body and base[i,1]>=head_cut for i,t in face) for i,t in face})
     lo=base[used].min(0);hi=base[used].max(0);center=(lo+hi)/2;scale=hi[1]-lo[1]
     bust_cut=head_cut-.85*scale
+    head_faces=[face for face in base_faces if all(i in body and base[i,1]>=head_cut for i,t in face)]
+    _,head_tri,head_idx,_=topology(head_faces,base_uv)
+    # Preserve the face; allow collar masks only in the lower neck band.
+    protected_y=head_cut+.30*scale
     normalized=(base-center)/scale;deltas={}
     for c in CONTROLS:
         for side,suffix in [('negative','decr'),('positive','incr')]:
@@ -75,8 +79,13 @@ def main():
             hidden=delete_vertices(text,len(base))
             # Never render an unmasked bust as a successful outfit.
             if not hidden:raise ValueError('Missing garment occlusion mask: '+style)
-            # Do not silently hide any head region. A full face mask needs a different pipeline.
-            if hidden.intersection(used):raise ValueError('Garment masks head vertices: '+style)
+            collar_hidden={i for i in hidden.intersection(used) if base[i,1]<protected_y}
+            protected_overlap=hidden.intersection(used)-collar_hidden
+            keep=np.asarray([not any(i in collar_hidden for i in t) for t in head_tri])
+            # Keep source vertex indices, UVs and blend shapes intact.
+            head_indices=head_idx[keep][:,[0,2,1]].ravel().tolist()
+            assert len(head_indices)>0
+            print('STATECRAFT_COLLAR_MASK',style,len(collar_hidden),len(protected_overlap),flush=True)
             visible=visible_bust_faces(base_faces,base,body,head_cut,bust_cut,hidden)
             full=visible_bust_faces(base_faces,base,body,head_cut,bust_cut,set())
             assert len(visible)<len(full)
@@ -96,8 +105,8 @@ def main():
                         image=member(z,tex_name);texture='outfit-'+style+suffix
                         (a.out/texture).write_bytes(image);sources[tex_name]=digest(image);break
             if texture is None:raise ValueError('Missing diffuse garment texture: '+style)
-            file='outfit-'+style+'.json';write_json(a.out/file,{'garment':garment,'bust':bust})
-            entries.append({'id':style,'label':label,'file':file,'texture':texture,'license':'CC0-1.0','sources':sources,'masked_vertices':len(hidden),'hidden_bust_faces':len(full)-len(visible),'garment_triangles':len(garment['indices'])//3,'neutral_anchor_residual_head_heights':residual})
+            file='outfit-'+style+'.json';write_json(a.out/file,{'garment':garment,'bust':bust,'head_indices':head_indices})
+            entries.append({'id':style,'label':label,'file':file,'texture':texture,'license':'CC0-1.0','sources':sources,'masked_vertices':len(hidden),'collar_masked_vertices':len(collar_hidden),'protected_overlap_ignored':len(protected_overlap),'hidden_bust_faces':len(full)-len(visible),'garment_triangles':len(garment['indices'])//3,'neutral_anchor_residual_head_heights':residual})
             print('STATECRAFT_OUTFIT',style,len(hidden),len(full)-len(visible),flush=True)
     write_json(a.out/'outfit-catalog.json',{'status':'CC0_WARDROBE_CANDIDATE','catalog_url':CATALOG,'source_url':a.source_url,'archive_sha256':archive_sha,'base_revision':REV,'styles':entries})
     print('STATECRAFT_WARDROBE_IMPORT_OK',len(entries))

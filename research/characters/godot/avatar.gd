@@ -4,6 +4,10 @@ const Blend = preload("res://third_party/configura/blendshape_apply.gd")
 var appearance = Appearance.new()
 var rig: Node3D
 var head: MeshInstance3D
+var head_data: Dictionary
+var expression_select: OptionButton
+var expression_tween: Tween
+const EXPRESSIONS=["neutral","smile","concern","displeasure","surprise","blink"]
 var eye_mesh: MeshInstance3D
 var hair_mesh: MeshInstance3D
 var outfit_mesh: MeshInstance3D
@@ -36,6 +40,7 @@ func make_mesh(d: Dictionary, controls: Array) -> ArrayMesh:
     for control in controls:
         keys.append(control.negative)
         keys.append(control.positive)
+    for key in d.get("expressions",{}): keys.append(key)
     for key in keys: mesh.add_blend_shape(StringName(key))
     mesh.blend_shape_mode = Mesh.BLEND_SHAPE_MODE_NORMALIZED
     var arrays := []
@@ -48,8 +53,9 @@ func make_mesh(d: Dictionary, controls: Array) -> ArrayMesh:
     for key in keys:
         var shape := []
         shape.resize(Mesh.ARRAY_MAX)
-        shape[Mesh.ARRAY_VERTEX] = vectors(d.shapes[key].vertices)
-        shape[Mesh.ARRAY_NORMAL] = vectors(d.shapes[key].normals)
+        var shape_data: Dictionary=d.shapes[key] if d.shapes.has(key) else d.expressions[key]
+        shape[Mesh.ARRAY_VERTEX] = vectors(shape_data.vertices)
+        shape[Mesh.ARRAY_NORMAL] = vectors(shape_data.normals)
         shapes.append(shape)
     mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,shapes)
     return mesh
@@ -87,6 +93,7 @@ func _ready() -> void:
     var d: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://data/head.json"))
     assert(d.status=="CC0_HEAD_MORPH_LAB")
     morph_controls=d.controls
+    head_data=d
     head=MeshInstance3D.new()
     head.mesh=make_mesh(d,morph_controls)
     rig.add_child(head)
@@ -170,6 +177,10 @@ func _ready() -> void:
         for outfit in outfit_catalog: outfit_select.add_item(outfit.label)
     outfit_select.item_selected.connect(change_outfit)
     change_outfit(0)
+    expression_select=OptionButton.new()
+    for name in ["Neutre","Sourire","Inquiétude","Mécontentement","Surprise","Clignement"]: expression_select.add_item(name)
+    controls.add_child(expression_select)
+    expression_select.item_selected.connect(func(i): change_expression(i,true))
     for control in morph_controls:
         var morph_label:=Label.new()
         morph_label.text=control.label
@@ -207,6 +218,8 @@ func _ready() -> void:
         change_hair_color(0)
         outfit_select.select(0)
         change_outfit(0)
+        expression_select.select(0)
+        change_expression(0,false)
     )
     change_tone(0)
     if qualifying: call_deferred("qualify")
@@ -246,13 +259,19 @@ func change_outfit(index: int) -> void:
             old.queue_free()
     outfit_mesh=null
     bust_mesh=null
+    if is_instance_valid(expression_tween): expression_tween.kill()
+    head.mesh=make_mesh(head_data,morph_controls)
     if index==0:
         appearance.record("outfit","none")
+        restore_head_state()
         portrait_camera.position=Vector3(0,0.06,2.1)
         portrait_camera.look_at(Vector3.ZERO)
         return
     var style: Dictionary=outfit_catalog[index-1]
     var data: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://data/"+style.file))
+    var masked: Dictionary=head_data.duplicate(false)
+    masked.indices=data.head_indices
+    head.mesh=make_mesh(masked,morph_controls)
     bust_mesh=MeshInstance3D.new()
     bust_mesh.mesh=make_mesh(data.bust,morph_controls)
     bust_mesh.material_override=color_material
@@ -268,8 +287,25 @@ func change_outfit(index: int) -> void:
     appearance.record("outfit",style.id)
     for control in morph_controls:
         change_morph(float(appearance.values.get(control.id+"_percent",0))/100.0,control)
+    restore_head_state()
     portrait_camera.position=Vector3(0,-0.36,3.8)
     portrait_camera.look_at(Vector3(0,-0.36,0))
+func restore_head_state() -> void:
+    for control in morph_controls:
+        change_morph(float(appearance.values.get(control.id+"_percent",0))/100.0,control)
+    change_expression(int(appearance.values.get("expression",0)),false)
+func change_expression(index: int, animate: bool) -> void:
+    appearance.record("expression",index)
+    if is_instance_valid(expression_tween): expression_tween.kill()
+    if animate: expression_tween=create_tween().set_parallel(true)
+    for i in range(1,EXPRESSIONS.size()):
+        var idx:=head.find_blend_shape_by_name(EXPRESSIONS[i])
+        if idx<0: continue
+        var value:=1.0 if i==index else 0.0
+        if animate:
+            expression_tween.tween_method(func(v): head.set_blend_shape_value(idx,v),head.get_blend_shape_value(idx),value,0.22)
+        else:
+            head.set_blend_shape_value(idx,value)
 func change_morph(value: float, control: Dictionary) -> void:
     appearance.record(control.id+"_percent",roundi(value*100))
     Blend.apply_to_character(rig,control.positive,maxf(0,value))
@@ -278,7 +314,7 @@ func change_tone(index: int) -> void:
     appearance.record("tone",index)
     color_material.set_shader_parameter("skin_tone",TONES[index])
 func qualify() -> void:
-    assert(morph_controls.size()==8 and head.mesh.get_blend_shape_count()==16 and eye_mesh.mesh.get_blend_shape_count()==16)
+    assert(morph_controls.size()==8 and head.mesh.get_blend_shape_count()==21 and eye_mesh.mesh.get_blend_shape_count()==16)
     assert(head.mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV].size()>500)
     assert(eye_mesh.mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV].size()>=96)
     assert(eye_mesh.material_override.albedo_texture!=null)
@@ -343,5 +379,12 @@ func qualify() -> void:
         change_outfit(0)
         assert(outfit_mesh==null and bust_mesh==null and appearance.values.outfit=="none")
         print("STATECRAFT_WARDROBE_PREVIEW_OK")
+    for i in range(1,EXPRESSIONS.size()):
+        change_expression(i,false)
+        for j in range(1,EXPRESSIONS.size()):
+            assert(is_equal_approx(head.get_blend_shape_value(head.find_blend_shape_by_name(EXPRESSIONS[j])),1.0 if i==j else 0.0))
+        assert(appearance.values.expression==i)
+    change_expression(0,false)
+    print("STATECRAFT_EXPRESSION_PREVIEW_OK")
     print("STATECRAFT_CONFIGURA_MPFB_OK")
     get_tree().quit(0)
