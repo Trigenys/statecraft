@@ -6,6 +6,13 @@ on:
       - 'db/schema/*govsim_calendar_reference.py'
       - 'db/schema/*govsim_endogenous_reference.py'
       - 'db/schema/*counterfactual_reference.py'
+      - 'db/schema/*snapshot_reference.py'
+      - 'db/schema/runtime_reference.py'
+      - 'db/schema/qualify_roots.py'
+      - 'db/schema/qualify_multisector_reference.py'
+      - 'db/schema/qualify_simulation.py'
+      - 'db/schema/001_baseline.sql'
+      - 'db/schema/002_indexes.sql'
       - 'db/schema/qualify_influence_reference.py'
       - 'db/schema/*political_economy_reference.py'
       - 'db/schema/*situation_reference.py'
@@ -207,6 +214,7 @@ jobs:
       - run: |
           python -m pip install 'git+https://github.com/pytransitions/transitions.git@f970687f48f807dd5974f59c4d76abed2bd1e7bd'
           python db/schema/qualify_counterfactual_reference.py > /tmp/counterfactual.json
+          python db/schema/qualify_snapshot_reference.py > /tmp/snapshot.json
           rustup toolchain install 1.100.1 --profile minimal
           cargo +1.100.1 test --manifest-path research/reuse/Cargo.toml --lib influence
           cargo +1.100.1 build --manifest-path research/reuse/Cargo.toml --bin influence-fixture
@@ -217,4 +225,5 @@ jobs:
           if-no-files-found: error
           path: |
             /tmp/counterfactual.json
+            /tmp/snapshot.json
             /tmp/influence.json
