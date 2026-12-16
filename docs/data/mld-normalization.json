@@ -1,0 +1,3159 @@
+{
+  "status": "CANDIDATE_AUDIT_NOT_3NF_PROOF",
+  "relations": [
+    {
+      "relation": "world_session",
+      "realm": "WT",
+      "pk": [
+        "world_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 5,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "world_country",
+      "realm": "WT",
+      "pk": [
+        "world_id",
+        "country_instance_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [
+        [
+          "world_id",
+          "country_instance_id",
+          "country_pack_manifest_002_pack_id",
+          "country_pack_manifest_002_version"
+        ]
+      ],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "scheduled_event",
+      "realm": "WT",
+      "pk": [
+        "world_id",
+        "schedule_id"
+      ],
+      "declaredAlternateKeys": [
+        [
+          "world_id",
+          "sequence"
+        ],
+        [
+          "world_id",
+          "command_id"
+        ]
+      ],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 13,
+      "knownDependencies": [
+        "opaque owner contract remains open; no 1NF/3NF proof for payload"
+      ],
+      "openFields": [
+        "command_kind",
+        "command_payload"
+      ],
+      "verdict": "EXPLICIT_DEPENDENCY_REVIEW",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "command_receipt",
+      "realm": "WT",
+      "pk": [
+        "world_id",
+        "command_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "domain_fact",
+      "realm": "WT",
+      "pk": [
+        "world_id",
+        "fact_id"
+      ],
+      "declaredAlternateKeys": [
+        [
+          "world_id",
+          "commit_sequence"
+        ]
+      ],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 9,
+      "knownDependencies": [
+        "opaque owner contract remains open; no 1NF/3NF proof for payload"
+      ],
+      "openFields": [
+        "source_ref"
+      ],
+      "verdict": "EXPLICIT_DEPENDENCY_REVIEW",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "causal_link",
+      "realm": "WT",
+      "pk": [
+        "world_id",
+        "cause_ref",
+        "effect_ref",
+        "relation_kind"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [
+        "evidence_ref"
+      ],
+      "persistedFields": 7,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "country_pack_manifest",
+      "realm": "GT",
+      "pk": [
+        "pack_id",
+        "version"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 5,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "territory",
+      "realm": "GT",
+      "pk": [
+        "pack_id",
+        "version",
+        "territory_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 8,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "boundary_version",
+      "realm": "GT",
+      "pk": [
+        "pack_id",
+        "version",
+        "boundary_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [
+        "source_ref"
+      ],
+      "persistedFields": 8,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "constituency",
+      "realm": "GT",
+      "pk": [
+        "pack_id",
+        "version",
+        "constituency_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "reference_dataset",
+      "realm": "GT",
+      "pk": [
+        "dataset_id",
+        "version"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [
+        "quality"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "cohort",
+      "realm": "PD",
+      "pk": [
+        "world_id",
+        "cohort_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 8,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "household",
+      "realm": "PD",
+      "pk": [
+        "world_id",
+        "household_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 3,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "demographic_flow",
+      "realm": "PD",
+      "pk": [
+        "world_id",
+        "flow_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 7,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "cohort_membership",
+      "realm": "PD",
+      "pk": [
+        "world_id",
+        "character_id",
+        "membership_period_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "opinion_observation",
+      "realm": "PD",
+      "pk": [
+        "world_id",
+        "observation_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [
+        "source_ref"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "character",
+      "realm": "CA",
+      "pk": [
+        "world_id",
+        "character_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [
+        "traits"
+      ],
+      "persistedFields": 4,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "goal",
+      "realm": "CA",
+      "pk": [
+        "world_id",
+        "goal_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "relationship",
+      "realm": "CA",
+      "pk": [
+        "world_id",
+        "observer_id",
+        "subject_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 8,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "memory",
+      "realm": "CA",
+      "pk": [
+        "world_id",
+        "memory_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "agent_intent",
+      "realm": "CA",
+      "pk": [
+        "world_id",
+        "intent_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [
+        "action_ref"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "relationship_modifier",
+      "realm": "CA",
+      "pk": [
+        "world_id",
+        "modifier_id"
+      ],
+      "declaredAlternateKeys": [
+        [
+          "world_id",
+          "relationship_025_observer_id",
+          "relationship_025_subject_id",
+          "actor_observation_026_observation_id",
+          "rule_version_027_rule_id",
+          "rule_version_027_version",
+          "dimension"
+        ]
+      ],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 12,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "actor_observation",
+      "realm": "CA",
+      "pk": [
+        "world_id",
+        "observation_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [
+        [
+          "world_id",
+          "observation_id",
+          "character_030_character_id"
+        ]
+      ],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 7,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "rule_version",
+      "realm": "CL",
+      "pk": [
+        "world_id",
+        "rule_id",
+        "version"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 8,
+      "knownDependencies": [],
+      "openFields": [
+        "source_ref"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "office_definition",
+      "realm": "CL",
+      "pk": [
+        "world_id",
+        "office_id",
+        "version"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 9,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "mandate",
+      "realm": "CL",
+      "pk": [
+        "world_id",
+        "mandate_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [
+        [
+          "world_id",
+          "mandate_id",
+          "character_038_character_id"
+        ]
+      ],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 11,
+      "knownDependencies": [
+        "status cache depends on effective history; owner transaction pending"
+      ],
+      "openFields": [],
+      "verdict": "EXPLICIT_DEPENDENCY_REVIEW",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "mandate_status_history",
+      "realm": "CL",
+      "pk": [
+        "world_id",
+        "mandate_id",
+        "change_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [
+        "reason_ref"
+      ],
+      "persistedFields": 7,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "jurisdiction",
+      "realm": "CL",
+      "pk": [
+        "world_id",
+        "jurisdiction_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 5,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "office_incompatibility",
+      "realm": "CL",
+      "pk": [
+        "world_id",
+        "rule_version_ref_rule_id",
+        "rule_version_ref_version",
+        "office_pair_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 11,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "party",
+      "realm": "EP",
+      "pk": [
+        "world_id",
+        "party_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [
+        [
+          "world_id",
+          "party_id",
+          "statute_version"
+        ]
+      ],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 5,
+      "knownDependencies": [],
+      "openFields": [
+        "recognition_status"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "membership",
+      "realm": "EP",
+      "pk": [
+        "world_id",
+        "membership_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 7,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "nomination",
+      "realm": "EP",
+      "pk": [
+        "world_id",
+        "nomination_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [
+        [
+          "world_id",
+          "nomination_id",
+          "character_049_character_id"
+        ]
+      ],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "candidacy",
+      "realm": "EP",
+      "pk": [
+        "world_id",
+        "candidacy_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [
+        [
+          "world_id",
+          "candidacy_id",
+          "election_052_election_id"
+        ]
+      ],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 8,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "election",
+      "realm": "EP",
+      "pk": [
+        "world_id",
+        "election_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 12,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "ballot",
+      "realm": "EP",
+      "pk": [
+        "world_id",
+        "ballot_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "certified_result",
+      "realm": "EP",
+      "pk": [
+        "world_id",
+        "election_id",
+        "result_version"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 8,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "campaign_activity",
+      "realm": "EP",
+      "pk": [
+        "world_id",
+        "activity_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [
+        {
+          "columns": [
+            "world_id",
+            "agenda_reservation_061_reservation_id"
+          ],
+          "when": "reference present"
+        }
+      ],
+      "projectedFields": [
+        "resource_ref"
+      ],
+      "persistedFields": 7,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "campaign_commitment",
+      "realm": "EP",
+      "pk": [
+        "world_id",
+        "pledge_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 7,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "party_decision",
+      "realm": "EP",
+      "pk": [
+        "world_id",
+        "decision_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "assembly",
+      "realm": "LG",
+      "pk": [
+        "world_id",
+        "assembly_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 4,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "session",
+      "realm": "LG",
+      "pk": [
+        "world_id",
+        "session_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [
+        "quorum_ref"
+      ],
+      "persistedFields": 7,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "bill",
+      "realm": "LG",
+      "pk": [
+        "world_id",
+        "bill_id",
+        "version"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 5,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "amendment",
+      "realm": "LG",
+      "pk": [
+        "world_id",
+        "amendment_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "vote",
+      "realm": "LG",
+      "pk": [
+        "world_id",
+        "vote_id"
+      ],
+      "declaredAlternateKeys": [
+        [
+          "world_id",
+          "voter_character_id",
+          "vote_subject_166_subject_id",
+          "vote_subject_166_version",
+          "round_id"
+        ]
+      ],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 10,
+      "knownDependencies": [
+        "voter_character_id determined by mandate; deliberate constrained redundancy for duplicate-vote guard"
+      ],
+      "openFields": [],
+      "verdict": "EXPLICIT_DEPENDENCY_REVIEW",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "enacted_act",
+      "realm": "LG",
+      "pk": [
+        "world_id",
+        "act_id",
+        "version"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 8,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "government_composition",
+      "realm": "LG",
+      "pk": [
+        "world_id",
+        "formation_id",
+        "version"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 5,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "agenda",
+      "realm": "PA",
+      "pk": [
+        "world_id",
+        "agenda_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "task",
+      "realm": "PA",
+      "pk": [
+        "world_id",
+        "task_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [
+        "authority_ref"
+      ],
+      "persistedFields": 13,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "delegation",
+      "realm": "PA",
+      "pk": [
+        "world_id",
+        "offer_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [
+        [
+          "world_id",
+          "offer_id",
+          "task_076_task_id",
+          "character_077_character_id"
+        ]
+      ],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 7,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "case",
+      "realm": "PA",
+      "pk": [
+        "world_id",
+        "case_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 5,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "execution_plan",
+      "realm": "PA",
+      "pk": [
+        "world_id",
+        "plan_id",
+        "version"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "task_outcome",
+      "realm": "PA",
+      "pk": [
+        "world_id",
+        "outcome_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [
+        "proof_ref"
+      ],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "agenda_reservation",
+      "realm": "PA",
+      "pk": [
+        "world_id",
+        "reservation_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 8,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "case_file",
+      "realm": "JA",
+      "pk": [
+        "world_id",
+        "review_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 5,
+      "knownDependencies": [],
+      "openFields": [
+        "kind",
+        "status"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "audit_finding",
+      "realm": "JA",
+      "pk": [
+        "world_id",
+        "finding_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 5,
+      "knownDependencies": [],
+      "openFields": [
+        "status"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "judgment",
+      "realm": "JA",
+      "pk": [
+        "world_id",
+        "judgment_id",
+        "version"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [
+        "status"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "remedy",
+      "realm": "JA",
+      "pk": [
+        "world_id",
+        "remedy_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 7,
+      "knownDependencies": [],
+      "openFields": [
+        "kind",
+        "status"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "interest_disclosure",
+      "realm": "JA",
+      "pk": [
+        "world_id",
+        "disclosure_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [
+        "status"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "account",
+      "realm": "PF",
+      "pk": [
+        "world_id",
+        "account_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 5,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "journal_entry",
+      "realm": "PF",
+      "pk": [
+        "world_id",
+        "journal_entry_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 4,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "posting",
+      "realm": "PF",
+      "pk": [
+        "world_id",
+        "journal_entry_id",
+        "line_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "appropriation",
+      "realm": "PF",
+      "pk": [
+        "world_id",
+        "appropriation_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 8,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "commitment",
+      "realm": "PF",
+      "pk": [
+        "world_id",
+        "commitment_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "tax_assessment",
+      "realm": "PF",
+      "pk": [
+        "world_id",
+        "assessment_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [
+        "status"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "public_debt",
+      "realm": "PF",
+      "pk": [
+        "world_id",
+        "debt_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 5,
+      "knownDependencies": [],
+      "openFields": [
+        "terms_ref"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "financial_obligation",
+      "realm": "PF",
+      "pk": [
+        "world_id",
+        "obligation_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 7,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "payment_allocation",
+      "realm": "PF",
+      "pk": [
+        "world_id",
+        "allocation_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "procurement_contract",
+      "realm": "PF",
+      "pk": [
+        "world_id",
+        "procurement_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [
+        "status"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "market",
+      "realm": "MM",
+      "pk": [
+        "world_id",
+        "market_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 9,
+      "knownDependencies": [],
+      "openFields": [
+        "kind",
+        "status"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "order",
+      "realm": "MM",
+      "pk": [
+        "world_id",
+        "order_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 7,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "clearing_result",
+      "realm": "MM",
+      "pk": [
+        "world_id",
+        "clearing_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "price_observation",
+      "realm": "MM",
+      "pk": [
+        "world_id",
+        "price_observation_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "economic_indicator",
+      "realm": "MM",
+      "pk": [
+        "world_id",
+        "world_country_105_country_instance_id",
+        "indicator_id",
+        "period",
+        "version"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 9,
+      "knownDependencies": [],
+      "openFields": [
+        "quality"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "policy_impact",
+      "realm": "MM",
+      "pk": [
+        "world_id",
+        "impact_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "market_allocation",
+      "realm": "MM",
+      "pk": [
+        "world_id",
+        "allocation_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 7,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "enterprise",
+      "realm": "EE",
+      "pk": [
+        "world_id",
+        "enterprise_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 8,
+      "knownDependencies": [],
+      "openFields": [
+        "kind",
+        "status"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "inventory",
+      "realm": "EE",
+      "pk": [
+        "world_id",
+        "enterprise_id",
+        "item_id"
+      ],
+      "declaredAlternateKeys": [
+        [
+          "world_id",
+          "enterprise_id",
+          "product_definition_176_pack_id",
+          "product_definition_176_version",
+          "product_definition_176_product_id"
+        ]
+      ],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 8,
+      "knownDependencies": [
+        "item identity retained; aggregate product alternate key prevents duplicate local stock"
+      ],
+      "openFields": [],
+      "verdict": "EXPLICIT_DEPENDENCY_REVIEW",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "production_batch",
+      "realm": "EE",
+      "pk": [
+        "world_id",
+        "batch_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 5,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "employment_contract",
+      "realm": "EE",
+      "pk": [
+        "world_id",
+        "employment_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 9,
+      "knownDependencies": [],
+      "openFields": [
+        "status"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "wage_obligation",
+      "realm": "EE",
+      "pk": [
+        "world_id",
+        "wage_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "bank",
+      "realm": "BM",
+      "pk": [
+        "world_id",
+        "bank_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 5,
+      "knownDependencies": [],
+      "openFields": [
+        "status"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "credit_contract",
+      "realm": "BM",
+      "pk": [
+        "world_id",
+        "credit_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [
+        "terms_ref",
+        "status"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "monetary_policy",
+      "realm": "BM",
+      "pk": [
+        "world_id",
+        "monetary_policy_id",
+        "version"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 8,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "settlement_instruction",
+      "realm": "BM",
+      "pk": [
+        "world_id",
+        "instruction_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 4,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "public_asset",
+      "realm": "IP",
+      "pk": [
+        "world_id",
+        "asset_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 8,
+      "knownDependencies": [],
+      "openFields": [
+        "condition"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "public_service",
+      "realm": "IP",
+      "pk": [
+        "world_id",
+        "service_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 4,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "demand_estimate",
+      "realm": "IP",
+      "pk": [
+        "world_id",
+        "estimate_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "infrastructure_project",
+      "realm": "IP",
+      "pk": [
+        "world_id",
+        "project_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 5,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "delivery_milestone",
+      "realm": "IP",
+      "pk": [
+        "world_id",
+        "milestone_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 5,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "publication",
+      "realm": "MO",
+      "pk": [
+        "world_id",
+        "publication_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 4,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "information_claim",
+      "realm": "MO",
+      "pk": [
+        "world_id",
+        "claim_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 7,
+      "knownDependencies": [
+        "FACT provenance fact_id projected from source_fact_id; physical duplicate forbidden"
+      ],
+      "openFields": [],
+      "verdict": "EXPLICIT_DEPENDENCY_REVIEW",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "access_grant",
+      "realm": "MO",
+      "pk": [
+        "world_id",
+        "grant_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 7,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "organization",
+      "realm": "SO",
+      "pk": [
+        "world_id",
+        "organization_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 4,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "collective_demand",
+      "realm": "SO",
+      "pk": [
+        "world_id",
+        "demand_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 5,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "organization_decision",
+      "realm": "SO",
+      "pk": [
+        "world_id",
+        "decision_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "organization_membership",
+      "realm": "SO",
+      "pk": [
+        "world_id",
+        "organization_id",
+        "character_id",
+        "period_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 7,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "state_relation",
+      "realm": "DT",
+      "pk": [
+        "world_id",
+        "relation_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 7,
+      "knownDependencies": [],
+      "openFields": [
+        "status"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "treaty",
+      "realm": "DT",
+      "pk": [
+        "world_id",
+        "treaty_id",
+        "version"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 5,
+      "knownDependencies": [],
+      "openFields": [
+        "status"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "ratification",
+      "realm": "DT",
+      "pk": [
+        "world_id",
+        "ratification_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 7,
+      "knownDependencies": [],
+      "openFields": [
+        "status"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "cross_border_contract",
+      "realm": "DT",
+      "pk": [
+        "world_id",
+        "contract_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [
+        "status",
+        "terms_ref"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "international_organization",
+      "realm": "DT",
+      "pk": [
+        "world_id",
+        "organization_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 4,
+      "knownDependencies": [],
+      "openFields": [
+        "status"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "incident",
+      "realm": "EC",
+      "pk": [
+        "world_id",
+        "incident_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 7,
+      "knownDependencies": [],
+      "openFields": [
+        "severity"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "hazard",
+      "realm": "EC",
+      "pk": [
+        "world_id",
+        "hazard_id",
+        "version"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 5,
+      "knownDependencies": [],
+      "openFields": [
+        "exposure_ref"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "crisis_state",
+      "realm": "EC",
+      "pk": [
+        "world_id",
+        "crisis_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 4,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "response_need",
+      "realm": "EC",
+      "pk": [
+        "world_id",
+        "need_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 8,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "career_goal",
+      "realm": "CN",
+      "pk": [
+        "world_id",
+        "goal_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 5,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "storylet_template",
+      "realm": "CN",
+      "pk": [
+        "pack_id",
+        "version",
+        "storylet_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "scene_instance",
+      "realm": "CN",
+      "pk": [
+        "world_id",
+        "scene_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 8,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "choice_proposal",
+      "realm": "CN",
+      "pk": [
+        "world_id",
+        "choice_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [
+        {
+          "columns": [
+            "world_id",
+            "command_receipt_146_command_id"
+          ],
+          "when": "reference present"
+        }
+      ],
+      "projectedFields": [],
+      "persistedFields": 5,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "chronicle_entry",
+      "realm": "CN",
+      "pk": [
+        "world_id",
+        "entry_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 5,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "save_envelope",
+      "realm": "SP",
+      "pk": [
+        "world_id",
+        "save_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 5,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "snapshot_component",
+      "realm": "SP",
+      "pk": [
+        "world_id",
+        "save_id",
+        "component_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "migration_record",
+      "realm": "SP",
+      "pk": [
+        "world_id",
+        "migration_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "session_ref",
+      "realm": "SP",
+      "pk": [
+        "world_id",
+        "session_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 4,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "replay_manifest",
+      "realm": "SP",
+      "pk": [
+        "world_id",
+        "replay_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 5,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "household_cohort_weight",
+      "realm": "PD",
+      "pk": [
+        "world_id",
+        "household_id",
+        "cohort_id",
+        "valid_interval_from"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "electorate_snapshot",
+      "realm": "EP",
+      "pk": [
+        "world_id",
+        "election_id",
+        "snapshot_version"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 7,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "election_option",
+      "realm": "EP",
+      "pk": [
+        "world_id",
+        "election_id",
+        "option_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 5,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "result_allocation",
+      "realm": "EP",
+      "pk": [
+        "world_id",
+        "election_id",
+        "result_version",
+        "allocation_id"
+      ],
+      "declaredAlternateKeys": [
+        [
+          "world_id",
+          "election_id",
+          "result_version",
+          "election_option_162_option_id"
+        ]
+      ],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 9,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "party_statute_version",
+      "realm": "EP",
+      "pk": [
+        "world_id",
+        "party_id",
+        "version"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 7,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "vote_subject",
+      "realm": "LG",
+      "pk": [
+        "world_id",
+        "subject_id",
+        "version"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 12,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "task_assignment",
+      "realm": "PA",
+      "pk": [
+        "world_id",
+        "assignment_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [
+        {
+          "columns": [
+            "world_id",
+            "delegation_172_offer_id"
+          ],
+          "when": "reference present"
+        },
+        {
+          "columns": [
+            "world_id",
+            "task_170_task_id"
+          ],
+          "when": "status = ACTIVE"
+        }
+      ],
+      "projectedFields": [],
+      "persistedFields": 8,
+      "knownDependencies": [
+        "task/actor determined by nonnull offer, but direct assignment can exist; shared key constraints"
+      ],
+      "openFields": [],
+      "verdict": "EXPLICIT_DEPENDENCY_REVIEW",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "account_owner",
+      "realm": "PF",
+      "pk": [
+        "world_id",
+        "owner_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [
+        {
+          "columns": [
+            "world_id",
+            "alt_character_character_id"
+          ],
+          "when": "owner_kind = CHARACTER"
+        },
+        {
+          "columns": [
+            "world_id",
+            "alt_party_party_id"
+          ],
+          "when": "owner_kind = PARTY"
+        },
+        {
+          "columns": [
+            "world_id",
+            "alt_enterprise_enterprise_id"
+          ],
+          "when": "owner_kind = ENTERPRISE"
+        },
+        {
+          "columns": [
+            "world_id",
+            "alt_bank_bank_id"
+          ],
+          "when": "owner_kind = BANK"
+        },
+        {
+          "columns": [
+            "world_id",
+            "alt_world_country_country_instance_id"
+          ],
+          "when": "owner_kind = WORLD_COUNTRY"
+        },
+        {
+          "columns": [
+            "world_id",
+            "alt_organization_organization_id"
+          ],
+          "when": "owner_kind = ORGANIZATION"
+        }
+      ],
+      "projectedFields": [],
+      "persistedFields": 9,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "obligation_source",
+      "realm": "PF",
+      "pk": [
+        "world_id",
+        "obligation_id",
+        "source_id"
+      ],
+      "declaredAlternateKeys": [
+        [
+          "world_id",
+          "obligation_id",
+          "source_kind"
+        ]
+      ],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [
+        {
+          "columns": [
+            "world_id",
+            "obligation_id"
+          ],
+          "when": "source_role = PRIMARY"
+        },
+        {
+          "columns": [
+            "world_id",
+            "alt_tax_assessment_assessment_id"
+          ],
+          "when": "source_kind = TAX_ASSESSMENT"
+        },
+        {
+          "columns": [
+            "world_id",
+            "alt_wage_obligation_wage_id"
+          ],
+          "when": "source_kind = WAGE_OBLIGATION"
+        }
+      ],
+      "projectedFields": [],
+      "persistedFields": 12,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "product_definition",
+      "realm": "EE",
+      "pk": [
+        "pack_id",
+        "version",
+        "product_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [
+        "category"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "production_movement",
+      "realm": "EE",
+      "pk": [
+        "world_id",
+        "movement_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 9,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "allocation_delivery",
+      "realm": "MM",
+      "pk": [
+        "world_id",
+        "delivery_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 7,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "information_recipient",
+      "realm": "MO",
+      "pk": [
+        "world_id",
+        "recipient_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [
+        {
+          "columns": [
+            "world_id",
+            "alt_character_character_id"
+          ],
+          "when": "kind = CHARACTER"
+        },
+        {
+          "columns": [
+            "world_id",
+            "alt_organization_organization_id"
+          ],
+          "when": "kind = ORGANIZATION"
+        },
+        {
+          "columns": [
+            "world_id",
+            "alt_cohort_cohort_id"
+          ],
+          "when": "kind = COHORT"
+        },
+        {
+          "columns": [
+            "world_id",
+            "alt_office_definition_office_id",
+            "alt_office_definition_version"
+          ],
+          "when": "kind = OFFICE_DEFINITION"
+        }
+      ],
+      "projectedFields": [],
+      "persistedFields": 8,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "asset_capacity_contribution",
+      "realm": "IP",
+      "pk": [
+        "world_id",
+        "contribution_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 8,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "asset_incident_impact",
+      "realm": "IP",
+      "pk": [
+        "world_id",
+        "impact_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 8,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "treaty_party",
+      "realm": "DT",
+      "pk": [
+        "world_id",
+        "treaty_id",
+        "version",
+        "country_instance_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 7,
+      "knownDependencies": [],
+      "openFields": [
+        "status"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "international_membership",
+      "realm": "DT",
+      "pk": [
+        "world_id",
+        "membership_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 7,
+      "knownDependencies": [],
+      "openFields": [
+        "status"
+      ],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "scene_participant",
+      "realm": "CN",
+      "pk": [
+        "world_id",
+        "scene_id",
+        "character_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 5,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "relationship_assessment",
+      "realm": "CA",
+      "pk": [
+        "world_id",
+        "assessment_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [
+        "decision_ref"
+      ],
+      "persistedFields": 12,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "OWNER_SEMANTICS_OPEN",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "territorial_coverage",
+      "realm": "GT",
+      "pk": [
+        "pack_id",
+        "version",
+        "coverage_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [
+        "coverage_ref"
+      ],
+      "persistedFields": 9,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "save_version_binding",
+      "realm": "SP",
+      "pk": [
+        "world_id",
+        "save_id",
+        "binding_id"
+      ],
+      "declaredAlternateKeys": [
+        [
+          "world_id",
+          "save_id",
+          "kind",
+          "dependency_id"
+        ]
+      ],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 7,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "link_ma_008_country_pack_manifest_reference_dataset",
+      "realm": "GT",
+      "pk": [
+        "left_pack_id",
+        "left_version",
+        "right_dataset_id",
+        "right_version"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 4,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "link_ma_037_territory_jurisdiction",
+      "realm": "CL",
+      "pk": [
+        "left_pack_id",
+        "left_version",
+        "left_territory_id",
+        "world_id",
+        "right_jurisdiction_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 5,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "link_ma_063_party_decision_party",
+      "realm": "EP",
+      "pk": [
+        "world_id",
+        "left_decision_id",
+        "right_party_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 3,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "link_ma_066_session_bill",
+      "realm": "LG",
+      "pk": [
+        "world_id",
+        "left_session_id",
+        "right_bill_id",
+        "right_version"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 4,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "link_ma_072_government_composition_mandate",
+      "realm": "CL",
+      "pk": [
+        "world_id",
+        "left_formation_id",
+        "left_version",
+        "right_mandate_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 4,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "link_ma_106_domain_fact_policy_impact",
+      "realm": "MM",
+      "pk": [
+        "world_id",
+        "left_fact_id",
+        "right_impact_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 3,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "link_ma_121_infrastructure_project_public_asset",
+      "realm": "IP",
+      "pk": [
+        "world_id",
+        "left_project_id",
+        "right_asset_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 3,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "link_ma_138_incident_crisis_state",
+      "realm": "EC",
+      "pk": [
+        "world_id",
+        "left_incident_id",
+        "right_crisis_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 3,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "link_ma_154_replay_manifest_save_envelope",
+      "realm": "SP",
+      "pk": [
+        "world_id",
+        "left_replay_id",
+        "right_save_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 3,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "link_ma_163_candidacy_election_option",
+      "realm": "EP",
+      "pk": [
+        "world_id",
+        "left_candidacy_id",
+        "right_election_id",
+        "right_option_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 4,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "link_ma_193_actor_observation_relationship_assessment",
+      "realm": "CA",
+      "pk": [
+        "world_id",
+        "left_observation_id",
+        "right_assessment_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 3,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "character_psychology",
+      "realm": "CA",
+      "pk": [
+        "world_id",
+        "character_id"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 21,
+      "knownDependencies": [
+        "mutable snapshot + replay carry; source of authority and revision evidence atomic"
+      ],
+      "openFields": [],
+      "verdict": "EXPLICIT_DEPENDENCY_REVIEW",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "character_trait_state",
+      "realm": "CA",
+      "pk": [
+        "world_id",
+        "character_id",
+        "dimension"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    },
+    {
+      "relation": "character_appraisal_receipt",
+      "realm": "CA",
+      "pk": [
+        "world_id",
+        "observation_id",
+        "rule_id",
+        "rule_version"
+      ],
+      "declaredAlternateKeys": [],
+      "referenceSuperkeys": [],
+      "conditionalUniqueness": [],
+      "projectedFields": [],
+      "persistedFields": 6,
+      "knownDependencies": [],
+      "openFields": [],
+      "verdict": "NO_ADDITIONAL_DECLARED_FD_FOUND",
+      "normalForm": "NOT_PROVEN"
+    }
+  ],
+  "corrections": [
+    {
+      "relation": "inventory",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "enterprise_id",
+        "product_definition_176_pack_id",
+        "product_definition_176_version",
+        "product_definition_176_product_id"
+      ],
+      "when": "always",
+      "source": "RG-22 aggregate stock per enterprise/product in local slice; lot/location requires explicit future split"
+    },
+    {
+      "relation": "result_allocation",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "election_id",
+        "result_version",
+        "election_option_162_option_id"
+      ],
+      "when": "always",
+      "source": "RG-17 one aggregate tally per option/result version"
+    },
+    {
+      "relation": "delegation",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "offer_id",
+        "task_076_task_id",
+        "character_077_character_id"
+      ],
+      "when": "always",
+      "source": "RG-21 referenced superkey"
+    },
+    {
+      "relation": "task_assignment",
+      "kind": "FK",
+      "source": "RG-21 offer must match exact task and actor"
+    },
+    {
+      "relation": "task_assignment",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "task_170_task_id"
+      ],
+      "when": "status = ACTIVE",
+      "source": "RG-21 candidate local slice max one active assignment; scope extension must revisit"
+    },
+    {
+      "relation": "account_owner",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "alt_character_character_id"
+      ],
+      "when": "owner_kind = CHARACTER",
+      "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+    },
+    {
+      "relation": "account_owner",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "alt_party_party_id"
+      ],
+      "when": "owner_kind = PARTY",
+      "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+    },
+    {
+      "relation": "account_owner",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "alt_enterprise_enterprise_id"
+      ],
+      "when": "owner_kind = ENTERPRISE",
+      "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+    },
+    {
+      "relation": "account_owner",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "alt_bank_bank_id"
+      ],
+      "when": "owner_kind = BANK",
+      "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+    },
+    {
+      "relation": "account_owner",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "alt_world_country_country_instance_id"
+      ],
+      "when": "owner_kind = WORLD_COUNTRY",
+      "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+    },
+    {
+      "relation": "account_owner",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "alt_organization_organization_id"
+      ],
+      "when": "owner_kind = ORGANIZATION",
+      "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+    },
+    {
+      "relation": "information_recipient",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "alt_character_character_id"
+      ],
+      "when": "kind = CHARACTER",
+      "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+    },
+    {
+      "relation": "information_recipient",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "alt_organization_organization_id"
+      ],
+      "when": "kind = ORGANIZATION",
+      "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+    },
+    {
+      "relation": "information_recipient",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "alt_cohort_cohort_id"
+      ],
+      "when": "kind = COHORT",
+      "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+    },
+    {
+      "relation": "information_recipient",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "alt_office_definition_office_id",
+        "alt_office_definition_version"
+      ],
+      "when": "kind = OFFICE_DEFINITION",
+      "source": "RG-16/19/23 canonical wrapper for exact typed owner/recipient"
+    },
+    {
+      "relation": "nomination",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "nomination_id",
+        "character_049_character_id"
+      ],
+      "when": "always",
+      "source": "EP same nominee candidate superkey"
+    },
+    {
+      "relation": "candidacy",
+      "kind": "FK",
+      "source": "same nominee; optional nomination id only"
+    },
+    {
+      "relation": "candidacy",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "candidacy_id",
+        "election_052_election_id"
+      ],
+      "when": "always",
+      "source": "EP same election reference superkey"
+    },
+    {
+      "relation": "link_ma_163_candidacy_election_option",
+      "kind": "FK",
+      "source": "same election for candidacy/option"
+    },
+    {
+      "relation": "party",
+      "kind": "UNIQUE",
+      "columns": [
+        "world_id",
+        "party_id",
+        "statute_version"
+      ],
+      "when": "always",
+      "source": "Candidate exact current statute reference superkey"
+    },
+    {
+      "relation": "party",
+      "kind": "FK",
+      "source": "current statute pointer exact version; cyclic creation needs D04 proof"
+    }
+  ]
+}

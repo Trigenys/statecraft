@@ -1,0 +1,4008 @@
+{
+  "review": [
+    {
+      "realm": "WT",
+      "relation": "world_session",
+      "field": "phase",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "DC-09 ordered five phases; names are candidate stable codes",
+      "contract": {
+        "values": [
+          "DUE_AUTHORITY",
+          "AUTONOMOUS_INTENT",
+          "OWNER_EXECUTION",
+          "PUBLICATION_OBSERVATION",
+          "NARRATIVE_SELECTION"
+        ],
+        "source": "DC-09 ordered five phases; names are candidate stable codes",
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "WT",
+      "relation": "world_country",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-WorldCountry.status",
+      "contract": {
+        "values": [
+          "ACTIVE",
+          "INACTIVE"
+        ],
+        "rule": "ES-05; activation only with qualified pin, no deletion of history",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
+    },
+    {
+      "realm": "WT",
+      "relation": "scheduled_event",
+      "field": "phase",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "DC-09 ordered five phases; names are candidate stable codes",
+      "contract": {
+        "values": [
+          "DUE_AUTHORITY",
+          "AUTONOMOUS_INTENT",
+          "OWNER_EXECUTION",
+          "PUBLICATION_OBSERVATION",
+          "NARRATIVE_SELECTION"
+        ],
+        "source": "DC-09 ordered five phases; names are candidate stable codes",
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "WT",
+      "relation": "scheduled_event",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "DC-09/AG-WT02; retry retains command identity; candidate states",
+      "contract": {
+        "values": [
+          "PENDING",
+          "DISPATCHED",
+          "COMPLETED",
+          "CANCELLED",
+          "REJECTED"
+        ],
+        "source": "DC-09/AG-WT02; retry retains command identity; candidate states",
+        "transitions": [
+          [
+            "PENDING",
+            "DISPATCHED"
+          ],
+          [
+            "PENDING",
+            "CANCELLED"
+          ],
+          [
+            "DISPATCHED",
+            "COMPLETED"
+          ],
+          [
+            "DISPATCHED",
+            "REJECTED"
+          ],
+          [
+            "DISPATCHED",
+            "PENDING"
+          ]
+        ],
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "WT",
+      "relation": "command_receipt",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "DC-05/DC-09 terminal receipt only; no mutable pending receipt",
+      "contract": {
+        "values": [
+          "APPLIED",
+          "REJECTED"
+        ],
+        "source": "DC-05/DC-09 terminal receipt only; no mutable pending receipt",
+        "transitions": [],
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "WT",
+      "relation": "command_receipt",
+      "field": "committed_at",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "LOGICAL_INSTANT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "DC-05/DC-09",
+      "contract": {
+        "rule": "Required at durable terminal receipt; rejected receipt is not a successful domain fact",
+        "source": "DC-05/DC-09",
+        "representation": "nonnegative exact logical instant"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "WT",
+      "relation": "domain_fact",
+      "field": "source_ref",
+      "family": "REFERENCE_TARGET",
+      "type": "DISCRIMINATED_REFERENCE_PENDING",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-DomainFact.sourceRef",
+      "contract": "Owner realm + versioned fact contract + exact aggregate identity; no global polymorphic FK or duplicated payload; WT resolves committed facts.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "WT",
+      "relation": "causal_link",
+      "field": "evidence_ref",
+      "family": "REFERENCE_TARGET",
+      "type": "REFERENCE_PROJECTION",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-CausalLink.evidenceRef",
+      "contract": {
+        "target": "domain_fact",
+        "columns": [
+          "world_id",
+          "evidence_fact_fact_id"
+        ],
+        "rule": "Committed supporting evidence, optional when no separate evidence exists; not a claim of causation proof; evidence at or before effect commit"
+      },
+      "proof": "v0.6 candidate reference/structured contract"
+    },
+    {
+      "realm": "GT",
+      "relation": "country_pack_manifest",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-CountryPackManifest.status",
+      "contract": {
+        "values": [
+          "DRAFT",
+          "QUALIFIED",
+          "REJECTED"
+        ],
+        "rule": "ES-02; qualified content immutable, qualification changes recorded separately; new edition for corrections",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
+    },
+    {
+      "realm": "GT",
+      "relation": "territory",
+      "field": "kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-Territory.kind",
+      "contract": {
+        "values": [
+          "COUNTRY",
+          "LOCAL_ADMINISTRATIVE"
+        ],
+        "rule": "NEW-01/04: normalized local category, actual administrative label and hierarchy from pack; not a legal equivalence",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "GT",
+      "relation": "boundary_version",
+      "field": "source_ref",
+      "family": "REFERENCE_TARGET",
+      "type": "REFERENCE_PROJECTION",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-BoundaryVersion.sourceRef",
+      "contract": {
+        "target": "reference_dataset",
+        "columns": [
+          "source_dataset_dataset_id",
+          "source_dataset_version"
+        ],
+        "rule": "Dataset edition must be in same pack's MA-008 manifest; exact source edition"
+      },
+      "proof": "v0.6 candidate reference/structured contract"
+    },
+    {
+      "realm": "GT",
+      "relation": "constituency",
+      "field": "kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-Constituency.kind",
+      "contract": {
+        "values": [
+          "LOCAL_ELECTORAL"
+        ],
+        "rule": "P07 V02: local electoral constituency, never assume identical boundary to municipality",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "GT",
+      "relation": "reference_dataset",
+      "field": "source_ref",
+      "family": "REFERENCE_TARGET",
+      "type": "STRUCTURED_CONTRACT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-ReferenceDataset.sourceRef",
+      "contract": {
+        "schema": "EXTERNAL_EVIDENCE_V1",
+        "fields": {
+          "locator": "nonempty stable source locator",
+          "edition": "nonempty edition identifier",
+          "sha256": "64 lower-case hex digest"
+        },
+        "rule": "Evidence edition and digest are immutable; license is separate; locator is metadata, never executed"
+      },
+      "proof": "v0.6 candidate reference/structured contract"
+    },
+    {
+      "realm": "GT",
+      "relation": "reference_dataset",
+      "field": "license",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "TEXT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-ReferenceDataset.license",
+      "contract": {
+        "rule": "Explicit nonempty license expression or rights statement with edition provenance; no guessed license; activation blocked when rights unresolved",
+        "source": "ES-02/RG-01"
+      },
+      "proof": "v0.7 candidate owner contract"
+    },
+    {
+      "realm": "GT",
+      "relation": "reference_dataset",
+      "field": "quality",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "EXACT_NUMBER",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-ReferenceDataset.quality",
+      "contract": "Exact numeric representation with owner-defined dimension, bounds, signedness and precision; qualify via R03 and relevant conservation rules.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "PD",
+      "relation": "cohort",
+      "field": "category",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-Cohort.category",
+      "contract": {
+        "values": [
+          "RESIDENT_POPULATION"
+        ],
+        "rule": "P07 V04: synthetic residual/named count within resident aggregate; segmentation requires further owner model",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "PD",
+      "relation": "demographic_flow",
+      "field": "kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "DC-01/RG-03; external moves candidate, separate conservation",
+      "contract": {
+        "values": [
+          "BIRTH",
+          "DEATH",
+          "INTERNAL_MOVE",
+          "IMMIGRATION",
+          "EMIGRATION"
+        ],
+        "source": "DC-01/RG-03; external moves candidate, separate conservation",
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "PD",
+      "relation": "opinion_observation",
+      "field": "source_ref",
+      "family": "REFERENCE_TARGET",
+      "type": "TYPED_REFERENCE_PENDING",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-OpinionObservation.sourceRef",
+      "contract": "Survey/aggregation method version and observation evidence; claim already linked separately.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "CA",
+      "relation": "character",
+      "field": "origin",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-Character.origin",
+      "contract": {
+        "values": [
+          "CITIZEN",
+          "ACTIVIST",
+          "COMMUNITY_ACTOR"
+        ],
+        "rule": "NEW-GAME/P07 V01: three fictional background presets proposed; no mandate or legal entitlement conferred; distinct from difficulty",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "CA",
+      "relation": "character",
+      "field": "life_status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "DC-01 living named count; candidate no resurrection",
+      "contract": {
+        "values": [
+          "ALIVE",
+          "DEAD"
+        ],
+        "source": "DC-01 living named count; candidate no resurrection",
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "CA",
+      "relation": "goal",
+      "field": "kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-Goal.kind",
+      "contract": {
+        "values": [
+          "PUBLIC_SERVICE",
+          "POLITICAL_ENTRY",
+          "COMMUNITY_INTEREST"
+        ],
+        "rule": "CA lab and P07; fictional priority goals; other motivations not yet supported",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "CA",
+      "relation": "goal",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-Goal.status",
+      "contract": {
+        "values": [
+          "ACTIVE",
+          "ACHIEVED",
+          "ABANDONED"
+        ],
+        "rule": "AG-CA01; candidate goal lifecycle independent of mandate",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
+    },
+    {
+      "realm": "CA",
+      "relation": "memory",
+      "field": "significance",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "EXACT_NUMBER",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-Memory.significance",
+      "contract": {
+        "rule": "Candidate normalized integer ordinal 0..100, 0 permitted, no interpretation as probability; calibration and forgetting policy R03, no automatic erasure",
+        "min": 0,
+        "max": 100,
+        "scale": 0
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "CA",
+      "relation": "agent_intent",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "ES-12/DC-09; candidate intent lifecycle, not action result",
+      "contract": {
+        "values": [
+          "PROPOSED",
+          "DISPATCHED",
+          "EXPIRED",
+          "WITHDRAWN",
+          "RESOLVED"
+        ],
+        "source": "ES-12/DC-09; candidate intent lifecycle, not action result",
+        "transitions": [
+          [
+            "PROPOSED",
+            "DISPATCHED"
+          ],
+          [
+            "PROPOSED",
+            "EXPIRED"
+          ],
+          [
+            "PROPOSED",
+            "WITHDRAWN"
+          ],
+          [
+            "DISPATCHED",
+            "RESOLVED"
+          ]
+        ],
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "CA",
+      "relation": "agent_intent",
+      "field": "expires_at",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "LOGICAL_INSTANT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "DC-09",
+      "contract": {
+        "rule": "Explicit expiry when time-bounded; absent only if rule permits open-ended intent",
+        "source": "DC-09",
+        "representation": "nonnegative exact logical instant"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "CA",
+      "relation": "agent_intent",
+      "field": "action_ref",
+      "family": "REFERENCE_TARGET",
+      "type": "TYPED_REFERENCE_PENDING",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-AgentIntent.actionRef",
+      "contract": "Versioned admissible command proposal; distinguish intent, committed command receipt and outcome.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "CA",
+      "relation": "relationship_modifier",
+      "field": "amplitude",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "EXACT_NUMBER",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "REL-01..08",
+      "contract": {
+        "rule": "Signed exact contribution in relationship score points; no direct automatic action; final projection clamped 0..100; calibration per rule",
+        "source": "REL-01..08"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "CA",
+      "relation": "relationship_modifier",
+      "field": "persistence_policy",
+      "family": "VALUE_CONTRACT",
+      "type": "TAGGED_VALUE_CONTRACT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "REL-04/08",
+      "contract": {
+        "schema": "REL_PERSISTENCE_V1",
+        "variants": [
+          {
+            "kind": "UNTIL",
+            "required": [
+              "end_at"
+            ]
+          },
+          {
+            "kind": "DECAY",
+            "required": [
+              "curve_id",
+              "curve_version",
+              "end_at"
+            ]
+          },
+          {
+            "kind": "DURABLE",
+            "required": []
+          }
+        ],
+        "rule": "end_at > created_at; versioned curve; durable does not mean permanent memory; no global decay",
+        "source": "REL-04/08"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "CA",
+      "relation": "actor_observation",
+      "field": "visibility",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "DC-03/RG-05; classification only, permission separate",
+      "contract": {
+        "values": [
+          "PUBLIC",
+          "RESTRICTED"
+        ],
+        "source": "DC-03/RG-05; classification only, permission separate",
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "CL",
+      "relation": "rule_version",
+      "field": "source_ref",
+      "family": "REFERENCE_TARGET",
+      "type": "TYPED_REFERENCE_PENDING",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-RuleVersion.sourceRef",
+      "contract": "Versioned legal/content evidence; legal jurisdiction and effective date remain owner-qualified.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "CL",
+      "relation": "office_definition",
+      "field": "kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-OfficeDefinition.kind",
+      "contract": {
+        "values": [
+          "LOCAL_COUNCILLOR",
+          "LOCAL_EXECUTIVE"
+        ],
+        "rule": "NEW-GAME: normalized role categories, actual legal powers, offices and procedures remain pack-bound",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "CL",
+      "relation": "mandate_status_history",
+      "field": "reason_ref",
+      "family": "REFERENCE_TARGET",
+      "type": "REFERENCE_PROJECTION",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-MandateStatusHistory.reasonRef",
+      "contract": {
+        "target": "domain_fact",
+        "columns": [
+          "world_id",
+          "reason_fact_fact_id"
+        ],
+        "rule": "Committed legal transition fact explaining this mandate, not arbitrary event; owner validates mandate identity and authority"
+      },
+      "proof": "v0.6 candidate reference/structured contract"
+    },
+    {
+      "realm": "CL",
+      "relation": "office_incompatibility",
+      "field": "condition_ref",
+      "family": "REFERENCE_TARGET",
+      "type": "STRUCTURED_CONTRACT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-OfficeIncompatibility.conditionRef",
+      "contract": {
+        "schema": "RULE_CLAUSE_V1",
+        "fields": {
+          "clause_id": "stable clause in existing MA-044 rule version"
+        },
+        "rule": "Existing rule FK pins version; clause lookup must be declarative and owner-validated; no executable source supplied"
+      },
+      "proof": "v0.6 candidate reference/structured contract"
+    },
+    {
+      "realm": "EP",
+      "relation": "party",
+      "field": "recognition_status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-Party.recognitionStatus",
+      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "EP",
+      "relation": "nomination",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "LC-02/ES-20; new attempt new identity",
+      "contract": {
+        "values": [
+          "SUBMITTED",
+          "ACCEPTED",
+          "REFUSED"
+        ],
+        "source": "LC-02/ES-20; new attempt new identity",
+        "transitions": [
+          [
+            "SUBMITTED",
+            "ACCEPTED"
+          ],
+          [
+            "SUBMITTED",
+            "REFUSED"
+          ]
+        ],
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "EP",
+      "relation": "nomination",
+      "field": "decided_at",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "LOGICAL_INSTANT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "LC-02",
+      "contract": {
+        "rule": "Present iff ACCEPTED or REFUSED",
+        "source": "LC-02",
+        "representation": "nonnegative exact logical instant"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "EP",
+      "relation": "candidacy",
+      "field": "route",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-Candidacy.route",
+      "contract": {
+        "values": [
+          "PARTY_NOMINATION",
+          "INDEPENDENT"
+        ],
+        "rule": "NEW-GAME: must be enabled by pinned electoral procedure; independent not universally legal",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "EP",
+      "relation": "candidacy",
+      "field": "registered_at",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "LOGICAL_INSTANT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "SM-02",
+      "contract": {
+        "rule": "Absent before successful registration; retained after WITHDRAWN or CLOSED; rejected/draft attempts do not register",
+        "source": "SM-02",
+        "representation": "nonnegative exact logical instant"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "EP",
+      "relation": "election",
+      "field": "open_at",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "LOGICAL_INSTANT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "SM-03/LC-04",
+      "contract": {
+        "rule": "Scheduled opening bound, required for scheduled election; not actual event time",
+        "source": "SM-03/LC-04",
+        "representation": "nonnegative exact logical instant"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "EP",
+      "relation": "election",
+      "field": "close_at",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "LOGICAL_INSTANT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "SM-03/LC-05",
+      "contract": {
+        "rule": "Scheduled closing bound strictly after open_at; actual closure recorded as fact",
+        "source": "SM-03/LC-05",
+        "representation": "nonnegative exact logical instant"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "EP",
+      "relation": "ballot",
+      "field": "validity",
+      "family": "VALUE_CONTRACT",
+      "type": "TAGGED_VALUE_CONTRACT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "RG-17/LC-06",
+      "contract": {
+        "schema": "BALLOT_VALIDITY_V1",
+        "variants": [
+          {
+            "kind": "VALID",
+            "required": []
+          },
+          {
+            "kind": "INVALID",
+            "required": [
+              "reason_code"
+            ]
+          }
+        ],
+        "rule": "Reason codes and blank/null vote handling from pinned electoral rule; no secret voter identity",
+        "source": "RG-17/LC-06"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "EP",
+      "relation": "certified_result",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "RG-06/RG-17/DC-02; payload immutable; supersession recorded separately in owner history",
+      "contract": {
+        "values": [
+          "CERTIFIED",
+          "SUPERSEDED"
+        ],
+        "source": "RG-06/RG-17/DC-02; payload immutable; supersession recorded separately in owner history",
+        "transitions": [
+          [
+            "CERTIFIED",
+            "SUPERSEDED"
+          ]
+        ],
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "EP",
+      "relation": "campaign_activity",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "DC-04/LC-03; candidate activity within authorized time",
+      "contract": {
+        "values": [
+          "PLANNED",
+          "COMPLETED",
+          "CANCELLED"
+        ],
+        "source": "DC-04/LC-03; candidate activity within authorized time",
+        "transitions": [
+          [
+            "PLANNED",
+            "COMPLETED"
+          ],
+          [
+            "PLANNED",
+            "CANCELLED"
+          ]
+        ],
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "EP",
+      "relation": "campaign_activity",
+      "field": "resource_ref",
+      "family": "REFERENCE_TARGET",
+      "type": "REFERENCE_PROJECTION",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-CampaignActivity.resourceRef",
+      "contract": {
+        "rule": "Derived resource view: MA-061 exact agenda reservation; optional PF obligations via MA-097 and obligation_source. Time-only activity supported, money never inferred; monetary extension requires PF guard.",
+        "paths": [
+          "MA-061",
+          "MA-097"
+        ],
+        "qualification": "Candidate no duplicated resource column"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "EP",
+      "relation": "campaign_commitment",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-CampaignCommitment.status",
+      "contract": {
+        "values": [
+          "OPEN",
+          "FULFILLED",
+          "WITHDRAWN"
+        ],
+        "rule": "DC-04; narrative pledge not obligation; overdue derived from deadline",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
+    },
+    {
+      "realm": "EP",
+      "relation": "campaign_commitment",
+      "field": "due_at",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "LOGICAL_INSTANT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "DC-04",
+      "contract": {
+        "rule": "Optional explicit promise deadline, not a financial due date",
+        "source": "DC-04",
+        "representation": "nonnegative exact logical instant"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "EP",
+      "relation": "party_decision",
+      "field": "kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-PartyDecision.kind",
+      "contract": {
+        "values": [
+          "ADMISSION",
+          "NOMINATION"
+        ],
+        "rule": "ES-18/20 supported local entry decisions; coalition/foundation not included",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "EP",
+      "relation": "party_decision",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-PartyDecision.status",
+      "contract": {
+        "values": [
+          "PENDING",
+          "ACCEPTED",
+          "REFUSED"
+        ],
+        "rule": "ES-18/20 internal decision separate from election registration",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "LG",
+      "relation": "assembly",
+      "field": "kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-Assembly.kind",
+      "contract": {
+        "values": [
+          "LOCAL_COUNCIL"
+        ],
+        "rule": "P07 V03 local council only; no assertion of real country composition",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "LG",
+      "relation": "session",
+      "field": "opens_at",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "LOGICAL_INSTANT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "ES-25",
+      "contract": {
+        "rule": "Scheduled opening instant; actual opening separate committed fact",
+        "source": "ES-25",
+        "representation": "nonnegative exact logical instant"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "LG",
+      "relation": "session",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-Session.status",
+      "contract": {
+        "values": [
+          "SCHEDULED",
+          "OPEN",
+          "CLOSED",
+          "CANCELLED"
+        ],
+        "rule": "AG-LG01/ES-25; no vote outside admissible session",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
+    },
+    {
+      "realm": "LG",
+      "relation": "session",
+      "field": "quorum_ref",
+      "family": "REFERENCE_TARGET",
+      "type": "REFERENCE_PROJECTION",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-Session.quorumRef",
+      "contract": {
+        "target": "rule_version",
+        "columns": [
+          "world_id",
+          "quorum_rule_rule_id",
+          "quorum_rule_version"
+        ],
+        "rule": "Versioned procedure applicable to assembly/session; not quorum tally"
+      },
+      "proof": "v0.6 candidate reference/structured contract"
+    },
+    {
+      "realm": "LG",
+      "relation": "bill",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "SM-05/LC-08/09; effect owned by enacted_act",
+      "contract": {
+        "values": [
+          "DRAFT",
+          "SUBMITTED",
+          "DELIBERATION",
+          "ADOPTED",
+          "REJECTED",
+          "WITHDRAWN"
+        ],
+        "source": "SM-05/LC-08/09; effect owned by enacted_act",
+        "transitions": [
+          [
+            "DRAFT",
+            "SUBMITTED"
+          ],
+          [
+            "SUBMITTED",
+            "DELIBERATION"
+          ],
+          [
+            "DELIBERATION",
+            "DELIBERATION"
+          ],
+          [
+            "DELIBERATION",
+            "ADOPTED"
+          ],
+          [
+            "DELIBERATION",
+            "REJECTED"
+          ],
+          [
+            "DELIBERATION",
+            "WITHDRAWN"
+          ]
+        ],
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "LG",
+      "relation": "bill",
+      "field": "submitted_at",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "LOGICAL_INSTANT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "SM-05",
+      "contract": {
+        "rule": "Absent in DRAFT; required after SUBMITTED and retained in subsequent revisions; actual submission occurrence",
+        "source": "SM-05",
+        "representation": "nonnegative exact logical instant"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "LG",
+      "relation": "amendment",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-Amendment.status",
+      "contract": {
+        "values": [
+          "PROPOSED",
+          "ADOPTED",
+          "REJECTED",
+          "WITHDRAWN"
+        ],
+        "rule": "LC-08/SM-05; result owner LG; no automatic law",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
+    },
+    {
+      "realm": "LG",
+      "relation": "amendment",
+      "field": "proposed_at",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "LOGICAL_INSTANT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "LC-08",
+      "contract": {
+        "rule": "Required for persisted proposed amendment occurrence",
+        "source": "LC-08",
+        "representation": "nonnegative exact logical instant"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "LG",
+      "relation": "vote",
+      "field": "choice",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-Vote.choice",
+      "contract": {
+        "values": [
+          "FOR",
+          "AGAINST",
+          "ABSTAIN"
+        ],
+        "rule": "LG local deliberation only; not electoral ballot; procedure decides admissibility",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "LG",
+      "relation": "enacted_act",
+      "field": "effective_at",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "LOGICAL_INSTANT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "SM-05/LC-10",
+      "contract": {
+        "rule": "Present once legally scheduled/effective; may differ from adoption; pack legal retroactivity remains owner rule",
+        "source": "SM-05/LC-10",
+        "representation": "nonnegative exact logical instant"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "LG",
+      "relation": "enacted_act",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "SM-05/LC-10; repeal/suspension extension remains pack-owned",
+      "contract": {
+        "values": [
+          "ADOPTED",
+          "EFFECTIVE"
+        ],
+        "source": "SM-05/LC-10; repeal/suspension extension remains pack-owned",
+        "transitions": [
+          [
+            "ADOPTED",
+            "EFFECTIVE"
+          ]
+        ],
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "LG",
+      "relation": "government_composition",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-GovernmentComposition.status",
+      "contract": {
+        "values": [
+          "PROPOSED",
+          "AUTHORIZED",
+          "EFFECTIVE"
+        ],
+        "rule": "ES-27; actual authority and effective date require applicable pack",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "LG",
+      "relation": "government_composition",
+      "field": "effective_at",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "LOGICAL_INSTANT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "AG-LG03/RG-07",
+      "contract": {
+        "rule": "Present once composition legally takes effect; no intrinsic mandate",
+        "source": "AG-LG03/RG-07",
+        "representation": "nonnegative exact logical instant"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "PA",
+      "relation": "task",
+      "field": "due_at",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "LOGICAL_INSTANT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "LC-15/AG-PA02",
+      "contract": {
+        "rule": "Optional explicit deadline only when task type permits open-ended work",
+        "source": "LC-15/AG-PA02",
+        "representation": "nonnegative exact logical instant"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "PA",
+      "relation": "task",
+      "field": "authority_ref",
+      "family": "REFERENCE_TARGET",
+      "type": "REFERENCE_PROJECTION",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-Task.authorityRef",
+      "contract": {
+        "discriminator": "authority_ref_kind",
+        "alternatives": [
+          {
+            "kind": "MANDATE",
+            "target": "mandate",
+            "columns": [
+              "world_id",
+              "authority_ref_mandate_mandate_id"
+            ]
+          },
+          {
+            "kind": "ACT",
+            "target": "enacted_act",
+            "columns": [
+              "world_id",
+              "authority_ref_act_act_id",
+              "authority_ref_act_version"
+            ]
+          },
+          {
+            "kind": "JUDGMENT",
+            "target": "judgment",
+            "columns": [
+              "world_id",
+              "authority_ref_judgment_judgment_id",
+              "authority_ref_judgment_version"
+            ]
+          }
+        ],
+        "optional": false,
+        "rule": "Local slice candidate authority types; owner validates validity, competence and jurisdiction at command time; autonomous does not mean unauthorized"
+      },
+      "proof": "v0.6 candidate reference/structured contract"
+    },
+    {
+      "realm": "PA",
+      "relation": "delegation",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "DC-07/LC-13; candidate separate offer lifecycle",
+      "contract": {
+        "values": [
+          "OFFERED",
+          "ACCEPTED",
+          "REFUSED",
+          "EXPIRED",
+          "CANCELLED"
+        ],
+        "source": "DC-07/LC-13; candidate separate offer lifecycle",
+        "transitions": [
+          [
+            "OFFERED",
+            "ACCEPTED"
+          ],
+          [
+            "OFFERED",
+            "REFUSED"
+          ],
+          [
+            "OFFERED",
+            "EXPIRED"
+          ],
+          [
+            "OFFERED",
+            "CANCELLED"
+          ]
+        ],
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "PA",
+      "relation": "case",
+      "field": "kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-Case.kind",
+      "contract": {
+        "values": [
+          "SERVICE_REQUEST",
+          "PROJECT_FOLLOWUP"
+        ],
+        "rule": "P07 V03 supported administrative cases; justice file separate",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "PA",
+      "relation": "case",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-Case.status",
+      "contract": {
+        "values": [
+          "OPEN",
+          "CLOSED"
+        ],
+        "rule": "AG-PA02; case closure not successful task",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
+    },
+    {
+      "realm": "PA",
+      "relation": "execution_plan",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MA-079/DC-08; candidate exact revision lifecycle",
+      "contract": {
+        "values": [
+          "DRAFT",
+          "AUTHORIZED",
+          "SUPERSEDED",
+          "CANCELLED"
+        ],
+        "source": "MA-079/DC-08; candidate exact revision lifecycle",
+        "transitions": [
+          [
+            "DRAFT",
+            "AUTHORIZED"
+          ],
+          [
+            "DRAFT",
+            "CANCELLED"
+          ],
+          [
+            "AUTHORIZED",
+            "SUPERSEDED"
+          ],
+          [
+            "AUTHORIZED",
+            "CANCELLED"
+          ]
+        ],
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "PA",
+      "relation": "task_outcome",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "SM-07/ES-30; immutable outcome attempt; correction new outcome",
+      "contract": {
+        "values": [
+          "VERIFIED",
+          "REJECTED"
+        ],
+        "source": "SM-07/ES-30; immutable outcome attempt; correction new outcome",
+        "transitions": [],
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "PA",
+      "relation": "task_outcome",
+      "field": "completed_at",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "LOGICAL_INSTANT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "ES-30/SM-07",
+      "contract": {
+        "rule": "Required for verified or rejected outcome occurrence; distinct from task deadline",
+        "source": "ES-30/SM-07",
+        "representation": "nonnegative exact logical instant"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "PA",
+      "relation": "task_outcome",
+      "field": "proof_ref",
+      "family": "REFERENCE_TARGET",
+      "type": "REFERENCE_PROJECTION",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-TaskOutcome.proofRef",
+      "contract": {
+        "target": "domain_fact",
+        "columns": [
+          "world_id",
+          "proof_fact_fact_id"
+        ],
+        "rule": "Owner-issued verified or rejected outcome fact for exact task; payment does not establish completion"
+      },
+      "proof": "v0.6 candidate reference/structured contract"
+    },
+    {
+      "realm": "PA",
+      "relation": "agenda_reservation",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "DC-07/RG-10/RG-21; candidate occupancy lifecycle",
+      "contract": {
+        "values": [
+          "RESERVED",
+          "RELEASED",
+          "CONSUMED"
+        ],
+        "source": "DC-07/RG-10/RG-21; candidate occupancy lifecycle",
+        "transitions": [
+          [
+            "RESERVED",
+            "RELEASED"
+          ],
+          [
+            "RESERVED",
+            "CONSUMED"
+          ]
+        ],
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "JA",
+      "relation": "case_file",
+      "field": "kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-CaseFile.kind",
+      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "JA",
+      "relation": "case_file",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-CaseFile.status",
+      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "JA",
+      "relation": "audit_finding",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-AuditFinding.status",
+      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "JA",
+      "relation": "judgment",
+      "field": "effective_at",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "LOGICAL_INSTANT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "RG-14",
+      "contract": {
+        "rule": "Present when judgment has legally defined enforceability; remedy cannot precede enforceability",
+        "source": "RG-14",
+        "representation": "nonnegative exact logical instant"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "JA",
+      "relation": "judgment",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-Judgment.status",
+      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "JA",
+      "relation": "remedy",
+      "field": "kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-Remedy.kind",
+      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "JA",
+      "relation": "remedy",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-Remedy.status",
+      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "JA",
+      "relation": "remedy",
+      "field": "effective_at",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "LOGICAL_INSTANT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "RG-14",
+      "contract": {
+        "rule": "Present when ordered remedy becomes effective; owner application remains distinct",
+        "source": "RG-14",
+        "representation": "nonnegative exact logical instant"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "JA",
+      "relation": "interest_disclosure",
+      "field": "submitted_at",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "LOGICAL_INSTANT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-InterestDisclosure",
+      "contract": {
+        "rule": "Required for persisted disclosure submission; draft separate",
+        "source": "MC-InterestDisclosure",
+        "representation": "nonnegative exact logical instant"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "JA",
+      "relation": "interest_disclosure",
+      "field": "visibility",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-InterestDisclosure.visibility",
+      "contract": {
+        "values": [
+          "PUBLIC",
+          "RESTRICTED"
+        ],
+        "rule": "DC-03; disclosure policy and actual rights owner-specific",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
+    },
+    {
+      "realm": "JA",
+      "relation": "interest_disclosure",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-InterestDisclosure.status",
+      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "PF",
+      "relation": "account",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-Account.status",
+      "contract": {
+        "values": [
+          "OPEN",
+          "CLOSED"
+        ],
+        "rule": "RG-08; no deletion of entries; close only under owner settlement policy",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
+    },
+    {
+      "realm": "PF",
+      "relation": "tax_assessment",
+      "field": "due_at",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "LOGICAL_INSTANT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-TaxAssessment.dueAt",
+      "contract": {
+        "rule": "Exact nonnegative logical instant for payable dated obligation; absence only when explicit owner rule permits open-ended obligation; no inferred date",
+        "source": "DC-06/RG-08/09"
+      },
+      "proof": "v0.7 candidate owner contract"
+    },
+    {
+      "realm": "PF",
+      "relation": "tax_assessment",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-TaxAssessment.status",
+      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "PF",
+      "relation": "public_debt",
+      "field": "terms_ref",
+      "family": "REFERENCE_TARGET",
+      "type": "TYPED_REFERENCE_PENDING",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-PublicDebt.termsRef",
+      "contract": "Versioned debt contract terms; principal, maturity, currency, rate/repayment conditions; owner-specific rules.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "PF",
+      "relation": "financial_obligation",
+      "field": "due_at",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "LOGICAL_INSTANT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-FinancialObligation.dueAt",
+      "contract": {
+        "rule": "Exact nonnegative logical instant for payable dated obligation; absence only when explicit owner rule permits open-ended obligation; no inferred date",
+        "source": "DC-06/RG-08/09"
+      },
+      "proof": "v0.7 candidate owner contract"
+    },
+    {
+      "realm": "PF",
+      "relation": "financial_obligation",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-FinancialObligation.status",
+      "contract": {
+        "values": [
+          "OPEN",
+          "SETTLED",
+          "CANCELLED"
+        ],
+        "rule": "DC-06/RG-08/09: partial payment remains OPEN; outstanding and paid net derived from PF; cancellation only unpaid remainder, compensation separate",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "PF",
+      "relation": "procurement_contract",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-ProcurementContract.status",
+      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "MM",
+      "relation": "market",
+      "field": "kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-Market.kind",
+      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "MM",
+      "relation": "market",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-Market.status",
+      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "MM",
+      "relation": "clearing_result",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-ClearingResult.status",
+      "contract": {
+        "values": [
+          "DRAFT",
+          "COMMITTED",
+          "REJECTED"
+        ],
+        "rule": "AG-MM02; committed version immutable; no automatic settlement",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
+    },
+    {
+      "realm": "MM",
+      "relation": "price_observation",
+      "field": "value",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "EXACT_NUMBER",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "RG-11",
+      "contract": {
+        "rule": "Exact nonnegative price per declared currency/unit pair; zero valid only when market rule permits; unit and currency provenance required",
+        "source": "RG-11; candidate price contract"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "MM",
+      "relation": "economic_indicator",
+      "field": "value",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "EXACT_NUMBER",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MA-105/RG-16",
+      "contract": {
+        "rule": "Exact value in declared unit; signedness per indicator definition; no authority over ledger",
+        "source": "MA-105/RG-16"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "MM",
+      "relation": "economic_indicator",
+      "field": "quality",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "EXACT_NUMBER",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-EconomicIndicator.quality",
+      "contract": "Exact numeric representation with owner-defined dimension, bounds, signedness and precision; qualify via R03 and relevant conservation rules.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "MM",
+      "relation": "policy_impact",
+      "field": "value",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "EXACT_NUMBER",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "AG-MM01",
+      "contract": {
+        "rule": "Signed exact local modeled impact with unit, model and provenance; no direct balance mutation",
+        "source": "AG-MM01"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "MM",
+      "relation": "market_allocation",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "RG-11/RG-22; fulfillment requires verified physical delivery, not payment",
+      "contract": {
+        "values": [
+          "RESERVED",
+          "FULFILLED",
+          "CANCELLED"
+        ],
+        "source": "RG-11/RG-22; fulfillment requires verified physical delivery, not payment",
+        "transitions": [
+          [
+            "RESERVED",
+            "FULFILLED"
+          ],
+          [
+            "RESERVED",
+            "CANCELLED"
+          ]
+        ],
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "EE",
+      "relation": "enterprise",
+      "field": "kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-Enterprise.kind",
+      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "EE",
+      "relation": "enterprise",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-Enterprise.status",
+      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "EE",
+      "relation": "production_batch",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "RG-22/AG-EE01; candidate batch atomic movements",
+      "contract": {
+        "values": [
+          "PLANNED",
+          "COMMITTED",
+          "REJECTED"
+        ],
+        "source": "RG-22/AG-EE01; candidate batch atomic movements",
+        "transitions": [
+          [
+            "PLANNED",
+            "COMMITTED"
+          ],
+          [
+            "PLANNED",
+            "REJECTED"
+          ]
+        ],
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "EE",
+      "relation": "employment_contract",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-EmploymentContract.status",
+      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "BM",
+      "relation": "bank",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-Bank.status",
+      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "BM",
+      "relation": "credit_contract",
+      "field": "terms_ref",
+      "family": "REFERENCE_TARGET",
+      "type": "TYPED_REFERENCE_PENDING",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-CreditContract.termsRef",
+      "contract": "Versioned credit terms; repayment schedule and borrower identity from BM contract; PF alone posts cash.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "BM",
+      "relation": "credit_contract",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-CreditContract.status",
+      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "BM",
+      "relation": "settlement_instruction",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "DC-06/RG-08; no payment success without PF receipt",
+      "contract": {
+        "values": [
+          "REQUESTED",
+          "APPLIED",
+          "REJECTED"
+        ],
+        "source": "DC-06/RG-08; no payment success without PF receipt",
+        "transitions": [
+          [
+            "REQUESTED",
+            "APPLIED"
+          ],
+          [
+            "REQUESTED",
+            "REJECTED"
+          ]
+        ],
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "IP",
+      "relation": "public_asset",
+      "field": "kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-PublicAsset.kind",
+      "contract": {
+        "values": [
+          "SERVICE_EQUIPMENT"
+        ],
+        "rule": "P07 V03 synthetic physical asset category; not a universal asset taxonomy",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "IP",
+      "relation": "public_asset",
+      "field": "condition",
+      "family": "VALUE_CONTRACT",
+      "type": "STRUCTURED_VALUE_PENDING",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-PublicAsset.condition",
+      "contract": "Versioned condition dimensions and inspection observation; actual damage and capacity separate.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "IP",
+      "relation": "public_service",
+      "field": "kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-PublicService.kind",
+      "contract": {
+        "values": [
+          "LOCAL_WATER_SERVICE"
+        ],
+        "rule": "P06 lab water-service incident; fictional local service only",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "IP",
+      "relation": "delivery_milestone",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "RG-09/RG-24; candidate reception, not payment",
+      "contract": {
+        "values": [
+          "PENDING",
+          "VERIFIED",
+          "REJECTED"
+        ],
+        "source": "RG-09/RG-24; candidate reception, not payment",
+        "transitions": [
+          [
+            "PENDING",
+            "VERIFIED"
+          ],
+          [
+            "PENDING",
+            "REJECTED"
+          ],
+          [
+            "REJECTED",
+            "PENDING"
+          ]
+        ],
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "IP",
+      "relation": "delivery_milestone",
+      "field": "verified_at",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "LOGICAL_INSTANT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "RG-09/RG-24",
+      "contract": {
+        "rule": "Present iff current verified receipt; rejected attempt recorded separately",
+        "source": "RG-09/RG-24",
+        "representation": "nonnegative exact logical instant"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "MO",
+      "relation": "publication",
+      "field": "visibility",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "DC-03/RG-05; classification only",
+      "contract": {
+        "values": [
+          "PUBLIC",
+          "RESTRICTED"
+        ],
+        "source": "DC-03/RG-05; classification only",
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "MO",
+      "relation": "information_claim",
+      "field": "kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-InformationClaim.kind",
+      "contract": {
+        "values": [
+          "REPORT",
+          "ASSERTION"
+        ],
+        "rule": "DC-03; candidate presentation categories, not truth status",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
+    },
+    {
+      "realm": "MO",
+      "relation": "information_claim",
+      "field": "confidence",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "EXACT_NUMBER",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "DC-03/RG-05",
+      "contract": {
+        "rule": "Exact normalized confidence [0,1] if assessed; absent means unknown, not zero or truth",
+        "source": "DC-03/RG-05; candidate representation"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "MO",
+      "relation": "information_claim",
+      "field": "source_ref",
+      "family": "REFERENCE_TARGET",
+      "type": "TAGGED_VALUE_CONTRACT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-InformationClaim.sourceRef",
+      "contract": {
+        "schema": "CLAIM_PROVENANCE_V1",
+        "variants": [
+          {
+            "kind": "FACT",
+            "required": [
+              "fact_id"
+            ]
+          },
+          {
+            "kind": "UNVERIFIED_ASSERTION",
+            "required": [
+              "source_label"
+            ]
+          },
+          {
+            "kind": "UNKNOWN",
+            "required": []
+          }
+        ],
+        "rule": "FACT resolves exact world fact with visibility check; provenance never converts assertion into fact; source_label not an actor identity FACT.fact_id is a projection of source_fact_id; do not persist a second copy."
+      },
+      "proof": "v0.6 candidate reference/structured contract"
+    },
+    {
+      "realm": "MO",
+      "relation": "access_grant",
+      "field": "scope",
+      "family": "VALUE_CONTRACT",
+      "type": "TAGGED_VALUE_CONTRACT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "DC-03/RG-05/23",
+      "contract": {
+        "schema": "CLAIM_ACCESS_V1",
+        "variants": [
+          {
+            "kind": "READ_CLAIM",
+            "required": []
+          }
+        ],
+        "rule": "Access only to linked claim and named recipient during applicable interval; no transitive grant, deny by default; additional scope extension requires owner review",
+        "source": "DC-03/RG-05/23"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "SO",
+      "relation": "organization",
+      "field": "kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-Organization.kind",
+      "contract": {
+        "values": [
+          "COMMUNITY_ASSOCIATION",
+          "TRADE_ASSOCIATION"
+        ],
+        "rule": "LAB03/ES-37: fictional represented organizations; statutory form and recognition not inferred",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "SO",
+      "relation": "organization",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-Organization.status",
+      "contract": {
+        "values": [
+          "ACTIVE",
+          "INACTIVE"
+        ],
+        "rule": "ES-37 active organization required; no deletion of historical membership",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "SO",
+      "relation": "collective_demand",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-CollectiveDemand.status",
+      "contract": {
+        "values": [
+          "OPEN",
+          "RESOLVED",
+          "WITHDRAWN",
+          "EXPIRED"
+        ],
+        "rule": "ES-37; resolution may be refusal; no automatic effect",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
+    },
+    {
+      "realm": "SO",
+      "relation": "collective_demand",
+      "field": "expires_at",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "LOGICAL_INSTANT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-CollectiveDemand",
+      "contract": {
+        "rule": "Optional deadline; null means no declared deadline, not immediately expired",
+        "source": "MC-CollectiveDemand",
+        "representation": "nonnegative exact logical instant"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "SO",
+      "relation": "organization_decision",
+      "field": "kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-OrganizationDecision.kind",
+      "contract": {
+        "values": [
+          "COLLECTIVE_DEMAND"
+        ],
+        "rule": "ES-37 supported decision, no binding governmental effect",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "SO",
+      "relation": "organization_decision",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-OrganizationDecision.status",
+      "contract": {
+        "values": [
+          "PENDING",
+          "ACCEPTED",
+          "REFUSED"
+        ],
+        "rule": "ES-37 explicit decision and occurrence",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "SO",
+      "relation": "organization_decision",
+      "field": "decided_at",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "LOGICAL_INSTANT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-OrganizationDecision",
+      "contract": {
+        "rule": "Present after decision; draft/undecided absent",
+        "source": "MC-OrganizationDecision",
+        "representation": "nonnegative exact logical instant"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "SO",
+      "relation": "organization_membership",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-OrganizationMembership.status",
+      "contract": {
+        "values": [
+          "ACTIVE",
+          "ENDED"
+        ],
+        "rule": "RG-02; effective interval and status consistent",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "DT",
+      "relation": "state_relation",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-StateRelation.status",
+      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "DT",
+      "relation": "treaty",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-Treaty.status",
+      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "DT",
+      "relation": "treaty",
+      "field": "effective_at",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "LOGICAL_INSTANT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "RG-15",
+      "contract": {
+        "rule": "Present when entry into force determined; distinct from ratification",
+        "source": "RG-15",
+        "representation": "nonnegative exact logical instant"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "DT",
+      "relation": "ratification",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-Ratification.status",
+      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "DT",
+      "relation": "ratification",
+      "field": "decided_at",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "LOGICAL_INSTANT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-Ratification/RG-15",
+      "contract": {
+        "rule": "Present after competent authority decision; not treaty effect",
+        "source": "MC-Ratification/RG-15",
+        "representation": "nonnegative exact logical instant"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "DT",
+      "relation": "cross_border_contract",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-CrossBorderContract.status",
+      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "DT",
+      "relation": "cross_border_contract",
+      "field": "terms_ref",
+      "family": "REFERENCE_TARGET",
+      "type": "TYPED_REFERENCE_PENDING",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-CrossBorderContract.termsRef",
+      "contract": "Versioned parties, goods/service terms and obligations; settlement separate.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "DT",
+      "relation": "international_organization",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-InternationalOrganization.status",
+      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "EC",
+      "relation": "incident",
+      "field": "kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-Incident.kind",
+      "contract": {
+        "values": [
+          "SERVICE_DISRUPTION",
+          "DELIVERY_DELAY"
+        ],
+        "rule": "P06 lab service and delivery incidents; no actual hazard model assumed",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "EC",
+      "relation": "incident",
+      "field": "severity",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "EXACT_NUMBER",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-Incident.severity",
+      "contract": "Exact numeric representation with owner-defined dimension, bounds, signedness and precision; qualify via R03 and relevant conservation rules.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "EC",
+      "relation": "hazard",
+      "field": "exposure_ref",
+      "family": "REFERENCE_TARGET",
+      "type": "TYPED_REFERENCE_PENDING",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-Hazard.exposureRef",
+      "contract": "Versioned exposure model and territorial scope; EC owns hazard, IP owns actual asset impact.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "EC",
+      "relation": "crisis_state",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-CrisisState.status",
+      "contract": {
+        "values": [
+          "OPEN",
+          "RESOLVED"
+        ],
+        "rule": "EC local fixture; escalation policy still model-owned",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "EC",
+      "relation": "response_need",
+      "field": "kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-ResponseNeed.kind",
+      "contract": {
+        "values": [
+          "SERVICE_RESTORATION"
+        ],
+        "rule": "P06 lab repair need, quantity and unit separate",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "EC",
+      "relation": "response_need",
+      "field": "deadline",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "LOGICAL_INSTANT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-ResponseNeed",
+      "contract": {
+        "rule": "Optional explicit deadline; absence does not imply immediate expiry",
+        "source": "MC-ResponseNeed",
+        "representation": "nonnegative exact logical instant"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "CN",
+      "relation": "career_goal",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-CareerGoal.status",
+      "contract": {
+        "values": [
+          "ACTIVE",
+          "ACHIEVED",
+          "ABANDONED"
+        ],
+        "rule": "AG-CN01/ES-41; voluntary change retains prior goal history",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
+    },
+    {
+      "realm": "CN",
+      "relation": "career_goal",
+      "field": "kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-CareerGoal.kind",
+      "contract": {
+        "values": [
+          "ENTER_POLITICS",
+          "SERVE_LOCAL_COMMUNITY",
+          "RECOVER_AFTER_SETBACK"
+        ],
+        "rule": "NEW-01..08/P07; initial ambition, not guaranteed progression",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "CN",
+      "relation": "storylet_template",
+      "field": "preconditions",
+      "family": "VALUE_CONTRACT",
+      "type": "STRUCTURED_CONTRACT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-StoryletTemplate.preconditions",
+      "contract": {
+        "schema": "STORYLET_PREDICATE_V1",
+        "ops": [
+          "ALL",
+          "ANY",
+          "KNOWN_FACT_KIND",
+          "ADMISSIBLE_COMMAND"
+        ],
+        "limits": {
+          "depth": 6,
+          "nodes": 64
+        },
+        "rule": "Read-only predicates evaluated against actor-known projection and owner eligibility; no NOT over hidden facts, no eval, no mutation; unknown predicate rejects template"
+      },
+      "proof": "v0.6 candidate reference/structured contract"
+    },
+    {
+      "realm": "CN",
+      "relation": "storylet_template",
+      "field": "visibility",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "DC-03/RG-05; template classification does not grant access",
+      "contract": {
+        "values": [
+          "PUBLIC",
+          "RESTRICTED"
+        ],
+        "source": "DC-03/RG-05; template classification does not grant access",
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "CN",
+      "relation": "storylet_template",
+      "field": "options",
+      "family": "VALUE_CONTRACT",
+      "type": "STRUCTURED_CONTRACT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-StoryletTemplate.options",
+      "contract": {
+        "schema": "STORYLET_OPTIONS_V1",
+        "fields": {
+          "option_id": "stable unique within template version",
+          "label_key": "localized presentation key",
+          "command": "owner realm, command kind and version",
+          "bindings": "declared context slot names"
+        },
+        "rule": "Ordered list of 1..16 options; optional no-op via explicit WAIT variant; owner validates typed payload and authority before mutation"
+      },
+      "proof": "v0.6 candidate reference/structured contract"
+    },
+    {
+      "realm": "CN",
+      "relation": "scene_instance",
+      "field": "expires_at",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "LOGICAL_INSTANT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "SM-09/LC-20",
+      "contract": {
+        "rule": "Required expiry for candidate/presented scene; retained for historical scene",
+        "source": "SM-09/LC-20",
+        "representation": "nonnegative exact logical instant"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "CN",
+      "relation": "choice_proposal",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "SM-09/LC-19; receipt records success/refusal",
+      "contract": {
+        "values": [
+          "SUBMITTED",
+          "RESOLVED"
+        ],
+        "source": "SM-09/LC-19; receipt records success/refusal",
+        "transitions": [
+          [
+            "SUBMITTED",
+            "RESOLVED"
+          ]
+        ],
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "SP",
+      "relation": "migration_record",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "DC-08/RG-13; candidate migration attempt, not save status",
+      "contract": {
+        "values": [
+          "REQUESTED",
+          "VALIDATED",
+          "REJECTED",
+          "APPLIED"
+        ],
+        "source": "DC-08/RG-13; candidate migration attempt, not save status",
+        "transitions": [
+          [
+            "REQUESTED",
+            "VALIDATED"
+          ],
+          [
+            "REQUESTED",
+            "REJECTED"
+          ],
+          [
+            "VALIDATED",
+            "APPLIED"
+          ],
+          [
+            "VALIDATED",
+            "REJECTED"
+          ]
+        ],
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "SP",
+      "relation": "session_ref",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-SessionRef.status",
+      "contract": {
+        "values": [
+          "ACTIVE",
+          "CLOSED"
+        ],
+        "rule": "DC-08; session identity not save generation",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
+    },
+    {
+      "realm": "SP",
+      "relation": "session_ref",
+      "field": "mode",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-SessionRef.mode",
+      "contract": {
+        "values": [
+          "LOCAL_OFFLINE"
+        ],
+        "rule": "P07 V06 solo offline; other modes disabled until scope approval",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
+    },
+    {
+      "realm": "EP",
+      "relation": "electorate_snapshot",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "RG-17/LC-05; frozen version immutable",
+      "contract": {
+        "values": [
+          "DRAFT",
+          "FROZEN"
+        ],
+        "source": "RG-17/LC-05; frozen version immutable",
+        "transitions": [
+          [
+            "DRAFT",
+            "FROZEN"
+          ]
+        ],
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "EP",
+      "relation": "election_option",
+      "field": "kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-ElectionOption.kind",
+      "contract": {
+        "values": [
+          "CANDIDATE",
+          "LIST",
+          "BLANK"
+        ],
+        "rule": "MC-ElectionOption: pack enables choices; blank is not equivalent to invalid",
+        "qualification": "Fictional local slice supported vocabulary only; owner/pack ratification pending"
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "EP",
+      "relation": "election_option",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-ElectionOption.status",
+      "contract": {
+        "values": [
+          "ADMISSIBLE",
+          "WITHDRAWN"
+        ],
+        "rule": "RG-17; frozen snapshot retains historical option",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
+    },
+    {
+      "realm": "LG",
+      "relation": "vote_subject",
+      "field": "kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MA-167/168/169 covered kinds only; additional procedures remain owner extension",
+      "contract": {
+        "values": [
+          "BILL",
+          "AMENDMENT",
+          "GOVERNMENT_COMPOSITION"
+        ],
+        "source": "MA-167/168/169 covered kinds only; additional procedures remain owner extension",
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "LG",
+      "relation": "vote_subject",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-VoteSubject.status",
+      "contract": {
+        "values": [
+          "OPEN",
+          "CLOSED"
+        ],
+        "rule": "RG-18; owner decides round eligibility",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
+    },
+    {
+      "realm": "PA",
+      "relation": "task_assignment",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "RG-21/DC-07; historical assignment, not task status",
+      "contract": {
+        "values": [
+          "ACTIVE",
+          "ENDED",
+          "CANCELLED"
+        ],
+        "source": "RG-21/DC-07; historical assignment, not task status",
+        "transitions": [
+          [
+            "ACTIVE",
+            "ENDED"
+          ],
+          [
+            "ACTIVE",
+            "CANCELLED"
+          ]
+        ],
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "PF",
+      "relation": "account_owner",
+      "field": "owner_kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-AccountOwner.ownerKind",
+      "contract": {
+        "values": [
+          "CHARACTER",
+          "PARTY",
+          "ENTERPRISE",
+          "BANK",
+          "WORLD_COUNTRY",
+          "ORGANIZATION"
+        ],
+        "rule": "Only existing typed alternatives supported; extension requires explicit owner review; no fallback owner",
+        "source": "RG-19/23",
+        "qualification": "candidate current supported subset"
+      },
+      "proof": "v0.7 candidate owner contract"
+    },
+    {
+      "realm": "PF",
+      "relation": "obligation_source",
+      "field": "source_kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-ObligationSource.sourceKind",
+      "contract": {
+        "values": [
+          "TAX_ASSESSMENT",
+          "PUBLIC_DEBT",
+          "PROCUREMENT_CONTRACT",
+          "WAGE_OBLIGATION",
+          "CAMPAIGN_ACTIVITY",
+          "MARKET_ALLOCATION",
+          "SETTLEMENT_INSTRUCTION"
+        ],
+        "rule": "Only existing typed alternatives supported; extension requires explicit owner review; no fallback owner",
+        "source": "RG-19/23",
+        "qualification": "candidate current supported subset"
+      },
+      "proof": "v0.7 candidate owner contract"
+    },
+    {
+      "realm": "EE",
+      "relation": "product_definition",
+      "field": "category",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-ProductDefinition.category",
+      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "MM",
+      "relation": "allocation_delivery",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "RG-22; candidate proof lifecycle; reversal requires compensating fact, not quantity mutation",
+      "contract": {
+        "values": [
+          "VERIFIED",
+          "REVERSED"
+        ],
+        "source": "RG-22; candidate proof lifecycle; reversal requires compensating fact, not quantity mutation",
+        "transitions": [
+          [
+            "VERIFIED",
+            "REVERSED"
+          ]
+        ],
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "MO",
+      "relation": "information_recipient",
+      "field": "kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-InformationRecipient.kind",
+      "contract": {
+        "values": [
+          "CHARACTER",
+          "ORGANIZATION",
+          "COHORT",
+          "OFFICE_DEFINITION"
+        ],
+        "rule": "Only existing typed alternatives supported; extension requires explicit owner review; no fallback owner",
+        "source": "RG-19/23",
+        "qualification": "candidate current supported subset"
+      },
+      "proof": "v0.7 candidate owner contract"
+    },
+    {
+      "realm": "IP",
+      "relation": "asset_incident_impact",
+      "field": "delta",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "EXACT_NUMBER",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "RG-24",
+      "contract": {
+        "rule": "Signed exact change in owner-defined asset condition unit; bounded by owner condition policy",
+        "source": "RG-24"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "DT",
+      "relation": "treaty_party",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-TreatyParty.status",
+      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "DT",
+      "relation": "international_membership",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "MC-InternationalMembership.status",
+      "contract": "Closed owner-defined versioned vocabulary; require explicit mapping to applicable states/transition and pack where relevant; no invented enum.",
+      "proof": "owner contract + positive/negative fixture before acceptance"
+    },
+    {
+      "realm": "CN",
+      "relation": "scene_participant",
+      "field": "role",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-SceneParticipant.role",
+      "contract": {
+        "values": [
+          "PLAYER",
+          "NPC"
+        ],
+        "rule": "P07 V04/V05; explicit participant role for minimal slice; other role kinds deferred",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
+    },
+    {
+      "realm": "CN",
+      "relation": "scene_participant",
+      "field": "status",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-SceneParticipant.status",
+      "contract": {
+        "values": [
+          "AVAILABLE",
+          "UNAVAILABLE"
+        ],
+        "rule": "RG-05/CN; current eligibility not access grant",
+        "qualification": "Candidate internal vocabulary; owner ratification pending"
+      },
+      "proof": "v0.7 candidate owner contract"
+    },
+    {
+      "realm": "CA",
+      "relation": "relationship_assessment",
+      "field": "context_ref",
+      "family": "REFERENCE_TARGET",
+      "type": "STRUCTURED_CONTRACT",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-RelationshipAssessment.contextRef",
+      "contract": {
+        "schema": "REL_CONTEXT_LOCAL_V1",
+        "fields": {
+          "purpose": "DECISION_REVIEW",
+          "evaluation_version": "version token"
+        },
+        "rule": "Evidence comes from MA-193 observation links, as_of and actor pair; optional decision via existing typed reference. No hidden state snapshot or option list asserted; owner checks observer and time; reconstructibility and retention still D05."
+      },
+      "proof": "v0.8 local slice candidate"
+    },
+    {
+      "realm": "CA",
+      "relation": "relationship_assessment",
+      "field": "decision_ref",
+      "family": "REFERENCE_TARGET",
+      "type": "REFERENCE_PROJECTION",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-RelationshipAssessment.decisionRef",
+      "contract": {
+        "discriminator": "decision_ref_kind",
+        "alternatives": [
+          {
+            "kind": "INTENT",
+            "target": "agent_intent",
+            "columns": [
+              "world_id",
+              "decision_ref_intent_intent_id"
+            ]
+          },
+          {
+            "kind": "RECEIPT",
+            "target": "command_receipt",
+            "columns": [
+              "world_id",
+              "decision_ref_receipt_command_id"
+            ]
+          }
+        ],
+        "optional": true,
+        "rule": "Optional linked actual intent or terminal command receipt; not an invented decision; owner/actor consistency required"
+      },
+      "proof": "v0.6 candidate reference/structured contract"
+    },
+    {
+      "realm": "GT",
+      "relation": "territorial_coverage",
+      "field": "coverage_ref",
+      "family": "REFERENCE_TARGET",
+      "type": "REFERENCE_PROJECTION",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-TerritorialCoverage.coverageRef",
+      "contract": {
+        "target": "reference_dataset",
+        "columns": [
+          "coverage_dataset_dataset_id",
+          "coverage_dataset_version"
+        ],
+        "rule": "Exact dataset for coverage geometry/definition; must be listed in same pack MA-008; territorial identities remain MA-194/195"
+      },
+      "proof": "v0.6 candidate reference/structured contract"
+    },
+    {
+      "realm": "SP",
+      "relation": "save_version_binding",
+      "field": "kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "CANDIDATE_CONTRACT",
+      "source": "MC-SaveVersionBinding/DC-08",
+      "contract": {
+        "values": [
+          "ENGINE",
+          "PACK",
+          "RULE",
+          "FORMAT"
+        ],
+        "source": "MC-SaveVersionBinding/DC-08",
+        "qualification": "logical candidate vocabulary; owner ratification pending"
+      },
+      "proof": "Fixture predicate or model linkage; owner review remains"
+    },
+    {
+      "realm": "WT",
+      "relation": "scheduled_event",
+      "field": "command_kind",
+      "family": "PRESENCE_OR_DOMAIN",
+      "type": "DOMAIN_CODE",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "DC-09",
+      "contract": "Owner versioned command catalog",
+      "proof": "owner contract and negative fixture"
+    },
+    {
+      "realm": "WT",
+      "relation": "scheduled_event",
+      "field": "command_payload",
+      "family": "VALUE_CONTRACT",
+      "type": "STRUCTURED_VALUE_PENDING",
+      "disposition": "OPEN_OWNER_PROOF",
+      "source": "DC-09",
+      "contract": "Owner typed canonical payload and fingerprint",
+      "proof": "owner contract and negative fixture"
+    }
+  ],
+  "specs": [
+    {
+      "relation": "scheduled_event",
+      "field": "status",
+      "values": [
+        "PENDING",
+        "DISPATCHED",
+        "COMPLETED",
+        "CANCELLED",
+        "REJECTED"
+      ],
+      "transitions": [
+        [
+          "PENDING",
+          "DISPATCHED"
+        ],
+        [
+          "PENDING",
+          "CANCELLED"
+        ],
+        [
+          "DISPATCHED",
+          "COMPLETED"
+        ],
+        [
+          "DISPATCHED",
+          "REJECTED"
+        ],
+        [
+          "DISPATCHED",
+          "PENDING"
+        ]
+      ],
+      "source": "DC-09/AG-WT02; retry retains command identity; candidate states"
+    },
+    {
+      "relation": "command_receipt",
+      "field": "status",
+      "values": [
+        "APPLIED",
+        "REJECTED"
+      ],
+      "transitions": [],
+      "source": "DC-05/DC-09 terminal receipt only; no mutable pending receipt"
+    },
+    {
+      "relation": "nomination",
+      "field": "status",
+      "values": [
+        "SUBMITTED",
+        "ACCEPTED",
+        "REFUSED"
+      ],
+      "transitions": [
+        [
+          "SUBMITTED",
+          "ACCEPTED"
+        ],
+        [
+          "SUBMITTED",
+          "REFUSED"
+        ]
+      ],
+      "source": "LC-02/ES-20; new attempt new identity"
+    },
+    {
+      "relation": "bill",
+      "field": "status",
+      "values": [
+        "DRAFT",
+        "SUBMITTED",
+        "DELIBERATION",
+        "ADOPTED",
+        "REJECTED",
+        "WITHDRAWN"
+      ],
+      "transitions": [
+        [
+          "DRAFT",
+          "SUBMITTED"
+        ],
+        [
+          "SUBMITTED",
+          "DELIBERATION"
+        ],
+        [
+          "DELIBERATION",
+          "DELIBERATION"
+        ],
+        [
+          "DELIBERATION",
+          "ADOPTED"
+        ],
+        [
+          "DELIBERATION",
+          "REJECTED"
+        ],
+        [
+          "DELIBERATION",
+          "WITHDRAWN"
+        ]
+      ],
+      "source": "SM-05/LC-08/09; effect owned by enacted_act"
+    },
+    {
+      "relation": "enacted_act",
+      "field": "status",
+      "values": [
+        "ADOPTED",
+        "EFFECTIVE"
+      ],
+      "transitions": [
+        [
+          "ADOPTED",
+          "EFFECTIVE"
+        ]
+      ],
+      "source": "SM-05/LC-10; repeal/suspension extension remains pack-owned"
+    },
+    {
+      "relation": "delegation",
+      "field": "status",
+      "values": [
+        "OFFERED",
+        "ACCEPTED",
+        "REFUSED",
+        "EXPIRED",
+        "CANCELLED"
+      ],
+      "transitions": [
+        [
+          "OFFERED",
+          "ACCEPTED"
+        ],
+        [
+          "OFFERED",
+          "REFUSED"
+        ],
+        [
+          "OFFERED",
+          "EXPIRED"
+        ],
+        [
+          "OFFERED",
+          "CANCELLED"
+        ]
+      ],
+      "source": "DC-07/LC-13; candidate separate offer lifecycle"
+    },
+    {
+      "relation": "task_assignment",
+      "field": "status",
+      "values": [
+        "ACTIVE",
+        "ENDED",
+        "CANCELLED"
+      ],
+      "transitions": [
+        [
+          "ACTIVE",
+          "ENDED"
+        ],
+        [
+          "ACTIVE",
+          "CANCELLED"
+        ]
+      ],
+      "source": "RG-21/DC-07; historical assignment, not task status"
+    },
+    {
+      "relation": "agenda_reservation",
+      "field": "status",
+      "values": [
+        "RESERVED",
+        "RELEASED",
+        "CONSUMED"
+      ],
+      "transitions": [
+        [
+          "RESERVED",
+          "RELEASED"
+        ],
+        [
+          "RESERVED",
+          "CONSUMED"
+        ]
+      ],
+      "source": "DC-07/RG-10/RG-21; candidate occupancy lifecycle"
+    },
+    {
+      "relation": "choice_proposal",
+      "field": "status",
+      "values": [
+        "SUBMITTED",
+        "RESOLVED"
+      ],
+      "transitions": [
+        [
+          "SUBMITTED",
+          "RESOLVED"
+        ]
+      ],
+      "source": "SM-09/LC-19; receipt records success/refusal"
+    },
+    {
+      "relation": "electorate_snapshot",
+      "field": "status",
+      "values": [
+        "DRAFT",
+        "FROZEN"
+      ],
+      "transitions": [
+        [
+          "DRAFT",
+          "FROZEN"
+        ]
+      ],
+      "source": "RG-17/LC-05; frozen version immutable"
+    },
+    {
+      "relation": "migration_record",
+      "field": "status",
+      "values": [
+        "REQUESTED",
+        "VALIDATED",
+        "REJECTED",
+        "APPLIED"
+      ],
+      "transitions": [
+        [
+          "REQUESTED",
+          "VALIDATED"
+        ],
+        [
+          "REQUESTED",
+          "REJECTED"
+        ],
+        [
+          "VALIDATED",
+          "APPLIED"
+        ],
+        [
+          "VALIDATED",
+          "REJECTED"
+        ]
+      ],
+      "source": "DC-08/RG-13; candidate migration attempt, not save status"
+    },
+    {
+      "relation": "agent_intent",
+      "field": "status",
+      "values": [
+        "PROPOSED",
+        "DISPATCHED",
+        "EXPIRED",
+        "WITHDRAWN",
+        "RESOLVED"
+      ],
+      "transitions": [
+        [
+          "PROPOSED",
+          "DISPATCHED"
+        ],
+        [
+          "PROPOSED",
+          "EXPIRED"
+        ],
+        [
+          "PROPOSED",
+          "WITHDRAWN"
+        ],
+        [
+          "DISPATCHED",
+          "RESOLVED"
+        ]
+      ],
+      "source": "ES-12/DC-09; candidate intent lifecycle, not action result"
+    },
+    {
+      "relation": "task_outcome",
+      "field": "status",
+      "values": [
+        "VERIFIED",
+        "REJECTED"
+      ],
+      "transitions": [],
+      "source": "SM-07/ES-30; immutable outcome attempt; correction new outcome"
+    },
+    {
+      "relation": "delivery_milestone",
+      "field": "status",
+      "values": [
+        "PENDING",
+        "VERIFIED",
+        "REJECTED"
+      ],
+      "transitions": [
+        [
+          "PENDING",
+          "VERIFIED"
+        ],
+        [
+          "PENDING",
+          "REJECTED"
+        ],
+        [
+          "REJECTED",
+          "PENDING"
+        ]
+      ],
+      "source": "RG-09/RG-24; candidate reception, not payment"
+    },
+    {
+      "relation": "allocation_delivery",
+      "field": "status",
+      "values": [
+        "VERIFIED",
+        "REVERSED"
+      ],
+      "transitions": [
+        [
+          "VERIFIED",
+          "REVERSED"
+        ]
+      ],
+      "source": "RG-22; candidate proof lifecycle; reversal requires compensating fact, not quantity mutation"
+    },
+    {
+      "relation": "settlement_instruction",
+      "field": "status",
+      "values": [
+        "REQUESTED",
+        "APPLIED",
+        "REJECTED"
+      ],
+      "transitions": [
+        [
+          "REQUESTED",
+          "APPLIED"
+        ],
+        [
+          "REQUESTED",
+          "REJECTED"
+        ]
+      ],
+      "source": "DC-06/RG-08; no payment success without PF receipt"
+    },
+    {
+      "relation": "market_allocation",
+      "field": "status",
+      "values": [
+        "RESERVED",
+        "FULFILLED",
+        "CANCELLED"
+      ],
+      "transitions": [
+        [
+          "RESERVED",
+          "FULFILLED"
+        ],
+        [
+          "RESERVED",
+          "CANCELLED"
+        ]
+      ],
+      "source": "RG-11/RG-22; fulfillment requires verified physical delivery, not payment"
+    },
+    {
+      "relation": "production_batch",
+      "field": "status",
+      "values": [
+        "PLANNED",
+        "COMMITTED",
+        "REJECTED"
+      ],
+      "transitions": [
+        [
+          "PLANNED",
+          "COMMITTED"
+        ],
+        [
+          "PLANNED",
+          "REJECTED"
+        ]
+      ],
+      "source": "RG-22/AG-EE01; candidate batch atomic movements"
+    },
+    {
+      "relation": "campaign_activity",
+      "field": "status",
+      "values": [
+        "PLANNED",
+        "COMPLETED",
+        "CANCELLED"
+      ],
+      "transitions": [
+        [
+          "PLANNED",
+          "COMPLETED"
+        ],
+        [
+          "PLANNED",
+          "CANCELLED"
+        ]
+      ],
+      "source": "DC-04/LC-03; candidate activity within authorized time"
+    },
+    {
+      "relation": "certified_result",
+      "field": "status",
+      "values": [
+        "CERTIFIED",
+        "SUPERSEDED"
+      ],
+      "transitions": [
+        [
+          "CERTIFIED",
+          "SUPERSEDED"
+        ]
+      ],
+      "source": "RG-06/RG-17/DC-02; payload immutable; supersession recorded separately in owner history"
+    },
+    {
+      "relation": "execution_plan",
+      "field": "status",
+      "values": [
+        "DRAFT",
+        "AUTHORIZED",
+        "SUPERSEDED",
+        "CANCELLED"
+      ],
+      "transitions": [
+        [
+          "DRAFT",
+          "AUTHORIZED"
+        ],
+        [
+          "DRAFT",
+          "CANCELLED"
+        ],
+        [
+          "AUTHORIZED",
+          "SUPERSEDED"
+        ],
+        [
+          "AUTHORIZED",
+          "CANCELLED"
+        ]
+      ],
+      "source": "MA-079/DC-08; candidate exact revision lifecycle"
+    }
+  ],
+  "registry": {
+    "status": "CANDIDATE_CATALOG_NOT_PAYLOAD_QUALIFIED",
+    "commands": [
+      {
+        "realm": "GT",
+        "aggregate": "AG-GT01",
+        "command": "QualifyCountryPack",
+        "event": "CountryPackQualified",
+        "source": "ES-02",
+        "guard": "Sources, date, références et tests complets"
+      },
+      {
+        "realm": "WT",
+        "aggregate": "AG-WT01",
+        "command": "CreateWorld",
+        "event": "WorldCreated",
+        "source": "ES-05",
+        "guard": "Pack qualifié, graine, version et identifiant unique"
+      },
+      {
+        "realm": "WT",
+        "aggregate": "AG-WT01",
+        "command": "AdvanceWorldClock",
+        "event": "WorldPhaseAdvanced",
+        "source": "ES-06",
+        "guard": "Partie active, phase précédente terminée"
+      },
+      {
+        "realm": "WT",
+        "aggregate": "AG-WT02",
+        "command": "ScheduleWork",
+        "event": "WorkScheduled",
+        "source": "ES-07",
+        "guard": "Échéance future, corrélation valide"
+      },
+      {
+        "realm": "CA",
+        "aggregate": "AG-CA01",
+        "command": "CreateCharacter",
+        "event": "CharacterCreated",
+        "source": "ES-09",
+        "guard": "Identité libre dans monde actif"
+      },
+      {
+        "realm": "CA",
+        "aggregate": "AG-CA01",
+        "command": "ChooseOrigin",
+        "event": "CharacterOriginChosen",
+        "source": "ES-10",
+        "guard": "Personnage initialisable et origine permise"
+      },
+      {
+        "realm": "CA",
+        "aggregate": "AG-CA01",
+        "command": "ConfigureDifficulty",
+        "event": "DifficultyConfigured",
+        "source": "ES-11",
+        "guard": "Réglages admis par version"
+      },
+      {
+        "realm": "CA",
+        "aggregate": "AG-CA01",
+        "command": "AdvanceCharacterAgenda",
+        "event": "AgentIntentProposed",
+        "source": "ES-12",
+        "guard": "Phase agents, acteur actif, connaissance et capacité"
+      },
+      {
+        "realm": "CA",
+        "aggregate": "AG-CA02",
+        "command": "RecordObservedInteraction",
+        "event": "MemoryRecorded",
+        "source": "ES-13",
+        "guard": "Fait commis et observation accessible"
+      },
+      {
+        "realm": "CL",
+        "aggregate": "AG-CL01",
+        "command": "InstallRegimeVersion",
+        "event": "RegimeVersionInstalled",
+        "source": "ES-14",
+        "guard": "Référence qualifiée et intervalle valide"
+      },
+      {
+        "realm": "CL",
+        "aggregate": "AG-CL02",
+        "command": "ActivateMandate",
+        "event": "MandateActivated",
+        "source": "ES-16",
+        "guard": "Résultat ou nomination recevable, procédure, incompatibilités"
+      },
+      {
+        "realm": "EP",
+        "aggregate": "AG-EP02",
+        "command": "RequestPartyAdmission",
+        "event": "PartyAdmissionRequested",
+        "source": "ES-18",
+        "guard": "Statuts et dossier admissibles"
+      },
+      {
+        "realm": "EP",
+        "aggregate": "AG-EP03",
+        "command": "SubmitNomination",
+        "event": "NominationSubmitted",
+        "source": "ES-20",
+        "guard": "Adhésion active, période et règles internes"
+      },
+      {
+        "realm": "EP",
+        "aggregate": "AG-EP03",
+        "command": "RegisterCandidacy",
+        "event": "CandidacyRegistered",
+        "source": "ES-21",
+        "guard": "Voie recevable, dossier, période et autorité validés"
+      },
+      {
+        "realm": "EP",
+        "aggregate": "AG-EP04",
+        "command": "ScheduleElection",
+        "event": "ElectionScheduled",
+        "source": "ES-22",
+        "guard": "Office, circonscription, calendrier pack"
+      },
+      {
+        "realm": "EP",
+        "aggregate": "AG-EP04",
+        "command": "CertifyElectionResult",
+        "event": "ElectionResultCertified",
+        "source": "ES-23",
+        "guard": "Scrutin clos, photographie, dépouillement et procédure"
+      },
+      {
+        "realm": "EP",
+        "aggregate": "AG-EP03",
+        "command": "RecordCampaignActivity",
+        "event": "CampaignActivityRecorded",
+        "source": "ES-24",
+        "guard": "Candidat inscrit, fenêtre ouverte, créneau et financement si nécessaire"
+      },
+      {
+        "realm": "LG",
+        "aggregate": "AG-LG01",
+        "command": "OpenAssemblySession",
+        "event": "AssemblySessionOpened",
+        "source": "ES-25",
+        "guard": "Composition issue de CL, convocation valide"
+      },
+      {
+        "realm": "LG",
+        "aggregate": "AG-LG02",
+        "command": "SubmitLegislativeAct",
+        "event": "BillSubmitted",
+        "source": "ES-26",
+        "guard": "Compétence, texte versionné, procédure"
+      },
+      {
+        "realm": "LG",
+        "aggregate": "AG-LG03",
+        "command": "DecideLocalExecutive",
+        "event": "OfficeAppointmentDecided",
+        "source": "ES-27",
+        "guard": "Procédure locale et décision recevables"
+      },
+      {
+        "realm": "PA",
+        "aggregate": "AG-PA01",
+        "command": "ReserveAgendaSlot",
+        "event": "AgendaSlotReserved",
+        "source": "ES-28",
+        "guard": "Créneau disponible et tâche admissible"
+      },
+      {
+        "realm": "PA",
+        "aggregate": "AG-PA02",
+        "command": "OfferDelegation",
+        "event": "DelegationOffered",
+        "source": "ES-29",
+        "guard": "Tâche délégable, acteur disponible"
+      },
+      {
+        "realm": "PA",
+        "aggregate": "AG-PA02",
+        "command": "RecordTaskOutcome",
+        "event": "TaskOutcomeRecorded",
+        "source": "ES-30",
+        "guard": "Mission attribuée et preuve de résultat"
+      },
+      {
+        "realm": "PF",
+        "aggregate": "AG-PF01",
+        "command": "PostJournalTransaction",
+        "event": "JournalTransactionPosted",
+        "source": "ES-31",
+        "guard": "Écritures équilibrées, compte et obligation admissibles"
+      },
+      {
+        "realm": "PF",
+        "aggregate": "AG-PF02",
+        "command": "ReserveBudgetCommitment",
+        "event": "CommitmentRecorded",
+        "source": "ES-32",
+        "guard": "Crédit, mandat, montant et obligation valides"
+      },
+      {
+        "realm": "PF",
+        "aggregate": "AG-PF01",
+        "command": "CollectTax",
+        "event": "TaxCollected",
+        "source": "ES-33",
+        "guard": "Assiette, échéance et règle applicables"
+      },
+      {
+        "realm": "MM",
+        "aggregate": "AG-MM01",
+        "command": "CalculateLocalImpact",
+        "event": "LocalEconomicImpactPublished",
+        "source": "ES-34",
+        "guard": "Fait commis, modèle et unités versionnés"
+      },
+      {
+        "realm": "PD",
+        "aggregate": "AG-PD01",
+        "command": "GenerateCohorts",
+        "event": "PopulationInitialized",
+        "source": "ES-35",
+        "guard": "Agrégats sourcés et règles de pondération"
+      },
+      {
+        "realm": "PD",
+        "aggregate": "AG-PD01",
+        "command": "ApplyObservedOpinionChange",
+        "event": "CohortOpinionUpdated",
+        "source": "ES-36",
+        "guard": "Observation accessible et règle d'effet"
+      },
+      {
+        "realm": "SO",
+        "aggregate": "AG-SO01",
+        "command": "SubmitCollectiveDemand",
+        "event": "CollectiveDemandSubmitted",
+        "source": "ES-37",
+        "guard": "Organisation active et décision interne"
+      },
+      {
+        "realm": "IP",
+        "aggregate": "AG-IP02",
+        "command": "VerifyProjectDelivery",
+        "event": "InfrastructureCommissioned",
+        "source": "ES-40",
+        "guard": "Projet autorisé, jalon et preuve vérifiés"
+      },
+      {
+        "realm": "CN",
+        "aggregate": "AG-CN01",
+        "command": "SetCareerGoal",
+        "event": "CareerGoalChanged",
+        "source": "ES-41",
+        "guard": "Personnage jouable actif"
+      },
+      {
+        "realm": "CN",
+        "aggregate": "AG-CN01",
+        "command": "ReconcileCareerMilestone",
+        "event": "CareerMilestoneRecorded",
+        "source": "ES-42",
+        "guard": "Fait de mandat ou scrutin accessible"
+      },
+      {
+        "realm": "CN",
+        "aggregate": "AG-CN02",
+        "command": "SubmitNarrativeChoice",
+        "event": "NarrativeChoiceSubmitted",
+        "source": "ES-43",
+        "guard": "Scène présentée, choix encore admissible"
+      },
+      {
+        "realm": "CN",
+        "aggregate": "AG-CN02",
+        "command": "SelectEligibleStorylet",
+        "event": "ScenePresented",
+        "source": "ES-44",
+        "guard": "Faits commis connus, participants, expiration et cadence"
+      },
+      {
+        "realm": "CN",
+        "aggregate": "AG-CN01",
+        "command": "ChooseRecoveryPath",
+        "event": "RecoveryPathChosen",
+        "source": "ES-45",
+        "guard": "Revers constaté et option autorisée"
+      },
+      {
+        "realm": "CN",
+        "aggregate": "AG-CN03",
+        "command": "AppendKnownChronicleEntry",
+        "event": "ChronicleEntryRecorded",
+        "source": "ES-46",
+        "guard": "Fait connu et lien source valides"
+      },
+      {
+        "realm": "EC",
+        "aggregate": "AG-EC01",
+        "command": "EvaluateLocalIncident",
+        "event": "IncidentOccurred",
+        "source": "ES-47",
+        "guard": "Phase incidents, flux aléatoire et situation"
+      },
+      {
+        "realm": "SP",
+        "aggregate": "AG-SP01",
+        "command": "PublishSaveGeneration",
+        "event": "SaveGenerationPublished",
+        "source": "ES-48",
+        "guard": "Point de coupe, intégrité, version et écriture complète"
+      },
+      {
+        "realm": "SP",
+        "aggregate": "AG-SP01",
+        "command": "ImportValidatedSave",
+        "event": "SaveImported",
+        "source": "ES-49",
+        "guard": "Manifeste, intégrité, version et migration valides"
+      },
+      {
+        "realm": "EP",
+        "aggregate": "AG-EP02",
+        "command": "DecidePartyAdmission",
+        "event": "PartyAdmissionDecided",
+        "source": "LC-01",
+        "guard": "Décision statutaire valide; refus motivé"
+      },
+      {
+        "realm": "EP",
+        "aggregate": "AG-EP03",
+        "command": "DecideNomination",
+        "event": "NominationDecided",
+        "source": "LC-02",
+        "guard": "Autorité interne et période applicables; pas d'inscription automatique"
+      },
+      {
+        "realm": "EP",
+        "aggregate": "AG-EP03",
+        "command": "CloseCampaign",
+        "event": "CampaignClosed",
+        "source": "LC-03",
+        "guard": "Échéance atteinte; nouvelles activités refusées"
+      },
+      {
+        "realm": "EP",
+        "aggregate": "AG-EP04",
+        "command": "OpenElection",
+        "event": "ElectionOpened",
+        "source": "LC-04",
+        "guard": "Date, procédure et bureaux applicables"
+      },
+      {
+        "realm": "EP",
+        "aggregate": "AG-EP04",
+        "command": "CloseElection",
+        "event": "ElectionClosed",
+        "source": "LC-05",
+        "guard": "Échéance et photographie électorale figée; pas de vote après clôture"
+      },
+      {
+        "realm": "EP",
+        "aggregate": "AG-EP04",
+        "command": "CountElection",
+        "event": "ElectionCounted",
+        "source": "LC-06",
+        "guard": "Votes simulés recevables et mode de scrutin versionné"
+      },
+      {
+        "realm": "CL",
+        "aggregate": "AG-CL02",
+        "command": "EndMandate",
+        "event": "MandateEnded",
+        "source": "LC-07",
+        "guard": "Terme ou cessation autorisée; pouvoirs retirés à date effective"
+      },
+      {
+        "realm": "LG",
+        "aggregate": "AG-LG02",
+        "command": "AmendAct",
+        "event": "BillAmended",
+        "source": "LC-08",
+        "guard": "Amendement admissible, version suivante"
+      },
+      {
+        "realm": "LG",
+        "aggregate": "AG-LG02",
+        "command": "DecideVote",
+        "event": "LegislativeVoteDecided",
+        "source": "LC-09",
+        "guard": "Quorum, majorité, votes admissibles; pas d'effet si rejet"
+      },
+      {
+        "realm": "LG",
+        "aggregate": "AG-LG02",
+        "command": "EnactAct",
+        "event": "ActEnacted",
+        "source": "LC-10",
+        "guard": "Promulgation et date d'effet"
+      },
+      {
+        "realm": "PF",
+        "aggregate": "AG-PF02",
+        "command": "RecordAuthorizedPayment",
+        "event": "AuthorizedPaymentPosted",
+        "source": "LC-11",
+        "guard": "Obligation, crédit et écriture équilibrée; refus atomique"
+      },
+      {
+        "realm": "PF",
+        "aggregate": "AG-PF02",
+        "command": "RejectFinancialRequest",
+        "event": "FinancialRequestRejected",
+        "source": "LC-12",
+        "guard": "Motif durable, état financier inchangé"
+      },
+      {
+        "realm": "PA",
+        "aggregate": "AG-PA02",
+        "command": "DecideDelegation",
+        "event": "DelegationDecided",
+        "source": "LC-13",
+        "guard": "Réponse autonome et réservation valide"
+      },
+      {
+        "realm": "PA",
+        "aggregate": "AG-PA02",
+        "command": "StartTask",
+        "event": "TaskStarted",
+        "source": "LC-14",
+        "guard": "Date et compétence valides"
+      },
+      {
+        "realm": "PA",
+        "aggregate": "AG-PA02",
+        "command": "ExpireTask",
+        "event": "TaskExpired",
+        "source": "LC-15",
+        "guard": "Échéance atteinte; aucune résolution implicite"
+      },
+      {
+        "realm": "IP",
+        "aggregate": "AG-IP02",
+        "command": "AuthorizeProject",
+        "event": "ProjectAuthorized",
+        "source": "LC-16",
+        "guard": "Acte effectif et financement applicable"
+      },
+      {
+        "realm": "IP",
+        "aggregate": "AG-IP02",
+        "command": "StartProject",
+        "event": "ProjectStarted",
+        "source": "LC-17",
+        "guard": "Ordre d'exécution valide"
+      },
+      {
+        "realm": "IP",
+        "aggregate": "AG-IP02",
+        "command": "DelayProject",
+        "event": "ProjectDelayed",
+        "source": "LC-18",
+        "guard": "Obstacle constaté et traçable"
+      },
+      {
+        "realm": "CN",
+        "aggregate": "AG-CN02",
+        "command": "ResolveSceneChoice",
+        "event": "SceneResolved",
+        "source": "LC-19",
+        "guard": "Résultat propriétaire reçu; succès ou refus"
+      },
+      {
+        "realm": "CN",
+        "aggregate": "AG-CN02",
+        "command": "ExpireScene",
+        "event": "SceneExpired",
+        "source": "LC-20",
+        "guard": "Échéance ou refus sans commande"
+      },
+      {
+        "realm": "SP",
+        "aggregate": "AG-SP01",
+        "command": "CaptureSave",
+        "event": "SaveCaptured",
+        "source": "LC-21",
+        "guard": "Point de coupe cohérent"
+      },
+      {
+        "realm": "SP",
+        "aggregate": "AG-SP01",
+        "command": "ValidateSave",
+        "event": "SaveValidated",
+        "source": "LC-22",
+        "guard": "Intégrité et compatibilité"
+      }
+    ],
+    "notes": "D01 commands only. Owner determines schedulability, stable schema/version and payload validation. No generic arbitrary JSON execution. Fact source identity and payload contract remain open."
+  }
+}

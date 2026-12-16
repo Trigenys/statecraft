@@ -1,0 +1,2323 @@
+{
+  "sourceCommit": "052ece7cbecba0d50208c1512d5b5fd216529117",
+  "checks": 579,
+  "passed": 579,
+  "results": [
+    {
+      "name": "unique relations",
+      "pass": true
+    },
+    {
+      "name": "MCD entity coverage",
+      "pass": true
+    },
+    {
+      "name": "20 realms",
+      "pass": true
+    },
+    {
+      "name": "association identity",
+      "pass": true
+    },
+    {
+      "name": "cardinality coverage",
+      "pass": true
+    },
+    {
+      "name": "seven original derived",
+      "pass": true
+    },
+    {
+      "name": "rules",
+      "pass": true
+    },
+    {
+      "name": "source concepts",
+      "pass": true
+    },
+    {
+      "name": "world_session PK",
+      "pass": true
+    },
+    {
+      "name": "world_country PK",
+      "pass": true
+    },
+    {
+      "name": "world_country unique world_id,country_instance_id,country_pack_manifest_002_pack_id,country_pack_manifest_002_version",
+      "pass": true
+    },
+    {
+      "name": "world_country FK MA-001",
+      "pass": true
+    },
+    {
+      "name": "world_country FK MA-002",
+      "pass": true
+    },
+    {
+      "name": "scheduled_event PK",
+      "pass": true
+    },
+    {
+      "name": "scheduled_event unique world_id,sequence",
+      "pass": true
+    },
+    {
+      "name": "scheduled_event unique world_id,command_id",
+      "pass": true
+    },
+    {
+      "name": "scheduled_event FK MA-009",
+      "pass": true
+    },
+    {
+      "name": "scheduled_event FK MC-ScheduledEvent.causationRef",
+      "pass": true
+    },
+    {
+      "name": "command_receipt PK",
+      "pass": true
+    },
+    {
+      "name": "command_receipt FK MA-010",
+      "pass": true
+    },
+    {
+      "name": "domain_fact PK",
+      "pass": true
+    },
+    {
+      "name": "domain_fact unique world_id,commit_sequence",
+      "pass": true
+    },
+    {
+      "name": "domain_fact FK MA-011",
+      "pass": true
+    },
+    {
+      "name": "domain_fact FK MC-DomainFact.ruleVersion",
+      "pass": true
+    },
+    {
+      "name": "causal_link PK",
+      "pass": true
+    },
+    {
+      "name": "causal_link FK MA-012",
+      "pass": true
+    },
+    {
+      "name": "causal_link FK MA-013",
+      "pass": true
+    },
+    {
+      "name": "causal_link FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "causal_link FK MC-CausalLink.ruleVersion",
+      "pass": true
+    },
+    {
+      "name": "causal_link FK D03-REF-causal_link-evidence_ref",
+      "pass": true
+    },
+    {
+      "name": "country_pack_manifest PK",
+      "pass": true
+    },
+    {
+      "name": "territory PK",
+      "pass": true
+    },
+    {
+      "name": "territory FK MA-003",
+      "pass": true
+    },
+    {
+      "name": "territory FK MA-004",
+      "pass": true
+    },
+    {
+      "name": "boundary_version PK",
+      "pass": true
+    },
+    {
+      "name": "boundary_version FK MA-005",
+      "pass": true
+    },
+    {
+      "name": "boundary_version FK D03-REF-boundary_version-source_ref",
+      "pass": true
+    },
+    {
+      "name": "constituency PK",
+      "pass": true
+    },
+    {
+      "name": "constituency FK MA-006",
+      "pass": true
+    },
+    {
+      "name": "reference_dataset PK",
+      "pass": true
+    },
+    {
+      "name": "cohort PK",
+      "pass": true
+    },
+    {
+      "name": "cohort FK MA-014",
+      "pass": true
+    },
+    {
+      "name": "cohort FK MA-015",
+      "pass": true
+    },
+    {
+      "name": "cohort FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "household PK",
+      "pass": true
+    },
+    {
+      "name": "household FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "demographic_flow PK",
+      "pass": true
+    },
+    {
+      "name": "demographic_flow FK MA-019",
+      "pass": true
+    },
+    {
+      "name": "demographic_flow FK MA-020",
+      "pass": true
+    },
+    {
+      "name": "demographic_flow FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "cohort_membership PK",
+      "pass": true
+    },
+    {
+      "name": "cohort_membership FK MA-017",
+      "pass": true
+    },
+    {
+      "name": "cohort_membership FK MA-018",
+      "pass": true
+    },
+    {
+      "name": "cohort_membership FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "opinion_observation PK",
+      "pass": true
+    },
+    {
+      "name": "opinion_observation FK MA-021",
+      "pass": true
+    },
+    {
+      "name": "opinion_observation FK MA-125",
+      "pass": true
+    },
+    {
+      "name": "opinion_observation FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "character PK",
+      "pass": true
+    },
+    {
+      "name": "character FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "goal PK",
+      "pass": true
+    },
+    {
+      "name": "goal FK MA-022",
+      "pass": true
+    },
+    {
+      "name": "goal FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "relationship PK",
+      "pass": true
+    },
+    {
+      "name": "relationship FK MA-023",
+      "pass": true
+    },
+    {
+      "name": "relationship FK MA-024",
+      "pass": true
+    },
+    {
+      "name": "relationship FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "memory PK",
+      "pass": true
+    },
+    {
+      "name": "memory FK MA-028",
+      "pass": true
+    },
+    {
+      "name": "memory FK MA-029",
+      "pass": true
+    },
+    {
+      "name": "memory FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "agent_intent PK",
+      "pass": true
+    },
+    {
+      "name": "agent_intent FK MA-031",
+      "pass": true
+    },
+    {
+      "name": "agent_intent FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "relationship_modifier PK",
+      "pass": true
+    },
+    {
+      "name": "relationship_modifier unique world_id,relationship_025_observer_id,relationship_025_subject_id,actor_observation_026_observation_id,rule_version_027_rule_id,rule_version_027_version,dimension",
+      "pass": true
+    },
+    {
+      "name": "relationship_modifier FK MA-025",
+      "pass": true
+    },
+    {
+      "name": "relationship_modifier FK MA-026",
+      "pass": true
+    },
+    {
+      "name": "relationship_modifier FK MA-027",
+      "pass": true
+    },
+    {
+      "name": "relationship_modifier FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "actor_observation PK",
+      "pass": true
+    },
+    {
+      "name": "actor_observation unique world_id,observation_id,character_030_character_id",
+      "pass": true
+    },
+    {
+      "name": "actor_observation FK MA-030",
+      "pass": true
+    },
+    {
+      "name": "actor_observation FK MA-032",
+      "pass": true
+    },
+    {
+      "name": "actor_observation FK MA-033",
+      "pass": true
+    },
+    {
+      "name": "actor_observation FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "rule_version PK",
+      "pass": true
+    },
+    {
+      "name": "rule_version FK MA-034",
+      "pass": true
+    },
+    {
+      "name": "rule_version FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "office_definition PK",
+      "pass": true
+    },
+    {
+      "name": "office_definition FK MA-035",
+      "pass": true
+    },
+    {
+      "name": "office_definition FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "office_definition FK MC-OfficeDefinition.termRuleRef",
+      "pass": true
+    },
+    {
+      "name": "mandate PK",
+      "pass": true
+    },
+    {
+      "name": "mandate unique world_id,mandate_id,character_038_character_id",
+      "pass": true
+    },
+    {
+      "name": "mandate FK MA-038",
+      "pass": true
+    },
+    {
+      "name": "mandate FK MA-039",
+      "pass": true
+    },
+    {
+      "name": "mandate FK MA-040",
+      "pass": true
+    },
+    {
+      "name": "mandate FK MA-057",
+      "pass": true
+    },
+    {
+      "name": "mandate FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "mandate_status_history PK",
+      "pass": true
+    },
+    {
+      "name": "mandate_status_history FK MA-041",
+      "pass": true
+    },
+    {
+      "name": "mandate_status_history FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "mandate_status_history FK D03-REF-mandate_status_history-reason_ref",
+      "pass": true
+    },
+    {
+      "name": "jurisdiction PK",
+      "pass": true
+    },
+    {
+      "name": "jurisdiction FK MA-036",
+      "pass": true
+    },
+    {
+      "name": "jurisdiction FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "office_incompatibility PK",
+      "pass": true
+    },
+    {
+      "name": "office_incompatibility FK MA-042",
+      "pass": true
+    },
+    {
+      "name": "office_incompatibility FK MA-043",
+      "pass": true
+    },
+    {
+      "name": "office_incompatibility FK MA-044",
+      "pass": true
+    },
+    {
+      "name": "office_incompatibility FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "party PK",
+      "pass": true
+    },
+    {
+      "name": "party unique world_id,party_id,statute_version",
+      "pass": true
+    },
+    {
+      "name": "party FK MA-045",
+      "pass": true
+    },
+    {
+      "name": "party FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "party FK D03-PARTY-CURRENT-STATUTE",
+      "pass": true
+    },
+    {
+      "name": "membership PK",
+      "pass": true
+    },
+    {
+      "name": "membership FK MA-046",
+      "pass": true
+    },
+    {
+      "name": "membership FK MA-047",
+      "pass": true
+    },
+    {
+      "name": "membership FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "nomination PK",
+      "pass": true
+    },
+    {
+      "name": "nomination unique world_id,nomination_id,character_049_character_id",
+      "pass": true
+    },
+    {
+      "name": "nomination FK MA-048",
+      "pass": true
+    },
+    {
+      "name": "nomination FK MA-049",
+      "pass": true
+    },
+    {
+      "name": "nomination FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "candidacy PK",
+      "pass": true
+    },
+    {
+      "name": "candidacy unique world_id,candidacy_id,election_052_election_id",
+      "pass": true
+    },
+    {
+      "name": "candidacy FK MA-050",
+      "pass": true
+    },
+    {
+      "name": "candidacy FK MA-051",
+      "pass": true
+    },
+    {
+      "name": "candidacy FK MA-052",
+      "pass": true
+    },
+    {
+      "name": "candidacy FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "election PK",
+      "pass": true
+    },
+    {
+      "name": "election FK MA-053",
+      "pass": true
+    },
+    {
+      "name": "election FK MA-054",
+      "pass": true
+    },
+    {
+      "name": "election FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "election FK MC-Election.ruleVersionRef",
+      "pass": true
+    },
+    {
+      "name": "ballot PK",
+      "pass": true
+    },
+    {
+      "name": "ballot FK MA-055",
+      "pass": true
+    },
+    {
+      "name": "ballot FK MA-160",
+      "pass": true
+    },
+    {
+      "name": "ballot FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "certified_result PK",
+      "pass": true
+    },
+    {
+      "name": "certified_result FK MA-056",
+      "pass": true
+    },
+    {
+      "name": "certified_result FK MA-158",
+      "pass": true
+    },
+    {
+      "name": "certified_result FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "certified_result FK MC-CertifiedResult.ruleVersionRef",
+      "pass": true
+    },
+    {
+      "name": "campaign_activity PK",
+      "pass": true
+    },
+    {
+      "name": "campaign_activity unique world_id,agenda_reservation_061_reservation_id",
+      "pass": true
+    },
+    {
+      "name": "campaign_activity FK MA-058",
+      "pass": true
+    },
+    {
+      "name": "campaign_activity FK MA-061",
+      "pass": true
+    },
+    {
+      "name": "campaign_activity FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "campaign_commitment PK",
+      "pass": true
+    },
+    {
+      "name": "campaign_commitment FK MA-059",
+      "pass": true
+    },
+    {
+      "name": "campaign_commitment FK MA-060",
+      "pass": true
+    },
+    {
+      "name": "campaign_commitment FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "party_decision PK",
+      "pass": true
+    },
+    {
+      "name": "party_decision FK MA-062",
+      "pass": true
+    },
+    {
+      "name": "party_decision FK MA-165",
+      "pass": true
+    },
+    {
+      "name": "party_decision FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "assembly PK",
+      "pass": true
+    },
+    {
+      "name": "assembly FK MA-064",
+      "pass": true
+    },
+    {
+      "name": "assembly FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "session PK",
+      "pass": true
+    },
+    {
+      "name": "session FK MA-065",
+      "pass": true
+    },
+    {
+      "name": "session FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "session FK D03-REF-session-quorum_ref",
+      "pass": true
+    },
+    {
+      "name": "bill PK",
+      "pass": true
+    },
+    {
+      "name": "bill FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "amendment PK",
+      "pass": true
+    },
+    {
+      "name": "amendment FK MA-067",
+      "pass": true
+    },
+    {
+      "name": "amendment FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "vote PK",
+      "pass": true
+    },
+    {
+      "name": "vote unique world_id,voter_character_id,vote_subject_166_subject_id,vote_subject_166_version,round_id",
+      "pass": true
+    },
+    {
+      "name": "vote FK MA-068",
+      "pass": true
+    },
+    {
+      "name": "vote FK MA-069",
+      "pass": true
+    },
+    {
+      "name": "vote FK MA-166",
+      "pass": true
+    },
+    {
+      "name": "vote FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "enacted_act PK",
+      "pass": true
+    },
+    {
+      "name": "enacted_act FK MA-071",
+      "pass": true
+    },
+    {
+      "name": "enacted_act FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "government_composition PK",
+      "pass": true
+    },
+    {
+      "name": "government_composition FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "agenda PK",
+      "pass": true
+    },
+    {
+      "name": "agenda FK MA-073",
+      "pass": true
+    },
+    {
+      "name": "agenda FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "task PK",
+      "pass": true
+    },
+    {
+      "name": "task FK MA-078",
+      "pass": true
+    },
+    {
+      "name": "task FK MA-080",
+      "pass": true
+    },
+    {
+      "name": "task FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "task FK D03-REF-task-authority_ref:MANDATE",
+      "pass": true
+    },
+    {
+      "name": "task FK D03-REF-task-authority_ref:ACT",
+      "pass": true
+    },
+    {
+      "name": "task FK D03-REF-task-authority_ref:JUDGMENT",
+      "pass": true
+    },
+    {
+      "name": "task typed union",
+      "pass": true
+    },
+    {
+      "name": "delegation PK",
+      "pass": true
+    },
+    {
+      "name": "delegation unique world_id,offer_id,task_076_task_id,character_077_character_id",
+      "pass": true
+    },
+    {
+      "name": "delegation FK MA-076",
+      "pass": true
+    },
+    {
+      "name": "delegation FK MA-077",
+      "pass": true
+    },
+    {
+      "name": "delegation FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "case PK",
+      "pass": true
+    },
+    {
+      "name": "case FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "execution_plan PK",
+      "pass": true
+    },
+    {
+      "name": "execution_plan FK MA-079",
+      "pass": true
+    },
+    {
+      "name": "execution_plan FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "task_outcome PK",
+      "pass": true
+    },
+    {
+      "name": "task_outcome FK MA-081",
+      "pass": true
+    },
+    {
+      "name": "task_outcome FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "task_outcome FK D03-REF-task_outcome-proof_ref",
+      "pass": true
+    },
+    {
+      "name": "agenda_reservation PK",
+      "pass": true
+    },
+    {
+      "name": "agenda_reservation FK MA-074",
+      "pass": true
+    },
+    {
+      "name": "agenda_reservation FK MA-075",
+      "pass": true
+    },
+    {
+      "name": "agenda_reservation FK MA-173",
+      "pass": true
+    },
+    {
+      "name": "agenda_reservation FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "case_file PK",
+      "pass": true
+    },
+    {
+      "name": "case_file FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "audit_finding PK",
+      "pass": true
+    },
+    {
+      "name": "audit_finding FK MA-082",
+      "pass": true
+    },
+    {
+      "name": "audit_finding FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "judgment PK",
+      "pass": true
+    },
+    {
+      "name": "judgment FK MA-083",
+      "pass": true
+    },
+    {
+      "name": "judgment FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "remedy PK",
+      "pass": true
+    },
+    {
+      "name": "remedy FK MA-084",
+      "pass": true
+    },
+    {
+      "name": "remedy FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "interest_disclosure PK",
+      "pass": true
+    },
+    {
+      "name": "interest_disclosure FK MA-085",
+      "pass": true
+    },
+    {
+      "name": "interest_disclosure FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "account PK",
+      "pass": true
+    },
+    {
+      "name": "account FK MA-174",
+      "pass": true
+    },
+    {
+      "name": "account FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "journal_entry PK",
+      "pass": true
+    },
+    {
+      "name": "journal_entry FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "posting PK",
+      "pass": true
+    },
+    {
+      "name": "posting FK MA-086",
+      "pass": true
+    },
+    {
+      "name": "posting FK MA-087",
+      "pass": true
+    },
+    {
+      "name": "posting FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "appropriation PK",
+      "pass": true
+    },
+    {
+      "name": "appropriation FK MA-088",
+      "pass": true
+    },
+    {
+      "name": "appropriation FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "commitment PK",
+      "pass": true
+    },
+    {
+      "name": "commitment FK MA-089",
+      "pass": true
+    },
+    {
+      "name": "commitment FK MA-096",
+      "pass": true
+    },
+    {
+      "name": "commitment FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "tax_assessment PK",
+      "pass": true
+    },
+    {
+      "name": "tax_assessment FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "public_debt PK",
+      "pass": true
+    },
+    {
+      "name": "public_debt FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "financial_obligation PK",
+      "pass": true
+    },
+    {
+      "name": "financial_obligation FK MA-090",
+      "pass": true
+    },
+    {
+      "name": "financial_obligation FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "payment_allocation PK",
+      "pass": true
+    },
+    {
+      "name": "payment_allocation FK MA-091",
+      "pass": true
+    },
+    {
+      "name": "payment_allocation FK MA-092",
+      "pass": true
+    },
+    {
+      "name": "payment_allocation FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "procurement_contract PK",
+      "pass": true
+    },
+    {
+      "name": "procurement_contract FK MA-122",
+      "pass": true
+    },
+    {
+      "name": "procurement_contract FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "procurement_contract FK MC-ProcurementContract.procedureRef",
+      "pass": true
+    },
+    {
+      "name": "market PK",
+      "pass": true
+    },
+    {
+      "name": "market FK MA-179",
+      "pass": true
+    },
+    {
+      "name": "market FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "market FK PACK-PIN-market",
+      "pass": true
+    },
+    {
+      "name": "order PK",
+      "pass": true
+    },
+    {
+      "name": "order FK MA-098",
+      "pass": true
+    },
+    {
+      "name": "order FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "clearing_result PK",
+      "pass": true
+    },
+    {
+      "name": "clearing_result FK MA-099",
+      "pass": true
+    },
+    {
+      "name": "clearing_result FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "price_observation PK",
+      "pass": true
+    },
+    {
+      "name": "price_observation FK MA-104",
+      "pass": true
+    },
+    {
+      "name": "price_observation FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "economic_indicator PK",
+      "pass": true
+    },
+    {
+      "name": "economic_indicator FK MA-105",
+      "pass": true
+    },
+    {
+      "name": "economic_indicator FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "policy_impact PK",
+      "pass": true
+    },
+    {
+      "name": "policy_impact FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "market_allocation PK",
+      "pass": true
+    },
+    {
+      "name": "market_allocation FK MA-100",
+      "pass": true
+    },
+    {
+      "name": "market_allocation FK MA-101",
+      "pass": true
+    },
+    {
+      "name": "market_allocation FK MA-102",
+      "pass": true
+    },
+    {
+      "name": "market_allocation FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "enterprise PK",
+      "pass": true
+    },
+    {
+      "name": "enterprise FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "enterprise FK MC-Enterprise.territoryRef",
+      "pass": true
+    },
+    {
+      "name": "enterprise FK PACK-PIN-enterprise",
+      "pass": true
+    },
+    {
+      "name": "inventory PK",
+      "pass": true
+    },
+    {
+      "name": "inventory unique world_id,enterprise_id,product_definition_176_pack_id,product_definition_176_version,product_definition_176_product_id",
+      "pass": true
+    },
+    {
+      "name": "inventory FK MA-107",
+      "pass": true
+    },
+    {
+      "name": "inventory FK MA-176",
+      "pass": true
+    },
+    {
+      "name": "inventory FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "production_batch PK",
+      "pass": true
+    },
+    {
+      "name": "production_batch FK MA-108",
+      "pass": true
+    },
+    {
+      "name": "production_batch FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "employment_contract PK",
+      "pass": true
+    },
+    {
+      "name": "employment_contract FK MA-109",
+      "pass": true
+    },
+    {
+      "name": "employment_contract FK MA-110",
+      "pass": true
+    },
+    {
+      "name": "employment_contract FK MA-111",
+      "pass": true
+    },
+    {
+      "name": "employment_contract FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "wage_obligation PK",
+      "pass": true
+    },
+    {
+      "name": "wage_obligation FK MA-112",
+      "pass": true
+    },
+    {
+      "name": "wage_obligation FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "bank PK",
+      "pass": true
+    },
+    {
+      "name": "bank FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "bank FK MC-Bank.regimeRef",
+      "pass": true
+    },
+    {
+      "name": "credit_contract PK",
+      "pass": true
+    },
+    {
+      "name": "credit_contract FK MA-114",
+      "pass": true
+    },
+    {
+      "name": "credit_contract FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "monetary_policy PK",
+      "pass": true
+    },
+    {
+      "name": "monetary_policy FK MA-117",
+      "pass": true
+    },
+    {
+      "name": "monetary_policy FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "monetary_policy FK MC-MonetaryPolicy.ruleRef",
+      "pass": true
+    },
+    {
+      "name": "settlement_instruction PK",
+      "pass": true
+    },
+    {
+      "name": "settlement_instruction FK MA-115",
+      "pass": true
+    },
+    {
+      "name": "settlement_instruction FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "public_asset PK",
+      "pass": true
+    },
+    {
+      "name": "public_asset FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "public_asset FK MC-PublicAsset.territoryRef",
+      "pass": true
+    },
+    {
+      "name": "public_asset FK PACK-PIN-public_asset",
+      "pass": true
+    },
+    {
+      "name": "public_service PK",
+      "pass": true
+    },
+    {
+      "name": "public_service FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "demand_estimate PK",
+      "pass": true
+    },
+    {
+      "name": "demand_estimate FK MA-119",
+      "pass": true
+    },
+    {
+      "name": "demand_estimate FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "infrastructure_project PK",
+      "pass": true
+    },
+    {
+      "name": "infrastructure_project FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "infrastructure_project FK MC-InfrastructureProject.actRef",
+      "pass": true
+    },
+    {
+      "name": "delivery_milestone PK",
+      "pass": true
+    },
+    {
+      "name": "delivery_milestone FK MA-120",
+      "pass": true
+    },
+    {
+      "name": "delivery_milestone FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "publication PK",
+      "pass": true
+    },
+    {
+      "name": "publication FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "information_claim PK",
+      "pass": true
+    },
+    {
+      "name": "information_claim FK MA-123",
+      "pass": true
+    },
+    {
+      "name": "information_claim FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "information_claim FK D03-REF-claim-fact",
+      "pass": true
+    },
+    {
+      "name": "access_grant PK",
+      "pass": true
+    },
+    {
+      "name": "access_grant FK MA-124",
+      "pass": true
+    },
+    {
+      "name": "access_grant FK MA-181",
+      "pass": true
+    },
+    {
+      "name": "access_grant FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "organization PK",
+      "pass": true
+    },
+    {
+      "name": "organization FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "collective_demand PK",
+      "pass": true
+    },
+    {
+      "name": "collective_demand FK MA-129",
+      "pass": true
+    },
+    {
+      "name": "collective_demand FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "organization_decision PK",
+      "pass": true
+    },
+    {
+      "name": "organization_decision FK MA-128",
+      "pass": true
+    },
+    {
+      "name": "organization_decision FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "organization_membership PK",
+      "pass": true
+    },
+    {
+      "name": "organization_membership FK MA-126",
+      "pass": true
+    },
+    {
+      "name": "organization_membership FK MA-127",
+      "pass": true
+    },
+    {
+      "name": "organization_membership FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "state_relation PK",
+      "pass": true
+    },
+    {
+      "name": "state_relation FK MA-130",
+      "pass": true
+    },
+    {
+      "name": "state_relation FK MA-131",
+      "pass": true
+    },
+    {
+      "name": "state_relation FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "treaty PK",
+      "pass": true
+    },
+    {
+      "name": "treaty FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "ratification PK",
+      "pass": true
+    },
+    {
+      "name": "ratification FK MA-132",
+      "pass": true
+    },
+    {
+      "name": "ratification FK MA-133",
+      "pass": true
+    },
+    {
+      "name": "ratification FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "cross_border_contract PK",
+      "pass": true
+    },
+    {
+      "name": "cross_border_contract FK MA-135",
+      "pass": true
+    },
+    {
+      "name": "cross_border_contract FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "international_organization PK",
+      "pass": true
+    },
+    {
+      "name": "international_organization FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "incident PK",
+      "pass": true
+    },
+    {
+      "name": "incident FK MA-137",
+      "pass": true
+    },
+    {
+      "name": "incident FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "hazard PK",
+      "pass": true
+    },
+    {
+      "name": "hazard FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "crisis_state PK",
+      "pass": true
+    },
+    {
+      "name": "crisis_state FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "response_need PK",
+      "pass": true
+    },
+    {
+      "name": "response_need FK MA-139",
+      "pass": true
+    },
+    {
+      "name": "response_need FK MA-140",
+      "pass": true
+    },
+    {
+      "name": "response_need FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "career_goal PK",
+      "pass": true
+    },
+    {
+      "name": "career_goal FK MA-142",
+      "pass": true
+    },
+    {
+      "name": "career_goal FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "storylet_template PK",
+      "pass": true
+    },
+    {
+      "name": "scene_instance PK",
+      "pass": true
+    },
+    {
+      "name": "scene_instance FK MA-143",
+      "pass": true
+    },
+    {
+      "name": "scene_instance FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "scene_instance FK PACK-PIN-scene_instance",
+      "pass": true
+    },
+    {
+      "name": "choice_proposal PK",
+      "pass": true
+    },
+    {
+      "name": "choice_proposal unique world_id,command_receipt_146_command_id",
+      "pass": true
+    },
+    {
+      "name": "choice_proposal FK MA-145",
+      "pass": true
+    },
+    {
+      "name": "choice_proposal FK MA-146",
+      "pass": true
+    },
+    {
+      "name": "choice_proposal FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "chronicle_entry PK",
+      "pass": true
+    },
+    {
+      "name": "chronicle_entry FK MA-147",
+      "pass": true
+    },
+    {
+      "name": "chronicle_entry FK MA-148",
+      "pass": true
+    },
+    {
+      "name": "chronicle_entry FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "save_envelope PK",
+      "pass": true
+    },
+    {
+      "name": "save_envelope FK MA-149",
+      "pass": true
+    },
+    {
+      "name": "snapshot_component PK",
+      "pass": true
+    },
+    {
+      "name": "snapshot_component FK MA-150",
+      "pass": true
+    },
+    {
+      "name": "snapshot_component FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "migration_record PK",
+      "pass": true
+    },
+    {
+      "name": "migration_record FK MA-151",
+      "pass": true
+    },
+    {
+      "name": "migration_record FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "session_ref PK",
+      "pass": true
+    },
+    {
+      "name": "session_ref FK MA-152",
+      "pass": true
+    },
+    {
+      "name": "replay_manifest PK",
+      "pass": true
+    },
+    {
+      "name": "replay_manifest FK MA-153",
+      "pass": true
+    },
+    {
+      "name": "household_cohort_weight PK",
+      "pass": true
+    },
+    {
+      "name": "household_cohort_weight FK MA-155",
+      "pass": true
+    },
+    {
+      "name": "household_cohort_weight FK MA-156",
+      "pass": true
+    },
+    {
+      "name": "household_cohort_weight FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "electorate_snapshot PK",
+      "pass": true
+    },
+    {
+      "name": "electorate_snapshot FK MA-157",
+      "pass": true
+    },
+    {
+      "name": "electorate_snapshot FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "electorate_snapshot FK MC-ElectorateSnapshot.ruleVersionRef",
+      "pass": true
+    },
+    {
+      "name": "election_option PK",
+      "pass": true
+    },
+    {
+      "name": "election_option FK MA-159",
+      "pass": true
+    },
+    {
+      "name": "election_option FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "result_allocation PK",
+      "pass": true
+    },
+    {
+      "name": "result_allocation unique world_id,election_id,result_version,election_option_162_option_id",
+      "pass": true
+    },
+    {
+      "name": "result_allocation FK MA-161",
+      "pass": true
+    },
+    {
+      "name": "result_allocation FK MA-162",
+      "pass": true
+    },
+    {
+      "name": "result_allocation FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "result_allocation FK MC-ResultAllocation.allocationRuleRef",
+      "pass": true
+    },
+    {
+      "name": "party_statute_version PK",
+      "pass": true
+    },
+    {
+      "name": "party_statute_version FK MA-164",
+      "pass": true
+    },
+    {
+      "name": "party_statute_version FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "party_statute_version FK MC-PartyStatuteVersion.ruleRef",
+      "pass": true
+    },
+    {
+      "name": "vote_subject PK",
+      "pass": true
+    },
+    {
+      "name": "vote_subject FK MA-167",
+      "pass": true
+    },
+    {
+      "name": "vote_subject FK MA-168",
+      "pass": true
+    },
+    {
+      "name": "vote_subject FK MA-169",
+      "pass": true
+    },
+    {
+      "name": "vote_subject FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "vote_subject FK MC-VoteSubject.ruleVersionRef",
+      "pass": true
+    },
+    {
+      "name": "task_assignment PK",
+      "pass": true
+    },
+    {
+      "name": "task_assignment unique world_id,delegation_172_offer_id",
+      "pass": true
+    },
+    {
+      "name": "task_assignment unique world_id,task_170_task_id",
+      "pass": true
+    },
+    {
+      "name": "task_assignment FK MA-170",
+      "pass": true
+    },
+    {
+      "name": "task_assignment FK MA-171",
+      "pass": true
+    },
+    {
+      "name": "task_assignment FK MA-172",
+      "pass": true
+    },
+    {
+      "name": "task_assignment FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "account_owner PK",
+      "pass": true
+    },
+    {
+      "name": "account_owner unique world_id,alt_character_character_id",
+      "pass": true
+    },
+    {
+      "name": "account_owner unique world_id,alt_party_party_id",
+      "pass": true
+    },
+    {
+      "name": "account_owner unique world_id,alt_enterprise_enterprise_id",
+      "pass": true
+    },
+    {
+      "name": "account_owner unique world_id,alt_bank_bank_id",
+      "pass": true
+    },
+    {
+      "name": "account_owner unique world_id,alt_world_country_country_instance_id",
+      "pass": true
+    },
+    {
+      "name": "account_owner unique world_id,alt_organization_organization_id",
+      "pass": true
+    },
+    {
+      "name": "account_owner FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "account_owner FK MC-AccountOwner.sourceRef:character",
+      "pass": true
+    },
+    {
+      "name": "account_owner FK MC-AccountOwner.sourceRef:party",
+      "pass": true
+    },
+    {
+      "name": "account_owner FK MC-AccountOwner.sourceRef:enterprise",
+      "pass": true
+    },
+    {
+      "name": "account_owner FK MC-AccountOwner.sourceRef:bank",
+      "pass": true
+    },
+    {
+      "name": "account_owner FK MC-AccountOwner.sourceRef:world_country",
+      "pass": true
+    },
+    {
+      "name": "account_owner FK MC-AccountOwner.sourceRef:organization",
+      "pass": true
+    },
+    {
+      "name": "account_owner typed union",
+      "pass": true
+    },
+    {
+      "name": "obligation_source PK",
+      "pass": true
+    },
+    {
+      "name": "obligation_source unique world_id,obligation_id",
+      "pass": true
+    },
+    {
+      "name": "obligation_source unique world_id,obligation_id,source_kind",
+      "pass": true
+    },
+    {
+      "name": "obligation_source unique world_id,alt_tax_assessment_assessment_id",
+      "pass": true
+    },
+    {
+      "name": "obligation_source unique world_id,alt_wage_obligation_wage_id",
+      "pass": true
+    },
+    {
+      "name": "obligation_source FK MA-175",
+      "pass": true
+    },
+    {
+      "name": "obligation_source FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "obligation_source FK MC-ObligationSource.sourceRef:tax_assessment",
+      "pass": true
+    },
+    {
+      "name": "obligation_source FK MC-ObligationSource.sourceRef:public_debt",
+      "pass": true
+    },
+    {
+      "name": "obligation_source FK MC-ObligationSource.sourceRef:procurement_contract",
+      "pass": true
+    },
+    {
+      "name": "obligation_source FK MC-ObligationSource.sourceRef:wage_obligation",
+      "pass": true
+    },
+    {
+      "name": "obligation_source FK MC-ObligationSource.sourceRef:campaign_activity",
+      "pass": true
+    },
+    {
+      "name": "obligation_source FK MC-ObligationSource.sourceRef:market_allocation",
+      "pass": true
+    },
+    {
+      "name": "obligation_source FK MC-ObligationSource.sourceRef:settlement_instruction",
+      "pass": true
+    },
+    {
+      "name": "obligation_source typed union",
+      "pass": true
+    },
+    {
+      "name": "product_definition PK",
+      "pass": true
+    },
+    {
+      "name": "production_movement PK",
+      "pass": true
+    },
+    {
+      "name": "production_movement FK MA-177",
+      "pass": true
+    },
+    {
+      "name": "production_movement FK MA-178",
+      "pass": true
+    },
+    {
+      "name": "production_movement FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "allocation_delivery PK",
+      "pass": true
+    },
+    {
+      "name": "allocation_delivery FK MA-180",
+      "pass": true
+    },
+    {
+      "name": "allocation_delivery FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "information_recipient PK",
+      "pass": true
+    },
+    {
+      "name": "information_recipient unique world_id,alt_character_character_id",
+      "pass": true
+    },
+    {
+      "name": "information_recipient unique world_id,alt_organization_organization_id",
+      "pass": true
+    },
+    {
+      "name": "information_recipient unique world_id,alt_cohort_cohort_id",
+      "pass": true
+    },
+    {
+      "name": "information_recipient unique world_id,alt_office_definition_office_id,alt_office_definition_version",
+      "pass": true
+    },
+    {
+      "name": "information_recipient FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "information_recipient FK MC-InformationRecipient.subjectRef:character",
+      "pass": true
+    },
+    {
+      "name": "information_recipient FK MC-InformationRecipient.subjectRef:organization",
+      "pass": true
+    },
+    {
+      "name": "information_recipient FK MC-InformationRecipient.subjectRef:cohort",
+      "pass": true
+    },
+    {
+      "name": "information_recipient FK MC-InformationRecipient.subjectRef:office_definition",
+      "pass": true
+    },
+    {
+      "name": "information_recipient typed union",
+      "pass": true
+    },
+    {
+      "name": "asset_capacity_contribution PK",
+      "pass": true
+    },
+    {
+      "name": "asset_capacity_contribution FK MA-182",
+      "pass": true
+    },
+    {
+      "name": "asset_capacity_contribution FK MA-183",
+      "pass": true
+    },
+    {
+      "name": "asset_capacity_contribution FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "asset_incident_impact PK",
+      "pass": true
+    },
+    {
+      "name": "asset_incident_impact FK MA-184",
+      "pass": true
+    },
+    {
+      "name": "asset_incident_impact FK MA-185",
+      "pass": true
+    },
+    {
+      "name": "asset_incident_impact FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "treaty_party PK",
+      "pass": true
+    },
+    {
+      "name": "treaty_party FK MA-186",
+      "pass": true
+    },
+    {
+      "name": "treaty_party FK MA-187",
+      "pass": true
+    },
+    {
+      "name": "treaty_party FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "international_membership PK",
+      "pass": true
+    },
+    {
+      "name": "international_membership FK MA-188",
+      "pass": true
+    },
+    {
+      "name": "international_membership FK MA-189",
+      "pass": true
+    },
+    {
+      "name": "international_membership FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "scene_participant PK",
+      "pass": true
+    },
+    {
+      "name": "scene_participant FK MA-190",
+      "pass": true
+    },
+    {
+      "name": "scene_participant FK MA-191",
+      "pass": true
+    },
+    {
+      "name": "scene_participant FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "relationship_assessment PK",
+      "pass": true
+    },
+    {
+      "name": "relationship_assessment FK MA-192",
+      "pass": true
+    },
+    {
+      "name": "relationship_assessment FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "relationship_assessment FK MC-RelationshipAssessment.ruleVersion",
+      "pass": true
+    },
+    {
+      "name": "relationship_assessment FK D03-REF-relationship_assessment-decision_ref:INTENT",
+      "pass": true
+    },
+    {
+      "name": "relationship_assessment FK D03-REF-relationship_assessment-decision_ref:RECEIPT",
+      "pass": true
+    },
+    {
+      "name": "relationship_assessment typed union",
+      "pass": true
+    },
+    {
+      "name": "territorial_coverage PK",
+      "pass": true
+    },
+    {
+      "name": "territorial_coverage FK MA-194",
+      "pass": true
+    },
+    {
+      "name": "territorial_coverage FK MA-195",
+      "pass": true
+    },
+    {
+      "name": "territorial_coverage FK D03-REF-territorial_coverage-coverage_ref",
+      "pass": true
+    },
+    {
+      "name": "save_version_binding PK",
+      "pass": true
+    },
+    {
+      "name": "save_version_binding unique world_id,save_id,kind,dependency_id",
+      "pass": true
+    },
+    {
+      "name": "save_version_binding FK MA-196",
+      "pass": true
+    },
+    {
+      "name": "save_version_binding FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "link_ma_008_country_pack_manifest_reference_dataset PK",
+      "pass": true
+    },
+    {
+      "name": "link_ma_008_country_pack_manifest_reference_dataset FK MA-008",
+      "pass": true
+    },
+    {
+      "name": "link_ma_008_country_pack_manifest_reference_dataset FK MA-008",
+      "pass": true
+    },
+    {
+      "name": "link_ma_037_territory_jurisdiction PK",
+      "pass": true
+    },
+    {
+      "name": "link_ma_037_territory_jurisdiction FK MA-037",
+      "pass": true
+    },
+    {
+      "name": "link_ma_037_territory_jurisdiction FK MA-037",
+      "pass": true
+    },
+    {
+      "name": "link_ma_037_territory_jurisdiction FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "link_ma_063_party_decision_party PK",
+      "pass": true
+    },
+    {
+      "name": "link_ma_063_party_decision_party FK MA-063",
+      "pass": true
+    },
+    {
+      "name": "link_ma_063_party_decision_party FK MA-063",
+      "pass": true
+    },
+    {
+      "name": "link_ma_063_party_decision_party FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "link_ma_066_session_bill PK",
+      "pass": true
+    },
+    {
+      "name": "link_ma_066_session_bill FK MA-066",
+      "pass": true
+    },
+    {
+      "name": "link_ma_066_session_bill FK MA-066",
+      "pass": true
+    },
+    {
+      "name": "link_ma_066_session_bill FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "link_ma_072_government_composition_mandate PK",
+      "pass": true
+    },
+    {
+      "name": "link_ma_072_government_composition_mandate FK MA-072",
+      "pass": true
+    },
+    {
+      "name": "link_ma_072_government_composition_mandate FK MA-072",
+      "pass": true
+    },
+    {
+      "name": "link_ma_072_government_composition_mandate FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "link_ma_106_domain_fact_policy_impact PK",
+      "pass": true
+    },
+    {
+      "name": "link_ma_106_domain_fact_policy_impact FK MA-106",
+      "pass": true
+    },
+    {
+      "name": "link_ma_106_domain_fact_policy_impact FK MA-106",
+      "pass": true
+    },
+    {
+      "name": "link_ma_106_domain_fact_policy_impact FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "link_ma_121_infrastructure_project_public_asset PK",
+      "pass": true
+    },
+    {
+      "name": "link_ma_121_infrastructure_project_public_asset FK MA-121",
+      "pass": true
+    },
+    {
+      "name": "link_ma_121_infrastructure_project_public_asset FK MA-121",
+      "pass": true
+    },
+    {
+      "name": "link_ma_121_infrastructure_project_public_asset FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "link_ma_138_incident_crisis_state PK",
+      "pass": true
+    },
+    {
+      "name": "link_ma_138_incident_crisis_state FK MA-138",
+      "pass": true
+    },
+    {
+      "name": "link_ma_138_incident_crisis_state FK MA-138",
+      "pass": true
+    },
+    {
+      "name": "link_ma_138_incident_crisis_state FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "link_ma_154_replay_manifest_save_envelope PK",
+      "pass": true
+    },
+    {
+      "name": "link_ma_154_replay_manifest_save_envelope FK MA-154",
+      "pass": true
+    },
+    {
+      "name": "link_ma_154_replay_manifest_save_envelope FK MA-154",
+      "pass": true
+    },
+    {
+      "name": "link_ma_154_replay_manifest_save_envelope FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "link_ma_163_candidacy_election_option PK",
+      "pass": true
+    },
+    {
+      "name": "link_ma_163_candidacy_election_option FK MA-163",
+      "pass": true
+    },
+    {
+      "name": "link_ma_163_candidacy_election_option FK MA-163",
+      "pass": true
+    },
+    {
+      "name": "link_ma_163_candidacy_election_option FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "link_ma_193_actor_observation_relationship_assessment PK",
+      "pass": true
+    },
+    {
+      "name": "link_ma_193_actor_observation_relationship_assessment FK MA-193",
+      "pass": true
+    },
+    {
+      "name": "link_ma_193_actor_observation_relationship_assessment FK MA-193",
+      "pass": true
+    },
+    {
+      "name": "link_ma_193_actor_observation_relationship_assessment FK SCOPE-WORLD",
+      "pass": true
+    },
+    {
+      "name": "character_psychology PK",
+      "pass": true
+    },
+    {
+      "name": "character_psychology FK CA-PROFILE",
+      "pass": true
+    },
+    {
+      "name": "character_psychology FK CA-LAST-FACT",
+      "pass": true
+    },
+    {
+      "name": "character_trait_state PK",
+      "pass": true
+    },
+    {
+      "name": "character_trait_state FK CA-TRAIT-PROFILE",
+      "pass": true
+    },
+    {
+      "name": "character_appraisal_receipt PK",
+      "pass": true
+    },
+    {
+      "name": "character_appraisal_receipt FK CA-APPRAISAL-OBS",
+      "pass": true
+    },
+    {
+      "name": "character_appraisal_receipt FK CA-APPRAISAL-PROFILE",
+      "pass": true
+    },
+    {
+      "name": "character_appraisal_receipt FK CA-APPRAISAL-RULE",
+      "pass": true
+    },
+    {
+      "name": "character_appraisal_receipt FK CA-APPRAISAL-FACT",
+      "pass": true
+    },
+    {
+      "name": "open item integrity",
+      "pass": true
+    },
+    {
+      "name": "all unresolved fields tracked",
+      "pass": true
+    },
+    {
+      "name": "pack coverage",
+      "pass": true
+    }
+  ]
+}

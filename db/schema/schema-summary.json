@@ -1,0 +1,15 @@
+{
+  "sourceCommit": "18adf271ba3e2587fdfe6473a2e4661923780cf8",
+  "relations": 150,
+  "logicalFields": 1000,
+  "physicalColumns": 990,
+  "projections": 10,
+  "foreignKeys": 380,
+  "checks": 1090,
+  "indexes": 223,
+  "triggers": 70,
+  "blockedTables": 32,
+  "openFields": 39,
+  "ownerContracts": 86,
+  "status": "CANDIDATE_NOT_ACCEPTED"
+}

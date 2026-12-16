@@ -1,0 +1,127 @@
+{
+  "source": "P06-LAB01/02/03 exact rules",
+  "seeds": 64,
+  "embeddedSourceChecks": {
+    "lab2": true,
+    "lab3": true
+  },
+  "lab1": {
+    "histories": 36,
+    "adopted": 18,
+    "notAdopted": 18,
+    "distinctOutcomeTuples": 9
+  },
+  "lab2": {
+    "projectionComparisons": 2304,
+    "terminalRuns": 65664,
+    "replayMatches": 65664,
+    "distinctNpcResponses": 24
+  },
+  "lab3": {
+    "runs": 768,
+    "replayMatches": 768,
+    "months": 9216,
+    "scenes": 8233,
+    "quiet": 983,
+    "initiatives": 9836,
+    "expires": 2657,
+    "distinctSceneOrders": 454,
+    "distinctExternalTraces": 46,
+    "policyDivergencePairs": 128,
+    "policyDivergenceDenominator": 128,
+    "historyDivergenceSeeds": 62,
+    "sceneProvenance": 8233,
+    "cooldownChecks": 8233,
+    "invalidRejected": 9216,
+    "actions": {
+      "respond": 2459,
+      "wait": 983,
+      "delegate": 1892,
+      "defer": 2183,
+      "decline": 1699
+    },
+    "policyStats": {
+      "respond": {
+        "runs": 128,
+        "scenes": 1360,
+        "quiet": 176,
+        "serviceSum": 70
+      },
+      "delegate": {
+        "runs": 128,
+        "scenes": 1353,
+        "quiet": 183,
+        "serviceSum": 70
+      },
+      "defer": {
+        "runs": 128,
+        "scenes": 1407,
+        "quiet": 129,
+        "serviceSum": 70
+      },
+      "decline": {
+        "runs": 128,
+        "scenes": 1353,
+        "quiet": 183,
+        "serviceSum": 70
+      },
+      "adaptive": {
+        "runs": 128,
+        "scenes": 1389,
+        "quiet": 147,
+        "serviceSum": 70
+      },
+      "alternating": {
+        "runs": 128,
+        "scenes": 1371,
+        "quiet": 165,
+        "serviceSum": 70
+      }
+    }
+  },
+  "phaseProbes": [
+    {
+      "id": "duplicate-action-same-month",
+      "result": "REJECTED",
+      "reason": "invalid action",
+      "expectation": "REJECTED"
+    },
+    {
+      "id": "skip-quiet-month-action",
+      "result": "REJECTED",
+      "reason": "resolve scene first",
+      "expectation": "REJECTED"
+    },
+    {
+      "id": "tick-with-pending-scene",
+      "result": "REJECTED",
+      "reason": "resolve scene first",
+      "expectation": "REJECTED"
+    },
+    {
+      "id": "action-before-first-tick",
+      "result": "REJECTED",
+      "reason": "invalid action",
+      "expectation": "REJECTED"
+    },
+    {
+      "id": "tick-after-terminal",
+      "result": "REJECTED",
+      "reason": "resolve scene first",
+      "expectation": "REJECTED"
+    },
+    {
+      "id": "action-after-terminal",
+      "result": "REJECTED",
+      "reason": "invalid action",
+      "expectation": "REJECTED"
+    }
+  ],
+  "limitations": [
+    "No browser/mobile or human playtest",
+    "LAB03 is partial handoff fixture, not general LAB02 import",
+    "Policies differ in narrative trajectory but not physical service in LAB03; budget fixed, no meaningful resource tradeoff in this lab",
+    "No calibrated political or economic model",
+    "Phase probes now pass; experimental mode measured separately."
+  ]
+}

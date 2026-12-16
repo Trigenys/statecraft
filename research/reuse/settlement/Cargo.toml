@@ -1,0 +1,10 @@
+[package]
+name = "statecraft-settlement-lab"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+[dependencies]
+statecraft-reuse-qualification = { path = ".." }
+beankeeper = { git = "https://github.com/Govcraft/beankeeper", rev = "764bcedbce36c5caf276faabeae60c866bfd97c4", default-features = false }
+rusqlite = { version = "=0.32.1", features = ["bundled"] }

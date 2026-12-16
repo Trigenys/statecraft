@@ -1,0 +1,809 @@
+{
+  "version": "0.22.0",
+  "date": "2026-12-15",
+  "baseline": "48ffcd43ad797825efccf09c50c6b31363ba3c30",
+  "status": "ELECTORAL_CONTINUITY_CANDIDATE",
+  "counting": {
+    "engines": 16,
+    "existing_reuse_engines": 3,
+    "existing_repositories": 5,
+    "new_repositories": 22,
+    "total_repositories": 27
+  },
+  "sources": [
+    {
+      "id": "opengs",
+      "repository": "Thomas-Holtvedt/opengs",
+      "revision": "8cf999c27912b22ca629811b6811e714ec7f1f99",
+      "license": "MIT",
+      "status": "EXISTING",
+      "scope": "Adapted shader, camera damping and labels in map lab.",
+      "compatibility": "EXISTING_RESEARCH"
+    },
+    {
+      "id": "mpfb2",
+      "repository": "makehumancommunity/mpfb2",
+      "revision": "232321450cb8f1090efb30dd70465c6749dc94d6",
+      "license": "CC0-1.0 assets; GPL-3.0 code",
+      "status": "EXISTING",
+      "scope": "Data-only base mesh, targets, region maps; no GPL logic.",
+      "compatibility": "EXISTING_RESEARCH"
+    },
+    {
+      "id": "makehuman",
+      "repository": "makehumancommunity/makehuman",
+      "revision": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+      "license": "CC0-1.0 bundled assets; AGPL code",
+      "status": "EXISTING",
+      "scope": "Eye proxy, texture; separate system archive locked SHA256 b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107.",
+      "compatibility": "EXISTING_RESEARCH"
+    },
+    {
+      "id": "configura",
+      "repository": "hatmix/Configura",
+      "revision": "0a7b08b74a5a7e684d3242cf3f1140cffed023cb",
+      "license": "MIT",
+      "status": "EXISTING",
+      "scope": "Adapted state and blendshape operation; provenance in character lab.",
+      "provenance": "Fork of Team-Figoose/Configura; original pinned commit and addons/Configura/LICENSE.txt recovered at mirror; root LICENSE absent.",
+      "compatibility": "EXISTING_LAB_4_3_ADAPTATION"
+    },
+    {
+      "id": "neighborly",
+      "repository": "ShiJbey/neighborly",
+      "revision": "1303cee0b8c404b1e3cf439e5c1a4b74d5e4ffe3",
+      "license": "MIT",
+      "status": "EXISTING",
+      "scope": "Archived; isolated Python social fixture, not runtime.",
+      "compatibility": "EXISTING_RESEARCH"
+    },
+    {
+      "id": "nexosim",
+      "repository": "asynchronics/nexosim",
+      "revision": "4aa826ab876391deb48a7aca9ad160e7d1f75e7f",
+      "license": "MIT OR Apache-2.0",
+      "status": "CANDIDATE",
+      "scope": "Rust discrete-event framework; compare scheduler ordering, replay, concurrency, MSRV.",
+      "compatibility": "MODERN_REQUALIFICATION_REQUIRED",
+      "head_requirement": "Rust 1.88",
+      "candidate": {
+        "revision": "4aa826ab876391deb48a7aca9ad160e7d1f75e7f",
+        "version": "1.0.0",
+        "evidence": "Previously reviewed pinned manifest; now fits target platform by declared minimum, actual tests pending; stable release provenance check before adoption."
+      },
+      "previous_candidate": {
+        "revision": "ff7d9de5e2db0fe3bf53ada663f10d85bf15dcfa",
+        "version": "0.3.0",
+        "minimum": "Rust 1.77",
+        "evidence": "nexosim/Cargo.toml"
+      }
+    },
+    {
+      "id": "bonsai",
+      "repository": "Sollimann/bonsai",
+      "revision": "fa3d2ce378bac510622c52bac14838ca9f4ae9cb",
+      "license": "MIT",
+      "status": "CANDIDATE",
+      "scope": "Behavior tree, bonsai/src/behavior.rs and tests; not an OCEAN psychometric model.",
+      "compatibility": "BASELINE_LAB_QUALIFIED",
+      "candidate": {
+        "revision": "fa3d2ce378bac510622c52bac14838ca9f4ae9cb",
+        "version": "0.14.0",
+        "minimum": "Rust 1.80",
+        "evidence": "bonsai/Cargo.toml",
+        "features": "default only; visualize disabled"
+      }
+    },
+    {
+      "id": "synthpop",
+      "repository": "UDST/synthpop",
+      "revision": "6fb13991c9d3ede2d8cf80512bd1102e37b98971",
+      "license": "BSD-3-Clause",
+      "status": "CANDIDATE",
+      "scope": "Actual BSD-3-Clause IPF function from pinned source, loaded isolated in modern Python; no obsolete package install or Census credentials. Exact 2x2 rounding and margins checked.",
+      "compatibility": "BASELINE_LAB_QUALIFIED"
+    },
+    {
+      "id": "mesa",
+      "repository": "mesa/mesa",
+      "revision": "6b454320e256c2fd137c7bf4222ef773262d6cdb",
+      "license": "Apache-2.0",
+      "status": "CANDIDATE",
+      "scope": "Python ABM experimental harness; no shipped Python runtime.",
+      "compatibility": "BASELINE_LAB_QUALIFIED",
+      "head_requirement": "Python >=3.12",
+      "candidate": {
+        "revision": "ff4951c78ed738a25fd6686562605a21eb00fe29",
+        "version": "3.5.4",
+        "minimum": "Python 3.12",
+        "evidence": "latest stable release 2026-11-26; Model/Agent code reviewed; development branch alpha not selected"
+      }
+    },
+    {
+      "id": "pref_voting",
+      "repository": "voting-tools/pref_voting",
+      "revision": "a39f43d72cc149658bdff40e3a86287044ea98fd",
+      "license": "MIT",
+      "status": "CANDIDATE",
+      "scope": "Reference voting methods and profile generation; country law separate.",
+      "compatibility": "BASELINE_LAB_QUALIFIED",
+      "head_requirement": "Python >=3.10"
+    },
+    {
+      "id": "cedar",
+      "repository": "cedar-policy/cedar",
+      "revision": "207437a0c3fe2a75901945f424846831ebc54bff",
+      "license": "Apache-2.0",
+      "status": "CANDIDATE",
+      "scope": "Rust authorization policies; not institutional or legal rule semantics.",
+      "compatibility": "BASELINE_LAB_QUALIFIED",
+      "head_requirement": "Rust 1.89",
+      "candidate": {
+        "revision": "5f9f92e9af79bb0314ca290a832348c30879cd86",
+        "version": "4.15.0",
+        "evidence": "latest stable core release in GitHub releases listing; 4.16 manifest is unreleased"
+      },
+      "previous_candidate": {
+        "revision": "cab0229d993e844d4364143b876752de22bc30a9",
+        "version": "4.4.0",
+        "minimum": "Rust 1.81",
+        "evidence": "Cargo.toml"
+      }
+    },
+    {
+      "id": "openvic",
+      "repository": "OpenVicProject/OpenVic-Simulation",
+      "revision": "9abb9e0e154dc215157695eacd95182295db72d7",
+      "license": "MIT",
+      "status": "CANDIDATE",
+      "scope": "Pinned MIT GoodMarket.cpp inspected, proportional scarcity allocation and bounded price movement selectively adapted to Rust; exact affordable-capacity weights, largest remainder, no country preference or upstream fixed point port; pure proposed settlement only. ArtisanalProducer input bottleneck adapted in integrated production candidate, no full port.",
+      "compatibility": "BASELINE_LAB_QUALIFIED"
+    },
+    {
+      "id": "hark",
+      "repository": "econ-ark/HARK",
+      "revision": "33b7aca7e353758f870878148125f06d826a7be5",
+      "license": "Apache-2.0",
+      "status": "CANDIDATE",
+      "scope": "Research economics reference; no national calibration claim.",
+      "compatibility": "RESEARCH_ONLY",
+      "head_requirement": "Python >=3.12"
+    },
+    {
+      "id": "decimal",
+      "repository": "paupino/rust-decimal",
+      "revision": "e50f9eada3f43994a829b44b6ab81aa2db5c2f57",
+      "license": "MIT",
+      "status": "CANDIDATE",
+      "scope": "Compare exact decimal arithmetic with existing scaled integers; no implicit canonical migration.",
+      "compatibility": "BASELINE_LAB_QUALIFIED",
+      "head_requirement": "2.0.0-alpha.0",
+      "candidate": {
+        "revision": "38ab8254ad77e0a612f8eef8f12a2f7febee3ff8",
+        "version": "1.36.0",
+        "minimum": "Rust 1.60",
+        "evidence": "Cargo.toml"
+      }
+    },
+    {
+      "id": "petgraph",
+      "repository": "petgraph/petgraph",
+      "revision": "926546ca7a02c4c9d4cc8608ca9fa708816f5db7",
+      "license": "MIT OR Apache-2.0",
+      "status": "CANDIDATE",
+      "scope": "Actual Petgraph reverse Dijkstra, deterministic edge ID tie break, directed links, availability and dispatch capacity; route delay/freight integration candidate.",
+      "compatibility": "BASELINE_LAB_QUALIFIED",
+      "head_requirement": "Rust 1.85 but workspace depends on mutable git branch 0.8; stable tag lookup unresolved",
+      "candidate": {
+        "revision": "162903562ce5b00cdba390a0d9c1bb80f1c75bf5",
+        "version": "0.8.3",
+        "minimum": "Rust 1.64 declared",
+        "evidence": "latest stable release tag petgraph@v0.8.3 verified; manifest no mutable git dependency"
+      }
+    },
+    {
+      "id": "diplomacy",
+      "repository": "diplomacy/diplomacy",
+      "revision": "1fa7c124750ee5182d7e3aee83795640d247c6c8",
+      "license": "AGPL-3.0",
+      "status": "REFERENCE_ONLY",
+      "scope": "Board-game adjudication concepts only; no source incorporation without separate legal decision.",
+      "compatibility": "REFERENCE_ONLY_AGPL"
+    },
+    {
+      "id": "dialogue",
+      "repository": "nathanhoad/godot_dialogue_manager",
+      "revision": "29e53fdd1e23ec675c032554e382a4da6b2643ac",
+      "license": "MIT",
+      "status": "CANDIDATE",
+      "scope": "Isolated scripted branching/resume smoke; no authorized observation integration yet.",
+      "compatibility": "BASELINE_LAB_QUALIFIED",
+      "head_requirement": "Godot 4.4 project config at v3.3.3",
+      "candidate": {
+        "revision": "bbf9d2a5f6a9eaa276310eea8b1379a936239d2e",
+        "version": "4.2.0",
+        "minimum": "Godot 4.7 declared",
+        "evidence": "latest stable release 2026-10-30, project.godot and plugin.cfg"
+      },
+      "previous_candidate": {
+        "revision": "29e53fdd1e23ec675c032554e382a4da6b2643ac",
+        "version": "3.3.3",
+        "evidence": "Previously reviewed pinned manifest; now fits target platform by declared minimum, actual tests pending; stable release provenance check before adoption."
+      }
+    },
+    {
+      "id": "proptest",
+      "repository": "proptest-rs/proptest",
+      "revision": "70cf37d46b7d83393b6ed94c611f8c52209f585d",
+      "license": "MIT OR Apache-2.0",
+      "status": "CANDIDATE",
+      "scope": "Dev-only property tests, reproducible seeds and shrinking.",
+      "compatibility": "BASELINE_LAB_QUALIFIED",
+      "head_requirement": "Rust 1.88",
+      "candidate": {
+        "revision": "70cf37d46b7d83393b6ed94c611f8c52209f585d",
+        "version": "1.12.0",
+        "evidence": "Previously reviewed pinned manifest; now fits target platform by declared minimum, actual tests pending; stable release provenance check before adoption."
+      },
+      "previous_candidate": {
+        "revision": "e5b6c65be5cefc830cb92f48d94382f36b704284",
+        "version": "1.6.0",
+        "minimum": "Rust 1.65",
+        "evidence": "proptest/Cargo.toml"
+      }
+    },
+    {
+      "id": "rocketbox",
+      "repository": "microsoft/Microsoft-Rocketbox",
+      "revision": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+      "license": "MIT declared; per-animation provenance pending",
+      "status": "CANDIDATE",
+      "scope": "Archived avatar rig library; evaluate asset-specific rights, retargeting and offline size first.",
+      "compatibility": "HOLD_ASSET_PROVENANCE"
+    },
+    {
+      "id": "gd_human",
+      "repository": "Yni-Viar/gd-human-framework",
+      "revision": "cf0e05de95ddc2f5a371cb27eb4af72d016566d0",
+      "license": "CC0-1.0 declared; MIT shader components; lineage review required",
+      "status": "CANDIDATE",
+      "scope": "Actual character.gd and importer inspected. Useful CPU morph baking approach, but 3 clothes only declared in global list, normals/skin fitting, deterministic RNG and provenance require review. No replacement of qualified asset pipeline.",
+      "compatibility": "SELECTIVE_REUSE_REVIEWED_NO_IMPORT",
+      "head_requirement": "Godot 4.5+; chain of derivative code requires review"
+    },
+    {
+      "id": "populationsim",
+      "repository": "ActivitySim/populationsim",
+      "revision": "64449c8a0c345d654a1f30fa4cd237abea67656f",
+      "license": "BSD-3-Clause verified LICENSE.txt",
+      "status": "CANDIDATE",
+      "scope": "Actual smart_round plus exact OR-Tools household/person controls",
+      "compatibility": "BASELINE_LAB_QUALIFIED"
+    },
+    {
+      "id": "wpp",
+      "repository": "datasets/world-population-prospects",
+      "revision": "ac1b6168e969b435827f625b5fb9b2bd7d967e99",
+      "license": "CC BY 3.0 IGO declared dataset attribution",
+      "status": "CANDIDATE",
+      "scope": "Pinned 2023 estimates/2024 projections, Git blob verified, 237 country/area coverage expected",
+      "compatibility": "BASELINE_LAB_QUALIFIED"
+    },
+    {
+      "id": "beankeeper",
+      "repository": "Govcraft/beankeeper",
+      "revision": "764bcedbce36c5caf276faabeae60c866bfd97c4",
+      "license": "MIT OR Apache-2.0 manifest; full transitive review pending",
+      "status": "CANDIDATE",
+      "scope": "Actual JournalEntry validation, no CLI or separate database; existing SQLite transaction owns cash/stock and receipts",
+      "compatibility": "BASELINE_LAB_QUALIFIED"
+    },
+    {
+      "id": "stockpyl",
+      "repository": "LarrySnyder/stockpyl",
+      "revision": "097d99e2c0cd469465933f1aec3608796177010d",
+      "license": "MIT",
+      "status": "CANDIDATE",
+      "scope": "v1.0.2 latest stable verified; policy.py base-stock function adapted to integer stock position incl prepaid transit; exact license retained. Shipment lead-time concept reviewed, not full simulator.",
+      "compatibility": "BASELINE_LAB_QUALIFIED"
+    },
+    {
+      "id": "transitions",
+      "repository": "pytransitions/transitions",
+      "revision": "f970687f48f807dd5974f59c4d76abed2bd1e7bd",
+      "license": "MIT",
+      "status": "CANDIDATE",
+      "scope": "Actual Machine finite-state validation in Python owner reference; no persistent state or runtime dependency in Godot.",
+      "compatibility": "BASELINE_LAB_QUALIFIED"
+    },
+    {
+      "id": "prov",
+      "repository": "trungdong/prov",
+      "revision": "473349619e4ab524ace3233a043551f9c27b411b",
+      "license": "MIT",
+      "status": "CANDIDATE",
+      "scope": "Actual ProvDocument visible report attribution and correction export; W3C PROV JSON, not a canonical state owner.",
+      "compatibility": "BASELINE_LAB_QUALIFIED"
+    },
+    {
+      "id": "catala",
+      "repository": "CatalaLang/catala",
+      "revision": "80db71ed5a8efead51874ef0a2cc29f84f821158",
+      "license": "Apache-2.0",
+      "status": "REFERENCE_ONLY",
+      "scope": "Learn labeled legal rule exceptions and precedence; actual upstream fixture reviewed, no compiler/code imported.",
+      "compatibility": "REFERENCE_ONLY",
+      "candidate": {
+        "revision": "80db71ed5a8efead51874ef0a2cc29f84f821158",
+        "version": "1.3.2",
+        "evidence": "stable release; tests/exception/good/groups_of_exceptions.catala_en"
+      }
+    }
+  ],
+  "engines": [
+    {
+      "id": "ENG-01",
+      "name": "World",
+      "realms": "WT, SP",
+      "sources": [
+        "nexosim"
+      ],
+      "decision": "LEARN",
+      "scope": "Existing Rust scheduler and SQLite save ownership remain; compare deterministic ordering and snapshot/replay, no second clock.",
+      "priority": "P1",
+      "gate": "Same seed and schedule → identical event stream on Windows/Linux/Android; no regression on existing parity."
+    },
+    {
+      "id": "ENG-02",
+      "name": "Map",
+      "realms": "GT",
+      "sources": [
+        "opengs"
+      ],
+      "decision": "ADAPT",
+      "scope": "Maintain actual shader/camera/labels reuse and Natural Earth source pins; no second map engine.",
+      "priority": "P0",
+      "gate": "Country selection, zoom, labels, offline render and physical ARM64 checks."
+    },
+    {
+      "id": "ENG-03",
+      "name": "Character",
+      "realms": "CA (visual)",
+      "sources": [
+        "mpfb2",
+        "makehuman",
+        "configura",
+        "rocketbox",
+        "gd_human"
+      ],
+      "decision": "ADAPT",
+      "scope": "Compare existing pipeline against compatible GD-Human subset before duplicating garment/rig work; check licenses; do not upgrade Godot automatically.",
+      "priority": "P0",
+      "gate": "Same identity across edits, wardrobe, age, animation; actual screenshot review and device budget."
+    },
+    {
+      "id": "ENG-04",
+      "name": "Social",
+      "realms": "CA, MO (relationships)",
+      "sources": [
+        "neighborly"
+      ],
+      "decision": "ADAPT",
+      "scope": "Reuse isolated social fixtures and life events; Rust retains facts, directed relations and memory.",
+      "priority": "P0",
+      "gate": "Asymmetric relationships, stable identity, bounded memory and deterministic replay."
+    },
+    {
+      "id": "ENG-05",
+      "name": "Personality",
+      "realms": "CA (traits/intents)",
+      "sources": [
+        "bonsai"
+      ],
+      "decision": "ADAPT",
+      "scope": "Keep ratified OCEAN profile and utility scoring; evaluate behavior-tree execution only, no psychological calibration claim.",
+      "priority": "P1",
+      "gate": "Same observations and traits produce repeatable intentions; no autonomous unauthorized effects."
+    },
+    {
+      "id": "ENG-06",
+      "name": "Demographic",
+      "realms": "PD",
+      "sources": [
+        "synthpop",
+        "mesa",
+        "populationsim",
+        "wpp"
+      ],
+      "decision": "ADAPT",
+      "scope": "Offline synthetic cohorts and household distributions; port only useful methods; no real person profiling.",
+      "priority": "P1",
+      "gate": "Population conservation, named/residual reconciliation, seed reproducibility."
+    },
+    {
+      "id": "ENG-07",
+      "name": "Political",
+      "realms": "EP",
+      "sources": [
+        "pref_voting",
+        "openvic"
+      ],
+      "decision": "ADAPT",
+      "scope": "Python reference election algorithms and MIT party/issue code; country-specific electoral law remains owner rules.",
+      "priority": "P1",
+      "gate": "Known ballots, seat reconciliation, tie cases, election certification separate from investiture."
+    },
+    {
+      "id": "ENG-08",
+      "name": "Career",
+      "realms": "CA, PA (career)",
+      "sources": [
+        "neighborly"
+      ],
+      "decision": "ADAPT",
+      "scope": "Inspect business roles, skill components and life events; build education/civil-service/mandate progression; O*NET/ESCO are separately licensed data candidates.",
+      "priority": "P2",
+      "gate": "Career transitions, appointments and skills stay distinct; no role grants legal authority."
+    },
+    {
+      "id": "ENG-09",
+      "name": "Institutional",
+      "realms": "CL, LG, PA",
+      "sources": [
+        "cedar",
+        "openvic",
+        "transitions",
+        "prov"
+      ],
+      "decision": "ADAPT",
+      "scope": "Policy evaluation for permissions and selected government/rule structure; institutional workflows remain Statecraft.",
+      "priority": "P1",
+      "gate": "Authority by office/jurisdiction/date, quorum, denial default and audit; no policy bypass."
+    },
+    {
+      "id": "ENG-10",
+      "name": "Legal",
+      "realms": "JA, CL",
+      "sources": [
+        "cedar",
+        "transitions",
+        "prov",
+        "catala"
+      ],
+      "decision": "ADAPT",
+      "scope": "Authorization condition oracle only. Build legal lifecycle, precedence, appeal, remedies and versioned country packs.",
+      "priority": "P2",
+      "gate": "Known legal fixtures, conflict rules and no enforcement before valid judgment."
+    },
+    {
+      "id": "ENG-11",
+      "name": "Economic",
+      "realms": "MM, EE, BM",
+      "sources": [
+        "openvic",
+        "hark",
+        "mesa",
+        "stockpyl"
+      ],
+      "decision": "ADAPT",
+      "scope": "Market/production algorithm comparison and research agent models; C++→Rust selective port, accounting and local data independent.",
+      "priority": "P1",
+      "gate": "Conservation, stock/flow, settlement, scarcity; no arbitrary money creation."
+    },
+    {
+      "id": "ENG-12",
+      "name": "Financial",
+      "realms": "PF",
+      "sources": [
+        "decimal",
+        "beankeeper"
+      ],
+      "decision": "ADOPT_CANDIDATE",
+      "scope": "Use exact arithmetic only if consistent with existing integer contract. Keep double-entry, budget authority, taxation and debt in Rust.",
+      "priority": "P1",
+      "gate": "Balanced journals, exact round-trip, rounding policy, bounds, no unauthorized spending."
+    },
+    {
+      "id": "ENG-13",
+      "name": "Infrastructure",
+      "realms": "IP",
+      "sources": [
+        "petgraph"
+      ],
+      "decision": "ADOPT_CANDIDATE",
+      "scope": "Graph connectivity and shortest paths; Statecraft owns service capacities and project lifecycle.",
+      "priority": "P2",
+      "gate": "Deterministic graph ordering, service outages, no delivery-before-acceptance."
+    },
+    {
+      "id": "ENG-14",
+      "name": "Diplomacy",
+      "realms": "DT",
+      "sources": [
+        "openvic",
+        "diplomacy"
+      ],
+      "decision": "ADAPT",
+      "scope": "MIT relation/action/alliance history candidates; AGPL board-game reference only, no code transfer.",
+      "priority": "P2",
+      "gate": "Treaty signatures, versioned obligations, time and authority, breach/cancellation replay."
+    },
+    {
+      "id": "ENG-15",
+      "name": "Narrative",
+      "realms": "MO, CN",
+      "sources": [
+        "dialogue"
+      ],
+      "decision": "ADOPT_CANDIDATE",
+      "scope": "Godot 4.3 dialogue plugin; render only authorized observation projections. Disable direct game-state writes and uncontrolled RNG.",
+      "priority": "P1",
+      "gate": "Branching/translation/save-resume offline; unobserved facts hidden; effects via owner commands."
+    },
+    {
+      "id": "ENG-16",
+      "name": "Playtesting",
+      "realms": "Cross-cutting QA",
+      "sources": [
+        "proptest",
+        "mesa"
+      ],
+      "decision": "ADOPT_CANDIDATE",
+      "scope": "Dev-only invariant fuzzing and simulation harness; existing deterministic CI retained.",
+      "priority": "P0",
+      "gate": "Reproducible failing seeds, minimized counterexamples, no runtime dependency."
+    }
+  ],
+  "notes": [
+    "16 is a proposed grouping, not a change to the 20 canonical realms. Cross-cutting QA is not a domain owner; remaining realms must retain explicit ownership and be mapped at G2.",
+    "Existing means actual code or data use in research only; no production adoption implied. Career reuse of Neighborly is prospective, not existing qualification.",
+    "New candidate metadata, pinned commit IDs, and selected source trees/README evidence reviewed. No new dependency imported or executed; licenses are preliminary, not SBOM clearance.",
+    "Natural Earth and MakeHuman system archive are datasets, not separate Git repositories. Godot, SQLite and Rust toolchain are transversal platform components excluded from count. Lutter, GSG, Open Historia and prior references remain historical separate inventory, not counted here.",
+    "Godot 4.3, Rust 1.85.1, offline PC/Android remain candidate baseline. Evaluate version/MSRV and transitive dependencies before adoption. All canonical facts/commands remain owner-controlled.",
+    "Do not conflate reusable candidate coverage with shipped code coverage. Cost labels P0/P1/P2 are priority, not guaranteed implementation estimates.",
+    "v0.2 corrects 3.3.3 Godot compatibility assertion and Configura source locator; 20 realm mappings are planning leads only, not owner reassignment. Manifest compatibility is not compilation.",
+    "v0.3 replaces old platform constraint; historical candidates retained for traceability. Previously inspected heads are not automatically release pins or accepted. Modern platform itself requires CI and device tests.",
+    "4.8 runtime bridge initializes then editor exits abnormally on Windows/Linux. Direct runtime smoke isolated, editor/export remains open. Work suit quarantined, not qualified.",
+    "Baseline fa7aee7 all eight workflows successful; subsequent cache, Bonsai selector and dialogue/voting tests await CI. No production adoption.",
+    "47dec406 all nine workflows green, including portrait cache and expanded Bonsai selector. Eight of sixteen workstreams have some qualified reuse, not eight complete engines. Demography candidate pending.",
+    "v0.6 market and named-household candidate tests added; no full engine completion. Households are explicitly supplied fictional named members, not statistically synthesized households; country rates remain scenario parameters, not calibrated; persistent owner integration open.",
+    "v0.7 three new source candidates, two new CI jobs. Statistical household fixture uses fictional templates, WPP is reference data not calibrated simulation. Settlement and PD snapshot research candidates, not canonical production persistence.",
+    "v0.8 actual Beankeeper amortization and balanced multi-book journal candidate; no national rates or full owner integration. UN 2026 household workbook located but inaccessible during review; normalized validation only.",
+    "v0.9 one atomic production/payroll/sale cycle added, uses existing market and journal, not canonical world integration. CI pending. Ten of sixteen workstreams with partial qualified reuse unchanged.",
+    "v0.10 supply chain with multi-input production, named PD employment and VAT credits/remittance in atomic tick candidate. Stockpyl inspected reference only, no new dependency. CI pending.",
+    "v0.11 Stockpyl base-stock adaptation, prepaid shipments and explicit contract termination lifecycle. New candidate CI pending; no full canonical owner or disruption route engine claim.",
+    "v0.12 direct Petgraph stable dependency, multimodal routed procurement and corridor-wide outage pause. Eleven candidate workstreams only after green CI; ten previously qualified. No per-leg transport or energy flow solver.",
+    "v0.13 per-segment shipment progress and rerouting, Petgraph power max flow, funded public road milestones and acceptance candidate. 11 of 16 workstreams have partial qualified reuse; new tests pending.",
+    "v0.14 energy derating/production coupling, actual freight surcharge, legacy ETA migration, timed projects and condition maintenance candidate. PyPSA v1.4.0 reference metadata only. New CI pending; 11 partial reuse-qualified workstreams unchanged.",
+    "v0.14.1 fixes edition-2024 gen keyword regression (49569870627); adds explicit legacy project migration and wear/capacity rollback tests. No invented dates or production acceptance.",
+    "v0.15 D05 institutional decision and appropriation reference, Cedar isolated policy candidate. 11 previously qualified workstreams; institution pending.",
+    "v0.16 sector competence and report/assignment lifecycle, transitions source registered, 12 partial qualified workstreams including institutional Cedar baseline; new CI pending.",
+    "v0.17 multichannel reporting using canonical candidate MO/WT reference relations, actual PROV export candidate; 12 partial qualified workstreams unchanged.",
+    "v0.17.1 corrects unique MO recipient failure in 49584100455; reuses CA OCEAN and psychology rows for opt-in deterministic report appraisal, no additional dependency or private profile disclosure. New CI pending.",
+    "v0.17.2 correction validator strict bool regression fixed (49590941134); existing career goals and relationship trust read-only incentive model and observed independent review. No new dependency, no objective truth inference; CI pending.",
+    "v0.18 JA candidate with existing D05/MO/JA, actual transitions and PROV, Catala reference only. 12 partial qualified workstreams; Legal pending.",
+    "v0.19 legal hierarchy/explicit exceptions and disciplinary CL suspension linked to separate overdue correction case. Catala conflicting exception fixture inspected. Legal partially qualified; 13/16, new CI pending.",
+    "v0.20 civil award and partial restitution via existing PF ledger, D05 authority, scope and rollback. 13 partially qualified engines; new CI pending.",
+    "v0.21 fictional criminal allegation and final sentence, time-bounded country-scoped office restriction and rehabilitation; D05 check, existing libraries reused. New CI pending.",
+    "v0.22 existing election registration and appointment check, final judicial vacancy and bounded interim succession. OpenVic government term structure reviewed. Prior criminal CI running; new CI pending."
+  ],
+  "review_baseline": "97590ef6048f2079bf86e0fe53ccb80531b1b5be",
+  "realm_coverage": [
+    {
+      "realm": "WT",
+      "lead": "ENG-01",
+      "scope": "Clock, committed facts, scheduling"
+    },
+    {
+      "realm": "GT",
+      "lead": "ENG-02",
+      "scope": "Geography and pack references"
+    },
+    {
+      "realm": "PD",
+      "lead": "ENG-06",
+      "scope": "Cohorts and demographic flow"
+    },
+    {
+      "realm": "CA",
+      "lead": "ENG-04",
+      "scope": "Character identity, relationship, memory; ENG-03/05/08 are sub-capabilities"
+    },
+    {
+      "realm": "CL",
+      "lead": "ENG-09",
+      "scope": "Offices, mandate and authority"
+    },
+    {
+      "realm": "EP",
+      "lead": "ENG-07",
+      "scope": "Election and party owner"
+    },
+    {
+      "realm": "LG",
+      "lead": "ENG-09",
+      "scope": "Legislative process"
+    },
+    {
+      "realm": "PA",
+      "lead": "ENG-09",
+      "scope": "Administration and task assignment"
+    },
+    {
+      "realm": "JA",
+      "lead": "ENG-10",
+      "scope": "Judgment, review and remedy"
+    },
+    {
+      "realm": "PF",
+      "lead": "ENG-12",
+      "scope": "Fiscal ledger and public expenditure"
+    },
+    {
+      "realm": "MM",
+      "lead": "ENG-11",
+      "scope": "Markets and indicators"
+    },
+    {
+      "realm": "EE",
+      "lead": "ENG-11",
+      "scope": "Enterprise and production"
+    },
+    {
+      "realm": "BM",
+      "lead": "ENG-11",
+      "scope": "Banking and monetary owner; ENG-12 is accounting consumer"
+    },
+    {
+      "realm": "IP",
+      "lead": "ENG-13",
+      "scope": "Public infrastructure and capacities"
+    },
+    {
+      "realm": "MO",
+      "lead": "ENG-15",
+      "scope": "Information/publication/access owner; dialogue only consumes authorized views"
+    },
+    {
+      "realm": "SO",
+      "lead": "ENG-04",
+      "scope": "Civil organizations and collective demand; explicit submodule"
+    },
+    {
+      "realm": "DT",
+      "lead": "ENG-14",
+      "scope": "Treaties and relations"
+    },
+    {
+      "realm": "EC",
+      "lead": "ENG-01",
+      "scope": "Crisis lifecycle orchestration; incident effects stay with respective domain owners"
+    },
+    {
+      "realm": "CN",
+      "lead": "ENG-15",
+      "scope": "Narrative, chronicle and career goals"
+    },
+    {
+      "realm": "SP",
+      "lead": "ENG-01",
+      "scope": "Persistence port; save envelope owner remains distinct"
+    }
+  ],
+  "cross_cutting": {
+    "ENG_03": "CA visual projection, no canonical identity writes",
+    "ENG_05": "CA psychology/intents, no authority",
+    "ENG_08": "CA/CN/PA/EE projections and owner commands",
+    "ENG_16": "QA only"
+  },
+  "qualification": {
+    "status": "BASELINE_API_AND_OFFLINE_QUALIFIED",
+    "selected": [
+      "bonsai",
+      "decimal",
+      "proptest"
+    ],
+    "scope": "isolated research crate, Linux/Windows runtime test, Android aarch64 compile-only, metadata declared license allowlist, lock resolution artifact",
+    "production_gate": "Separate owner approval, verified transitive license texts and vulnerability review, committed lockfile, reproducible offline replay, performance and real Android smoke required.",
+    "proof": {
+      "revision": "fa7aee7969f0f31dca02fce104f4142c746b9aab",
+      "run": 49548269676,
+      "scope": "Bonsai single-action, rust_decimal minor units, proptest; Linux/Windows and ARM64 library compile-only"
+    },
+    "domain_proof": {
+      "revision": "47dec40665118bf4a7c1517185a04903033d8ddd",
+      "run": 49551511191,
+      "scope": "Dialogue Manager 4.2 branching/resume, Pref Voting plurality/Borda fixtures; no country law or canonical dialogue integration"
+    },
+    "demographic_proof": {
+      "revision": "b7e62acb6712ccb28980d179d57cb1a10026fff5",
+      "run": 49555228574,
+      "scope": "Actual SynthPop IPF nine iterations and Mesa 3.5.4 six snapshots matched Rust; 2000 to 2009"
+    },
+    "market_proof": {
+      "revision": "8512341c6eb62e913b75f4eae3f3f488502ee998",
+      "run": 49559101555,
+      "scope": "OpenVic-inspired exact market and household unit tests passed Linux/Windows; remaining unrelated workflows at time of review not all complete"
+    },
+    "closure_proof": {
+      "revision": "bbc105f37bf55232960b91fef8318b74505e8d98",
+      "run": 49560113384,
+      "scope": "500 synthetic households/1100 persons, 474 WPP rows/237 areas, atomic settlement and population reopen tests, offline pass"
+    },
+    "finance_proof": {
+      "revision": "4c9ed80de59dabba786cf244036ed62f312a9e4b",
+      "run": 49561104963,
+      "scope": "six settlement tests passed including tax, loan, FX, offline replay; all five domain jobs green"
+    },
+    "production_proof": {
+      "revision": "4fa83ae3d35ca6a6532d6b19bb16ecf7c73d4b5f",
+      "run": 49561908927,
+      "scope": "ten settlement tests passed twice, five domain jobs green; Android still running at review"
+    },
+    "supply_proof": {
+      "revision": "ced4fd75902a29b6765a98f6b17722f2d33639e3",
+      "run": 49562953588,
+      "scope": "all nine workflows green, integrated supply chain and employment/VAT fixtures"
+    },
+    "logistics_proof": {
+      "revision": "b77b01004b055f66008e8ab10473fe2319771953",
+      "run": 49565378966,
+      "scope": "five domain jobs green, shipment and termination fixtures; Android still running at review"
+    },
+    "infrastructure_proof": {
+      "revision": "6ea6abed2c0c0450eb70beb1c023ae99e782678d",
+      "run": 49566453065,
+      "domain_run": 49566453278,
+      "scope": "Petgraph routing and routed procurement qualified, Android not yet confirmed at review"
+    },
+    "infrastructure_closure_proof": {
+      "revision": "1190e362d40d403ec001560dc05fd65da6cf112c",
+      "run": 49567301950,
+      "scope": "nine workflows green including segment routing, power flow and project acceptance"
+    },
+    "infrastructure_corrective_proof": {
+      "revision": "b6bfba281d5cad40191eb323ffd2f54f86c11a76",
+      "run": 49571665635,
+      "scope": "all nine workflows green including Android and corrective tests"
+    },
+    "institution_proof": {
+      "revision": "0f5414a2a6c44473930d071a378f0093ce22189e",
+      "run": 49576534445,
+      "scope": "six domain jobs green, Cedar test twice including offline and D05 qualification; all nine workflows green"
+    },
+    "administrative_proof": {
+      "revision": "a3f3f1f7ba4879e06d625e5058c12ec635d527ca",
+      "run": 49581449392,
+      "scope": "nine workflows green"
+    },
+    "reporting_proof": {
+      "revision": "9bedc52b889028c28e226888e92a5fde4d258de2",
+      "run": 49593904328,
+      "scope": "nine workflows green including multi-channel, CA profile incentives and independent review"
+    },
+    "justice_proof": {
+      "revision": "a67e330a1f95847905fe5421f624a9f109224daa",
+      "run": 49596771312,
+      "scope": "six domain jobs green including JA evidence, hearing, appeal and correction; eight workflows confirmed green, Android pending at observation"
+    },
+    "legal_discipline_proof": {
+      "revision": "882028b8e5792008cb4d0d3e92dda4d2ebda26ee",
+      "run": 49597848042,
+      "scope": "all nine workflows green, including CL suspension and legal hierarchy"
+    },
+    "civil_restitution_proof": {
+      "revision": "a03705feea6afba27b4e42364a88f8347c5b8f6c",
+      "run": 49599804139,
+      "scope": "all nine workflows green, capped award, partial payments, rollback, PF journal reconciliation"
+    }
+  },
+  "platform": {
+    "godot": "4.8-stable",
+    "rust": "1.100.1",
+    "gdext": "0.5.6",
+    "gdext_api": "4.7",
+    "android_sdk": 36,
+    "android_ndk": "29.0.14206865",
+    "policy": "modern supported stable first; no pre-release or unverified production adoption"
+  }
+}

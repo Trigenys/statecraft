@@ -1,0 +1,115 @@
+{
+  "cases": 128,
+  "experimentRuns": 768,
+  "baselineReplay": 128,
+  "agency": {
+    "dfsNodes": 2032,
+    "dfsLeaves": 1520,
+    "decisionRoots": 6,
+    "meaningfulRoots": 3,
+    "uniqueBranchSets": 12,
+    "mctsRuns": 96,
+    "mctsReplays": 96,
+    "mctsExpansions": 4856,
+    "mctsScore": 68.5,
+    "mixedScore": 69,
+    "limits": "DFS months 9–12 on eight roots; UCT 64 iterations, eight seeds, full-state diagnostic oracle, illustrative scalar reward"
+  },
+  "emergence": {
+    "causalNodes": 12484,
+    "causalEdges": 2451,
+    "deliveries": 366,
+    "materialDivergence": 113,
+    "pairedCases": 128,
+    "historyDivergence": 62,
+    "historyCases": 64
+  },
+  "replayability": {
+    "distinctSignatures": 489,
+    "entropyBits": 8.830324293051957,
+    "distinctMaterialOutcomes": 8,
+    "materialEntropyBits": 2.4552519696052695,
+    "meanPairedSceneEditDistance": 0
+  },
+  "balance": {
+    "objectives": [
+      "service",
+      "remaining budget",
+      "Noor heard-minus-unanswered",
+      "negative pending requests"
+    ],
+    "stats": {
+      "repair-first": {
+        "runs": 128,
+        "sums": [
+          207,
+          201,
+          408,
+          -137
+        ],
+        "repairs": 183,
+        "pareto": 118
+      },
+      "dialogue": {
+        "runs": 128,
+        "sums": [
+          70,
+          384,
+          408,
+          -137
+        ],
+        "repairs": 0,
+        "pareto": 128
+      },
+      "defer": {
+        "runs": 128,
+        "sums": [
+          70,
+          384,
+          -233,
+          -332
+        ],
+        "repairs": 0,
+        "pareto": 0
+      },
+      "delegate": {
+        "runs": 128,
+        "sums": [
+          70,
+          384,
+          128,
+          -141
+        ],
+        "repairs": 0,
+        "pareto": 11
+      },
+      "decline": {
+        "runs": 128,
+        "sums": [
+          70,
+          384,
+          128,
+          -141
+        ],
+        "repairs": 0,
+        "pareto": 11
+      },
+      "mixed": {
+        "runs": 128,
+        "sums": [
+          207,
+          201,
+          408,
+          -137
+        ],
+        "repairs": 183,
+        "pareto": 118
+      }
+    },
+    "orderedDominancePairs": 720,
+    "limits": "No calibrated objective weights or universal dominance claim; Pareto per seed/history across six fixed policies"
+  },
+  "gameFeel": {
+    "status": "HUMAN_TEST_REQUIRED"
+  }
+}

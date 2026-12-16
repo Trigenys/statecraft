@@ -1,0 +1,8 @@
+config_version=5
+[application]
+config/name="Statecraft dialogue qualification"
+config/features=PackedStringArray("4.8","GL Compatibility")
+[autoload]
+DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
+[rendering]
+renderer/rendering_method="gl_compatibility"

@@ -6,3 +6,23 @@ Open index.html offline. Run node qualify.mjs in this folder for reproducible ch
 Compare seed 42 then a different seed, and compare the two pasts holding choices fixed. Observe whether actors feel autonomous, idle months feel meaningful, scene recurrence is understandable, and whether choices feel consequential. Ask participants to explain what happened without showing internal requests or diagnostic memory. Record actual duration, repetition, comprehension and desire to continue. No participants or browser tests yet.
 ## Limitations
 NPC agendas are lightweight heuristics, not full personalities; delegation resolves a request administratively in this prototype, not a fully simulated mission. Decline is stored but has no general downstream rule; only Noor heard/unanswered affects future request type. No long-term economy, elections, country rules or generative dialogue. Do not equate different scene orders with different satisfying stories. Keep the 12-month experiment bounded. Next design review should assess this against LAB01/02 before expanding the engine; P04/P05/P06/P07 remain unfinished.
+
+## Correction de phase et expérience maintenance
+Le cycle READY → AWAIT_ACTION → READY/ENDED exige exactement un reçu par mois, y compris les mois calmes. L'interface propose une expérience facultative, désactivée par défaut : autorisation fictive préexistante de deux maintenances maximum, coût d'une unité, réception au mois suivant, service plafonné à 2. Aucun nouveau crédit ni acte légal implicite. Les paramètres sont illustratifs. Les règles historiques restent le contrôle; voir ../qualification/algorithm-report.json.
+
+## Feedback mode
+Optional checkbox now selects feedback, while API true still selects previous maintenance-only experiment. Monthly service-derived activity proxy, bounded pressure with hysteresis, eligible actor initiatives from public observations and budget. Fictional coefficients, no tax/cash generation. Existing algorithms report unchanged. Run ../qualification/feedback.mjs with Node.
+
+## Personality mode
+Optional checkbox selects personality; prior API modes unchanged. Four illustrative slow traits, stress, cooperation expectation, explicit public/private observations, deduplication by actor/source/rule, one monthly trait revision cap per axis. NPC initiative utility with no-op; player options unchanged by personality. Player values remain fixed in fixture; no political ideology inference. Private NPC diagnostics only in export. Node qualification: ../qualification/personality.mjs.
+
+## Plasticity mode
+The checkbox now selects plasticity; previous API modes remain. Six individual coefficients, 16 fictional type labels used as starting presets, deterministic individual variation, fixed-point carry, bounded trait updates and adaptation of plasticity. Player selects initial archetype only, legal options remain independent of profile. Run ../qualification/plasticity.mjs. No empirical MBTI speed inference or political identity assignment.
+
+## OCEAN mode
+Checkbox selects OCEAN. Existing API modes remain. The five continuous traits replace the four provisional axes in this mode; the same plasticity integrator handles all five. Neuroticism is emotional reactivity, not current stress or a diagnosis. The 16 labels are fictional starting presets with independent individual variation; no empirical MBTI mapping. Player options unchanged. Run ../qualification/ocean.mjs.
+
+## OCEAN v4
+Checkbox selects OCEAN v4 with role-bound utility for four NPCs, wait option, two evolving fictional priority weights, explicit player priority choice, deterministic local command-replay save. Previous modes unchanged. Five configurations compared on training seeds; selected moderate, separate holdout measured. No production storage or human balancing. Run ../qualification/complete.mjs. Local saves are browser-origin dependent and may be unavailable for file URLs. No cloud synchronization.
+
+Calibration separates unavailable choices from voluntary waiting; pacing feasibility checked on held-out scenarios. Browser smoke scripted in CI; run independently before claiming pass.

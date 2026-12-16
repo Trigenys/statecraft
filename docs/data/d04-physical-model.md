@@ -1,0 +1,2 @@
+# D04 — modèle physique candidat v0.1
+See db/schema/README.md, physical-map.json and schema-summary.json. Source MLD v0.8. Generated all 150 domain relations, migration runner and 16-table native proof. 39 open fields and 86 owner contracts remain explicit; full schema SQL not yet executed natively. No D02 ratification, no A01 closure, no D04 acceptance, no production deployment. D05 will qualify multi-row minima, temporal exclusion, causal order and actual owner transactions, fixed precision and query workloads.

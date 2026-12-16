@@ -1,0 +1,476 @@
+{
+  "algorithms": {
+    "cases": 128,
+    "experimentRuns": 768,
+    "baselineReplay": 128,
+    "agency": {
+      "dfsNodes": 2212,
+      "dfsLeaves": 1664,
+      "decisionRoots": 6,
+      "meaningfulRoots": 4,
+      "uniqueBranchSets": 14,
+      "mctsRuns": 96,
+      "mctsReplays": 96,
+      "mctsExpansions": 4871,
+      "mctsScore": 68.5,
+      "mixedScore": 68.5,
+      "limits": "DFS months 9–12 on eight roots; UCT 64 iterations, eight seeds, full-state diagnostic oracle, illustrative scalar reward"
+    },
+    "emergence": {
+      "causalNodes": 32912,
+      "causalEdges": 29951,
+      "deliveries": 362,
+      "materialDivergence": 113,
+      "pairedCases": 128,
+      "historyDivergence": 54,
+      "historyCases": 64
+    },
+    "replayability": {
+      "distinctSignatures": 493,
+      "entropyBits": 8.844672665459058,
+      "distinctMaterialOutcomes": 8,
+      "materialEntropyBits": 2.473412742007643,
+      "meanPairedSceneEditDistance": 3.8828125
+    },
+    "balance": {
+      "objectives": [
+        "service",
+        "remaining budget",
+        "Noor heard-minus-unanswered",
+        "negative pending requests"
+      ],
+      "stats": {
+        "repair-first": {
+          "runs": 128,
+          "sums": [
+            205,
+            203,
+            422,
+            -227
+          ],
+          "repairs": 181,
+          "pareto": 118
+        },
+        "dialogue": {
+          "runs": 128,
+          "sums": [
+            70,
+            384,
+            599,
+            -284
+          ],
+          "repairs": 0,
+          "pareto": 128
+        },
+        "defer": {
+          "runs": 128,
+          "sums": [
+            70,
+            384,
+            -374,
+            -473
+          ],
+          "repairs": 0,
+          "pareto": 0
+        },
+        "delegate": {
+          "runs": 128,
+          "sums": [
+            70,
+            384,
+            128,
+            -289
+          ],
+          "repairs": 0,
+          "pareto": 6
+        },
+        "decline": {
+          "runs": 128,
+          "sums": [
+            70,
+            384,
+            128,
+            -289
+          ],
+          "repairs": 0,
+          "pareto": 6
+        },
+        "mixed": {
+          "runs": 128,
+          "sums": [
+            205,
+            203,
+            422,
+            -227
+          ],
+          "repairs": 181,
+          "pareto": 118
+        }
+      },
+      "orderedDominancePairs": 730,
+      "limits": "No calibrated objective weights or universal dominance claim; Pareto per seed/history across six fixed policies"
+    },
+    "gameFeel": {
+      "status": "HUMAN_TEST_REQUIRED"
+    }
+  },
+  "feedback": {
+    "cases": 128,
+    "pairedNarrative": 100,
+    "eligibleSingleActionCases": 113,
+    "changedScenes": 90,
+    "changedPressure": 75,
+    "changedActivity": 113,
+    "changedBudget": 113,
+    "feedbackRequests": 729,
+    "multiParent": 3417,
+    "quiet": 253,
+    "clippedPressureUpdates": 2173,
+    "kinds": {
+      "trade-pressure": 386,
+      "budget-pressure": 128,
+      "service-hearing": 197,
+      "recovery-dialogue": 18
+    },
+    "sample": [
+      {
+        "seed": 0,
+        "history": "reference",
+        "month": 6,
+        "repair": {
+          "service": 2,
+          "budget": 2,
+          "pressure": 0,
+          "scenes": [
+            [
+              1,
+              "amina",
+              "independent-review"
+            ],
+            [
+              3,
+              "estelle",
+              "accounts-review"
+            ],
+            [
+              4,
+              "marc",
+              "technical-report"
+            ],
+            [
+              5,
+              "estelle",
+              "accounts-review"
+            ],
+            [
+              6,
+              "marc",
+              "technical-alert"
+            ],
+            [
+              7,
+              "amina",
+              "mediation"
+            ],
+            [
+              11,
+              "amina",
+              "mediation"
+            ],
+            [
+              12,
+              "marc",
+              "technical-report"
+            ]
+          ]
+        },
+        "dialogue": {
+          "service": 1,
+          "budget": 3,
+          "pressure": 6,
+          "scenes": [
+            [
+              1,
+              "amina",
+              "independent-review"
+            ],
+            [
+              3,
+              "estelle",
+              "accounts-review"
+            ],
+            [
+              4,
+              "marc",
+              "technical-report"
+            ],
+            [
+              5,
+              "estelle",
+              "accounts-review"
+            ],
+            [
+              6,
+              "marc",
+              "technical-alert"
+            ],
+            [
+              7,
+              "amina",
+              "mediation"
+            ],
+            [
+              8,
+              "noor",
+              "trade-pressure"
+            ],
+            [
+              11,
+              "noor",
+              "trade-pressure"
+            ],
+            [
+              12,
+              "amina",
+              "mediation"
+            ]
+          ]
+        }
+      },
+      {
+        "seed": 0,
+        "history": "dialogue",
+        "month": 6,
+        "repair": {
+          "service": 2,
+          "budget": 2,
+          "pressure": 0,
+          "scenes": [
+            [
+              1,
+              "amina",
+              "independent-review"
+            ],
+            [
+              3,
+              "estelle",
+              "accounts-review"
+            ],
+            [
+              4,
+              "marc",
+              "technical-report"
+            ],
+            [
+              5,
+              "estelle",
+              "accounts-review"
+            ],
+            [
+              6,
+              "marc",
+              "technical-alert"
+            ],
+            [
+              7,
+              "amina",
+              "mediation"
+            ],
+            [
+              11,
+              "amina",
+              "mediation"
+            ],
+            [
+              12,
+              "marc",
+              "technical-report"
+            ]
+          ]
+        },
+        "dialogue": {
+          "service": 1,
+          "budget": 3,
+          "pressure": 6,
+          "scenes": [
+            [
+              1,
+              "amina",
+              "independent-review"
+            ],
+            [
+              3,
+              "estelle",
+              "accounts-review"
+            ],
+            [
+              4,
+              "marc",
+              "technical-report"
+            ],
+            [
+              5,
+              "estelle",
+              "accounts-review"
+            ],
+            [
+              6,
+              "marc",
+              "technical-alert"
+            ],
+            [
+              7,
+              "amina",
+              "mediation"
+            ],
+            [
+              8,
+              "noor",
+              "trade-pressure"
+            ],
+            [
+              11,
+              "noor",
+              "trade-pressure"
+            ],
+            [
+              12,
+              "amina",
+              "mediation"
+            ]
+          ]
+        }
+      },
+      {
+        "seed": 1,
+        "history": "reference",
+        "month": 3,
+        "repair": {
+          "service": 1,
+          "budget": 2,
+          "pressure": 6,
+          "scenes": [
+            [
+              1,
+              "amina",
+              "independent-review"
+            ],
+            [
+              3,
+              "marc",
+              "technical-alert"
+            ],
+            [
+              4,
+              "noor",
+              "unresolved-complaint"
+            ],
+            [
+              5,
+              "estelle",
+              "accounts-review"
+            ],
+            [
+              6,
+              "amina",
+              "mediation"
+            ],
+            [
+              7,
+              "marc",
+              "technical-alert"
+            ],
+            [
+              8,
+              "estelle",
+              "accounts-review"
+            ],
+            [
+              9,
+              "noor",
+              "trade-pressure"
+            ],
+            [
+              10,
+              "amina",
+              "service-hearing"
+            ],
+            [
+              11,
+              "noor",
+              "trade-pressure"
+            ],
+            [
+              12,
+              "amina",
+              "service-hearing"
+            ]
+          ]
+        },
+        "dialogue": {
+          "service": 0,
+          "budget": 3,
+          "pressure": 6,
+          "scenes": [
+            [
+              1,
+              "amina",
+              "independent-review"
+            ],
+            [
+              3,
+              "marc",
+              "technical-alert"
+            ],
+            [
+              4,
+              "noor",
+              "unresolved-complaint"
+            ],
+            [
+              5,
+              "estelle",
+              "accounts-review"
+            ],
+            [
+              6,
+              "noor",
+              "trade-pressure"
+            ],
+            [
+              7,
+              "marc",
+              "technical-alert"
+            ],
+            [
+              8,
+              "noor",
+              "trade-pressure"
+            ],
+            [
+              9,
+              "estelle",
+              "accounts-review"
+            ],
+            [
+              10,
+              "noor",
+              "trade-pressure"
+            ],
+            [
+              11,
+              "amina",
+              "service-hearing"
+            ],
+            [
+              12,
+              "noor",
+              "trade-pressure"
+            ]
+          ]
+        }
+      }
+    ],
+    "limits": "Synthetic activity index and pressure are local proxies, not actual economic or opinion models. Single action intervention at first eligible repair, then same respond-if-scene policy. Narrative differences can include timing."
+  }
+}

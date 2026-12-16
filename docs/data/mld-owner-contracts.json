@@ -1,0 +1,542 @@
+{
+  "resolved": [
+    {
+      "relation": "demographic_flow",
+      "field": "effective_at",
+      "source": "DC-01/RG-03",
+      "disposition": "CANDIDATE_CONTRACT",
+      "domain": {
+        "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+        "source": "DC-01/RG-03"
+      },
+      "presence": "REQUIRED_CANDIDATE"
+    },
+    {
+      "relation": "mandate_status_history",
+      "field": "effective_at",
+      "source": "DC-02/RG-07",
+      "disposition": "CANDIDATE_CONTRACT",
+      "domain": {
+        "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+        "source": "DC-02/RG-07"
+      },
+      "presence": "REQUIRED_CANDIDATE"
+    },
+    {
+      "relation": "certified_result",
+      "field": "certified_at",
+      "source": "RG-06/RG-17",
+      "disposition": "CANDIDATE_CONTRACT",
+      "domain": {
+        "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+        "source": "RG-06/RG-17"
+      },
+      "presence": "REQUIRED_CANDIDATE"
+    },
+    {
+      "relation": "campaign_commitment",
+      "field": "promised_at",
+      "source": "DC-04",
+      "disposition": "CANDIDATE_CONTRACT",
+      "domain": {
+        "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+        "source": "DC-04"
+      },
+      "presence": "REQUIRED_CANDIDATE"
+    },
+    {
+      "relation": "enacted_act",
+      "field": "adopted_at",
+      "source": "SM-05/RG-07",
+      "disposition": "CANDIDATE_CONTRACT",
+      "domain": {
+        "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+        "source": "SM-05/RG-07"
+      },
+      "presence": "REQUIRED_CANDIDATE"
+    },
+    {
+      "relation": "case",
+      "field": "opened_at",
+      "source": "MC-Case",
+      "disposition": "CANDIDATE_CONTRACT",
+      "domain": {
+        "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+        "source": "MC-Case"
+      },
+      "presence": "REQUIRED_CANDIDATE"
+    },
+    {
+      "relation": "case_file",
+      "field": "filed_at",
+      "source": "MC-CaseFile",
+      "disposition": "CANDIDATE_CONTRACT",
+      "domain": {
+        "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+        "source": "MC-CaseFile"
+      },
+      "presence": "REQUIRED_CANDIDATE"
+    },
+    {
+      "relation": "publication",
+      "field": "published_at",
+      "source": "DC-03/RG-05",
+      "disposition": "CANDIDATE_CONTRACT",
+      "domain": {
+        "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+        "source": "DC-03/RG-05"
+      },
+      "presence": "REQUIRED_CANDIDATE"
+    },
+    {
+      "relation": "allocation_delivery",
+      "field": "effective_at",
+      "source": "RG-22",
+      "disposition": "CANDIDATE_CONTRACT",
+      "domain": {
+        "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+        "source": "RG-22"
+      },
+      "presence": "REQUIRED_CANDIDATE"
+    },
+    {
+      "relation": "asset_incident_impact",
+      "field": "effective_at",
+      "source": "RG-24",
+      "disposition": "CANDIDATE_CONTRACT",
+      "domain": {
+        "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+        "source": "RG-24"
+      },
+      "presence": "REQUIRED_CANDIDATE"
+    },
+    {
+      "relation": "delegation",
+      "field": "offered_at",
+      "source": "DC-07",
+      "disposition": "CANDIDATE_CONTRACT",
+      "domain": {
+        "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+        "source": "DC-07"
+      },
+      "presence": "REQUIRED_CANDIDATE"
+    },
+    {
+      "relation": "delegation",
+      "field": "expires_at",
+      "source": "DC-07",
+      "disposition": "CANDIDATE_CONTRACT",
+      "domain": {
+        "rule": "Nonnegative logical instant; owner records occurrence, not wall-clock",
+        "source": "DC-07"
+      },
+      "presence": "REQUIRED_CANDIDATE"
+    },
+    {
+      "relation": "membership",
+      "field": "status",
+      "source": "SM-01; membership record lifecycle applicability pending",
+      "disposition": "CANDIDATE_CONTRACT",
+      "domain": {
+        "values": [
+          "NONE",
+          "REQUESTED",
+          "MEMBER",
+          "REFUSED",
+          "EXITED"
+        ],
+        "source": "SM-01; membership record lifecycle applicability pending"
+      },
+      "presence": "REQUIRED_CANDIDATE"
+    },
+    {
+      "relation": "relationship_modifier",
+      "field": "dimension",
+      "source": "REL-01..08",
+      "disposition": "CANDIDATE_CONTRACT",
+      "domain": {
+        "values": [
+          "AFFINITY",
+          "TRUST",
+          "COMPETENCE_RESPECT",
+          "IDEOLOGICAL_COMPATIBILITY"
+        ],
+        "source": "REL-01..08"
+      },
+      "presence": "REQUIRED_CANDIDATE"
+    },
+    {
+      "relation": "posting",
+      "field": "side",
+      "source": "RG-08; MC-Posting",
+      "disposition": "CANDIDATE_CONTRACT",
+      "domain": {
+        "values": [
+          "DEBIT",
+          "CREDIT"
+        ],
+        "source": "RG-08; MC-Posting"
+      },
+      "presence": "REQUIRED_CANDIDATE"
+    },
+    {
+      "relation": "order",
+      "field": "side",
+      "source": "MC-Order; RG-11",
+      "disposition": "CANDIDATE_CONTRACT",
+      "domain": {
+        "values": [
+          "SUPPLY",
+          "DEMAND"
+        ],
+        "source": "MC-Order; RG-11"
+      },
+      "presence": "REQUIRED_CANDIDATE"
+    },
+    {
+      "relation": "production_movement",
+      "field": "direction",
+      "source": "MC-ProductionMovement; RG-22",
+      "disposition": "CANDIDATE_CONTRACT",
+      "domain": {
+        "values": [
+          "INPUT_CONSUMED",
+          "OUTPUT_PRODUCED"
+        ],
+        "source": "MC-ProductionMovement; RG-22"
+      },
+      "presence": "REQUIRED_CANDIDATE"
+    },
+    {
+      "relation": "result_allocation",
+      "field": "votes",
+      "source": "RG-17",
+      "disposition": "CANDIDATE_CONTRACT",
+      "domain": {
+        "rule": "Exact nonnegative vote weight; same representation as certified tally, scale and reconciliation per pack",
+        "source": "RG-17"
+      },
+      "presence": "REQUIRED_CANDIDATE"
+    },
+    {
+      "relation": "reference_dataset",
+      "field": "as_of",
+      "source": "MC-ReferenceDataset",
+      "disposition": "CANDIDATE_CONTRACT",
+      "domain": {
+        "rule": "Reference instant, distinct from simulated tick; dataset-specific precision/unknown date policy pending",
+        "source": "MC-ReferenceDataset"
+      },
+      "presence": "REQUIRED_CANDIDATE"
+    }
+  ],
+  "guards": [
+    {
+      "relation": "cohort",
+      "association": "MA-015",
+      "target": "territory",
+      "packColumns": [
+        "territory_pack_id",
+        "territory_version"
+      ],
+      "ownerPath": [
+        "MA-014"
+      ],
+      "ownerKey": [
+        "world_id",
+        "country_instance_id",
+        "country_pack_manifest_002_pack_id",
+        "country_pack_manifest_002_version"
+      ],
+      "status": "CANDIDATE_GUARD",
+      "scope": "local country slice only; cross-border or shared catalogs require separate qualified contract"
+    },
+    {
+      "relation": "election",
+      "association": "MA-054",
+      "target": "constituency",
+      "packColumns": [
+        "constituency_054_pack_id",
+        "constituency_054_version"
+      ],
+      "ownerPath": [
+        "MA-053",
+        "MA-035"
+      ],
+      "ownerKey": [
+        "world_id",
+        "country_instance_id",
+        "country_pack_manifest_002_pack_id",
+        "country_pack_manifest_002_version"
+      ],
+      "status": "CANDIDATE_GUARD",
+      "scope": "local country slice only; cross-border or shared catalogs require separate qualified contract"
+    },
+    {
+      "relation": "market",
+      "association": "MA-179",
+      "target": "product_definition",
+      "packColumns": [
+        "product_definition_179_pack_id",
+        "product_definition_179_version"
+      ],
+      "ownerPath": [
+        "PACK-PIN-market"
+      ],
+      "ownerKey": [
+        "world_id",
+        "country_instance_id",
+        "country_pack_manifest_002_pack_id",
+        "country_pack_manifest_002_version"
+      ],
+      "status": "CANDIDATE_GUARD",
+      "scope": "local country slice only; cross-border or shared catalogs require separate qualified contract"
+    },
+    {
+      "relation": "enterprise",
+      "association": "MC-Enterprise.territoryRef",
+      "target": "territory",
+      "packColumns": [
+        "territory_pack_id",
+        "territory_version"
+      ],
+      "ownerPath": [
+        "PACK-PIN-enterprise"
+      ],
+      "ownerKey": [
+        "world_id",
+        "country_instance_id",
+        "country_pack_manifest_002_pack_id",
+        "country_pack_manifest_002_version"
+      ],
+      "status": "CANDIDATE_GUARD",
+      "scope": "local country slice only; cross-border or shared catalogs require separate qualified contract"
+    },
+    {
+      "relation": "inventory",
+      "association": "MA-176",
+      "target": "product_definition",
+      "packColumns": [
+        "product_definition_176_pack_id",
+        "product_definition_176_version"
+      ],
+      "ownerPath": [
+        "MA-107",
+        "PACK-PIN-enterprise"
+      ],
+      "ownerKey": [
+        "world_id",
+        "country_instance_id",
+        "country_pack_manifest_002_pack_id",
+        "country_pack_manifest_002_version"
+      ],
+      "status": "CANDIDATE_GUARD",
+      "scope": "local country slice only; cross-border or shared catalogs require separate qualified contract"
+    },
+    {
+      "relation": "public_asset",
+      "association": "MC-PublicAsset.territoryRef",
+      "target": "territory",
+      "packColumns": [
+        "territory_pack_id",
+        "territory_version"
+      ],
+      "ownerPath": [
+        "PACK-PIN-public_asset"
+      ],
+      "ownerKey": [
+        "world_id",
+        "country_instance_id",
+        "country_pack_manifest_002_pack_id",
+        "country_pack_manifest_002_version"
+      ],
+      "status": "CANDIDATE_GUARD",
+      "scope": "local country slice only; cross-border or shared catalogs require separate qualified contract"
+    },
+    {
+      "relation": "scene_instance",
+      "association": "MA-143",
+      "target": "storylet_template",
+      "packColumns": [
+        "template_pack_id",
+        "template_version"
+      ],
+      "ownerPath": [
+        "PACK-PIN-scene_instance"
+      ],
+      "ownerKey": [
+        "world_id",
+        "country_instance_id",
+        "country_pack_manifest_002_pack_id",
+        "country_pack_manifest_002_version"
+      ],
+      "status": "CANDIDATE_GUARD",
+      "scope": "local country slice only; cross-border or shared catalogs require separate qualified contract"
+    },
+    {
+      "relation": "production_movement",
+      "association": "MA-178",
+      "target": "product_definition",
+      "packColumns": [
+        "product_definition_178_pack_id",
+        "product_definition_178_version"
+      ],
+      "ownerPath": [
+        "MA-177",
+        "MA-108",
+        "PACK-PIN-enterprise"
+      ],
+      "ownerKey": [
+        "world_id",
+        "country_instance_id",
+        "country_pack_manifest_002_pack_id",
+        "country_pack_manifest_002_version"
+      ],
+      "status": "CANDIDATE_GUARD",
+      "scope": "local country slice only; cross-border or shared catalogs require separate qualified contract"
+    },
+    {
+      "relation": "link_ma_037_territory_jurisdiction",
+      "association": "MA-037",
+      "target": "territory",
+      "packColumns": [
+        "left_pack_id",
+        "left_version"
+      ],
+      "ownerPath": [
+        "MA-037:jurisdiction",
+        "MA-036"
+      ],
+      "ownerKey": [
+        "world_id",
+        "country_instance_id",
+        "country_pack_manifest_002_pack_id",
+        "country_pack_manifest_002_version"
+      ],
+      "status": "CANDIDATE_GUARD",
+      "scope": "local country slice only; cross-border or shared catalogs require separate qualified contract"
+    }
+  ],
+  "remainingByRealm": {
+    "WT": {
+      "total": 10,
+      "PRESENCE_OR_DOMAIN": 7,
+      "REFERENCE_TARGET": 2,
+      "VALUE_CONTRACT": 1
+    },
+    "GT": {
+      "total": 8,
+      "PRESENCE_OR_DOMAIN": 5,
+      "REFERENCE_TARGET": 3,
+      "VALUE_CONTRACT": 0
+    },
+    "PD": {
+      "total": 3,
+      "PRESENCE_OR_DOMAIN": 2,
+      "REFERENCE_TARGET": 1,
+      "VALUE_CONTRACT": 0
+    },
+    "CA": {
+      "total": 13,
+      "PRESENCE_OR_DOMAIN": 9,
+      "REFERENCE_TARGET": 3,
+      "VALUE_CONTRACT": 1
+    },
+    "CL": {
+      "total": 4,
+      "PRESENCE_OR_DOMAIN": 1,
+      "REFERENCE_TARGET": 3,
+      "VALUE_CONTRACT": 0
+    },
+    "EP": {
+      "total": 18,
+      "PRESENCE_OR_DOMAIN": 16,
+      "REFERENCE_TARGET": 1,
+      "VALUE_CONTRACT": 1
+    },
+    "LG": {
+      "total": 15,
+      "PRESENCE_OR_DOMAIN": 14,
+      "REFERENCE_TARGET": 1,
+      "VALUE_CONTRACT": 0
+    },
+    "PA": {
+      "total": 11,
+      "PRESENCE_OR_DOMAIN": 9,
+      "REFERENCE_TARGET": 2,
+      "VALUE_CONTRACT": 0
+    },
+    "JA": {
+      "total": 11,
+      "PRESENCE_OR_DOMAIN": 11,
+      "REFERENCE_TARGET": 0,
+      "VALUE_CONTRACT": 0
+    },
+    "PF": {
+      "total": 9,
+      "PRESENCE_OR_DOMAIN": 8,
+      "REFERENCE_TARGET": 1,
+      "VALUE_CONTRACT": 0
+    },
+    "MM": {
+      "total": 9,
+      "PRESENCE_OR_DOMAIN": 9,
+      "REFERENCE_TARGET": 0,
+      "VALUE_CONTRACT": 0
+    },
+    "EE": {
+      "total": 5,
+      "PRESENCE_OR_DOMAIN": 5,
+      "REFERENCE_TARGET": 0,
+      "VALUE_CONTRACT": 0
+    },
+    "BM": {
+      "total": 4,
+      "PRESENCE_OR_DOMAIN": 3,
+      "REFERENCE_TARGET": 1,
+      "VALUE_CONTRACT": 0
+    },
+    "IP": {
+      "total": 6,
+      "PRESENCE_OR_DOMAIN": 5,
+      "REFERENCE_TARGET": 0,
+      "VALUE_CONTRACT": 1
+    },
+    "MO": {
+      "total": 6,
+      "PRESENCE_OR_DOMAIN": 4,
+      "REFERENCE_TARGET": 1,
+      "VALUE_CONTRACT": 1
+    },
+    "SO": {
+      "total": 8,
+      "PRESENCE_OR_DOMAIN": 8,
+      "REFERENCE_TARGET": 0,
+      "VALUE_CONTRACT": 0
+    },
+    "DT": {
+      "total": 10,
+      "PRESENCE_OR_DOMAIN": 9,
+      "REFERENCE_TARGET": 1,
+      "VALUE_CONTRACT": 0
+    },
+    "EC": {
+      "total": 6,
+      "PRESENCE_OR_DOMAIN": 5,
+      "REFERENCE_TARGET": 1,
+      "VALUE_CONTRACT": 0
+    },
+    "CN": {
+      "total": 9,
+      "PRESENCE_OR_DOMAIN": 7,
+      "REFERENCE_TARGET": 0,
+      "VALUE_CONTRACT": 2
+    },
+    "SP": {
+      "total": 4,
+      "PRESENCE_OR_DOMAIN": 4,
+      "REFERENCE_TARGET": 0,
+      "VALUE_CONTRACT": 0
+    }
+  }
+}

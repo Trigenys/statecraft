@@ -1,0 +1,67 @@
+{
+  "status": "CANDIDATE_NOT_LEGAL_PACK",
+  "bbox": [
+    3,
+    -2,
+    21,
+    16
+  ],
+  "crs": "EPSG:4326",
+  "layers": [
+    {
+      "id": "countries-50m",
+      "scale": "50m",
+      "theme": "countries",
+      "url": "https://naturalearth.s3.amazonaws.com/50m_cultural/ne_50m_admin_0_countries.zip",
+      "license": "Public domain; Natural Earth"
+    },
+    {
+      "id": "rivers-50m",
+      "scale": "50m",
+      "theme": "rivers",
+      "url": "https://naturalearth.s3.amazonaws.com/50m_physical/ne_50m_rivers_lake_centerlines.zip",
+      "license": "Public domain; Natural Earth"
+    },
+    {
+      "id": "places-50m",
+      "scale": "50m",
+      "theme": "places",
+      "url": "https://naturalearth.s3.amazonaws.com/50m_cultural/ne_50m_populated_places.zip",
+      "license": "Public domain; Natural Earth"
+    },
+    {
+      "id": "countries-10m",
+      "scale": "10m",
+      "theme": "countries",
+      "url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_countries.zip",
+      "license": "Public domain; Natural Earth"
+    },
+    {
+      "id": "rivers-10m",
+      "scale": "10m",
+      "theme": "rivers",
+      "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_rivers_lake_centerlines.zip",
+      "license": "Public domain; Natural Earth"
+    },
+    {
+      "id": "places-10m",
+      "scale": "10m",
+      "theme": "places",
+      "url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_populated_places.zip",
+      "license": "Public domain; Natural Earth"
+    }
+  ],
+  "additional": [
+    {
+      "source": "Copernicus DEM GLO-90 / GLO-30",
+      "status": "REVIEW_LICENSE_AND_ACQUISITION",
+      "url": "https://dataspace.copernicus.eu/"
+    },
+    {
+      "source": "OpenStreetMap regional extract",
+      "status": "REVIEW_ODBL_AND_DERIVED_DATABASE_BOUNDARY",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ],
+  "note": "Natural Earth CDN files are not immutable. First acquisition records actual SHA256 and upstream metadata where available; subsequent release requires explicit approved digest lock. De facto boundaries, not legal jurisdiction source."
+}

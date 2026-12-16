@@ -1,0 +1,11 @@
+[package]
+name = "statecraft-native-storage"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+
+[dependencies]
+statecraft-native-lab = { path = "../a01-contract" }
+rusqlite = { version = "=0.32.1", features = ["bundled"] }
+sha2 = "=0.10.8"

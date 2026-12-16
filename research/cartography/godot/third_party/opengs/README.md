@@ -1,0 +1,11 @@
+# OpenGS import — Statecraft map lab
+
+Upstream: https://github.com/Thomas-Holtvedt/opengs/tree/8cf999c27912b22ca629811b6811e714ec7f1f99
+Source: map/map_shaders/map2d.gdshader, revision 8cf999c27912b22ca629811b6811e714ec7f1f99.
+The exact upstream source is preserved as map2d.gdshader.upstream.txt; LICENSE is verbatim.
+Live adapted file: ../../selection.gdshader. This is actual reuse of OpenGS code, not just an architecture reference.
+Retained/adapted: cm_uv, lut_coords, three-bank palette sampling, smoothstep country fade, selection edge falloff. Reworked: single geographic ownership display (no invented controller); no checkerboard; secondary bank used as border color; unsigned offline distance from exact ID pixels (scipy EDT), not GPU JFA; terrain/label blend; live palette updates, no GPU compute and no upgraded engine dependency. All source/texture data remains Statecraft/Natural Earth. No OpenGS map assets imported.
+Runtime tests cover recoloring, resetting selection, unchanged ID bytes, stable GPU palette instance, picking after zoom and mode switch. Actual screenshots in MAP CI artifact. Godot 4.3 lab candidate, no mobile rendering qualification yet. Full OpenGS 4.6/Forward+ migration remains unapproved; evaluate separately only if additional components require it. OpenVic/GSG are still candidates, not imported. No AGPL code imported.
+
+## Phase 2 — camera and country labels
+Original core/utils/pva_calculator.gd and map/country_label.gd preserved verbatim as .upstream.txt from the same commit. Live pva_calculator.gd keeps upstream acceleration, half-life damping, bounds and integration; only generalizes Node3D to Node, removes global class registration. pan_adapter.gd connects the integrator to the 2D screen-space viewport with bounded release inertia. Live label_regression.gd adapts upstream linear regression to Vector2 samples, guards vertical/degenerate data; constrains text angle. Offline anchor uses real territory pixels with max boundary distance; screen-space labels avoid overlap and UI, hide at insufficient scale. No dependency on upstream Province or Country classes. No claim of curved text, 3D camera, or mobile device qualification. CI baseline d14f7a5 MAP run 49517255281 green; new tests pending.

@@ -1,0 +1,59 @@
+{
+  "status": "CANDIDATE_NATIVE_SUBSET",
+  "sourceCommit": "474e2672fa10ddec976f1d725333dc745dc256f6",
+  "command": {
+    "identity": [
+      "world_id",
+      "command_id"
+    ],
+    "schemaKey": [
+      "owner_realm",
+      "command_kind",
+      "command_version"
+    ],
+    "canonicalBody": "ASCII JSON sort_keys compact, exact string-valued fields in subset; SHA-256 includes world/realm/kind/version/payload; version this format before expansion",
+    "guards": [
+      "known schema",
+      "same world target",
+      "admissible owner state",
+      "deadline reached",
+      "no duplicate effect"
+    ],
+    "receipt": "Immutable terminal APPLIED or REJECTED, same id+digest returns same receipt; different digest refused",
+    "ownerBoundary": "BEGIN IMMEDIATE; mutation, receipt, success fact and queue state committed together; no external effects"
+  },
+  "fact": {
+    "identity": [
+      "world_id",
+      "fact_id"
+    ],
+    "sequence": "strict increasing committed sequence",
+    "schemaKey": [
+      "source_realm",
+      "event_kind",
+      "event_version"
+    ],
+    "source": "exact owner table and PK in adapter; three emitted events only",
+    "causality": "strict increasing commit order, multiple causes; links in proof are structural examples, not evidence that these independent expirations cause one another",
+    "limitations": "Raw SQL direct writes still require protection and owner checks; general facts not all command-backed, and source/effect evidence contracts remain open"
+  },
+  "intent": {
+    "status": "OPEN",
+    "rule": "proposal holds typed command schema and actor context; no authority or success until owner execution; no generic command implementation in fixture"
+  },
+  "pending": [
+    "domain_fact.source_ref",
+    "agent_intent.action_ref",
+    "scheduled_event.command_kind",
+    "scheduled_event.command_payload"
+  ],
+  "decision": "Keep all four MLD fields open: native evidence advances subset, not complete registry qualification. Other seven foundational fields and 28 candidate extensions unchanged.",
+  "foundationEvidence": {
+    "status": "CANDIDATE_SUBSET_NOT_ACCEPTED",
+    "profile": "statecraft-ascii-int64-v1",
+    "schedule": "Persist enqueue digest over versioned wire envelope and assigned sequence; verify every scheduled row before selecting pending order. Research only; privileged coherent tampering remains out of scope.",
+    "producer": "Optional explicit command version binding in EventRegistry; fixture source checks exact publication primary key, same world, visibility and published time.",
+    "tests": "qualify_sealed_command_reference.py",
+    "remaining": "Full owner schemas, intent actor/mandate authorization, legal source and access, Unicode cross-language canonicalization, durable cancellation and recovery policy, production migration and native parity."
+  }
+}

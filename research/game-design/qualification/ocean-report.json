@@ -1,0 +1,362 @@
+{
+  "isolatedRuns": 512,
+  "isolatedReplays": 512,
+  "quiet": 128,
+  "recovery": 128,
+  "limitCases": 0,
+  "axisChanges": {
+    "openness": 384,
+    "conscientiousness": 256,
+    "extraversion": 192,
+    "agreeableness": 384,
+    "neuroticism": 384
+  },
+  "sensitivity": {
+    "openness": {
+      "appraisalChanges": true,
+      "mutualAidUtility": [
+        -1,
+        1
+      ],
+      "tradePressureUtility": [
+        0,
+        0
+      ]
+    },
+    "conscientiousness": {
+      "appraisalChanges": true,
+      "mutualAidUtility": [
+        -1,
+        1
+      ],
+      "tradePressureUtility": [
+        -1,
+        1
+      ]
+    },
+    "extraversion": {
+      "appraisalChanges": true,
+      "mutualAidUtility": [
+        -1,
+        1
+      ],
+      "tradePressureUtility": [
+        -3,
+        3
+      ]
+    },
+    "agreeableness": {
+      "appraisalChanges": true,
+      "mutualAidUtility": [
+        -3,
+        3
+      ],
+      "tradePressureUtility": [
+        1,
+        -1
+      ]
+    },
+    "neuroticism": {
+      "appraisalChanges": true,
+      "mutualAidUtility": [
+        1,
+        -1
+      ],
+      "tradePressureUtility": [
+        -1,
+        1
+      ]
+    }
+  },
+  "traces": {
+    "strain": {
+      "begin": {
+        "openness": 50,
+        "conscientiousness": 50,
+        "extraversion": 50,
+        "agreeableness": 50,
+        "neuroticism": 50
+      },
+      "trace": [
+        {
+          "year": 1,
+          "openness": 46,
+          "conscientiousness": 58,
+          "extraversion": 50,
+          "agreeableness": 46,
+          "neuroticism": 58,
+          "stress": 67,
+          "plasticity": 47
+        },
+        {
+          "year": 2,
+          "openness": 42,
+          "conscientiousness": 66,
+          "extraversion": 50,
+          "agreeableness": 42,
+          "neuroticism": 66,
+          "stress": 76,
+          "plasticity": 44
+        },
+        {
+          "year": 3,
+          "openness": 38,
+          "conscientiousness": 72,
+          "extraversion": 50,
+          "agreeableness": 38,
+          "neuroticism": 72,
+          "stress": 76,
+          "plasticity": 41
+        },
+        {
+          "year": 4,
+          "openness": 35,
+          "conscientiousness": 76,
+          "extraversion": 50,
+          "agreeableness": 35,
+          "neuroticism": 76,
+          "stress": 78,
+          "plasticity": 38
+        },
+        {
+          "year": 5,
+          "openness": 32,
+          "conscientiousness": 79,
+          "extraversion": 50,
+          "agreeableness": 32,
+          "neuroticism": 79,
+          "stress": 78,
+          "plasticity": 35
+        }
+      ],
+      "final": {
+        "openness": 32,
+        "conscientiousness": 79,
+        "extraversion": 50,
+        "agreeableness": 32,
+        "neuroticism": 79
+      },
+      "maxStep": 1
+    },
+    "recovery": {
+      "begin": {
+        "openness": 50,
+        "conscientiousness": 50,
+        "extraversion": 50,
+        "agreeableness": 50,
+        "neuroticism": 50
+      },
+      "trace": [
+        {
+          "year": 1,
+          "openness": 46,
+          "conscientiousness": 58,
+          "extraversion": 50,
+          "agreeableness": 46,
+          "neuroticism": 58,
+          "stress": 67,
+          "plasticity": 47
+        },
+        {
+          "year": 2,
+          "openness": 42,
+          "conscientiousness": 66,
+          "extraversion": 50,
+          "agreeableness": 42,
+          "neuroticism": 66,
+          "stress": 76,
+          "plasticity": 44
+        },
+        {
+          "year": 3,
+          "openness": 50,
+          "conscientiousness": 69,
+          "extraversion": 50,
+          "agreeableness": 45,
+          "neuroticism": 57,
+          "stress": 0,
+          "plasticity": 50
+        },
+        {
+          "year": 4,
+          "openness": 60,
+          "conscientiousness": 73,
+          "extraversion": 50,
+          "agreeableness": 51,
+          "neuroticism": 45,
+          "stress": 0,
+          "plasticity": 56
+        },
+        {
+          "year": 5,
+          "openness": 69,
+          "conscientiousness": 76,
+          "extraversion": 50,
+          "agreeableness": 57,
+          "neuroticism": 35,
+          "stress": 0,
+          "plasticity": 62
+        }
+      ],
+      "final": {
+        "openness": 69,
+        "conscientiousness": 76,
+        "extraversion": 50,
+        "agreeableness": 57,
+        "neuroticism": 35
+      },
+      "maxStep": 2
+    },
+    "quiet": {
+      "begin": {
+        "openness": 50,
+        "conscientiousness": 50,
+        "extraversion": 50,
+        "agreeableness": 50,
+        "neuroticism": 50
+      },
+      "trace": [
+        {
+          "year": 1,
+          "openness": 50,
+          "conscientiousness": 50,
+          "extraversion": 50,
+          "agreeableness": 50,
+          "neuroticism": 50,
+          "stress": 0,
+          "plasticity": 50
+        },
+        {
+          "year": 2,
+          "openness": 50,
+          "conscientiousness": 50,
+          "extraversion": 50,
+          "agreeableness": 50,
+          "neuroticism": 50,
+          "stress": 0,
+          "plasticity": 50
+        },
+        {
+          "year": 3,
+          "openness": 50,
+          "conscientiousness": 50,
+          "extraversion": 50,
+          "agreeableness": 50,
+          "neuroticism": 50,
+          "stress": 0,
+          "plasticity": 50
+        },
+        {
+          "year": 4,
+          "openness": 50,
+          "conscientiousness": 50,
+          "extraversion": 50,
+          "agreeableness": 50,
+          "neuroticism": 50,
+          "stress": 0,
+          "plasticity": 50
+        },
+        {
+          "year": 5,
+          "openness": 50,
+          "conscientiousness": 50,
+          "extraversion": 50,
+          "agreeableness": 50,
+          "neuroticism": 50,
+          "stress": 0,
+          "plasticity": 50
+        }
+      ],
+      "final": {
+        "openness": 50,
+        "conscientiousness": 50,
+        "extraversion": 50,
+        "agreeableness": 50,
+        "neuroticism": 50
+      },
+      "maxStep": 0
+    },
+    "cooperation": {
+      "begin": {
+        "openness": 50,
+        "conscientiousness": 50,
+        "extraversion": 50,
+        "agreeableness": 50,
+        "neuroticism": 50
+      },
+      "trace": [
+        {
+          "year": 1,
+          "openness": 54,
+          "conscientiousness": 50,
+          "extraversion": 54,
+          "agreeableness": 59,
+          "neuroticism": 46,
+          "stress": 0,
+          "plasticity": 56
+        },
+        {
+          "year": 2,
+          "openness": 60,
+          "conscientiousness": 50,
+          "extraversion": 60,
+          "agreeableness": 68,
+          "neuroticism": 40,
+          "stress": 0,
+          "plasticity": 62
+        },
+        {
+          "year": 3,
+          "openness": 65,
+          "conscientiousness": 50,
+          "extraversion": 65,
+          "agreeableness": 76,
+          "neuroticism": 35,
+          "stress": 0,
+          "plasticity": 68
+        },
+        {
+          "year": 4,
+          "openness": 70,
+          "conscientiousness": 50,
+          "extraversion": 70,
+          "agreeableness": 82,
+          "neuroticism": 30,
+          "stress": 0,
+          "plasticity": 74
+        },
+        {
+          "year": 5,
+          "openness": 74,
+          "conscientiousness": 50,
+          "extraversion": 74,
+          "agreeableness": 86,
+          "neuroticism": 26,
+          "stress": 0,
+          "plasticity": 80
+        }
+      ],
+      "final": {
+        "openness": 74,
+        "conscientiousness": 50,
+        "extraversion": 74,
+        "agreeableness": 86,
+        "neuroticism": 26
+      },
+      "maxStep": 1
+    }
+  },
+  "fullLab": {
+    "runs": 96,
+    "replays": 96,
+    "actorTrajectories": 480,
+    "freedom": 1152,
+    "causalEdges": 23120,
+    "observationCount": 4736,
+    "distinct": 96,
+    "saveChecks": 96,
+    "privateChecks": 1,
+    "duplicateChecks": 1
+  },
+  "limits": "Fictional OCEAN-inspired gameplay parameters, not a validated psychological test or MBTI crosswalk. N is trait emotional reactivity, distinct from current stress. No clinical or political inference. Four event histories, 60 months isolated; full lab 12 months. Utility selection for Noor only. No human, browser, native CI or production persistence."
+}

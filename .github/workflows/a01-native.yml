@@ -1,0 +1,150 @@
+name: A01 native contract qualification
+on:
+  pull_request:
+    paths:
+      - 'research/native/**'
+      - 'db/schema/runtime_reference.py'
+      - 'db/schema/sealed_command_reference.py'
+      - '.github/workflows/a01-native.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-parity:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: research/native/a01-contract
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: rustup toolchain install 1.100.1 --profile minimal
+      - run: rustc +1.100.1 --version --verbose && cargo +1.100.1 --version
+      - run: cargo +1.100.1 test --locked
+      - run: cargo +1.100.1 build --release --locked
+      - run: |
+          binary=target/release/statecraft-native-lab
+          if [[ "$RUNNER_OS" == "Windows" ]]; then binary="$binary.exe"; fi
+          python parity.py --binary "$binary" --output parity.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-parity-${{ matrix.os }}
+          path: research/native/a01-contract/parity.json
+  compare-platforms:
+    needs: native-parity
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: native-parity-*
+          path: reports
+      - run: |
+          python - <<'PY'
+          import json,pathlib
+          reports=[json.loads(p.read_text()) for p in pathlib.Path('reports').glob('*/parity.json')]
+          assert len(reports)==2
+          assert len({(r['profile'],r['seed'],r['cases'],r['sha256_of_matching_outputs_python_harness']) for r in reports})==1
+          print('Cross-platform output identity verified', reports[0]['sha256_of_matching_outputs_python_harness'])
+          PY
+  native-storage:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+        working-directory: research/native/a01-storage
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: rustup toolchain install 1.100.1 --profile minimal
+      - run: cargo +1.100.1 build --release --locked
+      - run: |
+          binary=target/release/statecraft-native-storage
+          if [[ "$RUNNER_OS" == "Windows" ]]; then binary="$binary.exe"; fi
+          python parity.py --binary "$binary" --output storage.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-storage-${{ matrix.os }}
+          path: |
+            research/native/a01-storage/storage.json
+            research/native/a01-storage/Cargo.lock
+  compare-storage:
+    needs: native-storage
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: native-storage-*
+          path: reports
+      - run: |
+          python - <<'PY'
+          import json,pathlib
+          roots=list(pathlib.Path('reports').glob('*/storage.json'))
+          assert len(roots)==2
+          reports=[json.loads(p.read_text()) for p in roots]
+          assert len({r['sha256_of_matching_snapshots'] for r in reports})==1
+          assert len({p.with_name('Cargo.lock').read_text(encoding='utf-8') for p in roots})==1
+          print('Cross-platform persistent state identity',reports[0]['sha256_of_matching_snapshots'])
+          PY
+  godot-bridge:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: research/native/a01-godot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: rustup toolchain install 1.100.1 --profile minimal
+      - run: |
+          if [[ ! -f Cargo.lock ]]; then
+            cp ../a01-storage/Cargo.lock Cargo.lock
+            cargo +1.100.1 generate-lockfile
+          fi
+          cargo +1.100.1 build --release --locked
+      - run: python qualify.py --output bridge.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: godot-bridge-${{ matrix.os }}
+          path: |
+            research/native/a01-godot/bridge.json
+            research/native/a01-godot/Cargo.lock
+  compare-godot:
+    needs: godot-bridge
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: godot-bridge-*
+          path: reports
+      - run: |
+          python - <<'PY'
+          import json,pathlib
+          paths=list(pathlib.Path('reports').glob('*/bridge.json'))
+          assert len(paths)==2
+          reports=[json.loads(p.read_text()) for p in paths]
+          assert len({r['sha256_of_matching_snapshots'] for r in reports})==1
+          assert len({p.with_name('Cargo.lock').read_text(encoding='utf-8') for p in paths})==1
+          print('Godot cross-platform state identity:',reports[0]['sha256_of_matching_snapshots'])
+          PY

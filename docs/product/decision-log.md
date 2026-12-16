@@ -41,3 +41,11 @@ Product / cofondateur : en attente.
 Technique / cofondateur : en attente.
 Date, révision et preuves : à renseigner après revue.
 Statut : DELIVERED pour rédaction candidate une fois PR soumise ; ACCEPTED non acquis.
+
+## PD-23 — Direction artistique Statecraft
+
+Accord utilisateur du 15/12/2026 : hybride premium, immersif et cinématographique 2D/2.5D (cartographie stratégique, portraits, scènes narratives, interface institutionnelle). Voir [Art Bible C01](../../research/art/c01/README.md). Ne vaut pas approbation des maquettes, choix technique définitif, budget, qualification ou gate.
+
+## PD-24 — Carte réelle et direction cartographique
+
+Accord utilisateur du 15/12/2026 : remplacer le rendu géométrique par un moteur cartographique fondé sur la géographie réelle, avec LOD et fonctionnement offline. Cameroun comme zone d'étude, non choix du pays pilote. Voir [MAP Engineering](../../research/cartography/README.md). Aucun visa technique/artistique ou budget implicite.

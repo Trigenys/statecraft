@@ -1,0 +1,453 @@
+{
+  "status": "BLOCKED_FOR_ACCEPTANCE",
+  "scope": "P07 V01–V06 candidate, no scope changes approved",
+  "fields": [
+    {
+      "relation": "domain_fact",
+      "field": "source_ref",
+      "kind": "REFERENCE_TARGET",
+      "source": "MC-DomainFact.sourceRef",
+      "realm": "WT",
+      "classification": "SLICE_OR_FOUNDATION",
+      "evidence": "Provide owner fact schemas, supported aggregate-to-relation mappings and committed source validation",
+      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+    },
+    {
+      "relation": "reference_dataset",
+      "field": "quality",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-ReferenceDataset.quality",
+      "realm": "GT",
+      "classification": "SLICE_OR_FOUNDATION",
+      "evidence": "Owner-defined unit, bounds, precision and missing-value policy; R03 evidence",
+      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard",
+      "candidateEvidence": {
+        "status": "SUBSET_CI_PENDING",
+        "lane": "data",
+        "path": "db/schema/qualify_foundation_data.py",
+        "acceptance": "OPEN; no production activation"
+      }
+    },
+    {
+      "relation": "opinion_observation",
+      "field": "source_ref",
+      "kind": "REFERENCE_TARGET",
+      "source": "MC-OpinionObservation.sourceRef",
+      "realm": "PD",
+      "classification": "SLICE_OR_FOUNDATION",
+      "evidence": "Define R03 measurement method/version and privacy-safe aggregation; do not duplicate claim FK",
+      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard",
+      "candidateEvidence": {
+        "status": "SUBSET_CI_PENDING",
+        "lane": "data",
+        "path": "db/schema/qualify_foundation_data.py",
+        "acceptance": "OPEN; no production activation"
+      }
+    },
+    {
+      "relation": "agent_intent",
+      "field": "action_ref",
+      "kind": "REFERENCE_TARGET",
+      "source": "MC-AgentIntent.actionRef",
+      "realm": "CA",
+      "classification": "SLICE_OR_FOUNDATION",
+      "evidence": "Qualify command schema/authority, actor bindings, and correlation before selecting command",
+      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard",
+      "candidateEvidence": {
+        "status": "SUBSET_CI_PENDING",
+        "lane": "authority",
+        "path": "db/schema/qualify_foundation_authority.py",
+        "acceptance": "OPEN; no production activation"
+      }
+    },
+    {
+      "relation": "rule_version",
+      "field": "source_ref",
+      "kind": "REFERENCE_TARGET",
+      "source": "MC-RuleVersion.sourceRef",
+      "realm": "CL",
+      "classification": "SLICE_OR_FOUNDATION",
+      "evidence": "Prove both original legal source and amendment provenance; local pack evidence and authority rules",
+      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard",
+      "candidateEvidence": {
+        "status": "SUBSET_CI_PENDING",
+        "lane": "authority",
+        "path": "db/schema/qualify_foundation_authority.py",
+        "acceptance": "OPEN; no production activation"
+      }
+    },
+    {
+      "relation": "party",
+      "field": "recognition_status",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-Party.recognitionStatus",
+      "realm": "EP",
+      "classification": "SLICE_OR_FOUNDATION",
+      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard",
+      "candidateEvidence": {
+        "status": "SUBSET_CI_PENDING",
+        "lane": "authority",
+        "path": "db/schema/qualify_foundation_authority.py",
+        "acceptance": "OPEN; no production activation"
+      }
+    },
+    {
+      "relation": "case_file",
+      "field": "kind",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-CaseFile.kind",
+      "realm": "JA",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "case_file",
+      "field": "status",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-CaseFile.status",
+      "realm": "JA",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "audit_finding",
+      "field": "status",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-AuditFinding.status",
+      "realm": "JA",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "judgment",
+      "field": "status",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-Judgment.status",
+      "realm": "JA",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "remedy",
+      "field": "kind",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-Remedy.kind",
+      "realm": "JA",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "remedy",
+      "field": "status",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-Remedy.status",
+      "realm": "JA",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "interest_disclosure",
+      "field": "status",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-InterestDisclosure.status",
+      "realm": "JA",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "tax_assessment",
+      "field": "status",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-TaxAssessment.status",
+      "realm": "PF",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "public_debt",
+      "field": "terms_ref",
+      "kind": "REFERENCE_TARGET",
+      "source": "MC-PublicDebt.termsRef",
+      "realm": "PF",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Specify issuer, creditor, interest conventions, exact dates and schedule identities",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "procurement_contract",
+      "field": "status",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-ProcurementContract.status",
+      "realm": "PF",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "market",
+      "field": "kind",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-Market.kind",
+      "realm": "MM",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "market",
+      "field": "status",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-Market.status",
+      "realm": "MM",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "economic_indicator",
+      "field": "quality",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-EconomicIndicator.quality",
+      "realm": "MM",
+      "classification": "SLICE_OR_FOUNDATION",
+      "evidence": "Owner-defined unit, bounds, precision and missing-value policy; R03 evidence",
+      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard",
+      "candidateEvidence": {
+        "status": "SUBSET_CI_PENDING",
+        "lane": "data",
+        "path": "db/schema/qualify_foundation_data.py",
+        "acceptance": "OPEN; no production activation"
+      }
+    },
+    {
+      "relation": "enterprise",
+      "field": "kind",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-Enterprise.kind",
+      "realm": "EE",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "enterprise",
+      "field": "status",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-Enterprise.status",
+      "realm": "EE",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "employment_contract",
+      "field": "status",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-EmploymentContract.status",
+      "realm": "EE",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "bank",
+      "field": "status",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-Bank.status",
+      "realm": "BM",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "credit_contract",
+      "field": "terms_ref",
+      "kind": "REFERENCE_TARGET",
+      "source": "MC-CreditContract.termsRef",
+      "realm": "BM",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Specify borrower, principal, maturity, repayment and amendment history",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "credit_contract",
+      "field": "status",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-CreditContract.status",
+      "realm": "BM",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "public_asset",
+      "field": "condition",
+      "kind": "VALUE_CONTRACT",
+      "source": "MC-PublicAsset.condition",
+      "realm": "IP",
+      "classification": "SLICE_OR_FOUNDATION",
+      "evidence": "Define asset-specific units, condition dimensions, inspection facts, repair and degradation; no universal scalar",
+      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard",
+      "candidateEvidence": {
+        "status": "SUBSET_CI_PENDING",
+        "lane": "physical",
+        "path": "db/schema/qualify_foundation_physical.py",
+        "acceptance": "OPEN; no production activation"
+      }
+    },
+    {
+      "relation": "state_relation",
+      "field": "status",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-StateRelation.status",
+      "realm": "DT",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "treaty",
+      "field": "status",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-Treaty.status",
+      "realm": "DT",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "ratification",
+      "field": "status",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-Ratification.status",
+      "realm": "DT",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "cross_border_contract",
+      "field": "status",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-CrossBorderContract.status",
+      "realm": "DT",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "cross_border_contract",
+      "field": "terms_ref",
+      "kind": "REFERENCE_TARGET",
+      "source": "MC-CrossBorderContract.termsRef",
+      "realm": "DT",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Qualify cross-border catalog mapping, parties, payment and delivery terms",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "international_organization",
+      "field": "status",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-InternationalOrganization.status",
+      "realm": "DT",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "incident",
+      "field": "severity",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-Incident.severity",
+      "realm": "EC",
+      "classification": "SLICE_OR_FOUNDATION",
+      "evidence": "Owner-defined unit, bounds, precision and missing-value policy; R03 evidence",
+      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard",
+      "candidateEvidence": {
+        "status": "SUBSET_CI_PENDING",
+        "lane": "physical",
+        "path": "db/schema/qualify_foundation_physical.py",
+        "acceptance": "OPEN; no production activation"
+      }
+    },
+    {
+      "relation": "hazard",
+      "field": "exposure_ref",
+      "kind": "REFERENCE_TARGET",
+      "source": "MC-Hazard.exposureRef",
+      "realm": "EC",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Qualify hazard-specific exposure dimensions and source data",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "product_definition",
+      "field": "category",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-ProductDefinition.category",
+      "realm": "EE",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "treaty_party",
+      "field": "status",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-TreatyParty.status",
+      "realm": "DT",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "international_membership",
+      "field": "status",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "MC-InternationalMembership.status",
+      "realm": "DT",
+      "classification": "EXTENSION_CANDIDATE",
+      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+      "activation": "No feature activation or seed data until qualified; deferral not approved"
+    },
+    {
+      "relation": "scheduled_event",
+      "field": "command_kind",
+      "kind": "PRESENCE_OR_DOMAIN",
+      "source": "DC-09",
+      "realm": "WT",
+      "classification": "SLICE_OR_FOUNDATION",
+      "evidence": "Owner-approved exact code registry and applicability; reject unknown codes; no country law guessed",
+      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+    },
+    {
+      "relation": "scheduled_event",
+      "field": "command_payload",
+      "kind": "VALUE_CONTRACT",
+      "source": "DC-09",
+      "realm": "WT",
+      "classification": "SLICE_OR_FOUNDATION",
+      "evidence": "Qualify canonical schema and fingerprints per command; only three illustrative schemas tested",
+      "activation": "Blocks acceptance for affected slice capability; candidate physical draft only if explicit guard"
+    }
+  ],
+  "global": [
+    "D02 reconciliation ratification",
+    "A01/R02 physical storage decision",
+    "owner fact/command schema and visibility",
+    "physical types and numeric precision",
+    "native CI and D05 atomicity",
+    "Country pilot not selected/qualified; fixture codes are not legal codes",
+    "Owner registries partial; source/payload authorization and fingerprints not fully qualified"
+  ]
+}

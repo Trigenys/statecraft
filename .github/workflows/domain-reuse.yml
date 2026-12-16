@@ -1,0 +1,220 @@
+name: Domain reuse reference qualification
+on:
+  pull_request:
+    paths:
+      - 'research/reuse/**'
+      - 'db/schema/*govsim_calendar_reference.py'
+      - 'db/schema/*govsim_endogenous_reference.py'
+      - 'db/schema/*counterfactual_reference.py'
+      - 'db/schema/qualify_influence_reference.py'
+      - 'db/schema/*political_economy_reference.py'
+      - 'db/schema/*situation_reference.py'
+      - 'db/schema/situation_native_oracle.py'
+      - 'db/schema/qualify_justice_reference.py'
+      - '.github/workflows/domain-reuse.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  political-oracle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install 'git+https://github.com/voting-tools/pref_voting.git@a39f43d72cc149658bdff40e3a86287044ea98fd'
+          python -m pip check
+          python -m pip freeze --all > /tmp/political-dependencies.txt
+          python research/reuse/political_oracle.py /tmp/political-oracle.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: political-oracle-candidate
+          path: |
+            /tmp/political-oracle.json
+            /tmp/political-dependencies.txt
+  narrative:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl --fail --location --retry 3 https://github.com/nathanhoad/godot_dialogue_manager/archive/bbf9d2a5f6a9eaa276310eea8b1379a936239d2e.zip -o /tmp/dialogue.zip
+          unzip -q /tmp/dialogue.zip -d /tmp/dialogue
+          mkdir -p research/reuse/dialogue/addons
+          cp -R /tmp/dialogue/godot_dialogue_manager-bbf9d2a5f6a9eaa276310eea8b1379a936239d2e/addons/dialogue_manager research/reuse/dialogue/addons/
+          curl --fail --location --retry 3 https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o /tmp/godot.zip
+          echo 'df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893  /tmp/godot.zip' | sha256sum --check --strict
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          chmod +x /tmp/godot/Godot_v4.8-stable_linux.x86_64
+          set -o pipefail
+          timeout 120s /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --editor --path research/reuse/dialogue --import --quit 2>&1 | tee /tmp/dialogue-import.log
+          timeout 60s /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path research/reuse/dialogue --script res://smoke.gd 2>&1 | tee /tmp/dialogue.log
+          grep STATECRAFT_DIALOGUE_BRANCH_OK /tmp/dialogue.log
+          if grep -E "SCRIPT ERROR|Parse Error" /tmp/dialogue.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: narrative-candidate
+          path: |
+            /tmp/dialogue-import.log
+            /tmp/dialogue.log
+  demography:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install 'git+https://github.com/mesa/mesa.git@ff4951c78ed738a25fd6686562605a21eb00fe29'
+          python -m pip check
+          python -m pip freeze --all > /tmp/demography-dependencies.txt
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/UDST/synthpop/6fb13991c9d3ede2d8cf80512bd1102e37b98971/synthpop/ipf/ipf.py -o /tmp/synthpop-ipf.py
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/UDST/synthpop/6fb13991c9d3ede2d8cf80512bd1102e37b98971/LICENSE.txt -o /tmp/synthpop-LICENSE.txt
+          rustup toolchain install 1.100.1 --profile minimal
+          cargo +1.100.1 test --manifest-path research/reuse/Cargo.toml --lib demography
+          cargo +1.100.1 build --manifest-path research/reuse/Cargo.toml --bin population-fixture --release
+          python research/reuse/demographic_oracle.py --ipf /tmp/synthpop-ipf.py --rust research/reuse/target/release/population-fixture --out /tmp/demography.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demographic-reference-candidate
+          if-no-files-found: error
+          path: |
+            /tmp/demography.json
+            /tmp/demography-dependencies.txt
+            /tmp/synthpop-LICENSE.txt
+  household-data:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install 'numpy>=2,<3' 'ortools>=9.8,<10'
+          python -m pip check
+          python -m pip freeze --all > /tmp/household-dependencies.txt
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/ActivitySim/populationsim/64449c8a0c345d654a1f30fa4cd237abea67656f/populationsim/integerizing/smart_round.py -o /tmp/smart_round.py
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/ActivitySim/populationsim/64449c8a0c345d654a1f30fa4cd237abea67656f/LICENSE.txt -o /tmp/populationsim-LICENSE.txt
+          python research/reuse/household_controls_test.py
+          python research/reuse/household_synthesis.py /tmp/smart_round.py /tmp/households.json
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/datasets/world-population-prospects/ac1b6168e969b435827f625b5fb9b2bd7d967e99/data/population-indicators.csv -o /tmp/wpp.csv
+          python research/reuse/wpp_import.py /tmp/wpp.csv /tmp/wpp-pack.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: household-national-data-candidate
+          if-no-files-found: error
+          path: |
+            /tmp/households.json
+            /tmp/wpp-pack.json
+            /tmp/household-dependencies.txt
+            /tmp/populationsim-LICENSE.txt
+  settlement:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          cargo +1.100.1 test --manifest-path research/reuse/settlement/Cargo.toml
+          cargo +1.100.1 test --manifest-path research/reuse/settlement/Cargo.toml --locked --offline
+          cargo +1.100.1 metadata --manifest-path research/reuse/settlement/Cargo.toml --locked --format-version 1 > /tmp/settlement-metadata.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: settlement-candidate
+          path: |
+            research/reuse/settlement/Cargo.lock
+            /tmp/settlement-metadata.json
+  institution:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python -m pip install 'git+https://github.com/pytransitions/transitions.git@f970687f48f807dd5974f59c4d76abed2bd1e7bd'
+          python -m pip check
+          python db/schema/qualify_institution_reference.py
+          python db/schema/qualify_causal_reference.py
+          python db/schema/qualify_situation_reference.py
+          python db/schema/qualify_govsim_endogenous_reference.py
+          python -m pip install 'git+https://github.com/trungdong/prov.git@473349619e4ab524ace3233a043551f9c27b411b'
+          python -m pip check
+          python db/schema/qualify_reporting_reference.py
+          python db/schema/qualify_justice_reference.py
+          rustup toolchain install 1.100.1 --profile minimal
+          cargo +1.100.1 test --manifest-path research/reuse/institution/Cargo.toml
+          cargo +1.100.1 test --manifest-path research/reuse/institution/Cargo.toml --locked --offline
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: institution-lock-candidate
+          path: research/reuse/institution/Cargo.lock
+  situation-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install 'git+https://github.com/pytransitions/transitions.git@f970687f48f807dd5974f59c4d76abed2bd1e7bd'
+          python db/schema/situation_native_oracle.py /tmp/situation-traces.tsv
+          rustup toolchain install 1.100.1 --profile minimal
+          cargo +1.100.1 test --manifest-path research/reuse/situation-native/Cargo.toml
+          cargo +1.100.1 run --manifest-path research/reuse/situation-native/Cargo.toml -- /tmp/situation-traces.tsv
+          cargo +1.100.1 run --manifest-path research/reuse/situation-native/Cargo.toml --locked --offline -- /tmp/situation-traces.tsv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: situation-native-candidate
+          if-no-files-found: error
+          path: |
+            /tmp/situation-traces.tsv
+            research/reuse/situation-native/Cargo.lock
+  govsim-calendar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          node --experimental-strip-types research/reuse/govsim/qualify.ts /tmp/govsim-calendar.json
+          python db/schema/qualify_govsim_calendar_reference.py /tmp/govsim-calendar.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: govsim-calendar-candidate
+          if-no-files-found: error
+          path: /tmp/govsim-calendar.json
+  counterfactual-influence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install 'git+https://github.com/pytransitions/transitions.git@f970687f48f807dd5974f59c4d76abed2bd1e7bd'
+          python db/schema/qualify_counterfactual_reference.py > /tmp/counterfactual.json
+          rustup toolchain install 1.100.1 --profile minimal
+          cargo +1.100.1 test --manifest-path research/reuse/Cargo.toml --lib influence
+          cargo +1.100.1 build --manifest-path research/reuse/Cargo.toml --bin influence-fixture
+          python db/schema/qualify_influence_reference.py research/reuse/target/debug/influence-fixture > /tmp/influence.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: counterfactual-influence-reference
+          if-no-files-found: error
+          path: |
+            /tmp/counterfactual.json
+            /tmp/influence.json

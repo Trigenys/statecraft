@@ -1,0 +1,66 @@
+name: MAP geographic acquisition
+on:
+  pull_request:
+    paths:
+      - 'research/cartography/**'
+      - '.github/workflows/map-geography.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'geopandas==1.0.1' 'shapely==2.0.7' 'matplotlib==3.10.1'
+      - run: python research/cartography/acquire.py --cache /tmp/map-source --out /tmp/map-pack --lock research/cartography/source-lock.json
+      - run: python research/cartography/acquire.py --cache /tmp/map-source --out /tmp/map-replay --offline --lock /tmp/map-pack/observed-source-digests.json
+      - run: |
+          python - <<'PY'
+          import json,pathlib
+          a=pathlib.Path('/tmp/map-pack')
+          b=pathlib.Path('/tmp/map-replay')
+          for f in a.glob('*.geojson'):
+              assert f.read_bytes()==(b/f.name).read_bytes(),f.name
+          print('Offline locked geometry replay verified')
+          PY
+      - run: |
+          python research/cartography/render_geometry.py /tmp/map-pack --scale 50m
+          python research/cartography/render_geometry.py /tmp/map-pack --scale 10m
+      - run: pip install 'rasterio==1.4.3' 'Pillow==11.1.0'
+      - run: python research/cartography/build_picking.py --archive /tmp/map-source/countries-10m.zip --out research/cartography/godot/data
+      - run: pip install 'scipy==1.15.2'
+      - run: python research/cartography/build_admin1.py --cache /tmp/map-source --data research/cartography/godot/data
+      - run: python research/cartography/build_terrain.py --cache /tmp/map-source --data research/cartography/godot/data
+      - run: python research/cartography/build_palette.py research/cartography/godot/data
+      - run: pip install 'cairosvg==2.7.1'
+      - run: python research/cartography/build_country_catalog.py --cache /tmp/map-source --data research/cartography/godot/data
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node research/cartography/build_character_profiles.mjs research/cartography/godot/data/character-profile
+      - run: |
+          curl --fail --location --retry 3 https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o /tmp/godot.zip
+          echo 'df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893  /tmp/godot.zip' | sha256sum --check --strict
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          chmod +x /tmp/godot/Godot_v4.8-stable_linux.x86_64
+          set -o pipefail
+          timeout 210s xvfb-run -a /tmp/godot/Godot_v4.8-stable_linux.x86_64 --rendering-method gl_compatibility --path research/cartography/godot -- --qualify 2>&1 | tee /tmp/map-godot.log
+          grep STATECRAFT_MAP_PICKING_OK /tmp/map-godot.log
+          grep STATECRAFT_OPEN_GS_PALETTE_OK /tmp/map-godot.log
+          grep STATECRAFT_OPEN_GS_CAMERA_LABELS_OK /tmp/map-godot.log
+          grep STATECRAFT_ADMIN1_DRILLDOWN_OK /tmp/map-godot.log
+          grep STATECRAFT_COUNTRY_CATALOG_OK /tmp/map-godot.log
+          grep STATECRAFT_CHARACTER_PREVIEW_OK /tmp/map-godot.log
+          grep STATECRAFT_CHARACTER_PROFILE_OK /tmp/map-godot.log
+          if grep -E "SCRIPT ERROR|Shader compilation failed|SHADER ERROR" /tmp/map-godot.log; then exit 1; fi
+          cp research/cartography/godot/capture-*.png /tmp/map-pack/
+          cp -r research/cartography/godot/data /tmp/map-pack/picking
+      - uses: actions/upload-artifact@v4
+        with:
+          name: map-cameroon-candidate
+          path: /tmp/map-pack/

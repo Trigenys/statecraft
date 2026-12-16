@@ -44,3 +44,7 @@ Date 2026-12-07. Tous les lots ci-dessous NOT_STARTED au sens de l'acceptation p
 - Un livrable MCD ne se juge pas au nombre de tables. Le nombre exact découle de la couverture métier et du modèle; 100% mapping/exclusions motivées.
 - Toute création de feature/realm supplémentaire après G1 passe par change control. Prioriser un périmètre jouable cohérent plutôt qu'une liste artificiellement exhaustive.
 - Les documents, tests, SQL et assets sont à produire dans les chemins indiqués. Aucun lien de preuve fictif.
+
+## MAP Engineering — sublots C01/C02/A03/F02/R01
+
+Orientation approuvée : géographie mondiale réelle et rendu premium. MAP-01 audit; MAP-02 sources; MAP-03 pipeline offline/LOD; MAP-04 rendu; MAP-05 navigation Godot; MAP-06 couches; MAP-07 liaison read models; MAP-08 mesure PC/Android. Voir [plan et preuves](research/cartography/README.md). Cadrage seulement, charge à réestimer, aucun gate accepté.

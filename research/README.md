@@ -21,3 +21,6 @@ For each: hypothesis, competing baselines, dataset/license, versioned parameters
 
 ## Internal reuse discovery (RD-00)
 See [Lutter reuse audit](RD-00-lutter-reuse-audit.md) for pinned source evidence, transfer boundaries, and six qualification experiments. No Lutter code copied; RD-01 uses a language-neutral comparison, not a shared runtime commitment.
+
+## Transversal engine reuse audit (2026-12-15)
+See [16-engine candidate audit](engine-reuse-audit.md) and [machine-readable source register](engine-reuse.json). Discovery only, no adoption gate or change to 20 realm owners. Prioritize reuse before new implementation.

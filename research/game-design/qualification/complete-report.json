@@ -1,0 +1,378 @@
+{
+  "feasibility": {
+    "training": true,
+    "holdout": true,
+    "allTypes": true
+  },
+  "sensitivity": {
+    "amina": {
+      "eligible": 46,
+      "changed": 46
+    },
+    "marc": {
+      "eligible": 80,
+      "changed": 79
+    },
+    "estelle": {
+      "eligible": 56,
+      "changed": 52
+    },
+    "noor": {
+      "eligible": 78,
+      "changed": 74
+    }
+  },
+  "candidates": {
+    "restrained": {
+      "runs": 48,
+      "decisions": 2304,
+      "eligibleDecisions": 1702,
+      "voluntaryWait": 1678,
+      "wait": 2280,
+      "scenes": 29,
+      "quiet": 547,
+      "repair": 0,
+      "save": 0,
+      "freedom": 576,
+      "npcChanged": 114,
+      "distinct": 8,
+      "byActor": {
+        "amina": {
+          "wait": 555,
+          "act": 21,
+          "kinds": {
+            "independent-review": 12,
+            "service-hearing": 9
+          }
+        },
+        "marc": {
+          "wait": 576,
+          "act": 0,
+          "kinds": {}
+        },
+        "estelle": {
+          "wait": 573,
+          "act": 3,
+          "kinds": {
+            "accounts-review": 3
+          }
+        },
+        "noor": {
+          "wait": 576,
+          "act": 0,
+          "kinds": {}
+        }
+      }
+    },
+    "balanced": {
+      "runs": 48,
+      "decisions": 2304,
+      "eligibleDecisions": 1294,
+      "voluntaryWait": 702,
+      "wait": 1712,
+      "scenes": 511,
+      "quiet": 65,
+      "repair": 22,
+      "save": 0,
+      "freedom": 576,
+      "npcChanged": 84,
+      "distinct": 43,
+      "byActor": {
+        "amina": {
+          "wait": 459,
+          "act": 117,
+          "kinds": {
+            "independent-review": 33,
+            "service-hearing": 48,
+            "mediation": 36
+          }
+        },
+        "marc": {
+          "wait": 371,
+          "act": 205,
+          "kinds": {
+            "technical-report": 141,
+            "technical-alert": 64
+          }
+        },
+        "estelle": {
+          "wait": 397,
+          "act": 179,
+          "kinds": {
+            "accounts-review": 166,
+            "budget-pressure": 13
+          }
+        },
+        "noor": {
+          "wait": 485,
+          "act": 91,
+          "kinds": {
+            "recovery-dialogue": 4,
+            "mutual-aid": 34,
+            "trade-pressure": 53
+          }
+        }
+      }
+    },
+    "active": {
+      "runs": 48,
+      "decisions": 2304,
+      "eligibleDecisions": 1048,
+      "voluntaryWait": 164,
+      "wait": 1420,
+      "scenes": 576,
+      "quiet": 0,
+      "repair": 20,
+      "save": 0,
+      "freedom": 576,
+      "npcChanged": 84,
+      "distinct": 39,
+      "byActor": {
+        "amina": {
+          "wait": 394,
+          "act": 182,
+          "kinds": {
+            "independent-review": 48,
+            "service-hearing": 67,
+            "mediation": 67
+          }
+        },
+        "marc": {
+          "wait": 262,
+          "act": 314,
+          "kinds": {
+            "technical-report": 202,
+            "technical-alert": 112
+          }
+        },
+        "estelle": {
+          "wait": 322,
+          "act": 254,
+          "kinds": {
+            "accounts-review": 236,
+            "budget-pressure": 18
+          }
+        },
+        "noor": {
+          "wait": 442,
+          "act": 134,
+          "kinds": {
+            "recovery-dialogue": 2,
+            "mutual-aid": 60,
+            "trade-pressure": 72
+          }
+        }
+      }
+    },
+    "moderate": {
+      "runs": 48,
+      "decisions": 2304,
+      "eligibleDecisions": 1381,
+      "voluntaryWait": 901,
+      "wait": 1824,
+      "scenes": 449,
+      "quiet": 127,
+      "repair": 19,
+      "save": 0,
+      "freedom": 576,
+      "npcChanged": 88,
+      "distinct": 40,
+      "byActor": {
+        "amina": {
+          "wait": 478,
+          "act": 98,
+          "kinds": {
+            "independent-review": 30,
+            "service-hearing": 39,
+            "mediation": 29
+          }
+        },
+        "marc": {
+          "wait": 407,
+          "act": 169,
+          "kinds": {
+            "technical-report": 121,
+            "technical-alert": 48
+          }
+        },
+        "estelle": {
+          "wait": 426,
+          "act": 150,
+          "kinds": {
+            "accounts-review": 140,
+            "budget-pressure": 10
+          }
+        },
+        "noor": {
+          "wait": 513,
+          "act": 63,
+          "kinds": {
+            "recovery-dialogue": 5,
+            "mutual-aid": 22,
+            "trade-pressure": 36
+          }
+        }
+      }
+    },
+    "variable": {
+      "runs": 48,
+      "decisions": 2304,
+      "eligibleDecisions": 1464,
+      "voluntaryWait": 978,
+      "wait": 1818,
+      "scenes": 449,
+      "quiet": 127,
+      "repair": 15,
+      "save": 0,
+      "freedom": 576,
+      "npcChanged": 102,
+      "distinct": 39,
+      "byActor": {
+        "amina": {
+          "wait": 444,
+          "act": 132,
+          "kinds": {
+            "independent-review": 33,
+            "service-hearing": 51,
+            "mediation": 48
+          }
+        },
+        "marc": {
+          "wait": 441,
+          "act": 135,
+          "kinds": {
+            "technical-report": 91,
+            "technical-alert": 44
+          }
+        },
+        "estelle": {
+          "wait": 410,
+          "act": 166,
+          "kinds": {
+            "accounts-review": 158,
+            "budget-pressure": 8
+          }
+        },
+        "noor": {
+          "wait": 523,
+          "act": 53,
+          "kinds": {
+            "mutual-aid": 29,
+            "trade-pressure": 22,
+            "recovery-dialogue": 2
+          }
+        }
+      }
+    }
+  },
+  "losses": {
+    "moderate": 0.02291188953254486,
+    "variable": 0.03851889799635699,
+    "balanced": 0.19464891379014254,
+    "active": 10.69351145038168,
+    "restrained": 11.08555172019846
+  },
+  "selected": "moderate",
+  "holdout": {
+    "runs": 24,
+    "decisions": 1152,
+    "eligibleDecisions": 803,
+    "voluntaryWait": 548,
+    "wait": 897,
+    "scenes": 231,
+    "quiet": 57,
+    "repair": 5,
+    "save": 576,
+    "freedom": 288,
+    "npcChanged": 59,
+    "distinct": 19,
+    "byActor": {
+      "amina": {
+        "wait": 214,
+        "act": 74,
+        "kinds": {
+          "independent-review": 12,
+          "service-hearing": 40,
+          "mediation": 22
+        }
+      },
+      "marc": {
+        "wait": 238,
+        "act": 50,
+        "kinds": {
+          "technical-report": 35,
+          "technical-alert": 15
+        }
+      },
+      "estelle": {
+        "wait": 213,
+        "act": 75,
+        "kinds": {
+          "accounts-review": 74,
+          "budget-pressure": 1
+        }
+      },
+      "noor": {
+        "wait": 232,
+        "act": 56,
+        "kinds": {
+          "mutual-aid": 25,
+          "recovery-dialogue": 2,
+          "trade-pressure": 29
+        }
+      }
+    }
+  },
+  "allTypes": {
+    "runs": 48,
+    "decisions": 2304,
+    "eligibleDecisions": 1415,
+    "voluntaryWait": 999,
+    "wait": 1888,
+    "scenes": 418,
+    "quiet": 158,
+    "repair": 14,
+    "save": 1152,
+    "freedom": 576,
+    "npcChanged": 90,
+    "distinct": 38,
+    "byActor": {
+      "amina": {
+        "wait": 501,
+        "act": 75,
+        "kinds": {
+          "independent-review": 21,
+          "mediation": 27,
+          "service-hearing": 27
+        }
+      },
+      "marc": {
+        "wait": 456,
+        "act": 120,
+        "kinds": {
+          "technical-report": 88,
+          "technical-alert": 32
+        }
+      },
+      "estelle": {
+        "wait": 418,
+        "act": 158,
+        "kinds": {
+          "accounts-review": 153,
+          "budget-pressure": 5
+        }
+      },
+      "noor": {
+        "wait": 513,
+        "act": 63,
+        "kinds": {
+          "trade-pressure": 29,
+          "mutual-aid": 31,
+          "recovery-dialogue": 3
+        }
+      }
+    }
+  },
+  "rejected": 8,
+  "limits": "Synthetic design target, not human balancing. NPC utility covers role-bound initiatives, not all actions; convictions are two fictional priority weights, not political identity. Command replay saves version 1 only, no production DB. Browser and CI require independent execution."
+}
