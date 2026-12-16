@@ -13,7 +13,7 @@ from multisector_reference import Policy
 from authority_reference import Authority,Competence,Request
 from political_economy_reference import DDL,install
 
-def run(shock,budget,fault=False,social=False,collective=None,dialogue=None,electoral=False,crises=False):
+def run(shock,budget,fault=False,social=False,collective=None,dialogue=None,electoral=False,crises=False,after_period=None):
     db=seed(); c=Checks()
     try:
         lift(db,'employment_contract','rule_version','domain_fact','agent_intent')
@@ -147,6 +147,8 @@ def run(shock,budget,fault=False,social=False,collective=None,dialogue=None,elec
                 c.ok('decision reserves but has not spent',db.execute("SELECT status FROM commitment").fetchone()==('RESERVED',) and db.execute("SELECT actual FROM r03_subsidy_decision").fetchone()==(None,))
                 c.ok('decision replay',k.dispatch(db,'w',sid)=='REPLAY')
             c.ok('cash conserved '+sid,cash_total(db)==opening)
+            if after_period is not None and e.kind=='SettleUnifiedPeriod' and outcomes[e.kind]=='APPLIED':
+                after_period(db,k,e.tick)
         periods=[json.loads(s) for s, in db.execute("SELECT evidence FROM r03_unified_period ORDER BY tick")]
         c.ok('three committed periods',len(periods)==3)
         c.ok('outsider not exposed',knowledge(db,'w','outsider',23)==[])
